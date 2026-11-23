@@ -340,9 +340,10 @@
   "market": "tse",
   "group": "被動元件",
   "days": [
-   "2026-11-12"
+   "2026-11-12",
+   "2026-11-23"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -767,9 +768,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-16"
+   "2026-11-16",
+   "2026-11-23"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -778,9 +780,10 @@
   "market": "tse",
   "group": "台積電供應鏈",
   "days": [
-   "2026-11-16"
+   "2026-11-16",
+   "2026-11-23"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -800,9 +803,10 @@
   "market": "tse",
   "group": "台積電供應鏈",
   "days": [
-   "2026-11-17"
+   "2026-11-17",
+   "2026-11-23"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -846,6 +850,61 @@
   "group": "化合物半導體",
   "days": [
    "2026-11-18"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "9933": {
+  "name": "中鼎",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-23"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "6148": {
+  "name": "驊宏資",
+  "market": "otc",
+  "group": null,
+  "days": [
+   "2026-11-23"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3231": {
+  "name": "緯創",
+  "market": "tse",
+  "group": "AI伺服器ODM",
+  "days": [
+   "2026-11-23"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "00631L": {
+  "name": "元大台灣50正2",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-23"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3189": {
+  "name": "景碩",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-23"
   ],
   "launches": 1,
   "signals": [],

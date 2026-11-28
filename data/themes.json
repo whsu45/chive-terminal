@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-11-27": 369
  },
- "members_fetched": "2026-11-28",
+ "members_fetched": "2026-11-29",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -979,7 +979,7 @@
      "volume": 72
     }
    ],
-   "avg_pct": 0.18,
+   "avg_pct": 0.19,
    "up": 4,
    "down": 7,
    "flat": 1

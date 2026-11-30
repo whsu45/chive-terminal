@@ -37,7 +37,10 @@
     "pct": 2.37
    }
   ],
-  "taiexNext": null
+  "taiexNext": {
+   "date": "2026-11-30",
+   "pct": 3.23
+  }
  },
  {
   "date": "2026-11-25",

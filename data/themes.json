@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-11-30": 369
  },
- "members_fetched": "2026-11-30",
+ "members_fetched": "2026-12-01",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -122,18 +122,6 @@
    "desc": "石英元件概念股指以頻率控制元件為主要營收的台股，產品是石英晶體諧振器（Crystal）、石英振盪器（XO、TCXO、VCXO、OCXO）與相關的聲波濾波器，功能是替電子產品提供穩定的時脈與頻率基準。",
    "members": [
     {
-     "code": "8182",
-     "name": "加高",
-     "market": "上櫃",
-     "open": 27.35,
-     "high": 29.15,
-     "low": 27.35,
-     "close": 29.15,
-     "change": 2.65,
-     "pct": 10.0,
-     "volume": 1266
-    },
-    {
      "code": "3221",
      "name": "台嘉碩",
      "market": "上櫃",
@@ -144,6 +132,18 @@
      "change": 3.6,
      "pct": 10.0,
      "volume": 10997
+    },
+    {
+     "code": "8182",
+     "name": "加高",
+     "market": "上櫃",
+     "open": 27.35,
+     "high": 29.15,
+     "low": 27.35,
+     "close": 29.15,
+     "change": 2.65,
+     "pct": 10.0,
+     "volume": 1266
     },
     {
      "code": "6174",
@@ -1200,6 +1200,125 @@
    "flat": 0
   },
   {
+   "slug": "sic-gan",
+   "title": "第三代半導體概念股",
+   "desc": "第三代半導體概念股指投入碳化矽（SiC）與氮化鎵（GaN）等寬能隙材料的台股，環節涵蓋基板與晶圓、磊晶片、化合物半導體代工，以及 SiC 二極體與 MOSFET 元件。",
+   "members": [
+    {
+     "code": "6488",
+     "name": "環球晶",
+     "market": "上櫃",
+     "open": 536.0,
+     "high": 562.0,
+     "low": 532.0,
+     "close": 562.0,
+     "change": 51.0,
+     "pct": 9.98,
+     "volume": 6548
+    },
+    {
+     "code": "3518",
+     "name": "柏騰",
+     "market": "上市",
+     "open": 27.35,
+     "high": 29.2,
+     "low": 27.35,
+     "close": 29.2,
+     "change": 2.65,
+     "pct": 9.98,
+     "volume": 920
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "market": "上櫃",
+     "open": 478.0,
+     "high": 488.5,
+     "low": 476.0,
+     "close": 488.5,
+     "change": 44.0,
+     "pct": 9.9,
+     "volume": 26212
+    },
+    {
+     "code": "4991",
+     "name": "環宇-KY",
+     "market": "上櫃",
+     "open": 256.5,
+     "high": 268.5,
+     "low": 256.0,
+     "close": 268.5,
+     "change": 24.0,
+     "pct": 9.82,
+     "volume": 2190
+    },
+    {
+     "code": "6182",
+     "name": "合晶",
+     "market": "上櫃",
+     "open": 66.1,
+     "high": 69.1,
+     "low": 66.1,
+     "close": 69.0,
+     "change": 5.7,
+     "pct": 9.0,
+     "volume": 30577
+    },
+    {
+     "code": "2340",
+     "name": "台亞",
+     "market": "上市",
+     "open": 30.9,
+     "high": 33.0,
+     "low": 30.9,
+     "close": 32.7,
+     "change": 2.6,
+     "pct": 8.64,
+     "volume": 4913
+    },
+    {
+     "code": "3016",
+     "name": "嘉晶",
+     "market": "上市",
+     "open": 90.2,
+     "high": 95.9,
+     "low": 90.2,
+     "close": 94.0,
+     "change": 6.8,
+     "pct": 7.8,
+     "volume": 6968
+    },
+    {
+     "code": "3707",
+     "name": "漢磊",
+     "market": "上櫃",
+     "open": 48.05,
+     "high": 50.2,
+     "low": 48.05,
+     "close": 49.65,
+     "change": 3.15,
+     "pct": 6.77,
+     "volume": 2822
+    },
+    {
+     "code": "8121",
+     "name": "越峰",
+     "market": "上櫃",
+     "open": 20.3,
+     "high": 20.8,
+     "low": 20.3,
+     "close": 20.75,
+     "change": 0.8,
+     "pct": 4.01,
+     "volume": 103
+    }
+   ],
+   "avg_pct": 8.43,
+   "up": 9,
+   "down": 0,
+   "flat": 0
+  },
+  {
    "slug": "gaas",
    "title": "砷化鎵概念股",
    "desc": "砷化鎵概念股指以三五族化合物半導體為主業的台股：上游在砷化鎵（GaAs）或磷化銦（InP）基板上長磊晶片，中游做晶圓代工，下游做射頻功率放大器與微波元件。",
@@ -1291,125 +1410,6 @@
    ],
    "avg_pct": 8.43,
    "up": 7,
-   "down": 0,
-   "flat": 0
-  },
-  {
-   "slug": "sic-gan",
-   "title": "第三代半導體概念股",
-   "desc": "第三代半導體概念股指投入碳化矽（SiC）與氮化鎵（GaN）等寬能隙材料的台股，環節涵蓋基板與晶圓、磊晶片、化合物半導體代工，以及 SiC 二極體與 MOSFET 元件。",
-   "members": [
-    {
-     "code": "3518",
-     "name": "柏騰",
-     "market": "上市",
-     "open": 27.35,
-     "high": 29.2,
-     "low": 27.35,
-     "close": 29.2,
-     "change": 2.65,
-     "pct": 9.98,
-     "volume": 920
-    },
-    {
-     "code": "6488",
-     "name": "環球晶",
-     "market": "上櫃",
-     "open": 536.0,
-     "high": 562.0,
-     "low": 532.0,
-     "close": 562.0,
-     "change": 51.0,
-     "pct": 9.98,
-     "volume": 6548
-    },
-    {
-     "code": "3105",
-     "name": "穩懋",
-     "market": "上櫃",
-     "open": 478.0,
-     "high": 488.5,
-     "low": 476.0,
-     "close": 488.5,
-     "change": 44.0,
-     "pct": 9.9,
-     "volume": 26212
-    },
-    {
-     "code": "4991",
-     "name": "環宇-KY",
-     "market": "上櫃",
-     "open": 256.5,
-     "high": 268.5,
-     "low": 256.0,
-     "close": 268.5,
-     "change": 24.0,
-     "pct": 9.82,
-     "volume": 2190
-    },
-    {
-     "code": "6182",
-     "name": "合晶",
-     "market": "上櫃",
-     "open": 66.1,
-     "high": 69.1,
-     "low": 66.1,
-     "close": 69.0,
-     "change": 5.7,
-     "pct": 9.0,
-     "volume": 30577
-    },
-    {
-     "code": "2340",
-     "name": "台亞",
-     "market": "上市",
-     "open": 30.9,
-     "high": 33.0,
-     "low": 30.9,
-     "close": 32.7,
-     "change": 2.6,
-     "pct": 8.64,
-     "volume": 4913
-    },
-    {
-     "code": "3016",
-     "name": "嘉晶",
-     "market": "上市",
-     "open": 90.2,
-     "high": 95.9,
-     "low": 90.2,
-     "close": 94.0,
-     "change": 6.8,
-     "pct": 7.8,
-     "volume": 6968
-    },
-    {
-     "code": "3707",
-     "name": "漢磊",
-     "market": "上櫃",
-     "open": 48.05,
-     "high": 50.2,
-     "low": 48.05,
-     "close": 49.65,
-     "change": 3.15,
-     "pct": 6.77,
-     "volume": 2822
-    },
-    {
-     "code": "8121",
-     "name": "越峰",
-     "market": "上櫃",
-     "open": 20.3,
-     "high": 20.8,
-     "low": 20.3,
-     "close": 20.75,
-     "change": 0.8,
-     "pct": 4.01,
-     "volume": 103
-    }
-   ],
-   "avg_pct": 8.43,
-   "up": 9,
    "down": 0,
    "flat": 0
   },
@@ -2652,6 +2652,125 @@
    "flat": 0
   },
   {
+   "slug": "memory",
+   "title": "記憶體概念股",
+   "desc": "記憶體概念股指營收主要來自記憶體產業鏈的台股，範圍涵蓋 DRAM 與 NOR/NAND Flash 製造、利基型記憶體 IC 設計、NAND 控制晶片，以及記憶體模組組裝與通路。",
+   "members": [
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "market": "上市",
+     "open": 332.0,
+     "high": 338.5,
+     "low": 327.5,
+     "close": 338.5,
+     "change": 30.5,
+     "pct": 9.9,
+     "volume": 40266
+    },
+    {
+     "code": "8299",
+     "name": "群聯",
+     "market": "上櫃",
+     "open": 1665.0,
+     "high": 1735.0,
+     "low": 1665.0,
+     "close": 1735.0,
+     "change": 155.0,
+     "pct": 9.81,
+     "volume": 5443
+    },
+    {
+     "code": "3006",
+     "name": "晶豪科",
+     "market": "上市",
+     "open": 191.0,
+     "high": 202.5,
+     "low": 191.0,
+     "close": 202.5,
+     "change": 18.0,
+     "pct": 9.76,
+     "volume": 17352
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "market": "上市",
+     "open": 110.5,
+     "high": 114.0,
+     "low": 107.0,
+     "close": 114.0,
+     "change": 10.0,
+     "pct": 9.62,
+     "volume": 103187
+    },
+    {
+     "code": "2337",
+     "name": "旺宏",
+     "market": "上市",
+     "open": 68.1,
+     "high": 70.1,
+     "low": 67.1,
+     "close": 70.1,
+     "change": 4.7,
+     "pct": 7.19,
+     "volume": 42514
+    },
+    {
+     "code": "2451",
+     "name": "創見",
+     "market": "上市",
+     "open": 243.5,
+     "high": 250.0,
+     "low": 237.5,
+     "close": 247.0,
+     "change": 8.0,
+     "pct": 3.35,
+     "volume": 4778
+    },
+    {
+     "code": "8271",
+     "name": "宇瞻",
+     "market": "上市",
+     "open": 150.5,
+     "high": 151.0,
+     "low": 146.0,
+     "close": 150.5,
+     "change": 4.5,
+     "pct": 3.08,
+     "volume": 1066
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "market": "上櫃",
+     "open": 277.0,
+     "high": 282.0,
+     "low": 269.0,
+     "close": 282.0,
+     "change": 6.5,
+     "pct": 2.36,
+     "volume": 16602
+    },
+    {
+     "code": "4967",
+     "name": "十銓",
+     "market": "上市",
+     "open": 240.0,
+     "high": 243.0,
+     "low": 236.0,
+     "close": 239.0,
+     "change": 4.0,
+     "pct": 1.7,
+     "volume": 1333
+    }
+   ],
+   "avg_pct": 6.31,
+   "up": 9,
+   "down": 0,
+   "flat": 0
+  },
+  {
    "slug": "machine-tools",
    "title": "工具機概念股",
    "desc": "工具機概念股指製造金屬加工母機與其關鍵零組件的台股：整機有 CNC 車床、立式與臥式加工中心機、龍門機、磨床與沖床，零組件有控制器與主軸。",
@@ -2818,125 +2937,6 @@
    "up": 11,
    "down": 1,
    "flat": 1
-  },
-  {
-   "slug": "memory",
-   "title": "記憶體概念股",
-   "desc": "記憶體概念股指營收主要來自記憶體產業鏈的台股，範圍涵蓋 DRAM 與 NOR/NAND Flash 製造、利基型記憶體 IC 設計、NAND 控制晶片，以及記憶體模組組裝與通路。",
-   "members": [
-    {
-     "code": "2408",
-     "name": "南亞科",
-     "market": "上市",
-     "open": 332.0,
-     "high": 338.5,
-     "low": 327.5,
-     "close": 338.5,
-     "change": 30.5,
-     "pct": 9.9,
-     "volume": 40266
-    },
-    {
-     "code": "8299",
-     "name": "群聯",
-     "market": "上櫃",
-     "open": 1665.0,
-     "high": 1735.0,
-     "low": 1665.0,
-     "close": 1735.0,
-     "change": 155.0,
-     "pct": 9.81,
-     "volume": 5443
-    },
-    {
-     "code": "3006",
-     "name": "晶豪科",
-     "market": "上市",
-     "open": 191.0,
-     "high": 202.5,
-     "low": 191.0,
-     "close": 202.5,
-     "change": 18.0,
-     "pct": 9.76,
-     "volume": 17352
-    },
-    {
-     "code": "2344",
-     "name": "華邦電",
-     "market": "上市",
-     "open": 110.5,
-     "high": 114.0,
-     "low": 107.0,
-     "close": 114.0,
-     "change": 10.0,
-     "pct": 9.62,
-     "volume": 103187
-    },
-    {
-     "code": "2337",
-     "name": "旺宏",
-     "market": "上市",
-     "open": 68.1,
-     "high": 70.1,
-     "low": 67.1,
-     "close": 70.1,
-     "change": 4.7,
-     "pct": 7.19,
-     "volume": 42514
-    },
-    {
-     "code": "2451",
-     "name": "創見",
-     "market": "上市",
-     "open": 243.5,
-     "high": 250.0,
-     "low": 237.5,
-     "close": 247.0,
-     "change": 8.0,
-     "pct": 3.35,
-     "volume": 4778
-    },
-    {
-     "code": "8271",
-     "name": "宇瞻",
-     "market": "上市",
-     "open": 150.5,
-     "high": 151.0,
-     "low": 146.0,
-     "close": 150.5,
-     "change": 4.5,
-     "pct": 3.08,
-     "volume": 1066
-    },
-    {
-     "code": "3260",
-     "name": "威剛",
-     "market": "上櫃",
-     "open": 277.0,
-     "high": 282.0,
-     "low": 269.0,
-     "close": 282.0,
-     "change": 6.5,
-     "pct": 2.36,
-     "volume": 16602
-    },
-    {
-     "code": "4967",
-     "name": "十銓",
-     "market": "上市",
-     "open": 240.0,
-     "high": 243.0,
-     "low": 236.0,
-     "close": 239.0,
-     "change": 4.0,
-     "pct": 1.7,
-     "volume": 1333
-    }
-   ],
-   "avg_pct": 6.31,
-   "up": 9,
-   "down": 0,
-   "flat": 0
   },
   {
    "slug": "bbu",
@@ -3862,7 +3862,7 @@
      "volume": null
     }
    ],
-   "avg_pct": 5.29,
+   "avg_pct": 5.28,
    "up": 7,
    "down": 1,
    "flat": 0

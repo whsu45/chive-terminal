@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T15:29:28.597Z",
+ "generatedAt": "2026-11-30T20:15:01.010Z",
  "quote_date": "2026-11-30",
  "method": {
   "strongPool": 10,
@@ -123,24 +123,6 @@
  ],
  "strongCandidates": [
   {
-   "code": "8182",
-   "name": "加高",
-   "market": "上櫃",
-   "close": 29.15,
-   "pct": 10,
-   "volume": 1266,
-   "themes": [
-    "石英元件概念股"
-   ],
-   "asOf": "2026-11-30",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": -0.45,
-   "trend": "TRANSITION",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
    "code": "3221",
    "name": "台嘉碩",
    "market": "上櫃",
@@ -154,6 +136,24 @@
    "verdict": "賣出",
    "verdictKey": "SELL",
    "score": -2.45,
+   "trend": "TRANSITION",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "8182",
+   "name": "加高",
+   "market": "上櫃",
+   "close": 29.15,
+   "pct": 10,
+   "volume": 1266,
+   "themes": [
+    "石英元件概念股"
+   ],
+   "asOf": "2026-11-30",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": -0.45,
    "trend": "TRANSITION",
    "confidence": 0,
    "confidenceLabel": "低"

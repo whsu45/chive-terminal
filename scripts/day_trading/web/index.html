@@ -43,6 +43,7 @@ header .tab .sigb.buy{background:var(--up);color:#fff;animation:sigbuy 1.4s ease
 header .tab .sigb.sell{background:var(--dn);color:#06210f;animation:sigsell 1.4s ease-in-out infinite}
 header .tab .sigb.wait{background:transparent;animation:none;border-style:dashed}
 header .tab .sigb.buy.wait{color:var(--up);border-color:var(--up)}header .tab .sigb.sell.wait{color:var(--dn);border-color:var(--dn)}
+header .tab .sigb.ref{background:transparent;animation:none;border-style:dotted;font-weight:600;opacity:.8}header .tab .sigb.buy.ref{color:var(--up);border-color:var(--up)}header .tab .sigb.sell.ref{color:var(--dn);border-color:var(--dn)}
 @keyframes sigbuy{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 10px 1px var(--up)}}
 @keyframes sigsell{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 10px 1px var(--dn)}}
 header .addbox{display:flex;gap:6px;align-items:center}
@@ -126,7 +127,7 @@ footer{padding:8px 16px;color:var(--muted);font-size:12px;text-align:center}
 .signal.hidden{display:none}
 .signal.short{background:#0d3a24;border-color:#2ecc71;color:#2ecc71}.signal.long{background:#471215;border-color:#ff4d4f;color:#ff4d4f}
 .signal.ended{animation:none;opacity:.75;border-style:dashed}
-.signal.wait{animation:none;background:transparent;border-style:dashed}.signal .zone{font-size:20px;font-weight:800;font-family:var(--mono)}
+.signal.wait{animation:none;background:transparent;border-style:dashed}.signal.ref{animation:none;background:transparent;border-style:dotted;opacity:.85}.signal .refn{color:#c9ccd3;font-size:12px}.signal .zone{font-size:20px;font-weight:800;font-family:var(--mono)}
 .signal .h{font-size:16px;font-weight:700}.signal .px{font-size:22px;font-weight:800;font-family:var(--mono)}
 .signal .d{font-size:12px;color:var(--fg)}.signal .d b{font-family:var(--mono)}.signal .why{font-size:12px;color:var(--muted);flex-basis:100%}
 .signal .space{flex-basis:100%;color:#f0b429}
@@ -523,9 +524,11 @@ async function loadLive(){try{const r=await fetch('/api/live?_='+Date.now());con
 function sigBadge(c){const sg=LIVE&&LIVE.signal&&LIVE.signal[c];if(!sg||sg.status)return null;
   const buy=sg.side==='long',w=sg.filled===false,z=sg.zone||[];
   const tgt=`停損 ${fp(sg.stop,c)}，目標 ${fp(sg.t1,c)}${sg.t2!=null&&sg.t2!==sg.t1?` / ${fp(sg.t2,c)}`:''}`;
-  return {cls:`sigb ${buy?'buy':'sell'}${w?' wait':''}`,txt:(buy?'Buy':'Sell')+(w?' 掛':''),
-    title:w?`建議${sg.label}：掛 ${fp(z[0],c)}–${fp(z[1],c)} 等回再進（${(sg.since||'').slice(0,5)} 發出），${tgt}`
-           :`建議${sg.label} @${fp(sg.price,c)}（${(sg.since||'').slice(0,5)} 發出），${tgt}`};}
+  // 主訊號只當參考（2026-11-27，monitor.MAIN_NOTIFY 關、sg.ref_only）：點線、不閃，寫「ⓘ多 / ⓘ空」，不寫 Buy / Sell
+  const ref=!!sg.ref_only,vb=ref?'參考':'建議',rn=ref?'；只當參考、不建議進場（回測沒有優勢）':'';
+  return {cls:`sigb ${buy?'buy':'sell'}${ref?' ref':w?' wait':''}`,txt:ref?(buy?'ⓘ多':'ⓘ空'):(buy?'Buy':'Sell')+(w?' 掛':''),
+    title:w?`${vb}${sg.label}：掛 ${fp(z[0],c)}–${fp(z[1],c)} 等回再進（${(sg.since||'').slice(0,5)} 發出），${tgt}${rn}`
+           :`${vb}${sg.label} @${fp(sg.price,c)}（${(sg.since||'').slice(0,5)} 發出），${tgt}${rn}`};}
 function renderSigBadges(){if(!STATE||!STATE.codes)return;
   for(const c of STATE.codes){const el=document.getElementById('sigb-'+c);if(!el)continue;const b=sigBadge(c);
     const cl=b?b.cls:'sigb';if(el.className!==cl)el.className=cl;el.textContent=b?b.txt:'';el.title=b?b.title:'';}}
@@ -871,7 +874,7 @@ function renderHist(){const h=(STATE.daily[CUR]||{}).history;const el=$('hist');
   const wl=s=>s&&(s.win+s.loss)?`<span class="wl"><span class="up">${s.win}勝</span> <span class="dn">${s.loss}敗</span>${s.flat?` ${s.flat}平`:''}${s.nofill?` ${s.nofill}未成交`:''}</span> <span class="muted">勝率 ${f(s.win_rate,0)}%${s.avg_net!=null?`，扣成本均 ${s.avg_net>0?'+':''}${f(s.avg_net,2)}%/筆`:''}${s.fast_adverse?`，估錯 ${s.fast_adverse}`:''}</span>`:(s&&s.n?`${s.n} 筆（${s.flat} 平）`:'<span class="muted">無</span>');
   const v=r=>({win:'<span class="up">✔ 贏</span>',loss:'<span class="dn">✘ 輸</span>',flat:'— 平',nofill:'<span class="muted">○ 未成交</span>'}[r.verdict]||'')+(r.net_pct!=null?` <span class="muted">${({target:'停利',stop:'停損',time:'到時'})[r.exit]||''} ${r.net_pct>0?'+':''}${f(r.net_pct,2)}%</span>`:'')+(r.fast_adverse?' <span class="stale">估錯</span>':'');
   el.innerHTML=`<div class="hist"><div class="kv"><div>監控天數<b class="num">${h.days}</b></div><div>首次<b class="num">${esc((h.first||'').slice(5))}</b></div><div>啟動次數<b class="num">${h.launches}</b></div><div>訊號數<b class="num">${h.n_signals}</b></div></div>
-    <div style="margin-top:8px">建議做空：${wl(h.short)}</div><div>建議做多：${wl(h.long)}</div>
+    <div style="margin-top:8px">主訊號做空：${wl(h.short)}</div><div>主訊號做多：${wl(h.long)}</div>
     ${h.loss_reasons&&h.loss_reasons.length?`<div class="note">常見失誤：${h.loss_reasons.map(([r,n])=>`${esc(r)} ×${n}`).join('、')}</div>`:''}
     ${h.recent&&h.recent.length?`<table>${h.recent.slice().reverse().map(r=>`<tr><td class="muted">${esc((r.date||'').slice(5))} ${esc((r.time||'').slice(0,5))}</td><td>${esc(r.label||r.side)}</td><td class="n">${fp(r.price)}</td><td>${v(r)}</td><td class="n ${cls(r.ret_30m)}">${pct(r.ret_30m,1)}</td></tr>`).join('')}</table>`:'<div class="note">還沒有建議訊號的結果</div>'}
     ${h.notes&&h.notes.length?`<div class="note">備註：${h.notes.map(n=>esc(n.text)).join('；')}</div>`:''}
@@ -937,35 +940,37 @@ function drawFlowSeries(fl){const fs=(LIVE&&LIVE.flow_series&&LIVE.flow_series[C
     [[0,'9'],[60,'10'],[120,'11'],[180,'12'],[240,'13']].forEach(([m,t])=>g.fillText(t,Math.min(X(m)+F(2),x1-F(12)),H-F(3)));};
   draw($('fs-big'),1);draw($('fs-small'),2);}
 
-// 建議做空/做多橫幅：快迴圈確認進場條件成立才出現，會一直閃到到目標/過停損/逾時
+// 建議做空/做多橫幅：快迴圈確認進場條件成立才出現，會一直閃到到目標/過停損/逾時；只當參考的（sg.ref_only，2026-11-27 起預設）點線框、不閃
 let SIG_KEY=null;
 function renderSignal(){const sg=LIVE&&LIVE.signal&&LIVE.signal[CUR];const el=$('signal');
   if(!sg){if(SIG_KEY){SIG_KEY=null;document.title=document.title.replace(/^▶[^ ]* /,'');}
     const t=LIVE.time||'';if(t>='13:05'&&t<'13:30'){el.className='signal ended';el.style.animation='none';el.innerHTML='<span class="d">尾盤 13:05 後不發新進場訊號：當沖平倉主導，只處理出場或順回補方向小部位</span>';}
     else{const b=LIVE&&LIVE.sig_block&&LIVE.sig_block[CUR];
       if(b){el.className=`signal ${b.side} ended`;el.style.animation='none';
-        el.innerHTML=`<span class="h">⏸ ${esc(b.block_kind||(/軋空|停損賣不掉/.test(b.block_reason||"")?"急漲過濾":"逆勢過濾"))}</span><span class="d">${esc(b.since)} 原本要建議${esc(b.label)} <b>${fp(b.alert_px)}</b>，但${esc(b.block_reason)}，不發（照樣追蹤假設進場的結果）</span><span class="why">${esc(b.why||'')}</span>`
+        el.innerHTML=`<span class="h">⏸ ${esc(b.block_kind||(/軋空|停損賣不掉/.test(b.block_reason||"")?"急漲過濾":"逆勢過濾"))}</span><span class="d">${esc(b.since)} 原本要${b.ref_only?'出參考':'建議'}${esc(b.label)} <b>${fp(b.alert_px)}</b>，但${esc(b.block_reason)}，不發（照樣追蹤假設進場的結果）</span><span class="why">${esc(b.why||'')}</span>`
           +(b.space?`<span class="d space">📏 空間參考：${esc(b.space.text)}</span>`:'')
           +(b.block_kind==='恐慌暫停'?`<span class="d space" title="fear.py INTRADAY_PAUSE：實盤 11/10–11/23 VIX ≥48 時做空 23 筆只贏 4 筆、做多 21 筆贏 9 筆每筆 −0.03%；被擋的照樣追蹤">臺指 VIX ≥48 極度恐慌：盤中支撐壓力訊號暫停（開盤策略不受影響）</span>`:'')
           +(b.block_kind==='環境過濾'?`<span class="d space" title="env_combos.py：只在符合實盤 11/10–11/18 贏過的前 10 種環境組合時才發；大樣本沒有重現，這層是使用者「沒有適合就不做」的規則，被擋的照樣追蹤">沒有適合的進場點就不做（盤中只做實盤贏過的前 10 種環境組合）</span>`:'');}
       else{el.className='signal hidden';el.innerHTML='';}}return;}
   el.style.animation='';
-  const ended=!!sg.status;el.className=`signal ${sg.side} ${ended?'ended':''}`;
+  const ended=!!sg.status,ref=!!sg.ref_only,vb=ref?'ⓘ 參考':'▶ 建議';el.className=`signal ${sg.side} ${ended?'ended':''}${ref?' ref':''}`;
   // 等回掛單（現價已追出進場區）：不閃、虛線框，顯示進場區；價格回到區內才變成實心閃爍的「建議做多 @成交價」
   const waiting=sg.filled===false&&!ended;if(waiting)el.className+=' wait';
   const zs=sg.zone?`${fp(sg.zone[0])}–${fp(sg.zone[1])}`:'';
-  const key=sg.side+sg.price+sg.since+(waiting?'w':'');if(key!==SIG_KEY){SIG_KEY=key;document.title=`▶${sg.side==='short'?'空':'多'}${waiting?'掛':''}${fp(sg.price)} `+document.title.replace(/^▶[^ ]* /,'');}
+  // 只當參考的不放進分頁標題（標題閃字是要你注意進場，參考訊號不需要）
+  const key=sg.side+sg.price+sg.since+(waiting?'w':'');if(key!==SIG_KEY){SIG_KEY=key;const bare=document.title.replace(/^▶[^ ]* /,'');document.title=ref?bare:`▶${sg.side==='short'?'空':'多'}${waiting?'掛':''}${fp(sg.price)} `+bare;}
   const rr=waiting?`報酬風險比 現價 <b>${f(sg.rr_now,1)}</b> → 掛價 <b>${f(sg.rr_zone,1)}</b>`:(sg.zone?`進場區 <b>${zs}</b>${sg.rr_zone!=null?` · 掛價報酬風險比 <b>${f(sg.rr_zone,1)}</b>`:''}`:'');
   // 空間參考：前方第一個支撐 / 壓力很近（報酬風險比不到 1.5）。以前會擋掉這種訊號（空間過濾），驗證沒效後改成只提醒
   const sp=(sg.space?`<span class="d space" title="以前的「空間過濾」：實盤和 69.9 萬個回測訊號都顯示擋掉的並沒有比較差，所以只提醒、不擋">📏 空間參考：${esc(sg.space.text)}（只提醒，不擋訊號）</span>`:'')
     // 環境組合：這筆符合哪幾種實盤贏過的環境（env_combos.py）。重複 / 追價只提醒（ⓘ），逆勢照擋（11/24 復盤定案，monitor.REF_ONLY）
     +(sg.env_txt&&sg.env_txt.length?`<span class="d env" title="實盤 11/10–11/18 的 90 筆裡贏最多的環境組合；大樣本沒有重現，抽樣誤差大">✅ 環境符合：${sg.env_txt.map(esc).join('；')}</span>`:'')
+    +(ref?`<span class="d refn" title="2026-11-27：照你的出場（碰壓力不過 / 碰支撐不破）和你的價位重算，歷史逐筆、tw_stocker 每筆 −0.27%，三個修正最好的組合仍 −0.24%；不叮、不建議，照樣記錄結果（DAYTRADE_MAIN_NOTIFY=1 恢復）">ⓘ 只當參考、不建議進場：主訊號回測沒有優勢</span>`:'')
     +(sg.refs||[]).map(r=>`<span class="d space" title="只提醒、不擋（重複、追價：全期驗證擋了沒有比較好；恐慌升溫、護盤拉抬；KD、休市：還沒驗證，先記錄）">ⓘ ${esc(r.kind)}參考：${esc(r.text)}</span>`).join('');
   el.innerHTML=(waiting
-    ?`<span class="h">▶ 建議${esc(sg.label)}：掛</span><span class="zone">${zs}</span>
+    ?`<span class="h">${vb}${esc(sg.label)}：掛</span><span class="zone">${zs}</span>
     <span class="d">現價 <b>${fp(sg.now)}</b> 已${sg.side==='short'?'殺低':'追高'}，等回進場區再進（20 分鐘沒回就取消）· 停損 <b>${fp(sg.stop)}</b> · 目標 <b>${fp(sg.t1)}</b> / <b>${fp(sg.t2)}</b> · ${rr} · ${esc(sg.since)} 起</span>
     <span class="why">${esc(sg.why)}</span>`
-    :`<span class="h">▶ 建議${esc(sg.label)}</span><span class="px">${fp(sg.price)}</span>
+    :`<span class="h">${vb}${esc(sg.label)}</span><span class="px">${fp(sg.price)}</span>
     <span class="d">停損 <b>${fp(sg.stop)}</b> · 目標 <b>${fp(sg.t1)}</b> / <b>${fp(sg.t2)}</b> · ${sg.side==='short'?'偏空':'偏多'}強度 <b>${f(sg.p,0)}</b>${measuredShort(sg.side)} · ${esc(sg.since)} 起 · 現價 <b>${fp(sg.now)}</b>${rr?' · '+rr:''}</span>
     <span class="why">${ended?'<b>'+esc(sg.status)+'</b> — ':''}${esc(sg.why)}</span>`)+sp;}
 
@@ -1007,7 +1012,7 @@ function renderPos(){const el=$('pos');const v=posCur();
     if(!v.choices){put('pos',`<span class="m">已記錄</span>${undo}${err}`);return;}
     const rec=v.choices[0];
     h=`<span class="grp"><span class="lbl">我排在</span>`+posIn('queue',v,rec,'排隊價')+`<span class="lbl">張數</span><input id="pos-lots" type="number" min="1" max="999" step="1" value="${POS_LOTS}" style="width:56px" title="這筆排幾張：復盤用金額算賺賠" oninput="POS_LOTS=Math.max(1,Math.min(999,parseInt(this.value)||1))" onkeydown="if(event.key==='Enter')posSubmit('queue')"><button class="go" onclick="posSubmit('queue')">排隊</button></span>`
-      +`<button class="ghost" onclick="posAct('skip')">不做</button>${undo}<div class="note">預設是建議價 ${fp(rec)}，直接改成你實際掛的價；↑↓ 一次跳 1 tick，Enter 送出。沒按「排隊」= 模型不假設你有單，訊號結果都標「模型假設」</div>`;}
+      +`<button class="ghost" onclick="posAct('skip')">不做</button>${undo}<div class="note">預設是訊號價 ${fp(rec)}，直接改成你實際掛的價；↑↓ 一次跳 1 tick，Enter 送出。沒按「排隊」= 模型不假設你有單，訊號結果都標「模型假設」</div>`;}
   else if(v.state==='queued'){const gap=v.now!=null?Math.round(Math.abs(v.now-v.q_px)/tickOf(v.q_px)):null;
     alarm=!!v.burst;
     h=`<span class="st">排隊 ${esc(v.label)} <b>${fp(v.q_px)}</b> × ${v.lots||1} 張</span><span class="m">現價 <b>${fp(v.now)}</b>${gap!=null?`（差 ${gap} tick）`:''} · 停損 <b>${fp(v.stop)}</b> · 目標 <b>${fp(v.t1)}</b></span>`

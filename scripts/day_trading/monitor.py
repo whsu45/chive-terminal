@@ -1529,6 +1529,13 @@ class Monitor:
     ENV_GATE = True
     # 只寫參考、不擋的過濾（2026-11-24 復盤：全期驗證擋了沒有比較好，見 make() 裡的說明）。拿掉就恢復擋。
     REF_ONLY = ("重複過濾", "追價過濾")
+    # 主訊號（支撐壓力的做空 / 做多）只當參考（2026-11-27 使用者決定）：不叮、不跳通知、不寫「建議」，畫面上標「ⓘ 參考做空 / 做多」，
+    # 照樣追蹤假設結果、寫進 signal_outcomes（sig.ref_only = True），過濾照舊判斷。
+    #   原因：照使用者的出場（碰壓力不過 / 碰支撐不破）、使用者的價位（盤中前高前低、大盤、大戶均價、隔日沖均價）重算，
+    #   歷史逐筆每筆 −0.27%、tw_stocker −0.27%、實盤 −0.09%；三個修正（壓力今天擋住過、報酬風險比 ≥0.75、底部不追空）
+    #   最好的組合大樣本仍是每筆 −0.24%，不管怎麼過濾、怎麼出場都沒有優勢，照「沒有適合的就不做」。
+    #   開盤策略（09:05 開高放空）、KD 共振通知、你自己在持倉面板排的單照樣叮。DAYTRADE_MAIN_NOTIFY=1 恢復舊的「▶ 建議」＋叮。
+    MAIN_NOTIFY = os.environ.get("DAYTRADE_MAIN_NOTIFY", "0") == "1"
 
     def _env_ctx(self, c, ev, q, now, inzone, run5):
         """訊號當下的環境（給 env_combos 判斷）：欄位跟 signal_outcomes 的 features 同一套算法（_track_alerts），研究和即時才對得上。"""
@@ -1830,7 +1837,7 @@ class Monitor:
             return None
         verb, side_txt, ext, big_vol, big = b["verb"], b["side_txt"], b["from"], b["big_vol"], b["big_lots"]
         status = f"⚠ 撤單：{self.BURST_SEC} 秒內從 {ext} 被大單{verb}到 {p}（{side_txt} {big_vol} 張，≥{big} 張算大單）"
-        alert = (f"⚠ 撤單 {cur['label']} 掛 {lim}：{self.BURST_SEC} 秒內從 {ext} 被大單{verb}到 {p}（{side_txt} {big_vol} 張），"
+        alert = (f"⚠ 撤單 {'參考' if cur.get('ref_only') else ''}{cur['label']} 掛 {lim}：{self.BURST_SEC} 秒內從 {ext} 被大單{verb}到 {p}（{side_txt} {big_vol} 張），"
                  f"還沒成交的單先撤，這筆不進；已經成交的照停損 {cur['stop']} 走。"
                  f"回測這種被大單{verb}穿才成交的單每筆淨 −0.37%，平均 −0.22%")
         return {**b, "status": status, "alert": alert}
@@ -2104,8 +2111,11 @@ class Monitor:
                                 rec["sig"]["cancelled"] = burst
                     elif (p >= lo) if short else (p <= hi):
                         cur.update(filled=True, fill_px=p, fill_ts=now.timestamp(), price=p)
-                        self._add_alert(c, now, f"▶ 掛單成交 {cur['label']} @{p}（進場區 {lo}–{hi}）：停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
-                        self._notify("entry", c, f"▶ 掛單成交 {cur['label']} @{p}", f"停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
+                        if cur.get("ref_only"):
+                            self._add_alert(c, now, f"ⓘ 參考掛單成交 {cur['label']} @{p}（進場區 {lo}–{hi}，只記錄假設結果）：停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
+                        else:
+                            self._add_alert(c, now, f"▶ 掛單成交 {cur['label']} @{p}（進場區 {lo}–{hi}）：停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
+                            self._notify("entry", c, f"▶ 掛單成交 {cur['label']} @{p}", f"停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
                     elif (p <= cur["t1"]) if short else (p >= cur["t1"]):
                         cur["status"] = f"○ 未成交：沒回到 {lo}–{hi} 就到目標 1，放棄"
                     elif now.timestamp() - cur["since_ts"] > 1200:
@@ -2131,8 +2141,9 @@ class Monitor:
                     res = {"✔": "贏", "✘": "輸", "⏱": "到時結算", "○": "未成交"}.get(cur["status"][:1], "撤單")
                     self._sig_done.setdefault(c, []).append({"side": cur["side"], "lo": cur["zone"][0], "hi": cur["zone"][1], "since": cur["since"],
                                                              "label": cur["label"], "res": res, "ext": (min(ext) if sh else max(ext)) if ext else None})
-                    self._add_alert(c, now, f"{cur['status']}：{cur['label']} @{cur['price']}" if not cur.get("cancelled") else cur["cancelled"]["alert"])
-                    if res != "未成交":
+                    rtag = "參考" if cur.get("ref_only") else ""
+                    self._add_alert(c, now, f"{cur['status']}：{rtag}{cur['label']} @{cur['price']}" if not cur.get("cancelled") else cur["cancelled"]["alert"])
+                    if res != "未成交" and not cur.get("ref_only"):
                         self._notify("exit", c, (cur["cancelled"]["alert"] if cur.get("cancelled") else f"{cur['status'].split('，')[0]}：{cur['label']} @{cur['price']}")[:70],
                                      "模型的訊號結案（你自己的單照持倉面板的停損 / 目標）")
             if cur.get("status") and now.timestamp() - cur["end_ts"] > 120:
@@ -2221,14 +2232,16 @@ class Monitor:
                    "p": ps if short else pl, "zone": [lo, hi], "filled": inzone, "filled_at_alert": inzone,
                    "fill_px": p if inzone else None, "fill_ts": now.timestamp() if inzone else None,
                    "alert_px": p, "chase": round(chase, 3), "rr_now": rr_now and round(rr_now, 2), "rr_zone": rr_zone and round(rr_zone, 2),
-                   "space": space}
+                   "space": space, "ref_only": not self.MAIN_NOTIFY}
+            # 只當參考（MAIN_NOTIFY 關）：文字寫「ⓘ 參考做空」不寫「▶ 建議做空」、不叮；alert_outcomes 的種類名稱照舊（建議做空 / 做多），歷史才接得上
+            hd, verb = ("▶", "建議") if self.MAIN_NOTIFY else ("ⓘ", "參考")
             lim_why = self._limit_block(c, side, p, t1, q)
             if lim_why:
                 # 漲停鎖死買不到、跌停鎖死空不到、目標超過漲跌停：不發，也不追蹤假設結果（根本成交不了）
                 lkey = ("limit", c, side)
                 if now.timestamp() - self._sig_seen.get(lkey, 0) >= 900:
                     self._sig_seen[lkey] = now.timestamp()
-                    self._add_alert(c, now, f"⏸ 漲跌停過濾：原本要建議{label} @{p}，但{lim_why}，不發")
+                    self._add_alert(c, now, f"⏸ 漲跌停過濾：原本要{verb}{label} @{p}，但{lim_why}，不發")
                 return None
             sig["run5"], sig["run5_tk"] = self._run_before(bars, p, side, now)
             # 環境組合（2026-11-18）：當下環境要符合實盤贏過的前 10 種組合之一才發，沒有適合的進場點就不做（env_combos.py）
@@ -2315,7 +2328,7 @@ class Monitor:
                 self._sig_seen[bkey] = now.timestamp()
                 sig.update(blocked=True, block_reason=blk, block_kind=kind)
                 self.sig_block[c] = sig
-                self._add_alert(c, now, f"⏸ {kind}：原本要建議{label} @{p}（{why.split('（')[0]}），但{blk}，不發；照樣追蹤假設進場的結果")
+                self._add_alert(c, now, f"⏸ {kind}：原本要{verb}{label} @{p}（{why.split('（')[0]}），但{blk}，不發；照樣追蹤假設進場的結果")
                 return None
             self._sig_seen[key] = now.timestamp()
             self.signals[c] = sig
@@ -2348,14 +2361,17 @@ class Monitor:
                 sig["liq"] = lq
                 score_txt += f"｜⚠ 掛單薄（最佳一檔約 {lq['l1']:.0f} 張）：單筆 ≤{lq['max_lots']} 張、用限價"
             env_note = f"｜{sig['env_txt'][0]}" if sig.get("env_txt") else ""
-            if inzone:
-                self._notify("entry", c, f"▶ 建議{label} @{p}", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
+            if self.MAIN_NOTIFY:
+                if inzone:
+                    self._notify("entry", c, f"▶ 建議{label} @{p}", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
+                else:
+                    self._notify("entry", c, f"▶ 建議{label} 掛 {lo}–{hi}（現價 {p}，等回再進）", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
             else:
-                self._notify("entry", c, f"▶ 建議{label} 掛 {lo}–{hi}（現價 {p}，等回再進）", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
+                score_txt += "｜ⓘ 只當參考、不建議進場：主訊號照你的出場回測大樣本每筆 −0.24% ～ −0.27%，沒有優勢（照樣記錄結果）"
             if inzone:
-                self._add_alert(c, now, f"▶ 建議{label} @{p}：{why}；停損 {stop}，目標 {t1}{f'（{t1_name}）' if t1_name else ''} / {t2}（報酬風險比 {rr_now:.1f}）{score_txt}")
+                self._add_alert(c, now, f"{hd} {verb}{label} @{p}：{why}；停損 {stop}，目標 {t1}{f'（{t1_name}）' if t1_name else ''} / {t2}（報酬風險比 {rr_now:.1f}）{score_txt}")
             else:
-                self._add_alert(c, now, f"▶ 建議{label} 掛 {lo}–{hi}（現價 {p} 已{'殺低' if short else '追高'}，報酬風險比只剩 {rr_now:.1f}，等回再進）："
+                self._add_alert(c, now, f"{hd} {verb}{label} 掛 {lo}–{hi}（現價 {p} 已{'殺低' if short else '追高'}，報酬風險比只剩 {rr_now:.1f}，等回再進）："
                                         f"{why}；停損 {stop}，目標 {t1} / {t2}{score_txt}")
             return sig
 
@@ -2393,7 +2409,7 @@ class Monitor:
                    ("權證爆量", r"權證.*成交.*張"), ("主力急回補", r"主力 \d+ 分鐘內回補"), ("主力急出", r"主力 \d+ 分鐘內出掉"),
                    ("主力加速出貨", r"再倒"), ("主力加速吃貨", r"再買"), ("主力拉高出貨", r"拉高出貨"),
                    ("反彈動能", r"反彈動能"), ("殺盤動能", r"殺盤動能"), ("權證急漲+委買厚", r"權證急漲 \+ 委買"),
-                   ("建議做空", r"▶ 建議做空"), ("建議做多", r"▶ 建議做多"), ("掛單成交", r"▶ 掛單成交"), ("逆勢過濾", r"⏸ 逆勢過濾"), ("漲跌停過濾", r"⏸ 漲跌停過濾"), ("急漲過濾", r"⏸ 急漲過濾"), ("空間過濾", r"⏸ 空間過濾"), ("重複過濾", r"⏸ 重複過濾"), ("追價過濾", r"⏸ 追價過濾"), ("環境過濾", r"⏸ 環境過濾"), ("恐慌暫停", r"⏸ 恐慌暫停"), ("撤單", r"⚠ 撤單 "), ("延緩撮合", r"延緩撮合"),
+                   ("建議做空", r"▶ 建議做空|ⓘ 參考做空"), ("建議做多", r"▶ 建議做多|ⓘ 參考做多"), ("掛單成交", r"▶ 掛單成交|ⓘ 參考掛單成交"), ("逆勢過濾", r"⏸ 逆勢過濾"), ("漲跌停過濾", r"⏸ 漲跌停過濾"), ("急漲過濾", r"⏸ 急漲過濾"), ("空間過濾", r"⏸ 空間過濾"), ("重複過濾", r"⏸ 重複過濾"), ("追價過濾", r"⏸ 追價過濾"), ("環境過濾", r"⏸ 環境過濾"), ("恐慌暫停", r"⏸ 恐慌暫停"), ("撤單", r"⚠ 撤單 "), ("延緩撮合", r"延緩撮合"),
                    ("掛單薄", r"^⚠ 掛單薄"), ("買盤竭盡", r"^➕ 買盤竭盡"), ("賣盤竭盡", r"^➕ 賣盤竭盡"),
                    ("KD 雙低檔", r"^[➕📶] KD 雙低檔"), ("KD 雙高檔", r"^[➕📶] KD 雙高檔"), ("KD 雙高檔不加分", r"^ⓘ KD 雙高檔"),   # KD 共振（2026-11-26 加）
                    ("KD 雙低檔出場", r"^➖ KD 雙低檔出場"), ("KD 雙高檔出場", r"^➖ KD 雙高檔出場"),
@@ -2448,7 +2464,7 @@ class Monitor:
                 ev = WEB.latest.get(c) or {}
                 inf = ev.get("info") or {}
                 walls = self.walls.get(c, {})
-                extra = {"sig": {k: sg.get(k) for k in ("side", "price", "stop", "t1", "t2", "why", "label", "zone", "filled_at_alert", "alert_px", "chase", "run5", "run5_tk", "rr_now", "rr_zone", "blocked", "block_reason", "block_kind", "cancelled", "exh", "exh_lit", "space", "env", "env_conds", "refs", "filters", "fear", "support_pull", "kd", "kd_dual", "holidays", "orderflow")},
+                extra = {"sig": {k: sg.get(k) for k in ("side", "price", "stop", "t1", "t2", "why", "label", "zone", "filled_at_alert", "alert_px", "chase", "run5", "run5_tk", "rr_now", "rr_zone", "ref_only", "blocked", "block_reason", "block_kind", "cancelled", "exh", "exh_lit", "space", "env", "env_conds", "refs", "filters", "fear", "support_pull", "kd", "kd_dual", "holidays", "orderflow")},
                          "features": {"idx_trend_10m": inf.get("idx_trend_10m"), "group_trend_10m": inf.get("group_trend_10m"),
                                       "momentum": (inf.get("momentum") or {}).get("dir"), "vol_pace": inf.get("vol_pace"),
                                       "rs_vs_index": inf.get("rs_vs_index"), "group_avg": inf.get("group_avg"), "chg_pct": inf.get("chg_pct"),
@@ -3453,6 +3469,8 @@ def main():
         notify.ENABLED = notify.BANNER = False
     elif a.web or not a.once:
         print("[通知] 出現建議進出場點會發聲：進場「叮」、出場「叮咚」" + ("，並跳系統通知橫幅" if sys.platform == "darwin" else "") + "（--no-sound 關掉）")
+        print("[通知] 主訊號（支撐壓力做空 / 做多）" + ("照舊「▶ 建議」＋叮（DAYTRADE_MAIN_NOTIFY=1）" if Monitor.MAIN_NOTIFY
+              else "只當參考：不叮、不寫建議（回測沒有優勢；DAYTRADE_MAIN_NOTIFY=1 恢復）"))
     import signal
     if hasattr(signal, "SIGTERM"):
         # 被新開的 monitor 接管 port 時（start_web → _kill 先送 TERM、3 秒後才強制結束），照樣走 finally：存最後一次逐筆、登出永豐

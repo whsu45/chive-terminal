@@ -28,11 +28,21 @@ import combo
 import env_combos
 import notify
 import fear
+import support
+import world_holidays
+import orderflow
 import history
 import src_mis
 import src_warrants as W
 import http_client as hc   # 別名不能叫 http：下面 import http.server 會把它蓋掉
 import tw_calendar as cal
+# 復盤（eod）、開盤策略（gapfade）、選股、期貨也在啟動時一起載入：以前要用到才 import，monitor 開著時程式改版，
+# 晚載入的新版 eod 會配上早就載入的舊版 gapfade（2026-11-25：10:37 啟動、10:56 改版，收盤復盤 'gapfade' has no attribute 'dt_split'）。
+# 一起載入 → 整個程序都是同一版，改版要重開才生效。（src_shioaji 沒裝永豐也要能跑，照樣用到才載入）
+import eod
+import gapfade
+import theme_screener
+import src_taifex
 import re
 import glob
 import subprocess
@@ -43,6 +53,7 @@ import urllib.parse
 from config import CACHE_DIR, HERE
 
 WEB_DIR = os.path.join(HERE, "web")
+WEB_PORT = 8999          # --web 不給 port 時用這個（2026-11-25 從 8770 改成 8999），儀表板 http://127.0.0.1:8999/
 
 
 _TRADING = {}
@@ -188,7 +199,8 @@ def gapfade_watch(use_shioaji):
         with WEB.lock:
             WEB.gap = view
 
-    g = gapfade.GapFade(api_fn, cost=Monitor.COST_PCT, is_trading=_is_trading, lock=lock, log=say)
+    g = gapfade.GapFade(api_fn, cost=Monitor.COST_PCT, is_trading=_is_trading, lock=lock, log=say,
+                        notify=lambda kind, title, msg="": notify.notify(kind, title, msg))      # 開盤策略建議的單：叮（進場）/ 叮咚（接近漲停、13:20 回補）
     g.run(_SITE_STOP, put)
 
 
@@ -196,17 +208,19 @@ def fear_watch(use_shioaji):
     """
     背景執行緒：恐慌指數（fear.py，臺指選擇權波動率指數）。盤中（08:30–13:31）每 60 秒用永豐 snapshots 抓即時值——
     只用 monitor 串流已經登入的連線、在 _api_lock 裡查，不另外登入；其他時間（或沒有永豐）用期交所公開的日收盤。
-    結果放 WEB.fear：儀表板頂端、訊號判斷（恐慌升溫時做多寫參考）、開高放空觀察（極度恐慌時 B、C 不成立）都看它。
+    結果放 WEB.fear：儀表板頂端、訊號判斷（VIX ≥48 盤中暫停、恐慌升溫時做多寫參考）、開高放空觀察（極度恐慌時 B、C 不成立）都看它。
     """
     while not _SITE_STOP.is_set():
         now = dt.datetime.now()
         live = None
+        pull = None
         if use_shioaji and "08:30" <= now.strftime("%H:%M") < "13:31" and _is_trading(now.date()):
             try:
                 import src_shioaji as S
                 if S._api is not None:
                     with S._api_lock:
                         live = fear.live_value(S._api)
+                        pull = _pull_feed(S, now)
             except Exception:
                 live = None
         try:
@@ -215,7 +229,32 @@ def fear_watch(use_shioaji):
                 WEB.fear = st
         except Exception as e:
             print(f"[恐慌指數] {str(e)[:100]}")
+        try:
+            sp = support.status(now.date())
+            last = SUPPORT_DET.recent(now)
+            sp["pull"] = last and dict(last, text=support.describe_pull(last), note=support.PULL_NOTE)
+            sp["pulls_today"] = len(SUPPORT_DET.events)
+            with WEB.lock:
+                WEB.support = sp
+            if pull:
+                print(f"[護盤] {support.describe_pull(pull)}")
+                notify.notify("exit", "疑似護盤拉抬：" + support.describe_pull(pull).split("：", 1)[1], support.PULL_NOTE)
+        except Exception as e:
+            print(f"[護盤] {str(e)[:100]}")
         _SITE_STOP.wait(60 if live is not None else 600)
+
+
+SUPPORT_DET = support.PullDetector()
+
+
+def _pull_feed(S, now):
+    """（在 _api_lock 裡呼叫）snapshots 台積電、鴻海、聯發科、加權、櫃買各一次，餵給護盤偵測。回新事件或 None。"""
+    api = S._api
+    cs = [S.get_contract(api, c) for c in support.HW]
+    cs = [c for c in cs if c is not None]
+    tx_c, otc_c = api.Contracts.Indexs.TSE["IX0001"], api.Contracts.Indexs.OTC["IX0043"]
+    snaps = {getattr(x, "code", None): float(x.close or 0) for x in api.snapshots(cs + [tx_c, otc_c])}
+    return SUPPORT_DET.feed(now, {c: snaps.get(c) for c in support.HW}, snaps.get("IX0001"), snaps.get("IX0043"))
 
 
 class WebState:
@@ -242,6 +281,20 @@ class WebState:
         self.site = None                  # 網站的夜盤三大法人沒更新時的提醒（site_watch）：{date, site_date, url, checked}；沒事 = None
         self.gap = None                   # 開高放空觀察（gapfade_watch，全市場、只記錄不建議下單）：GapFade.view()
         self.fear = None                  # 恐慌指數（fear_watch）：fear.state()
+        self.support = None               # 國安基金護盤期與盤中拉抬偵測（fear_watch）：support.status() + pull
+        self._hol = None                  # 國際休市參考（world_holidays.status，純計算、不連網）：holidays() 一天算一次
+
+    def holidays(self):
+        """美、日、韓、新、陸的國定假日 / 股市休市（world_holidays.py）：今天日韓新陸有沒有開、昨晚美股有沒有開、接下來 30 天。只顯示、記錄，不擋。"""
+        d = dt.date.today()
+        h = self._hol
+        if not h or h.get("date") != d.isoformat():
+            try:
+                h = world_holidays.status(d)
+            except Exception as e:
+                h = {"date": d.isoformat(), "error": str(e)[:120]}
+            self._hol = h
+        return h
 
     def put_live(self, obj):
         with self.lock:
@@ -274,7 +327,8 @@ class WebState:
             return json.dumps({"codes": self.codes, "latest": self.latest, "daily": self.daily, "describe": self.describe,
                                "index": self.index, "updated": self.updated, "interval": self.interval, "shioaji": self.shioaji,
                                "picks": self.picks, "in_session": sess, "adding": self.adding, "winding": self.winding, "max_codes": MAX_CODES,
-                               "boot": BOOT_ID, "site": self.site, "gap": self.gap, "fear": self.fear},
+                               "boot": BOOT_ID, "site": self.site, "gap": self.gap, "fear": self.fear, "support": self.support,
+                               "holidays": self.holidays()},
                               ensure_ascii=False, default=str)
 
     def history_json(self, code):
@@ -353,6 +407,7 @@ def tomorrow_json(codes):
 
 MAX_PICK = 6   # 選股模式最多同時監控幾檔（每檔一條永豐串流與一次盤前資料）
 MAX_CODES = 12 # 盤中再加入標的時，總共最多幾檔（MIS 一次查詢的檔數、畫面分頁、快迴圈的負擔都有限）
+STARTUP_WAIT = 1800  # monitor 啟動中按「加入監控」的，最多排隊等幾秒（啟動 5 檔約 9 分鐘；超過就請使用者稍後再加）
 WEB = WebState()
 
 
@@ -672,7 +727,10 @@ class Monitor:
         self.peer_hist = {c: {} for c in codes}     # code -> {peer: [[epoch, chg_pct], ...]}，給 model 算族群 10 分鐘趨勢
         self.signals = {}                            # code -> 目前的「建議做空/做多」訊號（快迴圈每 3 秒檢查進場確認條件）
         self.sig_block = {}                          # code -> 最近一次被逆勢過濾擋掉的訊號（照樣追蹤假設進場的結果，驗證過濾有沒有擋對）
+        self._idx_day = {"date": None, "hlc": None, "ts": 0}   # 加權指數日 K（前一天為止），給大盤日 KD（_kd_ref）
         self.walls = {}                              # code -> {"bid": 牆, "ask": 牆}：五檔裡特別大的那一檔，追蹤被吃/被撤/補單判真假
+        # 撤單觀察與程式單偵測（orderflow.py，2026-11-26 加）：五檔每次變動扣掉成交算撤單、逐筆找定時定量 / 固定張數 / 拆單。只顯示、記錄
+        self.of = orderflow.OrderFlow(CACHE_DIR, dev_path(LOG_DIR, "orderflow", ".jsonl"))
         self._fs_cache = {}                          # code -> (epoch, 每分鐘主力/散戶累積淨額序列)，10 秒重算一次給「大戶散戶」圖
         self.pending = []                            # 警示結果追蹤：每則 ⚠/▶ 記下當時狀態，10/30 分鐘後補上漲跌，寫 logs/alert_outcomes.jsonl
         self._tracked = set()
@@ -685,6 +743,10 @@ class Monitor:
         self._combo_at = {}                          # code -> {組合種類: 上次提醒的時間}（combo.py：因子組合提醒，觀察用、不計分）
         self.runs = {}                               # code -> 目前的連外次 / 連內次（_exhaustion 的回傳；訊號用來看反向是不是還亮著燈）
         self.liq = {}                                # code -> 最近一次流動性統計
+        self.kd_live = {}                            # code -> 最近一次 KD 共振判斷（_kd_dual：大盤與個股 3 分 K）
+        self.idx_chg_now = {}                        # t00 / o00 -> (今天漲跌幅 %, epoch)：快迴圈更新
+        self.kd_pos = {}                             # code -> KD 共振通知後追蹤的假想部位（_kd_exit：碰壓力不過 / 碰支撐不破就警示出場）
+        self.kd_ep = {}                              # code -> KD 共振的這一段（哪一邊、幾點開始、什麼時候結束），控制通知只發一次
         self._liq_alerted = set()                    # 今天已經發過「掛單薄」警示的 code
         self._sig_done = {}                          # code -> [結束的訊號 {side, lo, hi, since, label, res, ext}]：同價位不重發用（_repeat_block）
         self._sig_seen = {}                          # (code, side, px) -> epoch，同一個點 15 分鐘內不重發
@@ -698,16 +760,21 @@ class Monitor:
         self.code_lock = threading.Lock()            # 改 self.codes / self.winding 時拿（加入、移除、收尾在不同執行緒）；不要跟 WEB.lock 巢狀拿
         self.boot_date = dt.date.today()             # 盤前資料是這天抓的；跨到之後的交易日就自動重開（stale_day / restart_due）
         self._halt = False                           # 自動重開前停掉快迴圈
+        # WEB.monitor 一設好，儀表板就能按「加入監控」，但下面抓盤前資料、接串流要好幾分鐘（11/25 啟動 5 檔花了 9 分鐘）。
+        # 那段時間加入的會用到還沒建好的 ex_codes / flow_src（11/25 1560、3034 加入失敗：no attribute 'ex_codes'），
+        # 所以 ex_codes 先建好，加入的背景執行緒等 _ready（啟動全部做完）才開始（_add_worker）。
+        self.ex_codes = set(src_mis.index_codes())
+        self._ready = threading.Event()
         WEB.monitor = self
         self._load_positions()
         import src_shioaji
         for c in codes:
             self._setup_code(c)
-        self.ex_codes = set(src_mis.index_codes())
         for c in codes:
             self._add_ex(c)
         self.calibrate_after_close = False
         self._init_stream(codes, use_shioaji, big_lot)
+        self._ready.set()
 
     def _add_ex(self, c):
         """這檔和它的族群成員加進 MIS 要查的代碼。用重新指定（不是原地改），另一條執行緒正在 sorted(self.ex_codes) 也不會出錯。"""
@@ -771,6 +838,16 @@ class Monitor:
     def _add_worker(self, code, was_winding=False):
         t0 = time.time()
         try:
+            if not self._ready.is_set():
+                # monitor 還在啟動（抓監控中標的的盤前資料、接串流）：排隊等啟動完成再加，不然會用到還沒建好的東西
+                with WEB.lock:
+                    WEB.adding[code] = dict(WEB.adding.get(code) or {}, wait=True)
+                print(f"[加入] {code}：monitor 還在啟動，啟動完成就接著加")
+                if not self._ready.wait(STARTUP_WAIT):
+                    raise RuntimeError(f"monitor 啟動還沒完成（等了 {STARTUP_WAIT // 60} 分鐘），請稍後再加一次")
+                with WEB.lock:
+                    (WEB.adding.get(code) or {}).pop("wait", None)
+                t0 = time.time()
             print(f"[加入] {code}：抓盤前資料中…")
             for store, empty in ((self.samples, list), (self.live_alerts, list), (self.mis_bars, dict), (self.peer_hist, dict)):
                 store.setdefault(code, empty())
@@ -991,6 +1068,10 @@ class Monitor:
             wq = self.wq.get(c) if (self.fast_thread and c in self.wq) else self._warrant_snapshot(c, q, now, max(1, round(self.interval / 60)))
             ctx = self._ctx(c, now)
             ev = model.evaluate(d, q, idx, peers_q, flow, self.samples[c], now, warrants=wq, ctx=ctx)
+            try:
+                ev["info"]["kd"] = self._kd_ref(c, q, ctx.get("bars"), (ctx.get("idx_series") or {}).get("t00"))
+            except Exception as e:
+                print(f"[{now:%H:%M:%S}] {c} KD 計算失敗：{str(e)[:100]}")
             if wq and wq.get("alerts"):
                 ev["warnings"] = wq["alerts"] + ev["warnings"]
             try:
@@ -1443,8 +1524,11 @@ class Monitor:
     SPACE_BLOCK = False
     # 環境組合門檻（2026-11-18，使用者：「沒有適合的進場點就不做」）：訊號要符合 env_combos.COMBOS 的 10 種實盤贏過的環境之一才發，
     # 不符合的記成 ⏸ 環境過濾、照樣追蹤假設結果。這 10 組只在實盤 90 筆裡贏過，大樣本（tw_stocker、歷史逐筆）沒有重現，
-    # 細節與限制見 env_combos.py；改 False 就回到不看環境。
+    # 樣本外 11/19–11/23 只有 2/11 勝；細節與限制見 env_combos.py；改 False 就回到不看環境。
+    # 2026-11-24 起它是額外的門檻：VIX ≥48 恐慌暫停、急漲、逆勢過濾先擋，過了才看環境組合（重複 / 追價只提醒，見 make() 裡的說明）。
     ENV_GATE = True
+    # 只寫參考、不擋的過濾（2026-11-24 復盤：全期驗證擋了沒有比較好，見 make() 裡的說明）。拿掉就恢復擋。
+    REF_ONLY = ("重複過濾", "追價過濾")
 
     def _env_ctx(self, c, ev, q, now, inzone, run5):
         """訊號當下的環境（給 env_combos 判斷）：欄位跟 signal_outcomes 的 features 同一套算法（_track_alerts），研究和即時才對得上。"""
@@ -1467,6 +1551,245 @@ class Monitor:
                 "range_pos": ((p - q["l"]) / (q["h"] - q["l"])) if (p and q.get("h") and q.get("l") and q["h"] != q["l"]) else None,
                 "big_net_10m": big_10, "small_net_pct": inf.get("small_net_pct"), "book_imb": (bv - av) / (bv + av) if bv + av else None,
                 "vol_pace": inf.get("vol_pace"), "inzone": inzone, "run5": run5}
+    # ──────────────────────────────────────────────── KD 參考（2026-11-25 加，使用者要求）
+    # 大盤（加權）與個股的 KD(9,3,3)：盤中 5 分 K（跟江波圖下面的 KD 圖同一套算法）與日 KD（前一天為止 + 今天盤中這一根）。
+    # 只顯示、寫進訊號紀錄（sig["kd"] → signal_outcomes），不加分、不擋訊號：還沒驗證 KD 對這套訊號有沒有用，
+    # 照「過濾要先證明有效」的原則先當參考，之後用 signal_outcomes 的 kd 欄位分組比勝率再決定。
+    WALL_HIDDEN_MAX = 600         # 掛單牆跑出看得到的五檔超過幾秒就不追了（_track_walls；看不到的時候不判斷撤單）
+    IDX_DAY_RETRY = 600     # 加權日 K 抓失敗，隔多久再試
+
+    def _idx_ser(self, k):
+        """指數分 K [[HH:MM, 值]]：有永豐指數串流用串流，否則用 MIS 取樣組的。"""
+        if self.index_stream:
+            return self.flow_src.index_series(k)
+        return [[kk, v[3]] for kk, v in sorted((self.idx_bars.get(k) or {}).items()) if kk != "_v"]
+
+    def _idx_day_hlc(self):
+        """加權指數前一天為止的日 K [(高, 低, 收)]（證交所 MI_5MINS_HIST，一天抓一次）；抓不到回 None。"""
+        today = dt.date.today()
+        st = self._idx_day
+        if st["date"] == today and st["hlc"] is not None:
+            return st["hlc"]
+        if st["date"] == today and time.time() - st["ts"] < self.IDX_DAY_RETRY:
+            return None
+        st.update(date=today, ts=time.time(), hlc=None)
+        try:
+            import src_twse
+            rows = src_twse.taiex_ohlc(today, months=2)
+            st["hlc"] = [(h, l, c) for _, _, h, l, c in rows] or None
+        except Exception as e:
+            print(f"[KD] 加權日 K 抓不到，{self.IDX_DAY_RETRY // 60} 分鐘後再試：{str(e)[:80]}")
+        return st["hlc"]
+
+    def _kd_ref(self, c, q, bars, idx_ser):
+        """大盤與個股的 KD：{idx_5m, idx_day, stk_5m, stk_day}，每個是 indicators.kd_state 的結果（或 None）。"""
+        out = {}
+        today = dt.date.today().isoformat()
+        out["stk_5m"] = I.kd_state(I.tf_hlc(bars, 5)) if bars else None
+        hist = [(r["h"], r["l"], r["c"]) for r in ((self.daily.get(c) or {}).get("hist_tail") or [])
+                if r.get("h") and r.get("l") and r.get("c") and str(r.get("date", "")) < today]
+        p, h, l = q.get("ref"), q.get("h"), q.get("l")
+        out["stk_day"] = I.kd_state(hist + ([(h, l, p)] if (p and h and l) else [])) if hist else None
+        out["idx_5m"] = I.kd_state(I.tf_hlc(idx_ser, 5)) if idx_ser else None
+        ih = self._idx_day_hlc()
+        vals = [v for _, v in (idx_ser or []) if v]
+        out["idx_day"] = I.kd_state(ih + ([(max(vals), min(vals), vals[-1])] if vals else [])) if ih else None
+        out["stk_3m"] = I.kd_state(I.tf_hlc(bars, 3)) if bars else None
+        out["idx_3m"] = I.kd_state(I.tf_hlc(idx_ser, 3)) if idx_ser else None
+        out["dual"] = (self.kd_live.get(c) or {}).get("active")      # KD 共振（3 分 K 雙低檔 low / 雙高檔 high / None）
+        return out
+
+    @staticmethod
+    def _kd_text(kdv):
+        """KD 參考的一行字：加權 日 K/D、5 分 K/D；個股 同上（高檔 / 低檔 / 剛交叉另外標）。"""
+        def one(x):
+            if not x:
+                return "-"
+            tag = "".join(f"・{t}" for t in (x.get("zone"), x.get("cross")) if t)
+            return f"K{x['k']:.0f}/D{x['d']:.0f}{tag}"
+        kdv = kdv or {}
+        return (f"加權 日 {one(kdv.get('idx_day'))}、5分 {one(kdv.get('idx_5m'))}、3分 {one(kdv.get('idx_3m'))}；"
+                f"個股 日 {one(kdv.get('stk_day'))}、5分 {one(kdv.get('stk_5m'))}、3分 {one(kdv.get('stk_3m'))}（只顯示、未驗證）")
+
+    # ──────────────────────────────────────────────── KD 共振（2026-11-26 加，使用者要求）
+    # 大盤（加權）和個股的 3 分 K KD(9,3,3) 同時在低檔（兩邊 K 都 ≤20 = 雙低檔，買進訊號）或高檔（都 ≥80 = 雙高檔，賣出訊號）：
+    # 發警示 + 聲音「叮叮」+ Mac 通知，之後追蹤出場（做多碰壓力不過、做空碰支撐不破）。
+    # 2026-11-27 起預設只通知、不加分（使用者同意）：兩次回測（抱到收盤、碰壓力不過 / 支撐不破出場）每一種都扣成本後賠，
+    # 而且多要求大盤也在高低檔比只看個股 KD 還差。DAYTRADE_KD_BONUS=0.3 可以打開加分（模型因子 ±0.3，約強度 3 點、反方向扣分），
+    # 加分只讓同方向的建議比較容易成立，不會單獨觸發進場；其他過濾（逆勢、恐慌暫停…）照舊。
+    # 每筆訊號都記 sig["kd_dual"]、警示有自己的種類（KD 雙低檔 / 雙高檔），之後用 signal_outcomes / alert_outcomes 驗證。
+    KD_DUAL_TF = 3
+    KD_DUAL_LO, KD_DUAL_HI = 20, 80
+    KD_DUAL_BONUS = float(os.environ.get("DAYTRADE_KD_BONUS", "0"))   # 預設 0 = 只通知、不加分；0.3 = 加分（約強度 3 點）
+    KD_DUAL_GAP = 540       # 一段結束後隔 9 分鐘（3 根 3 分 K）以內又成立，算同一段、不再通知
+    # 雙高檔要加做空分，個股還要「弱勢」或「碰壓力不過」其中一個（使用者 2026-11-26 補充）；雙低檔做多照原本不加條件
+    KD_WEAK_RS = float(os.environ.get("DAYTRADE_KD_WEAK_RS", "-0.5"))   # 弱勢：今天漲跌幅比加權低 ≥0.5 個百分點（模型「略弱於大盤」的門檻）
+    KD_REJ_BARS = 12        # 碰壓力不過：最近 12 根 1 分 K 碰過壓力（差 1 tick 內）、沒有一根收在壓力之上、現價在壓力之下
+    KD_DUAL_STALE = 20      # 模型估算時，快迴圈超過幾秒沒更新就自己重算
+
+    def _kd_bars(self, c):
+        return self.flow_src.series(c) if self.flow_src else [[kk] + v for kk, v in sorted(self.mis_bars[c].items()) if kk != "_v"]
+
+    def _kd_dual(self, c, now, alert=True):
+        """算大盤與個股 3 分 K 的 KD 共振，追蹤這一段，剛成立時通知一次。回 indicators.kd_dual 的結果再加
+        active（目前成立的那一邊 low / high / None）、since（這一段幾點開始）、bonus（加幾分）。"""
+        bars = self._kd_bars(c)
+        r = I.kd_dual(bars, self._idx_ser("t00"), self.KD_DUAL_TF, self.KD_DUAL_LO, self.KD_DUAL_HI)
+        r["short_ok"], r["short_why"] = self._kd_short_ok(c, bars, now) if r["state"] == "high" else (None, [])
+        ep = self.kd_ep.setdefault(c, {"active": None, "side": None, "since": None, "off": None, "bonus_alerted": False})
+        nowts, cur = now.timestamp(), r["state"]
+        hm = now.strftime("%H:%M")
+        if cur and not ("09:00" <= hm < "13:25"):
+            cur = None                                     # 13:25 收盤試撮之後不算（不開新單），盤前也不算
+        if cur:
+            if ep["active"] != cur:
+                resumed = ep["side"] == cur and ep["off"] is not None and nowts - ep["off"] < self.KD_DUAL_GAP
+                ep.update(active=cur, off=None)
+                if not resumed:
+                    ep.update(side=cur, since=now.strftime("%H:%M:%S"), bonus_alerted=False)
+                    if alert and hm < "13:20":
+                        self._kd_dual_alert(c, now, r)
+                        ep["bonus_alerted"] = cur == "low" or bool(r["short_ok"])
+                        if ep["bonus_alerted"]:
+                            self._kd_open(c, now, "long" if cur == "low" else "short", bars)
+            elif cur == "high" and r["short_ok"] and not ep["bonus_alerted"] and alert and hm < "13:20":
+                self._kd_dual_alert(c, now, r)              # 雙高檔途中才變弱 / 才碰壓力不過：這時候開始加分，再通知一次
+                ep["bonus_alerted"] = True
+                self._kd_open(c, now, "short", bars)
+        if alert:
+            try:
+                self._kd_exit(c, now, bars)
+            except Exception as e:
+                print(f"[{now:%H:%M:%S}] {c} KD 出場追蹤失敗：{str(e)[:100]}")
+        elif ep["active"]:
+            ep.update(active=None, off=nowts)
+        on = ep["active"] == "low" or (ep["active"] == "high" and bool(r["short_ok"]))
+        r.update(active=ep["active"], since=ep["since"] if ep["active"] else None,
+                 bonus=self.KD_DUAL_BONUS if on else 0.0, ts=nowts)
+        kp = self.kd_pos.get(c)
+        r["pos"] = ({k: kp.get(k) for k in ("side", "entry", "t", "next")} if kp and not kp.get("done") else None)
+        self.kd_live[c] = r
+        return r
+
+    def _kd_short_ok(self, c, bars, now):
+        """雙高檔的做空加分條件：弱勢股 或 碰壓力不過。回 (成立與否, [理由])。
+        - 弱勢股：前一天弱勢股五條件全中（選股頁的「做空弱勢股」，theme_screener.short_conditions），或今天漲跌幅比加權低 ≥0.5 個百分點。
+        - 碰壓力不過：壓力 = 模型計畫的「壓」（空方觸發價）和壓力 / 支撐卡上現價以上的價位；最近 12 根已走完的 1 分 K
+          最高碰到壓力（差 1 tick 內）、沒有一根收在壓力之上、現價在壓力之下。"""
+        why = []
+        ws = (self.daily.get(c) or {}).get("weak_screen") or {}
+        if ws.get("hit"):
+            why.append("弱勢股五條件全中")
+        q = (getattr(self, "_last_quotes", None) or {}).get(c) or {}
+        done = [b for b in (bars or []) if b and len(b) >= 5 and b[2] is not None and b[4] is not None]
+        p = (done[-1][4] if done else None)
+        y = q.get("y") or ((WEB.latest.get(c) or {}).get("quote") or {}).get("y")
+        ic = self.idx_chg_now.get("t00")
+        if p and y and ic and now.timestamp() - ic[1] < 120:
+            rs = (p / y - 1) * 100 - ic[0]
+            if rs <= self.KD_WEAK_RS:
+                why.append(f"弱於大盤 {rs:+.1f} 個百分點")
+        ev = WEB.latest.get(c) or {}
+        plan = ev.get("plan") or {}
+        lv = [("壓", (plan.get("short") or {}).get("trigger_px"))] + [(n, v) for n, v in (plan.get("resistance") or [])]
+        rec = done[-(self.KD_REJ_BARS + 1):-1] if len(done) > 1 else []      # 最後一根還沒走完，不算
+        if rec and p:
+            tk = I.tick_size(p)
+            for n, R in lv:
+                if R and p < R and max(b[2] for b in rec) >= R - tk and all(b[4] <= R for b in rec):
+                    why.append(f"碰{n} {R:g} 不過")
+                    break
+        return bool(why), why
+
+    # ── KD 共振的出場警示（使用者 11/26：出場條件 = 做多碰到壓力不過、做空碰到支撐不破）
+    # 雙低檔（或雙高檔＋弱勢 / 碰壓力不過）通知的那一刻，用現價當假想進場，記下當時的壓力（做多）/ 支撐（做空）：
+    # 模型計畫的壓力 / 支撐卡（今高低、昨高低收、均線、布林、VWAP、整數…）＋ 計畫的「壓 / 撐」。之後每根走完的 1 分 K：
+    #   做多：最近一個還沒被突破的壓力 R；收盤站上 R = 突破，換下一個；最高碰到 R（差 1 tick 內）但收在 R 之下 = 碰壓力不過 → 警示出場。
+    #   做空：反過來，最低碰到支撐 S（差 1 tick 內）但收在 S 之上 = 碰支撐不破 → 警示出場。
+    # 13:20 還沒出場就提醒收盤前平倉。這是提醒，不是你的實際部位（你的單看持倉面板）；沒有停損，停損照你自己的計畫。
+    def _kd_levels(self, c, side, px):
+        ev = WEB.latest.get(c) or {}
+        plan = ev.get("plan") or {}
+        if side == "long":
+            lv = list(plan.get("resistance") or []) + [("壓", (plan.get("short") or {}).get("trigger_px"))]
+        else:
+            lv = list(plan.get("support") or []) + [("撐", (plan.get("long") or {}).get("trigger_px"))]
+        q = (getattr(self, "_last_quotes", None) or {}).get(c) or {}
+        lv += [("昨收", q.get("y")), ("今開", q.get("o")), ("今高" if side == "long" else "今低", q.get("h") if side == "long" else q.get("l"))]
+        tk = I.tick_size(px)
+        out = {}
+        for n, v in lv:
+            if v and ((v >= px + tk) if side == "long" else (v <= px - tk)):
+                out.setdefault(round(float(v), 2), n)
+        return sorted(((v, n) for v, n in out.items()), reverse=(side == "short"))
+
+    def _kd_open(self, c, now, side, bars):
+        done = [b for b in (bars or []) if b and len(b) >= 5 and b[4] is not None]
+        if not done:
+            return
+        px = round(float(done[-1][4]), 2)
+        old = self.kd_pos.get(c)
+        if old and not old.get("done"):
+            if old["side"] == side:
+                return                                     # 同方向還在追蹤，不重開
+            self._kd_close(c, now, px, f"反向的 KD 共振出現（{'雙高檔' if side == 'short' else '雙低檔'}）")
+        lv = self._kd_levels(c, side, px)
+        self.kd_pos[c] = {"side": side, "entry": px, "t": now.strftime("%H:%M:%S"), "minute": str(done[-1][0])[:5],
+                          "levels": lv, "next": (lv[0][1], lv[0][0]) if lv else None, "done": False}
+
+    def _kd_close(self, c, now, px, why):
+        kp = self.kd_pos.get(c)
+        if not kp or kp.get("done"):
+            return
+        kp["done"] = True
+        long_ = kp["side"] == "long"
+        pnl = ((px / kp["entry"] - 1) * 100) * (1 if long_ else -1)
+        lab = "雙低檔" if long_ else "雙高檔"
+        self._add_alert(c, now, f"➖ KD {lab}出場：{why}（{kp['t'][:5]} 通知時 {kp['entry']:g} → {px:g}，{'做多' if long_ else '做空'} {pnl:+.2f}%，未扣成本）")
+        self._notify("exit", c, f"KD {lab}出場：{why}", f"{kp['t'][:5]} 通知時 {kp['entry']:g} → {px:g}（{pnl:+.2f}%）")
+
+    def _kd_exit(self, c, now, bars):
+        kp = self.kd_pos.get(c)
+        if not kp or kp.get("done"):
+            return
+        done = [b for b in (bars or []) if b and len(b) >= 5 and b[2] is not None and b[3] is not None and b[4] is not None][:-1]   # 最後一根還沒走完
+        new = [b for b in done if str(b[0])[:5] > max(kp["minute"], kp.get("seen", ""))]
+        long_ = kp["side"] == "long"
+        for b in new:
+            kp["seen"] = str(b[0])[:5]
+            hi, lo, cl = b[2], b[3], b[4]
+            while kp["levels"]:
+                lvl, name = kp["levels"][0]
+                if (cl > lvl) if long_ else (cl < lvl):
+                    kp["levels"].pop(0)                    # 收盤站上壓力 / 跌破支撐 = 過了，換下一個
+                    continue
+                tk = I.tick_size(lvl)
+                if (hi >= lvl - tk) if long_ else (lo <= lvl + tk):
+                    self._kd_close(c, now, cl, f"{kp['seen']} 碰{name} {lvl:g} {'不過' if long_ else '不破'}")
+                    return
+                break
+            kp["next"] = (kp["levels"][0][1], kp["levels"][0][0]) if kp["levels"] else None
+        if now.strftime("%H:%M") >= "13:20" and done:
+            self._kd_close(c, now, done[-1][4], f"13:20 還沒碰{'壓力不過' if long_ else '支撐不破'}，當沖收盤前平倉")
+
+    def _kd_dual_alert(self, c, now, r):
+        low = r["state"] == "low"
+        s_, i_ = r["stk"], r["idx"]
+        pts = round(11 * self.KD_DUAL_BONUS, 1)
+        lv = f"都 ≤{self.KD_DUAL_LO}" if low else f"都 ≥{self.KD_DUAL_HI}"
+        kd_txt = f"加權 {r['tf']}分K K{i_['k']:.0f}/D{i_['d']:.0f}、個股 K{s_['k']:.0f}/D{s_['d']:.0f} {lv}"
+        if not low and not r.get("short_ok"):
+            # 雙高檔但個股不弱、也沒碰壓力不過：只提醒、不加分、不出聲（使用者：要弱勢股或碰壓力不過才對做空加分）
+            self._add_alert(c, now, f"ⓘ KD 雙高檔（賣出訊號，條件未齊{'不加分' if self.KD_DUAL_BONUS else ''}）：{kd_txt}；"
+                                    f"個股不是弱勢股、也沒碰壓力不過，等其中一個成立{'才加做空分' if self.KD_DUAL_BONUS else '再通知'}")
+            return
+        bon = (f"{'做多' if low else '做空'}加分 +{pts:g}、{'做空' if low else '做多'}扣分（加分只讓同方向的建議比較容易成立，不是單獨的進場點）"
+               if self.KD_DUAL_BONUS else "只通知、不加分（回測扣成本後沒有優勢；要加分在 .env 設 DAYTRADE_KD_BONUS=0.3）")
+        cond = "" if low else "＋" + "、".join(r.get("short_why") or [])
+        self._add_alert(c, now, f"{'➕' if self.KD_DUAL_BONUS else '📶'} KD 雙{'低' if low else '高'}檔（{'買進' if low else '賣出'}訊號）{cond}：{kd_txt} → {bon}")
+        self._notify("kd", c, f"KD 雙{'低' if low else '高'}檔{cond}：大盤和個股 {r['tf']} 分 K {lv}（{'買進' if low else '賣出'}訊號）",
+                     f"加權 K{i_['k']:.0f}、個股 K{s_['k']:.0f}；{bon.split('（')[0]}")
+
     REPEAT_TICKS = 3        # 進場區相差這麼多 tick 以內算「同一個價位」
 
     def _repeat_block(self, c, side, lo, hi, q, tick):
@@ -1845,6 +2168,14 @@ class Monitor:
             ps, pl = min(85, ps + pts), max(15, pl - pts)
         if self._exh_bonus(c, "long", now) and "賣盤竭盡" not in counted:
             pl, ps = min(85, pl + pts), max(15, ps - pts)
+        # KD 共振加分也立刻生效（模型這一輪還沒列成因子的話先補上）
+        kdd = self.kd_live.get(c) or {}
+        if kdd.get("active") and kdd.get("bonus") and not any(str(k).startswith("KD 雙") for k in counted):
+            kp = round(11 * kdd["bonus"], 1)
+            if kdd["active"] == "low":
+                pl, ps = min(85, pl + kp), max(15, ps - kp)
+            else:
+                ps, pl = min(85, ps + kp), max(15, pl - kp)
 
         def vol_ok():
             if len(f5) < 4:
@@ -1906,38 +2237,76 @@ class Monitor:
             sig["env"] = [cb["id"] for cb in env]
             sig["env_conds"] = sorted(env_combos.conditions(side, env_ctx))
             sig["env_txt"] = [env_combos.label(cb) for cb in env]
-            env_blk = None
-            if self.ENV_GATE:
-                # 環境組合決定做不做；急漲過濾（漲停鎖住時空單買不回來、跌停賣不掉）是安全問題，照樣擋。
-                # 重複 / 追價 / 逆勢過濾從沒證明有效（實盤符合組合的 34 筆裡 9 筆被它們擋掉，6 贏），改成只寫在訊號上當參考。
-                repeat = chase_blk = None
-                surge = None if room else self._surge_block(c, side, p, q)
-                refs = [(k, why_) for k, why_ in (("重複", self._repeat_block(c, side, lo, hi, q, tick)),
-                                                  ("追價", self._chase_block(side, sig["run5"], sig["run5_tk"])),
-                                                  ("逆勢", self._against_trend(side, info))) if why_]
-                sig["refs"] = [{"kind": k, "text": why_} for k, why_ in refs]
-                if not (room or surge) and not env:
-                    env_blk = (f"當下環境不符合實盤贏過的前 10 種組合（成立的條件：{'、'.join(sig['env_conds']) or '無'}），"
-                               f"沒有適合的進場點就不做")
-                blk = room or surge or env_blk
-            else:
-                repeat = None if room else self._repeat_block(c, side, lo, hi, q, tick)
-                surge = None if (room or repeat) else self._surge_block(c, side, p, q)
-                chase_blk = None if (room or repeat or surge) else self._chase_block(side, sig["run5"], sig["run5_tk"])
-                blk = room or repeat or surge or chase_blk or self._against_trend(side, info)
+            # 過濾（2026-11-24 收盤後復盤定案）：擋的只有「恐慌暫停、急漲、逆勢、環境組合」；重複 / 追價只寫參考、不擋。
+            #   11/19–11/24 發出去的訊號（含被擋的假設結果）各種組合比過：
+            #     環境組合 + 只擋逆勢 + VIX ≥48 暫停：10 筆 6 勝、每筆 +0.19%、1 張 +10,916 元（最好）
+            #     11/18 版（環境組合、三個只提醒）：20 筆 7 勝、−0.30%、−425 元；今早版（三個都擋 + VIX 暫停）：3 筆 0 勝、−3,994 元
+            #     同上但不看環境組合：19 筆 7 勝、−0.26%、−284 元（環境組合有用：被它擋的 17 筆 4 勝、每筆 −0.45%）
+            #   11/10–11/24 全期，各過濾成立時照做：重複 19 筆 58% 勝、每筆 +0.24%（比平均好，擋了反而虧）；
+            #     追價 32 筆 34% 勝、−0.29%（跟全部訊號平均 −0.3% 一樣，擋了沒差）；11/24 帶追價 / 重複發出去的 7 筆贏 6 筆。
+            #     逆勢 10 筆 40% 勝、−0.08%：沒有證明有效，但它擋的是「大盤正在急拉時放空」（11/23 發出去 0/4），
+            #     護盤期使用者要小心這種拉抬，所以照擋。
+            # 恐慌暫停：臺指 VIX ≥48（fear.INTRADAY_PAUSE，盤中即時值，沒有就用昨收）時盤中訊號全部不發、照樣追蹤假設結果。
+            #   實盤 11/10–11/23（signal_outcomes，含被擋的假設結果）：VIX ≥48 時做空 23 筆只贏 4 筆、每筆 −0.54%（發出去的 13 筆贏 1 筆），
+            #   做多 21 筆贏 9 筆、每筆 −0.03%；VIX <40 時做空 17 筆贏 10 筆 +0.30%。兩邊都沒有優勢，照「沒有適合的就不做」。樣本小（6 天）。
+            # 每一種過濾成不成立都記在 sig["filters"]（含只提醒的重複 / 追價），之後可以各自驗證；只擋第一個會擋的。
             fz = WEB.fear or {}
+            vv = fz.get("now") if fz.get("now") is not None else fz.get("prev")
+            vix_blk = (f"臺指 VIX {vv:.1f} ≥{fear.INTRADAY_PAUSE:g} 極度恐慌，盤中不做（實盤 VIX ≥48 時做空 23 筆只贏 4 筆、"
+                       f"做多 21 筆贏 9 筆每筆 −0.03%）") if (fz.get("pause") and vv is not None) else None
+            checks = (("恐慌暫停", vix_blk),
+                      ("重複過濾", self._repeat_block(c, side, lo, hi, q, tick)),
+                      ("急漲過濾", self._surge_block(c, side, p, q)),
+                      ("追價過濾", self._chase_block(side, sig["run5"], sig["run5_tk"])),
+                      ("逆勢過濾", self._against_trend(side, info)))
+            hits = [(k, why_) for k, why_ in checks if why_]
+            if self.ENV_GATE and not env:
+                hits.append(("環境過濾", f"當下環境不符合實盤贏過的前 10 種組合（成立的條件：{'、'.join(sig['env_conds']) or '無'}），"
+                                       f"沒有適合的進場點就不做"))
+            sig["filters"] = [{"kind": k, "text": why_} for k, why_ in hits]
+            sig["refs"] = [{"kind": k[:2], "text": why_} for k, why_ in hits if k in self.REF_ONLY]
+            hits = [(k, why_) for k, why_ in hits if k not in self.REF_ONLY]
+            if room:
+                hits.insert(0, ("空間過濾", room))
+            kind, blk = hits[0] if hits else (None, None)
             if fz.get("now") is not None or fz.get("prev") is not None:
-                sig["fear"] = {k: fz.get(k) for k in ("now", "prev", "chg_pct", "level", "extreme", "surge")}
+                sig["fear"] = {k: fz.get(k) for k in ("now", "prev", "chg_pct", "level", "extreme", "surge", "pause")}
             if side == "long" and fz.get("surge") and fz.get("now") is not None:
                 # 回測（tw_stocker 2024–2026）：盤中 VIX 比昨收高 ≥10% 時做多訊號抱到收盤每筆 −0.38%（平常 −0.32%）；幅度小，只提醒不擋
                 sig.setdefault("refs", []).append({"kind": "恐慌升溫", "text": f"臺指 VIX {fz['now']:.1f} 比昨收高 {fz['chg_pct']:.0f}%："
                                                    "回測這時做多訊號抱到收盤每筆 −0.38%（平常 −0.32%）"})
+            pl = SUPPORT_DET.recent(now)
+            if pl:
+                sig["support_pull"] = {k: pl.get(k) for k in ("time", "r_hw", "r_tx", "r_otc")}
+                sig.setdefault("refs", []).append({"kind": "護盤拉抬", "text": (f"{pl['time'][:5]} 權值股突然被拉（加權 5 分鐘 {pl['r_tx']:+.1f}%）："
+                    + ("護盤期這種拉抬 7 次裡 6 次收盤更低，追多小心" if side == "long" else "可能再被拉一段，停損放寬或等拉完再進；護盤期 7 次裡 6 次收盤更低"))})
+            try:
+                sig["kd"] = self._kd_ref(c, q, bars, self._idx_ser("t00"))
+                sig.setdefault("refs", []).append({"kind": "KD", "text": self._kd_text(sig["kd"])})
+                kdd = self.kd_live.get(c) or {}
+                # KD 共振：low / high / None，加上跟訊號同不同方向（之後分組比勝率）
+                sig["kd_dual"] = {"state": kdd.get("active"), "with": (kdd.get("active") == ("high" if side == "short" else "low")) if kdd.get("active") else None,
+                                  "bonus": kdd.get("bonus") or 0.0, "short_ok": kdd.get("short_ok"), "short_why": kdd.get("short_why")}
+            except Exception as e:
+                print(f"[{now:%H:%M:%S}] {c} KD 參考失敗：{str(e)[:100]}")
+            try:
+                # 國際休市（2026-11-26 加）：昨晚美股、今天日韓新陸有沒有開。每筆都記 flags（之後比休市日的訊號表現），有休市才寫參考
+                hs = WEB.holidays()
+                sig["holidays"] = hs.get("flags")
+                ht = world_holidays.ref_text(hs)
+                if ht:
+                    sig.setdefault("refs", []).append({"kind": "休市", "text": ht})
+            except Exception as e:
+                print(f"[{now:%H:%M:%S}] {c} 休市參考失敗：{str(e)[:100]}")
+            try:
+                sig["orderflow"] = self.of.summary(c, now)      # 撤單觀察 / 程式單：只記錄，之後驗證
+            except Exception:
+                pass
             if blk:
-                kind = "空間過濾" if room else "重複過濾" if repeat else "急漲過濾" if surge else "追價過濾" if chase_blk else "環境過濾" if env_blk else "逆勢過濾"
                 bkey = ("block",) + key            # 被擋的另外去重：趨勢轉回來後同一個進場區還能正常發
                 if now.timestamp() - self._sig_seen.get(bkey, 0) < 900:
                     return None
-                if room or repeat or env_blk:
+                if kind in ("空間過濾", "重複過濾", "環境過濾", "恐慌暫停"):
                     # 這幾種常常連續成立（VWAP 每分鐘在動，進場區跟著變）：同一檔同一邊 10 分鐘只記一次，免得洗版
                     tkey = ("blockkind", c, side, kind)
                     if now.timestamp() - self._sig_seen.get(tkey, 0) < 600:
@@ -1958,12 +2327,17 @@ class Monitor:
             if env:
                 score_txt += f"｜✅ 環境符合 {env_combos.label(env[0])}" + (f" 等 {len(env)} 組" if len(env) > 1 else "")
             for rf in sig.get("refs") or []:
-                score_txt += f"｜ⓘ {rf['kind']}參考（以前會擋，現在只提醒）：{rf['text']}"
+                score_txt += f"｜ⓘ {rf['kind']}參考（只提醒）：{rf['text']}"
             ex = self._exh_bonus(c, side, now)
             if ex:
                 sig["exh"] = {k: ex.get(k) for k in ("side", "time", "n", "vol", "vr", "push_tk", "push_pct", "ext", "pre", "over", "kind")}
                 score_txt += (f"｜➕ 轉折確認：{ex['time']} {'買' if short else '賣'}盤竭盡（連{'外' if short else '內'} {ex['n']} 次 {ex['vol']} 張"
                               f"{'推過今高' if short else '殺破今低'} {ex['pre']} 到 {ex['ext']} 後熄燈）")
+            kdd = self.kd_live.get(c) or {}
+            if kdd.get("active") == ("high" if short else "low") and (not short or kdd.get("short_ok")):
+                kd_on = f"{'空' if short else '多'}方加分" if kdd.get("bonus") else "只提醒、不加分（回測沒有優勢）"
+                score_txt += (f"｜{'➕' if kdd.get('bonus') else 'ⓘ'} KD 共振：加權和個股 {kdd['tf']} 分 K 都在{'高檔' if short else '低檔'}（加權 K{kdd['idx']['k']:.0f}、個股 K{kdd['stk']['k']:.0f}，"
+                              f"{(kdd.get('since') or '')[:5]} 起），{kd_on}")
             la = self._exh_lit_against(c, side)
             if la:
                 sig["exh_lit"] = {"n": la[0], "vol": la[1]}
@@ -2011,14 +2385,21 @@ class Monitor:
                 return make("long", bo, "做多（突破追）", l["bo_stop"], l["bo_target"], l["bo_target"], f"5 分 K 帶量收過 {bo}（量 {f5[-1][5]} 張，偏多強度 {pl:.0f}）", l.get("bo_target_name"))
         return None
 
-    BLOCK_TYPES = ("逆勢過濾", "急漲過濾", "空間過濾", "重複過濾", "追價過濾", "環境過濾")     # 被擋掉、但照樣追蹤假設進場結果的訊號
+    BLOCK_TYPES = ("逆勢過濾", "急漲過濾", "空間過濾", "重複過濾", "追價過濾", "環境過濾", "恐慌暫停")     # 被擋掉、但照樣追蹤假設進場結果的訊號
+    # 每一種 BLOCK_TYPES 都要在 ALERT_TYPES 有對應的樣式，不然 ⏸ 提醒會被歸成「其他」、不會寫進 signal_outcomes
+    # （2026-11-25：恐慌暫停漏了，當天 13 筆被擋的訊號沒有追蹤結果，復盤顯示被擋 0 筆；之後補回）
     ALERT_TYPES = exhaust.alert_types() + combo.alert_types() + [("大盤急漲", r"^⚠ 大盤急漲"), ("大盤急跌", r"^⚠ 大盤急跌"),
                    ("認購權證急漲", r"認購權證.*急漲"), ("認購權證急跌", r"認購權證.*急跌"), ("認售權證急漲", r"認售權證.*急漲"),
                    ("權證爆量", r"權證.*成交.*張"), ("主力急回補", r"主力 \d+ 分鐘內回補"), ("主力急出", r"主力 \d+ 分鐘內出掉"),
                    ("主力加速出貨", r"再倒"), ("主力加速吃貨", r"再買"), ("主力拉高出貨", r"拉高出貨"),
                    ("反彈動能", r"反彈動能"), ("殺盤動能", r"殺盤動能"), ("權證急漲+委買厚", r"權證急漲 \+ 委買"),
-                   ("建議做空", r"▶ 建議做空"), ("建議做多", r"▶ 建議做多"), ("掛單成交", r"▶ 掛單成交"), ("逆勢過濾", r"⏸ 逆勢過濾"), ("漲跌停過濾", r"⏸ 漲跌停過濾"), ("急漲過濾", r"⏸ 急漲過濾"), ("空間過濾", r"⏸ 空間過濾"), ("重複過濾", r"⏸ 重複過濾"), ("追價過濾", r"⏸ 追價過濾"), ("環境過濾", r"⏸ 環境過濾"), ("撤單", r"⚠ 撤單 "), ("延緩撮合", r"延緩撮合"),
-                   ("掛單薄", r"^⚠ 掛單薄"), ("買盤竭盡", r"^➕ 買盤竭盡"), ("賣盤竭盡", r"^➕ 賣盤竭盡")]
+                   ("建議做空", r"▶ 建議做空"), ("建議做多", r"▶ 建議做多"), ("掛單成交", r"▶ 掛單成交"), ("逆勢過濾", r"⏸ 逆勢過濾"), ("漲跌停過濾", r"⏸ 漲跌停過濾"), ("急漲過濾", r"⏸ 急漲過濾"), ("空間過濾", r"⏸ 空間過濾"), ("重複過濾", r"⏸ 重複過濾"), ("追價過濾", r"⏸ 追價過濾"), ("環境過濾", r"⏸ 環境過濾"), ("恐慌暫停", r"⏸ 恐慌暫停"), ("撤單", r"⚠ 撤單 "), ("延緩撮合", r"延緩撮合"),
+                   ("掛單薄", r"^⚠ 掛單薄"), ("買盤竭盡", r"^➕ 買盤竭盡"), ("賣盤竭盡", r"^➕ 賣盤竭盡"),
+                   ("KD 雙低檔", r"^[➕📶] KD 雙低檔"), ("KD 雙高檔", r"^[➕📶] KD 雙高檔"), ("KD 雙高檔不加分", r"^ⓘ KD 雙高檔"),   # KD 共振（2026-11-26 加）
+                   ("KD 雙低檔出場", r"^➖ KD 雙低檔出場"), ("KD 雙高檔出場", r"^➖ KD 雙高檔出場"),
+                   # 撤單觀察 / 程式單偵測（orderflow.py，2026-11-26 加）：分類後 alert_outcomes 有 10 / 30 分鐘後的價格，之後驗證有沒有用
+                   ("撤單觀察", r"^⚠ 撤單觀察"), ("整數撤單", r"^⚠ 整數撤單"), ("固定張數撤掛", r"^⚠ 固定張數(撤單|掛單|掛撤)"),
+                   ("掛單牆", r"^⚠ (買單牆|賣單牆)"), ("疑似程式單", r"^⚠ 疑似程式單"), ("固定張數成交", r"^⚠ 固定張數成交"), ("大單拆單", r"^⚠ 大單拆單"), ("固定張數連發", r"^⚠ 固定張數連發")]
 
     @classmethod
     def _alert_type(cls, text):
@@ -2067,7 +2448,7 @@ class Monitor:
                 ev = WEB.latest.get(c) or {}
                 inf = ev.get("info") or {}
                 walls = self.walls.get(c, {})
-                extra = {"sig": {k: sg.get(k) for k in ("side", "price", "stop", "t1", "t2", "why", "label", "zone", "filled_at_alert", "alert_px", "chase", "run5", "run5_tk", "rr_now", "rr_zone", "blocked", "block_reason", "block_kind", "cancelled", "exh", "exh_lit", "space", "env", "env_conds", "refs", "fear")},
+                extra = {"sig": {k: sg.get(k) for k in ("side", "price", "stop", "t1", "t2", "why", "label", "zone", "filled_at_alert", "alert_px", "chase", "run5", "run5_tk", "rr_now", "rr_zone", "blocked", "block_reason", "block_kind", "cancelled", "exh", "exh_lit", "space", "env", "env_conds", "refs", "filters", "fear", "support_pull", "kd", "kd_dual", "holidays", "orderflow")},
                          "features": {"idx_trend_10m": inf.get("idx_trend_10m"), "group_trend_10m": inf.get("group_trend_10m"),
                                       "momentum": (inf.get("momentum") or {}).get("dir"), "vol_pace": inf.get("vol_pace"),
                                       "rs_vs_index": inf.get("rs_vs_index"), "group_avg": inf.get("group_avg"), "chg_pct": inf.get("chg_pct"),
@@ -2281,7 +2662,7 @@ class Monitor:
                **score,
                "ret_10m": (rec["out"].get("10m") or {}).get("ret_pct"), "ret_30m": (rec["out"].get("30m") or {}).get("ret_pct"),
                "suspects": suspects, "why": sg.get("why"), "features": feat, "factors": rec.get("factors"), "exh": sg.get("exh"), "exh_lit": sg.get("exh_lit"),
-               "space": sg.get("space"), "env": sg.get("env"), "env_conds": sg.get("env_conds"), "refs": sg.get("refs"), "fear": sg.get("fear")}
+               "space": sg.get("space"), "env": sg.get("env"), "env_conds": sg.get("env_conds"), "refs": sg.get("refs"), "filters": sg.get("filters"), "fear": sg.get("fear"), "support_pull": sg.get("support_pull"), "kd": sg.get("kd"), "kd_dual": sg.get("kd_dual"), "holidays": sg.get("holidays"), "orderflow": sg.get("orderflow")}
         if sg.get("blocked"):
             out.update(blocked=True, block_reason=sg.get("block_reason"), block_kind=sg.get("block_kind"))
         if sg.get("cancelled"):
@@ -2319,6 +2700,25 @@ class Monitor:
         except Exception as e:
             print(f"[fast] 訊號結案寫入失敗：{str(e)[:80]}")
 
+    def _orderflow(self, c, q, now):
+        """撤單觀察與程式單偵測（orderflow.py）：把這 3 秒新的五檔變動、逐筆餵進去，新的偵測進警示清單（同一檔 10 分鐘最多 6 則）。
+        永豐五檔串流有接上就用每一次變動；沒有就用這一輪的五檔快照（MIS 10 秒一次，比較粗）。沒有逐筆時只算價格沒碰過的價位。"""
+        evs, tks, n_t = [], [], None
+        if self.flow_src:
+            i0 = self.of.tick_index(c)
+            tks, n_t = self.flow_src.ticks_from(c, i0)
+            if n_t < i0:                       # 重啟回補把逐筆清單重建了：這一檔從頭算
+                self.of.reset(c)
+                tks, n_t = self.flow_src.ticks_from(c, 0)
+            if q.get("book_src") == "shioaji":
+                evs = self.flow_src.book_events(c, self.of.book_since(c))
+        if not evs and q.get("bids") and q.get("asks"):
+            evs = [(now.timestamp(), q["bids"], q["asks"])]
+        texts, _, view = self.of.update(c, now, evs, tks, tick_i=n_t, has_ticks=bool(self.flow_src), price=q.get("ref"))
+        for t in texts:
+            self._add_alert(c, now, t)
+        return view
+
     def _track_walls(self, c, q, flow, now):
         """
         掛單牆追蹤（11/05 晶豪科 13:00 215 掛 103 張）：五檔中最大的一檔若 ≥2 倍其他四檔平均且 ≥max(30, 0.5% 今量) 就開始追，
@@ -2337,12 +2737,35 @@ class Monitor:
             w = W.get(key)
             if w and w.get("status") and now.timestamp() - w["end_ts"] > 180:
                 W.pop(key, None); w = None
-            if w and not w.get("status"):
+            # 牆的價位跑出看得到的五檔（價格往反方向走、牆被擠到第 6 檔以外）時，五檔裡找不到它不代表撤單，只是看不到：
+            #   2026-11-26 日月光 11:10:55 賣單牆 508（第 5 檔）在最佳賣價掉到 503 的那一個快照裡被擠出畫面，被當成整面撤掉
+            #   報「假壓力」，其實前後每分鐘的五檔 508 都還掛 181～183 張。看不到的時候不更新、不判斷；回到五檔再接著追，
+            #   回來時已經不在了就照實寫「離開五檔時不見了」（不算假支撐 / 假壓力）；看不到超過 WALL_HIDDEN_MAX 秒就不追了（不發警示）。
+            hidden = False
+            if w and not w.get("status") and len(levels) >= 5:
+                pxs = [x for x, _ in levels]
+                hidden = (w["px"] > max(pxs)) if key == "ask" else (w["px"] < min(pxs))
+            if hidden:
+                w.setdefault("hidden_ts", now.timestamp())
+                w["now"] = p
+                w["verdict"] = "離開五檔（看不到，不判斷）"
+                if now.timestamp() - w["hidden_ts"] > self.WALL_HIDDEN_MAX:
+                    w["status"], w["end_ts"] = "離開五檔太久，不追了", now.timestamp()
+            elif w and not w.get("status"):
                 cur = dict(levels).get(w["px"])
                 traded = self.flow_src.traded_at(c, w["px"], w["since_ts"])[0] if self.flow_src else 0
-                d_tr = traded - w["traded"]
                 if cur is None:
                     cur = 0
+                if w.pop("hidden_ts", None) is not None:
+                    # 剛回到五檔：看不到的那段時間的增減分不出是撤單還是補單，從現在的量重新接著追（成交量照算，成交不會看不到）
+                    if cur <= 0.2 * w["size0"] and traded < 0.5 * w["size0"]:
+                        w["last"], w["traded"] = cur, traded
+                        w["status"], w["end_ts"] = f"離開五檔期間不見了（這個價位只成交 {traded} 張，是看不到的時候撤的）：價格回來時這道牆已經不在，不算假{'支撐' if key == 'bid' else '壓力'}", now.timestamp()
+                        self._add_alert(c, now, f"⚠ {lab} {w['px']}（{w['size0']} 張）{w['status']}")
+                        out[key] = w
+                        continue
+                    w["last"], w["traded"] = cur, traded
+                d_tr = traded - w["traded"]
                 drop = w["last"] - cur
                 if drop > 0:
                     w["pulled"] += max(0, drop - d_tr)
@@ -2425,9 +2848,15 @@ class Monitor:
             except Exception:
                 continue
         ex = self.exh.get(c)
+        kdd = self.kd_live.get(c)
+        if not kdd or now.timestamp() - kdd.get("ts", 0) > self.KD_DUAL_STALE:
+            try:
+                kdd = self._kd_dual(c, now)
+            except Exception as e:
+                print(f"[{now:%H:%M:%S}] {c} KD 共振失敗：{str(e)[:100]}")
         return {"bars": bars, "idx_series": idx_series, "peer_hist": self.peer_hist.get(c, {}), "alerts": alerts, "market": mkt,
                 "exhaust": ex if ex and ex.get("near") and now.timestamp() - ex["ts"] <= self.EXH_TTL else None,
-                "signs": self.sign_sum.get(c)}
+                "signs": self.sign_sum.get(c), "kd_dual": kdd}
 
     # ------------------------------------------------------------ 快迴圈（圖表、報價、分流、即時警示；有永豐 3 秒，否則 10 秒）
     def _record_flow_hist(self, c, flow, q, now, min_gap=50):
@@ -2637,7 +3066,7 @@ class Monitor:
                 "quotes": {}, "series": {}, "flow": {}, "warrants": {}, "alerts": {},
                 "shioaji": bool(self.flow_src), "index_stream": self.index_stream, "interval": self.interval,
                 "fast_every": 3 if self.flow_src else 10, "mis_t": dt.datetime.fromtimestamp(self._last_mis_t).strftime("%H:%M:%S"),
-                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
+                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
                 "mis_fail": self._mis_fail,
                 "capture": {"mode": mode, "text": self._capture_text(mode)}}
         for k in ("t00", "o00"):
@@ -2648,6 +3077,7 @@ class Monitor:
                     ref = self.flow_src.index_last(k) or ref
                 if ref:
                     live["index"][k] = {"ref": ref, "y": q["y"], "chg": (ref / q["y"] - 1) * 100}
+                    self.idx_chg_now[k] = (live["index"][k]["chg"], now.timestamp())     # KD 共振的弱勢判斷用（個股 vs 大盤）
                     if self.index_stream:
                         live["index_series"][k] = self.flow_src.index_series(k)
                     else:
@@ -2665,6 +3095,10 @@ class Monitor:
                 self.flow_src.save_ticks_cache()
             except Exception as e:
                 print(f"[fast] 逐筆存檔失敗：{str(e)[:100]}")
+            try:
+                self.flow_src.save_book_cache()       # 五檔每次變動 append 到 .cache/book_live（撤單觀察回放、調門檻用）
+            except Exception as e:
+                print(f"[fast] 五檔存檔失敗：{str(e)[:100]}")
         for c in self.codes:
             q = quotes.get(c)
             if not q or not q.get("ref"):
@@ -2718,6 +3152,12 @@ class Monitor:
                     live["walls"][c] = ws
             except Exception as e:
                 print(f"[fast] 掛單牆追蹤失敗：{str(e)[:100]}")
+            try:
+                ofv = self._orderflow(c, q, now)
+                if ofv:
+                    live["orderflow"][c] = ofv
+            except Exception as e:
+                print(f"[fast] 撤單觀察 / 程式單偵測失敗：{str(e)[:100]}")
             if not self._trading_today():
                 # 週末/休市日報價是凍結的舊價：不發訊號、不追蹤結果（11/07、11/08 舊版這樣寫進 22 筆假訊號）
                 live["alerts"][c] = list(self.live_alerts.get(c, []))[-12:]
@@ -2729,6 +3169,11 @@ class Monitor:
                     self.runs[c] = rn
             except Exception as e:
                 print(f"[fast] 竭盡判斷失敗：{str(e)[:100]}")
+            try:
+                kdd = self._kd_dual(c, now)
+                live["kd_dual"][c] = {k: kdd.get(k) for k in ("tf", "stk", "idx", "state", "active", "since", "bonus", "short_ok", "short_why", "pos")}
+            except Exception as e:
+                print(f"[fast] KD 共振失敗：{str(e)[:100]}")
             try:
                 sm = self._exh_signs(c, q, now)
                 if sm:
@@ -2807,6 +3252,7 @@ class Monitor:
             self._stream_off = True
             try:
                 self.flow_src.save_ticks_cache()        # 今天的逐筆存到本機：之後重啟不用再查，也累積成回測資料
+                self.flow_src.save_book_cache()
             except Exception as e:
                 print(f"[shioaji] 逐筆存檔失敗：{str(e)[:80]}")
             try:
@@ -2999,8 +3445,8 @@ def main():
     ap.add_argument("--big-lot", type=int, default=0, help="固定大單門檻（張）；預設 0 = 依金額與當日分布自動推算")
     ap.add_argument("--big-amount", type=float, default=None, help="大單金額門檻（元），預設 .env 的 BIG_LOT_AMOUNT 或 500 萬")
     ap.add_argument("--refresh", action="store_true", help="重抓盤前資料（忽略今日快取）")
-    ap.add_argument("--web", nargs="?", const=8770, type=int, default=None, metavar="PORT",
-                    help="啟動本機網頁儀表板（預設 port 8770，只綁 127.0.0.1）")
+    ap.add_argument("--web", nargs="?", const=WEB_PORT, type=int, default=None, metavar="PORT",
+                    help=f"啟動本機網頁儀表板（預設 port {WEB_PORT}，只綁 127.0.0.1）")
     ap.add_argument("--no-open", action="store_true", help="--web 時不要自動開瀏覽器")
     a = ap.parse_args()
     if a.no_sound:
@@ -3056,6 +3502,7 @@ def main():
             if not m._stream_off:
                 try:
                     m.flow_src.save_ticks_cache()   # 結束前把逐筆存最後一次：下次重開時存檔是新的，少一段空檔、少花查詢額度
+                    m.flow_src.save_book_cache()
                 except Exception:
                     pass
             m.flow_src.logout()

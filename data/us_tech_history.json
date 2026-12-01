@@ -1,40 +1,40 @@
 [
  {
   "date": "2026-12-01",
-  "composite": 1.96,
-  "sox": 3.49,
+  "composite": 2.73,
+  "sox": 4.77,
   "top3Up": [
    {
     "key": "networking",
     "title": "網通／光通訊",
-    "pct": 4.93
-   },
-   {
-    "key": "aiserver",
-    "title": "AI 伺服器／資料中心硬體",
-    "pct": 4.8
+    "pct": 7.02
    },
    {
     "key": "semis",
     "title": "半導體",
-    "pct": 3.6
+    "pct": 4.71
+   },
+   {
+    "key": "aiserver",
+    "title": "AI 伺服器／資料中心硬體",
+    "pct": 4.46
    }
   ],
   "top3Down": [
    {
-    "key": "devices",
-    "title": "消費電子",
-    "pct": -0.54
-   },
-   {
-    "key": "memory",
-    "title": "記憶體／儲存",
-    "pct": -0.12
-   },
-   {
     "key": "cyber",
     "title": "資安",
-    "pct": 0.58
+    "pct": -0.25
+   },
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": -0.11
+   },
+   {
+    "key": "internet",
+    "title": "網路平台",
+    "pct": 0.74
    }
   ],
   "taiexNext": null

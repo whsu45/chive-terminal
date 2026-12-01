@@ -1142,10 +1142,11 @@ function renderPos(){const el=$('pos');const v=posCur();
     h=`<span class="grp"><span class="lbl">我排在</span>`+posIn('queue',v,rec,'排隊價')+`<span class="lbl">張數</span><input id="pos-lots" type="number" min="1" max="999" step="1" value="${POS_LOTS}" style="width:56px" title="這筆排幾張：復盤用金額算賺賠" oninput="POS_LOTS=Math.max(1,Math.min(999,parseInt(this.value)||1))" onkeydown="if(event.key==='Enter')posSubmit('queue')"><button class="go" onclick="posSubmit('queue')">排隊</button></span>`
       +`<button class="ghost" onclick="posAct('skip')">不做</button>${undo}<div class="note">預設是訊號價 ${fp(rec)}，直接改成你實際掛的價；↑↓ 一次跳 1 tick，Enter 送出。沒按「排隊」= 模型不假設你有單，訊號結果都標「模型假設」</div>`;}
   else if(v.state==='queued'){const gap=v.now!=null?Math.round(Math.abs(v.now-v.q_px)/tickOf(v.q_px)):null;
-    alarm=!!v.burst;
+    alarm=!!(v.burst||v.void);
     h=`<span class="st">排隊 ${esc(v.label)} <b>${fp(v.q_px)}</b> × ${v.lots||1} 張</span><span class="m">現價 <b>${fp(v.now)}</b>${gap!=null?`（差 ${gap} tick）`:''} · 停損 <b>${fp(v.stop)}</b> · 目標 <b>${fp(v.t1)}</b></span>`
       +`<span class="grp"><span class="lbl">成交價</span>`+posIn('fill',v,v.q_px,'成交價')+`<button class="${alarm?'':'go'}" onclick="posSubmit('fill')">✓ 成交</button></span><button class="${alarm?'danger':''}" onclick="posAct('cancel')">✕ 撤單</button>${undo}`
-      +(alarm?`<div class="hint">⚠ ${esc(v.burst.time)} 大單${esc(v.burst.verb)}過來（15 秒內 ${fp(v.burst.from)} → ${fp(v.burst.px)}，${esc(v.burst.side_txt)} ${v.burst.big_vol} 張）→ 還沒成交就撤單</div>`:v.hint?`<div class="hint">${esc(v.hint)}</div>`:'');}
+      +(v.burst?`<div class="hint">⚠ ${esc(v.burst.time)} 大單${esc(v.burst.verb)}過來（15 秒內 ${fp(v.burst.from)} → ${fp(v.burst.px)}，${esc(v.burst.side_txt)} ${v.burst.big_vol} 張）→ 還沒成交就撤單</div>`:'')
+      +(v.hint&&(v.void||!v.burst)?`<div class="hint">${esc(v.hint)}</div>`:'');}
   else if(v.state==='holding'){const c=v.pnl_ticks>0?'up':v.pnl_ticks<0?'dn':'flat';alarm=/停損/.test(v.hint||'');
     const lo=L?v.stop:v.t1,hi=L?v.t1:v.stop;const pos=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
     h=`<span class="st">持倉 ${esc(v.label)} <b>${fp(v.fill_px)}</b></span><span class="pnl ${c}">${v.pnl_ticks!=null?(v.pnl_ticks>0?'+':'')+v.pnl_ticks+' tick':'-'}</span>`

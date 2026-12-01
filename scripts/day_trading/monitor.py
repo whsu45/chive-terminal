@@ -2247,6 +2247,7 @@ class Monitor:
         v = {k: v for k, v in pos.items() if k != "flags"}
         v["now"] = p; v["can_undo"] = can_undo
         v["burst"] = pos["flags"].get("burst")
+        v["void"] = pos["flags"].get("void")          # 排隊中已碰停損（計畫作廢）
         v["hint"] = pos["flags"].get("hint")
         if pos["state"] == "holding" and p:
             sgn = 1 if pos["side"] == "long" else -1
@@ -2279,7 +2280,19 @@ class Monitor:
                             self._pos_alert(c, now, f"⚠ 撤單 你排的{pos['label']} {qp}：{self.BURST_SEC} 秒內從 {b['from']} 被大單{b['verb']}到 {p}"
                                                     f"（{b['side_txt']} {b['big_vol']} 張），還沒成交就先撤；已經成交的照停損 {pos['stop']} 走")
                             self._notify("exit", c, f"⚠ 撤單：你排的{pos['label']} {qp} 被大單{b['verb']}過來", "還沒成交就先撤")
-                    if (p >= qp) if short else (p <= qp):
+                    # 還沒按成交、價格已經碰到停損：這筆計畫作廢（之後價格回來也一樣），提示撤單。
+                    # 12/01 京元電：排空 200、停損 201，12:26 碰 201、12:32 到 202.5，面板卻一直寫「價格到了 200，成交了就按成交」，
+                    # 12:48 才按成交、10 秒後停損出場；而且沒按成交前，持倉的停損提醒不會響。
+                    if not fl.get("void") and ((p >= pos["stop"]) if short else (p <= pos["stop"])):
+                        fl["void"] = {"time": now.strftime("%H:%M:%S"), "px": p}
+                        self._pos_alert(c, now, f"⛔ 你排的{pos['label']} {qp} 還沒按成交，價格 {p} 已經碰到停損 {pos['stop']}：計畫作廢，還沒成交就撤單；"
+                                                f"其實已經成交的先按「成交」再照停損出場")
+                        self._notify("exit", c, f"⛔ 你排的{pos['label']} {qp} 已碰停損 {pos['stop']}（現價 {p}）", "計畫作廢：還沒成交就撤單，已成交的照停損出場")
+                    if fl.get("void"):
+                        vd = fl["void"]
+                        fl["hint"] = (f"⛔ {vd['time']} 價格 {vd['px']} 已碰停損 {pos['stop']}，這筆計畫作廢（價格回來也一樣）："
+                                      f"還沒成交就撤單；其實已經成交的，先按「成交」再照停損出場")
+                    elif (p >= qp) if short else (p <= qp):
                         fl["hint"] = f"價格到了 {qp}，成交了就按「成交」"
                         if not fl.get("reach"):
                             fl["reach"] = True

@@ -31,6 +31,7 @@ def load_data_sources():
         "twse": {
             "intraday_taiex_url": "https://www.twse.com.tw/exchangeReport/MI_5MINS_INDEX",
             "market_turnover_url": "https://www.twse.com.tw/exchangeReport/FMTQIK",
+            "index_history_url": "https://www.twse.com.tw/indicesReport/MI_5MINS_HIST",
             "daily_all_url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
         },
         "tpex": {

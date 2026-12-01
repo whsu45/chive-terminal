@@ -297,15 +297,20 @@ def build(code, peers_arg=None, refresh=False):
         wsum["hedge_net"] = W.hedge_net(prev, code, market)
         wsum["hedge_pct"] = wsum["hedge_net"] / vol_prev * 100 if vol_prev else None
         wsum["call_amt_5d"] = None
-        amts = []
+        wsum["put_amt_5d"] = None
+        amts, pamts = [], []
         for dd in cal.last_n_trading_days(prev, 5):
             try:
-                amts.append(W.summarize(W.warrants_for(code, name, market, dd))["call_amt"])
+                s5 = W.summarize(W.warrants_for(code, name, market, dd))
+                amts.append(s5["call_amt"]); pamts.append(s5["put_amt"])
             except Exception:
                 pass
         if amts:
             wsum["call_amt_5d"] = sum(amts) / len(amts)
             wsum["call_surge"] = wsum["call_amt"] / wsum["call_amt_5d"] if wsum["call_amt_5d"] else None
+            # 認售也記 5 日均（2026-12-01：三線交叉警示對照使用者的做空挑法「前一天權證做空」）
+            wsum["put_amt_5d"] = sum(pamts) / len(pamts)
+            wsum["put_surge"] = wsum["put_amt"] / wsum["put_amt_5d"] if wsum["put_amt_5d"] else None
         wsum["list"] = [{k: w[k] for k in ("code", "name", "right", "ex")} for w in wd["call"] + wd["put"]]
         warr = wsum
     except Exception as e:

@@ -936,6 +936,8 @@ class Monitor:
         self.kd_live = {}                            # code -> 最近一次 KD 共振判斷（_kd_dual：大盤與個股 3 分 K）
         self.k15_prior = {}                          # code -> 前幾個交易日的 15 分 K（src_shioaji.prior_bars；multitf 週期濾網）
         self.tf15 = {}                               # code -> 最近一次 multitf.state（快迴圈算，訊號標註、儀表板 15 分 K 用）
+        self.k15_idx_now = {}                        # t00 / o00 -> 最近一次大盤 multitf.state（三線交叉警示附大盤排列）
+        self._cross_seen = {}                        # code -> 已經警示過的三線交叉（K 棒時間, 種類），同一根不重複
         self.k15_prior_idx = {}                      # t00 / o00 -> 大盤前幾個交易日的 15 分 K（量 = 成交金額億元；儀表板大盤 15 分 K，只顯示）
         self.idx_chg_now = {}                        # t00 / o00 -> (今天漲跌幅 %, epoch)：快迴圈更新
         self.kd_pos = {}                             # code -> KD 共振通知後追蹤的假想部位（_kd_exit：碰壓力不過 / 碰支撐不破就警示出場）
@@ -2657,6 +2659,9 @@ class Monitor:
                    ("掛單薄", r"^⚠ 掛單薄"), ("買盤竭盡", r"^➕ 買盤竭盡"), ("賣盤竭盡", r"^➕ 賣盤竭盡"),
                    ("KD 雙低檔", r"^[➕📶] KD 雙低檔"), ("KD 雙高檔", r"^[➕📶] KD 雙高檔"), ("KD 雙高檔不加分", r"^ⓘ KD 雙高檔"),   # KD 共振（2026-11-26 加）
                    ("KD 雙低檔出場", r"^➖ KD 雙低檔出場"), ("KD 雙高檔出場", r"^➖ KD 雙高檔出場"),
+                   # 三線交叉（2026-12-01 加，只警示）：挑法全中的另外分一類，之後比較「符合使用者挑法」有沒有比較準
+                   ("三線黃金交叉（挑法全中）", r"^📐 15分K 黃金交叉.*做多挑法 2/2"), ("三線死亡交叉（挑法全中）", r"^📐 15分K 死亡交叉.*做空挑法 2/2"),
+                   ("三線黃金交叉", r"^📐 15分K 黃金交叉"), ("三線死亡交叉", r"^📐 15分K 死亡交叉"),
                    # 撤單觀察 / 程式單偵測（orderflow.py，2026-11-26 加）：分類後 alert_outcomes 有 10 / 30 分鐘後的價格，之後驗證有沒有用
                    ("撤單觀察", r"^⚠ 撤單觀察"), ("整數撤單", r"^⚠ 整數撤單"), ("固定張數撤掛", r"^⚠ 固定張數(撤單|掛單|掛撤)"),
                    ("掛單牆", r"^⚠ (買單牆|賣單牆)"), ("疑似程式單", r"^⚠ 疑似程式單"), ("固定張數成交", r"^⚠ 固定張數成交"), ("大單拆單", r"^⚠ 大單拆單"), ("固定張數連發", r"^⚠ 固定張數連發")]
@@ -3195,6 +3200,94 @@ class Monitor:
         qi = {"ref": ref, "o": q.get("o") or (series[0][1] if series else None)}
         return multitf.state(prior, series, qi, tech, (now.hour - 9) * 60 + now.minute, unit="億")
 
+    PICK_WARR_AMT = 5e6       # 權證「大買」：前一天成交金額至少這麼多（跟選股腳本 WARR_MIN_AMT 一樣）
+    PICK_WARR_SURGE = 3.0     # 而且是前 5 日均的幾倍（跟選股腳本 WARR_SURGE 一樣）
+
+    def _pick_check(self, c, side):
+        """
+        使用者自己的挑股條件（2026-12-01）：做多 = 法人連買、前一天權證做多；做空 = 弱勢股、前一天權證做空。
+        回 (符合幾個, 共幾個, [每個條件一段文字])；資料抓不到的寫「抓不到」、不算符合。只用盤前資料（prep 的 daily）。
+        """
+        d = self.daily.get(c) or {}
+        w = d.get("warrants") or {}
+        out, ok = [], 0
+        amt = lambda x: f"{x / 1e8:.2f} 億" if x >= 1e8 else f"{x / 1e4:,.0f} 萬"
+        if side == "long":
+            ins = d.get("insti") or {}
+            days = sorted(ins, reverse=True)
+            # 12/01 以前的盤前資料：證交所擋連線時三天都存成 0（沒有 insti_missing 欄位），跟 prep 一樣當成抓不到
+            old_zero = "insti_missing" not in d and ins and all(v and not any(v.values()) for v in ins.values())
+            if not days or ins.get(days[0]) is None or old_zero:
+                out.append("法人連買：抓不到")
+            else:
+                streak = 0
+                for x in days:
+                    v = ins.get(x)
+                    if not v or (v.get("foreign", 0) + v.get("trust", 0)) <= 0:
+                        break
+                    streak += 1
+                v0 = ins[days[0]]
+                net = v0.get("foreign", 0) + v0.get("trust", 0)
+                if streak >= 2:
+                    ok += 1; out.append(f"法人（外資＋投信）連買 {streak} 天 ✓")
+                else:
+                    out.append(f"法人沒有連買（昨天外資＋投信 {net:+,} 張）✗")
+            ca, cs = w.get("call_amt"), w.get("call_surge")
+            if ca is None:
+                out.append("前一天權證做多：抓不到")
+            elif ca >= self.PICK_WARR_AMT and (cs is None or cs >= self.PICK_WARR_SURGE):
+                ok += 1; out.append(f"前一天認購權證大買 {amt(ca)}" + (f"（5 日均 ×{cs:.1f}）" if cs else "") + " ✓")
+            else:
+                out.append(f"前一天認購 {amt(ca)}" + (f"（5 日均 ×{cs:.1f}）" if cs else "") + " ✗")
+        else:
+            ws = d.get("weak_screen")
+            if not ws:
+                out.append("弱勢股：抓不到")
+            elif ws.get("hit"):
+                ok += 1; out.append("弱勢股 5/5 ✓" + ("" if ws.get("mkt_weak") else "（但大盤在 20 日線上）"))
+            else:
+                out.append(f"弱勢股 {ws.get('n_ok', 0)}/5 ✗")
+            pa, ps, ca = w.get("put_amt"), w.get("put_surge"), w.get("call_amt") or 0
+            if pa is None:
+                out.append("前一天權證做空：抓不到")
+            else:
+                # put_surge 是 12/01 才加的欄位：舊的盤前資料沒有 5 日均，改看「認售成交金額比認購大」
+                big = pa >= self.PICK_WARR_AMT and ((ps >= self.PICK_WARR_SURGE) if ps is not None else pa > ca)
+                why = f"（5 日均 ×{ps:.1f}）" if ps is not None else f"（認購 {amt(ca)}）"
+                if big:
+                    ok += 1; out.append(f"前一天認售權證大買 {amt(pa)}{why} ✓")
+                else:
+                    out.append(f"前一天認售 {amt(pa)}{why} ✗")
+        return ok, 2, out
+
+    def _cross_alert(self, c, st, q, now):
+        """
+        三線交叉盤中警示（2026-12-01 使用者：交叉只是一個訊號，不代表一定要進場，盤中給警示就好）。
+        今天剛走完的那根 15 分 K 變成多頭 / 空頭排列時發一則，附使用者挑股條件的對照與大盤排列；
+        只進警示欄（alert_outcomes 會補 10 / 30 分鐘後的價格，之後驗證），不出聲、不進分數、不擋訊號。
+        """
+        last = ((st or {}).get("cross") or {}).get("last")
+        if not last or last.get("d") != "今天" or last.get("ago") != 0:
+            return
+        key = (last["t"], last["kind"])
+        if self._cross_seen.get(c) == key:
+            return
+        self._cross_seen[c] = key
+        hh, mm = map(int, str(last["t"]).split(":")[:2])
+        end = hh * 60 + mm + multitf.TF
+        if end > 13 * 60 + 15:            # 13:15–13:30 那根收完已經收盤，來不及做
+            return
+        golden = last["kind"] == "golden"
+        side = "long" if golden else "short"
+        ok, tot, picks = self._pick_check(c, side)
+        ik = "o00" if (self.daily.get(c) or {}).get("market") == "otc" else "t00"
+        icx = ((self.k15_idx_now.get(ik) or {}).get("cross") or {})
+        itxt = {1: "三線多頭排列", -1: "三線空頭排列", 0: "三線糾結"}.get(icx.get("arr"))
+        self._add_alert(c, now, f"📐 15分K {'黃金' if golden else '死亡'}交叉（{end // 60:02d}:{end % 60:02d} 收 {multitf._n(last['px'])}，"
+                                f"紫線在最{'下' if golden else '上'}面）：{'做多' if golden else '做空'}挑法 {ok}/{tot}（{'、'.join(picks)}）"
+                                + (f"｜{'櫃買' if ik == 'o00' else '大盤'} {itxt}" if itxt else "")
+                                + "｜只是訊號、不一定要進場（回測扣成本後沒優勢）")
+
     @staticmethod
     def _mis_bar(bars, now, price, cumvol):
         """用 MIS 報價湊分 K：同一分鐘內更新 h/l/c，量用累積量差。"""
@@ -3367,7 +3460,7 @@ class Monitor:
                         self._mis_bar(self.idx_bars[k], now, ref, 0)
                         live["index_series"][k] = [[kk, v[3]] for kk, v in sorted(self.idx_bars[k].items()) if kk != "_v"]
                     try:        # 大盤 15 分 K、布林、量（成交金額）、昨高低（multitf；只顯示，不進訊號）
-                        live["k15_idx"][k] = self._idx_k15(k, q, ref, now)
+                        live["k15_idx"][k] = self.k15_idx_now[k] = self._idx_k15(k, q, ref, now)
                     except Exception as e:
                         if not getattr(self, "_k15_idx_err", None):
                             self._k15_idx_err = True
@@ -3413,6 +3506,7 @@ class Monitor:
                 self.tf15[c] = multitf.state(self.k15_prior.get(c) or [], live["series"][c], q, self.daily[c].get("tech") or {},
                                              (now.hour - 9) * 60 + now.minute)
                 live["k15"][c] = self.tf15[c]
+                self._cross_alert(c, self.tf15[c], q, now)
             except Exception as e:
                 if not getattr(self, "_tf15_err", None):
                     self._tf15_err = True

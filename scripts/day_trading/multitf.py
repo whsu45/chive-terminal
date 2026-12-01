@@ -10,6 +10,8 @@
   4. 量能（15 分 K）：突破時這根的量要大於前 5、10 根的均量，沒量都是假的。
   5. 昨高／昨低與跳空：開在昨高之上 = 強，只順勢低接不亂空，跌破開盤價且量縮反彈無力才轉弱；開在昨低之下對稱。
   6. 布林（15 分 K，20MA ± 2σ）：壓縮後帶量開口突破是起動；衝出上軌太遠（乖離大）不追，等拉回中軌。
+  7. 三線交叉（2026-12-01 加）：5/10/20 MA 變成空頭排列（紫線在最上面）= 死亡交叉、變成多頭排列（紫線在最下面）= 黃金交叉。
+     回測沒有優勢，只顯示 + 記錄（cross_state）。
 
 資料：前幾個交易日的 15 分 K 由 src_shioaji.prior_bars 一次 kbars 查詢拿到（開盤前不算額度）；今天的用盤中 1 分 K 湊。
 只有 MIS（沒有永豐帳號）時只有今天的 15 分 K，20MA 要等 20 根，方向判斷寫「資料不足」。
@@ -125,6 +127,47 @@ def direction(done):
             why = ["高低點沒有一致墊高或降低、均線沒有排列"]
     out["why"] = why
     return out
+
+
+def _day_label(b):
+    return "今天" if b.get("d") == "today" else str(b.get("d"))[5:].replace("-", "/")
+
+
+def cross_state(done):
+    """
+    三線交叉（2026-12-01 使用者從群組帶來的看法）：15 分 K 的 5 / 10 / 20 MA，
+    MA5 > MA10 > MA20（紫線在最下面）= 多頭排列，從別的狀態變成這樣的那根 = 黃金交叉（做多）；
+    MA5 < MA10 < MA20（紫線在最上面）= 空頭排列，變成這樣的那根 = 死亡交叉（做空）。
+    只看走完的 15 分 K、均線跨日連續算（跟看盤軟體一樣）。只當參考：回測 120 檔 × 515 天，當沖和波段扣成本後都是負的，
+    跟隨便挑時間進場差不多（README「三線交叉」段）。回 {arr: 1 / -1 / 0 / None, last, marks, text}。
+    """
+    closes = [b["c"] for b in done]
+    arr = []
+    for i in range(len(closes)):
+        if i < 19:
+            arr.append(None)
+            continue
+        m5, m10, m20 = sum(closes[i - 4:i + 1]) / 5, sum(closes[i - 9:i + 1]) / 10, sum(closes[i - 19:i + 1]) / 20
+        arr.append(1 if m5 > m10 > m20 else (-1 if m5 < m10 < m20 else 0))
+    marks = []
+    for i in range(1, len(arr)):
+        if arr[i] in (1, -1) and arr[i - 1] is not None and arr[i - 1] != arr[i]:
+            marks.append({"i": i, "kind": "golden" if arr[i] == 1 else "death", "d": _day_label(done[i]), "t": done[i]["t"], "px": done[i]["c"]})
+    cur = arr[-1] if arr else None
+    last = marks[-1] if marks else None
+    nm = {"golden": "黃金交叉", "death": "死亡交叉"}
+    when = (lambda m: f"{m['d']} {m['t']} 那根{nm[m['kind']]}（{_n(m['px'])}）") if last else None
+    if cur is None:
+        text = f"三線：15 分 K 只有 {len(done)} 根，20MA 還沒有"
+    elif cur == 1:
+        text = "三線多頭排列（紫線在最下面）" + (f"，{when(last)}" if last and last["kind"] == "golden" else "")
+    elif cur == -1:
+        text = "三線空頭排列（紫線在最上面）" + (f"，{when(last)}" if last and last["kind"] == "death" else "")
+    else:
+        text = "三線糾結（沒有排列）" + (f"，上次是 {when(last)}" if last else "")
+    if last:
+        last = dict(last, ago=len(done) - 1 - last["i"])
+    return {"arr": cur, "last": last, "marks": [[m["d"], m["t"], m["kind"]] for m in marks], "text": text}
 
 
 def vwap_state(series, price):
@@ -292,10 +335,14 @@ def state(prior, series, q, tech, now_m, unit="張"):
         "n_prior": len(prior or []), "vwap": vwap_state(series, price), "vol": vol, "unit": unit,
         "bb": boll_state(bars, price, bool(vol and vol.get("hot"))) if price else None,
         "gap": gap_state(q, tech, vol), "levels": levels(tech), "lines": trendlines(series, now_m),
-        "bars": [[("今天" if b.get("d") == "today" else str(b.get("d"))[5:].replace("-", "/")), b["t"], b["o"], b["h"], b["l"], b["c"],
+        "bars": [[_day_label(b), b["t"], b["o"], b["h"], b["l"], b["c"],
                   round(b["v"]) if unit == "張" else round(b["v"], 1)]
                  for b in bars[-KEEP:]],
     }
+    cx = cross_state(done)
+    shown = {(r[0], r[1]) for r in out["bars"]}
+    cx["marks"] = [m for m in cx["marks"] if (m[0], m[1]) in shown]      # 圖上畫得到的才給
+    out["cross"] = cx
     return out
 
 
@@ -340,7 +387,17 @@ def tag(st, side):
     return {"dir": st["dir"], "with": (st["dir"] == ("up" if side == "long" else "down")) if st["dir"] in ("up", "down") else None,
             "against": against(st, side), "vwap": (st.get("vwap") or {}).get("side"), "gap": (st.get("gap") or {}).get("kind"),
             "vol_hot": (st.get("vol") or {}).get("hot"), "bb": (st.get("bb") or {}).get("state"),
-            "line_broken": {k: v.get("broken") for k, v in (st.get("lines") or {}).items()}, "n": st.get("n")}
+            "line_broken": {k: v.get("broken") for k, v in (st.get("lines") or {}).items()}, "n": st.get("n"),
+            "cross": _cross_tag(st.get("cross"), side)}
+
+
+def _cross_tag(cx, side):
+    """三線交叉記進 sig["tf15"]：排列、跟這筆同不同向、最近一次交叉是哪種、幾根前（之後用實盤結果再驗）。"""
+    if not cx or cx.get("arr") is None:
+        return None
+    last = cx.get("last") or {}
+    want = 1 if side == "long" else -1
+    return {"arr": cx["arr"], "with": cx["arr"] == want if cx["arr"] else None, "kind": last.get("kind"), "ago": last.get("ago")}
 
 
 def ref_text(st, side):
@@ -349,6 +406,8 @@ def ref_text(st, side):
         return None
     ag = against(st, side)
     head = {"up": "15分K 多頭", "down": "15分K 空頭", "flat": "15分K 盤整", "na": "15分K 資料不足"}[st["dir"]]
+    cx = st.get("cross") or {}
+    tail = f"｜{cx['text']}" if cx.get("arr") is not None else ""
     if ag:
-        return f"{head}，這筆{'做空' if side == 'short' else '做多'}有 {len(ag)} 點逆勢：" + "；".join(ag) + "（只提醒、不擋）"
-    return f"{head}（{'、'.join(st['why'])}）" + (f"，{st['allow']}" if st.get("allow") else "")
+        return f"{head}，這筆{'做空' if side == 'short' else '做多'}有 {len(ag)} 點逆勢：" + "；".join(ag) + "（只提醒、不擋）" + tail
+    return f"{head}（{'、'.join(st['why'])}）" + (f"，{st['allow']}" if st.get("allow") else "") + tail

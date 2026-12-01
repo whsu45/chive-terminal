@@ -799,6 +799,11 @@ function drawK15(c,o){
     g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();const yt=Y(Math.max(b.o,b.c)),yb=Y(Math.min(b.o,b.c));g.fillRect(x-bw/2,yt,bw,Math.max(F(1),yb-yt));});
   // 均線
   for(const [a,col] of [[ma20,'#b57bff'],[ma10,'#4fd1e8'],[ma5,'#f5d742']]){g.strokeStyle=col;g.lineWidth=F(1.3);g.beginPath();let s0=false;a.forEach((v,i)=>{if(v==null)return;s0?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v));s0=true;});g.stroke();}
+  // 三線交叉（後端用完整均線、只看走完的 K 棒算）：黃金交叉 ▲ 畫在 K 棒下方、死亡交叉 ▼ 畫在上方；只當參考
+  const cx=st.cross||{};(cx.marks||[]).forEach(([d,t,k])=>{const i=bars.findIndex(b=>b.d===d&&b.t===t);if(i<0)return;const up=k==='golden',x=X(i),s=F(4);
+    g.fillStyle=up?'#ff4d4f':'#2ecc71';g.strokeStyle='#0f1115';g.lineWidth=F(1);g.beginPath();
+    if(up){const y=Y(bars[i].l)+F(5);g.moveTo(x,y);g.lineTo(x-s,y+s*1.7);g.lineTo(x+s,y+s*1.7);}else{const y=Y(bars[i].h)-F(5);g.moveTo(x,y);g.lineTo(x-s,y-s*1.7);g.lineTo(x+s,y-s*1.7);}
+    g.closePath();g.fill();g.stroke();});
   // 今天的均價線（現在的值，畫在今天那一段）
   const ti=bars.findIndex(b=>b.d==='今天');if(vw&&ti>=0){g.strokeStyle='#ff9f43';g.setLineDash([F(5),F(3)]);g.lineWidth=F(1.2);g.beginPath();g.moveTo(x0+slot*ti,Y(vw));g.lineTo(x1,Y(vw));g.stroke();g.setLineDash([]);
     g.fillStyle='#ff9f43';g.fillText(`均價 ${P(vw)}`,x0+slot*ti+F(4),Y(vw)+F(12));}
@@ -815,11 +820,12 @@ function drawK15(c,o){
   let t1=l1;while(t1&&g.measureText(t1).width>W-x0-F(8))t1=t1.slice(0,-2);if(t1!==l1)t1+='…';g.fillText(t1,x0+F(2),F(12));g.font=font;
   const mt=[['MA5',ma5[n-1],'#f5d742'],['10',ma10[n-1],'#4fd1e8'],['20',ma20[n-1],'#b57bff']];let xr=x1;
   for(const [k,v,col] of mt.slice().reverse()){const t=`${k} ${v!=null?P(v):'-'}`;xr-=g.measureText(t).width+F(8);g.fillStyle=col;g.fillText(t,xr,F(25));}
-  const l2=[st.vwap&&st.vwap.text,st.bb&&st.bb.state!=='inside'?st.bb.text:null,st.vol&&st.vol.hot?'出量':null].filter(Boolean).join('｜');
+  const l2=[cx.arr!=null?{1:'三線多頭排列',[-1]:'三線空頭排列',0:'三線糾結'}[cx.arr]:null,st.vwap&&st.vwap.text,st.bb&&st.bb.state!=='inside'?st.bb.text:null,st.vol&&st.vol.hot?'出量':null].filter(Boolean).join('｜');
   g.fillStyle='#9aa4b2';let t2=l2;while(t2&&g.measureText(t2).width>xr-x0-F(10))t2=t2.slice(0,-2);if(t2&&t2!==l2)t2+='…';g.fillText(t2||'',x0+F(2),F(25));
 }
 function k15Tip(st){if(!st)return '';const L=[];
   L.push(((K15_DIR[st.dir]||K15_DIR.na)[0])+(st.why&&st.why.length?'：'+st.why.join('、'):'')+(st.allow?' → '+st.allow:''));
+  if(st.cross)L.push(st.cross.text+'（圖上 ▲ 黃金交叉、▼ 死亡交叉；回測扣成本後沒優勢，只參考）');
   if(st.vwap)L.push('均價線：'+st.vwap.text);if(st.vol)L.push('量能：'+st.vol.text);if(st.bb)L.push('布林：'+st.bb.text);if(st.gap)L.push('開盤：'+st.gap.text);
   const ln=st.lines||{};if(ln.down)L.push('切線：'+ln.down.text);if(ln.up)L.push('切線：'+ln.up.text);
   if((st.levels||[]).length)L.push('日 K 價位：'+st.levels.map(x=>`${x.label} ${x.price}`).join('、'));

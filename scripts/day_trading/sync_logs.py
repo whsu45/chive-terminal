@@ -44,10 +44,10 @@ def _notes_public_ok(path):
 
 
 def git(*args, check=True):
-    r = subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True)
+    r = subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()[:300]}")
-    return r.stdout.strip()
+    return (r.stdout or "").strip()
 
 
 def main(push=True, notes_only=False):
@@ -75,30 +75,30 @@ def main(push=True, notes_only=False):
             paths.append(os.path.relpath(p, root))
     if not paths:
         print("沒有資料檔"); return 0
-    subprocess.run(["git", "add", "--", *paths], cwd=root, capture_output=True, text=True)
-    staged = subprocess.run(["git", "diff", "--cached", "--name-only", "--", *paths], cwd=root, capture_output=True, text=True).stdout.split()
+    subprocess.run(["git", "add", "--", *paths], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    staged = (subprocess.run(["git", "diff", "--cached", "--name-only", "--", *paths], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout or "").split()
     if not staged:
         print("資料沒有變動，不用 commit"); return 0
     today = dt.date.today().isoformat()
     names = sorted({os.path.basename(p) for p in staged})
     kind = "盤後筆記（公開版）" if notes_only else "資料"
     msg = f"day_trading {kind} {today}：{', '.join(names[:6])}{'…' if len(names) > 6 else ''}（{len(staged)} 檔）"
-    r = subprocess.run(["git", "commit", "-q", "-m", msg, "--", *staged], cwd=root, capture_output=True, text=True)
+    r = subprocess.run(["git", "commit", "-q", "-m", msg, "--", *staged], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(f"commit 失敗：{r.stderr.strip()[:200]}"); return 1
-    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+    sha = (subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout or "").strip()
     print(f"已 commit {sha}：{msg}")
     if push:
-        r = subprocess.run(["git", "push"], cwd=root, capture_output=True, text=True, timeout=120)
+        r = subprocess.run(["git", "push"], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         if r.returncode != 0 and ("non-fast-forward" in (r.stderr + r.stdout) or "fetch first" in (r.stderr + r.stdout)):
             # GitHub Actions 每天會自動 commit data/*.json，先把遠端拉下來 rebase 再推
-            pr = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q"], cwd=root, capture_output=True, text=True, timeout=180)
+            pr = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q"], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
             if pr.returncode != 0:
                 # 常見原因：兩台機器同一天都寫了同一個 logs 檔。不要把 repo 卡在 rebase 中途，退回去、commit 留在本機
-                subprocess.run(["git", "rebase", "--abort"], cwd=root, capture_output=True, text=True)
+                subprocess.run(["git", "rebase", "--abort"], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
                 print(f"遠端有新 commit 且 rebase 衝突（多半是另一台也推了同一天的 logs），已取消 rebase，commit 留在本機請手動合併："
                       f"{(pr.stderr or pr.stdout).strip()[:200]}"); return 1
-            r = subprocess.run(["git", "push"], cwd=root, capture_output=True, text=True, timeout=120)
+            r = subprocess.run(["git", "push"], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         if r.returncode != 0:
             print(f"push 失敗（commit 已留在本機，下次再推）：{(r.stderr or r.stdout).strip()[:200]}"); return 1
         print("已 push 到 GitHub")

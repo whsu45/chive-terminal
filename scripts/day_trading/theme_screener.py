@@ -1058,7 +1058,7 @@ def _repo_slug():
     try:
         import subprocess
         url = subprocess.run(["git", "remote", "get-url", "origin"], cwd=os.path.dirname(os.path.abspath(__file__)),
-                             capture_output=True, text=True, timeout=5).stdout.strip()
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5).stdout.strip()
         m = re.search(r"github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?$", url)
         return m.group(1) if m else None
     except Exception:

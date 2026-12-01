@@ -107,7 +107,7 @@ _SITE_STOP = threading.Event()
 def _site_repo():
     """從 git remote 取 (owner, repo)；只取名稱，網址裡就算有帳密也不留下、不印出。"""
     try:
-        url = subprocess.run(["git", "remote", "get-url", "origin"], cwd=HERE, capture_output=True, text=True, timeout=5).stdout.strip()
+        url = (subprocess.run(["git", "remote", "get-url", "origin"], cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5).stdout or "").strip()
     except Exception:
         return None
     m = re.search(r"github\.com[:/]+([\w.-]+)/([\w.-]+?)(?:\.git)?/?$", url)
@@ -458,6 +458,14 @@ def _notes_changed(rec):
     t.start()
 
 
+def _py_child_env():
+    """
+    子程序（sync_logs / calibrate）一律用 UTF-8 輸出。Windows 管線預設是系統碼頁（cp1252 / cp950），
+    父程序又用 UTF-8 讀，兩邊一致中文才不會解碼失敗（12/02 Windows：筆記推送 'NoneType' has no attribute 'strip'）。
+    """
+    return {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+
+
 def _notes_push():
     with WEB.lock:
         WEB.notes_push = {"status": "running"}
@@ -465,9 +473,10 @@ def _notes_push():
     try:
         with _SYNC_LOCK:
             r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sync_logs.py"), "--notes"],
-                               capture_output=True, text=True, timeout=240)
-        msg = (r.stdout.strip().splitlines() or [""])[-1][-160:]
-        st = {"status": "done" if r.returncode == 0 else "error", "msg": msg + ("" if r.returncode == 0 else " " + r.stderr.strip()[-120:])}
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", env=_py_child_env(), timeout=240)
+        out, err = (r.stdout or "").strip(), (r.stderr or "").strip()
+        msg = (out.splitlines() or [""])[-1][-160:]
+        st = {"status": "done" if r.returncode == 0 else "error", "msg": msg + ("" if r.returncode == 0 else " " + err[-120:])}
     except Exception as e:
         st = {"status": "error", "msg": str(e)[:160]}
     print(f"[筆記] 公開版推上 GitHub：{st['msg']}")
@@ -632,12 +641,17 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def _send(self, body, ctype="application/json; charset=utf-8", code=200):
         data = body.encode("utf-8") if isinstance(body, str) else body
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(data)
+        except ConnectionError:
+            # 瀏覽器在回應送完前關掉連線（換頁、重新整理、切日期）：沒什麼要處理，不印 traceback
+            # Windows 是 WinError 10053 ConnectionAbortedError，macOS/Linux 是 BrokenPipeError
+            self.close_connection = True
 
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
@@ -696,7 +710,7 @@ def _port_holder(port):
     """誰佔了這個 port → (pid, 指令) 或 None。macOS/Linux 用 lsof+ps，Windows 用 netstat+PowerShell。"""
     try:
         if os.name == "nt":
-            out = subprocess.run(["netstat", "-ano", "-p", "tcp"], capture_output=True, text=True, timeout=5).stdout
+            out = subprocess.run(["netstat", "-ano", "-p", "tcp"], capture_output=True, text=True, errors="replace", timeout=5).stdout or ""
             pid = None
             for ln in out.splitlines():
                 parts = ln.split()
@@ -706,7 +720,7 @@ def _port_holder(port):
                 return None
             cmd = subprocess.run(["powershell", "-NoProfile", "-Command",
                                   f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine"],
-                                 capture_output=True, text=True, timeout=8).stdout.strip()
+                                 capture_output=True, text=True, errors="replace", timeout=8).stdout.strip()
             return int(pid), cmd
         out = subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-t"], capture_output=True, text=True, timeout=3).stdout.split()
         if not out:
@@ -798,7 +812,8 @@ def run_calibration(reason):
     print(f"[calibrate] {reason}，重新校準大單/散戶金額門檻（歷史逐筆走快取，約 2~5 分鐘）...")
     try:
         r = subprocess.run([sys.executable, os.path.join(HERE, "calibrate.py"), "--apply"], cwd=HERE,
-                           capture_output=True, text=True, timeout=1800)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", env=_py_child_env(), timeout=1800)
+        r.stdout, r.stderr = r.stdout or "", r.stderr or ""
         tail = [ln for ln in r.stdout.splitlines() if ln.startswith("  →") or ln.startswith("  已寫入") or "建議" in ln]
         print("\n".join(tail) or r.stdout[-800:])
         if r.returncode != 0:
@@ -3773,8 +3788,8 @@ class Monitor:
         try:
             with _SYNC_LOCK:
                 r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sync_logs.py")],
-                                   capture_output=True, text=True, timeout=180)
-            print(f"[sync] {r.stdout.strip()[-300:]}" + (f" {r.stderr.strip()[-200:]}" if r.returncode else ""))
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace", env=_py_child_env(), timeout=180)
+            print(f"[sync] {(r.stdout or '').strip()[-300:]}" + (f" {(r.stderr or '').strip()[-200:]}" if r.returncode else ""))
         except Exception as e:
             print(f"[sync] 失敗：{str(e)[:120]}")
 

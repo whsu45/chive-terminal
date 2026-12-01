@@ -936,6 +936,7 @@ class Monitor:
         self.kd_live = {}                            # code -> 最近一次 KD 共振判斷（_kd_dual：大盤與個股 3 分 K）
         self.k15_prior = {}                          # code -> 前幾個交易日的 15 分 K（src_shioaji.prior_bars；multitf 週期濾網）
         self.tf15 = {}                               # code -> 最近一次 multitf.state（快迴圈算，訊號標註、儀表板 15 分 K 用）
+        self.k15_prior_idx = {}                      # t00 / o00 -> 大盤前幾個交易日的 15 分 K（量 = 成交金額億元；儀表板大盤 15 分 K，只顯示）
         self.idx_chg_now = {}                        # t00 / o00 -> (今天漲跌幅 %, epoch)：快迴圈更新
         self.kd_pos = {}                             # code -> KD 共振通知後追蹤的假想部位（_kd_exit：碰壓力不過 / 碰支撐不破就警示出場）
         self.kd_ep = {}                              # code -> KD 共振的這一段（哪一邊、幾點開始、什麼時候結束），控制通知只發一次
@@ -966,15 +967,25 @@ class Monitor:
             self._add_ex(c)
         self.calibrate_after_close = False
         self._init_stream(codes, use_shioaji, big_lot)
-        self._load_k15(codes)
+        self._load_k15(codes, index=True)
         self._ready.set()
 
-    def _load_k15(self, codes):
+    def _load_k15(self, codes, index=False):
         """前幾個交易日的 15 分 K（multitf 週期濾網）：背景抓，不拖慢啟動。永豐一次 kbars 查詢一檔（開盤前查不算額度，盤中算 1 次），
-        存 .cache/k15_<代碼>_<今天>.json，同一天重開直接讀；沒有永豐帳號就只有今天的 15 分 K。"""
+        存 .cache/k15_<代碼>_<今天>.json，同一天重開直接讀；沒有永豐帳號就只有今天的 15 分 K。
+        index=True（啟動時）也抓加權、櫃買的（儀表板大盤 15 分 K 與布林，2026-12-01 加；只顯示）。"""
         import src_shioaji
 
         def work():
+            if index:
+                for k in ("t00", "o00"):
+                    try:
+                        rows = src_shioaji.prior_bars(k)
+                    except Exception as e:
+                        print(f"[15分K] {k} 大盤前幾天的 15 分 K 沒抓到：{str(e)[:100]}")
+                        continue
+                    if rows:
+                        self.k15_prior_idx[k] = rows
             got = []
             for c in codes:
                 try:
@@ -3148,6 +3159,29 @@ class Monitor:
         L.append([now.strftime("%H:%M:%S"), text])
         del L[:-30]
 
+    def _idx_k15(self, k, q, ref, now):
+        """
+        大盤（t00 加權 / o00 櫃買）的 15 分 K 狀態（multitf.state，量用成交金額億元）。只顯示在儀表板的大盤圖，不進訊號。
+        今天的分 K：永豐指數串流（開高低收 + 累計量差）；只有 MIS 時用取樣湊（沒有量）。
+        日 K 價位：昨收 = 官方參考價、昨高 / 昨低 = 前一個交易日的 15 分 K 湊；月線只有加權、而且加權日 K 已經抓到才有
+        （這裡不去抓：證交所被擋時會拖慢快迴圈）。季線要 60 天日 K，盤中的日 K 只抓兩個月，沒有。
+        """
+        if self.index_stream:
+            series = self.flow_src.index_k(k)
+        else:
+            series = [[kk, v[0], v[1], v[2], v[3], 0, 0] for kk, v in sorted(self.idx_bars[k].items()) if kk != "_v"]
+        tech = {"close": q.get("y")}
+        prior = self.k15_prior_idx.get(k) or []
+        if prior:
+            day = [b for b in prior if b["d"] == prior[-1]["d"]]
+            tech["high"], tech["low"] = max(b["h"] for b in day), min(b["l"] for b in day)
+        if k == "t00" and self._idx_day.get("date") == now.date():
+            closes = [c for _, _, c in (self._idx_day.get("hlc") or [])]
+            if len(closes) >= 20:
+                tech["ma20"] = sum(closes[-20:]) / 20
+        qi = {"ref": ref, "o": q.get("o") or (series[0][1] if series else None)}
+        return multitf.state(prior, series, qi, tech, (now.hour - 9) * 60 + now.minute, unit="億")
+
     @staticmethod
     def _mis_bar(bars, now, price, cumvol):
         """用 MIS 報價湊分 K：同一分鐘內更新 h/l/c，量用累積量差。"""
@@ -3302,7 +3336,7 @@ class Monitor:
                 "quotes": {}, "series": {}, "flow": {}, "warrants": {}, "alerts": {},
                 "shioaji": bool(self.flow_src), "index_stream": self.index_stream, "interval": self.interval,
                 "fast_every": 3 if self.flow_src else 10, "mis_t": dt.datetime.fromtimestamp(self._last_mis_t).strftime("%H:%M:%S"),
-                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
+                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "k15_idx": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
                 "mis_fail": self._mis_fail,
                 "capture": {"mode": mode, "text": self._capture_text(mode)}}
         for k in ("t00", "o00"):
@@ -3319,6 +3353,12 @@ class Monitor:
                     else:
                         self._mis_bar(self.idx_bars[k], now, ref, 0)
                         live["index_series"][k] = [[kk, v[3]] for kk, v in sorted(self.idx_bars[k].items()) if kk != "_v"]
+                    try:        # 大盤 15 分 K、布林、量（成交金額）、昨高低（multitf；只顯示，不進訊號）
+                        live["k15_idx"][k] = self._idx_k15(k, q, ref, now)
+                    except Exception as e:
+                        if not getattr(self, "_k15_idx_err", None):
+                            self._k15_idx_err = True
+                            print(f"[15分K] 大盤計算失敗（之後同樣的錯不再印）：{e.__class__.__name__}: {str(e)[:120]}")
         if mode == "live" and self._trading_today():
             try:
                 self._index_alerts(live, now)

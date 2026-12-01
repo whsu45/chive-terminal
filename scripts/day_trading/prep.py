@@ -8,6 +8,7 @@ import sys
 import json
 import os
 import argparse
+import time
 import datetime as dt
 
 from config import CACHE_DIR, load_groups, find_groups_for, dev_path, dev_files
@@ -81,7 +82,98 @@ def markets_for(codes):
 _MIS_ERR = None
 
 
+def _hist_fallback(code, is_tse, today, prev, have):
+    """
+    日 K 兩個來源（證交所 / 櫃買、Yahoo）都不夠時的備援。2026-12-01 證交所擋連線、Yahoo 回 429，6 檔整天沒有日 K
+    （沒有昨高低、均線、ATR，模型價位和 15 分 K 圖的昨高低都空白）。依序併，同一天以先拿到的為準：
+      1. 之前的盤前快取 hist_tail（官方日 K，最多 30 天，到那份快取的前一交易日）
+      2. 證交所 openapi 全市場日成交（不同主機，www 被擋時照常；只有最近一天，只用來補前一交易日；只有上市）
+      3. 永豐前幾天 15 分 K 的快取（src_shioaji.prior_bars 存的 .cache/k15_<代碼>_<日期>.json，不連線）湊成日 K
+    回 (rows 舊到新, 說明 dict)；什麼都沒有回 (have, None)。
+    """
+    import glob
+    import re
+    rows = {r["date"]: r for r in have if r.get("date") and r.get("c")}
+    used = []
+    t_iso, p_iso = today.isoformat(), prev.isoformat()
+    # 1) 之前的盤前快取（這台和別台推上來的），挑資料最新的那份
+    best = []
+    for path in glob.glob(os.path.join(CACHE_DIR, f"daily_{code}_*.json")):
+        m = re.match(rf"daily_{re.escape(code)}_(\d{{4}}-\d{{2}}-\d{{2}})", os.path.basename(path))
+        if not m or m.group(1) >= t_iso:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                ht = json.load(f).get("hist_tail") or []
+        except (OSError, ValueError):
+            continue
+        if ht and ht[-1].get("date") and (not best or ht[-1]["date"] > best[-1]["date"]):
+            best = ht
+    n = 0
+    for r in best:
+        if r.get("date") and r["date"] < t_iso and r.get("c") and r["date"] not in rows:
+            rows[r["date"]] = {k: r.get(k) for k in ("date", "o", "h", "l", "c", "v")}
+            n += 1
+    if n:
+        used.append(f"之前的盤前快取 {n} 天")
+    # 2) 證交所 openapi：只補前一交易日（官方日成交，比 15 分 K 湊的準，所以排在前面）
+    if is_tse and p_iso not in rows:
+        q = _safe(lambda: src_twse.stock_day_all().get(code), None, "openapi 日成交")
+        if q and q.get("date") == p_iso:
+            rows[p_iso] = {k: q.get(k) for k in ("date", "o", "h", "l", "c", "v")}
+            used.append("證交所 openapi 補前一交易日")
+    # 3) 永豐 15 分 K 快取：今天的（重開時已有）或最近一份
+    k15 = sorted(p for p in glob.glob(os.path.join(CACHE_DIR, f"k15_{code}_*.json"))
+                 if re.search(r"_(\d{8})\.json$", p) and re.search(r"_(\d{8})\.json$", p).group(1) <= today.strftime("%Y%m%d"))
+    if k15:
+        try:
+            with open(k15[-1], encoding="utf-8") as f:
+                bars = json.load(f)
+        except (OSError, ValueError):
+            bars = []
+        days = {}
+        for b in sorted(bars, key=lambda b: (b.get("d", ""), b.get("t", ""))):
+            d = b.get("d")
+            if not d or d >= t_iso or None in (b.get("o"), b.get("h"), b.get("l"), b.get("c")):
+                continue
+            x = days.get(d)
+            if x is None:
+                days[d] = {"date": d, "o": b["o"], "h": b["h"], "l": b["l"], "c": b["c"], "v": int(b.get("v") or 0)}
+            else:
+                x["h"], x["l"], x["c"], x["v"] = max(x["h"], b["h"]), min(x["l"], b["l"]), b["c"], x["v"] + int(b.get("v") or 0)
+        n = 0
+        for d, r in days.items():
+            if d not in rows:
+                rows[d] = r
+                n += 1
+        if n:
+            used.append(f"永豐 15 分 K 湊 {n} 天")
+    if not used:
+        return have, None
+    out = sorted(rows.values(), key=lambda r: r["date"])
+    # 最近 30 根之間缺哪些交易日（均線、ATR 會偏），最後一根是不是前一交易日（不是的話昨收、漲跌停不能用它）
+    missing = []
+    if out:
+        cur = dt.date.fromisoformat(out[-30:][0]["date"])
+        while cur <= prev:
+            if cal.is_trading_day(cur) and cur.isoformat() not in rows:
+                missing.append(cur.isoformat())
+            cur += dt.timedelta(days=1)
+    return out, {"used": used, "missing": missing, "last": out[-1]["date"] if out else None}
+
+
+
 PREP_VERSION = 9  # 快取結構版本：欄位有增減就 +1，舊快取會自動重建
+
+
+def _complete(d):
+    """盤前快取有沒有缺東西：日 K 是空的、日 K 是備援湊的、法人有抓不到的天，或舊版把抓不到的法人寫成全 0（2026-12-01 以前）。"""
+    if not d.get("hist_tail") or (d.get("tech") or {}).get("hist_fallback") or d.get("insti_missing"):
+        return False
+    ins = [v for v in (d.get("insti") or {}).values()]
+    if "insti_missing" not in d and ins and all(v and not any(v.values()) for v in ins):
+        return False
+    return True
 
 
 def build(code, peers_arg=None, refresh=False):
@@ -90,7 +182,9 @@ def build(code, peers_arg=None, refresh=False):
     stem = f"daily_{code}_{today.isoformat()}"
     cache = dev_path(CACHE_DIR, stem, ".json")   # 寫這台自己的檔，兩台同一天都建盤前資料時 git 不會撞
     if not refresh:
-        # 先用這台的，再用別台已推上來的（同一天的盤前資料內容一樣，省得重抓）
+        # 先用這台的，再用別台已推上來的（同一天的盤前資料內容一樣，省得重抓）。
+        # 缺日 K 或法人的（證交所擋連線那次建的）不算數：超過 10 分鐘就重建一次（被擋的話 http_client 會直接跳過，不會一直撞）
+        partial = None
         for _, path in sorted(dev_files(CACHE_DIR, stem, ".json"), key=lambda x: x[1] != cache):
             try:
                 with open(path, "r", encoding="utf-8") as f:
@@ -98,7 +192,12 @@ def build(code, peers_arg=None, refresh=False):
             except (OSError, ValueError):
                 continue
             if d.get("version") == PREP_VERSION and ((not peers_arg) or d.get("peers_arg") == peers_arg):
-                return d
+                if _complete(d):
+                    return d
+                if partial is None and time.time() - os.path.getmtime(path) < http.BLOCK_SECS:
+                    partial = d
+        if partial is not None:
+            return partial
 
     print(f"[prep] 建立 {code} 盤前資料（前一交易日 {prev}）...")
     gname, peers = resolve_peers(code, peers_arg)
@@ -118,20 +217,37 @@ def build(code, peers_arg=None, refresh=False):
         yh = _safe(lambda: src_yahoo.tw_daily(code, market), [], "yahoo日K")
         if len(yh) > len(hist):
             hist = yh
+    hist_fb = None
+    if len(hist) < 30 or hist[-1]["date"] < prev.isoformat():
+        hist, hist_fb = _hist_fallback(code, is_tse, today, prev, hist)
+        if hist_fb:
+            print(f"  [prep] {code} 日 K 用備援湊：{'、'.join(hist_fb['used'])}，共 {len(hist)} 天到 {hist_fb['last']}"
+                  + (f"；缺 {'、'.join(d[5:] for d in hist_fb['missing'])}" if hist_fb["missing"] else ""))
     tech = I.daily_snapshot(hist)
-    prev_close = tech.get("close") or mk[code]["y"]
+    if hist_fb:
+        tech["hist_fallback"] = hist_fb
+    # 日 K 最後一根不是前一交易日（備援也沒補到）：昨收、漲跌停改用 MIS 的官方參考價，不能用舊的那根收盤
+    stale = bool(hist) and hist[-1]["date"] < prev.isoformat()
+    prev_close = (mk[code]["y"] if stale else tech.get("close")) or mk[code]["y"]
     up, dn = I.limits(prev_close) if prev_close else (None, None)
 
     # --- 當沖適合度（權值股 / 振幅 / 股本）：只提醒，不進分數 ---
     fit = _safe(lambda: theme_screener.fit_for(code, hist), None, "當沖適合度")
 
     # --- 法人 3 日 ---
+    # 整張表抓不到（證交所擋連線、還沒公布）記 None，不能當成 0：2026-12-01 證交所被擋，畫面顯示「外資 +0 投信 +0」像是法人沒買賣。
+    # 表有抓到、只是這檔不在表上，才是法人真的沒買賣（0）。insti_sum 只加抓到的那幾天，insti_missing 記缺哪幾天。
     days3 = cal.last_n_trading_days(today, 3)
-    insti = {}
+    insti, insti_missing = {}, []
     for d in days3:
         tbl = _safe(lambda d=d: (src_twse.t86 if is_tse else src_tpex.insti)(d), {}, f"法人 {d}")
-        insti[d.isoformat()] = tbl.get(code, {"foreign": 0, "trust": 0, "dealer": 0, "total": 0})
-    insti_sum = {k: sum(v.get(k, 0) for v in insti.values()) for k in ("foreign", "trust", "dealer", "total")}
+        if tbl:
+            insti[d.isoformat()] = tbl.get(code, {"foreign": 0, "trust": 0, "dealer": 0, "total": 0})
+        else:
+            insti[d.isoformat()] = None
+            insti_missing.append(d.isoformat())
+    got = [v for v in insti.values() if v]
+    insti_sum = {k: sum(v.get(k, 0) for v in got) for k in ("foreign", "trust", "dealer", "total")} if got else None
 
     # --- 弱勢股篩選（theme_screener.short_conditions，跟每晚清單同一套）：前一交易日收盤是否五條件全中 + 大盤是否偏弱 ---
     weak = None
@@ -243,12 +359,19 @@ def build(code, peers_arg=None, refresh=False):
         peer_info[p] = {"name": mk[p]["name"], "ex": mk[p]["ex"], "y": mk[p]["y"],
                         "prev_chg_pct": (src.get(p) or {}).get("chg_pct"), "prev_vol": (src.get(p) or {}).get("v")}
 
+    if hist_fb:
+        flags = list(flags or []) + [
+            "日 K 抓不到，用備援湊（" + "、".join(hist_fb["used"]) + "）"
+            + (f"：缺 {'、'.join(d[5:] for d in hist_fb['missing'])}，均線、ATR 只供參考" if hist_fb["missing"] else "")
+            + (f"；最後一根是 {hist_fb['last']}，不是前一交易日，昨高低是舊的" if stale else "")]
+    elif not hist:
+        flags = list(flags or []) + ["日 K 抓不到（證交所 / 櫃買、Yahoo 都沒回）：沒有昨高低、均線、ATR"]
     out = {
         "version": PREP_VERSION,
         "code": code, "name": name, "market": market, "date": today.isoformat(), "prev_date": prev.isoformat(),
         "group": gname, "peers": peers, "peers_arg": peers_arg, "peer_info": peer_info,
         "tech": tech, "hist_tail": hist[-30:], "limit_up": up, "limit_down": dn,
-        "insti": insti, "insti_sum": insti_sum, "weak_screen": weak, "margin": margin, "sbl": sbl, "brokers": brokers, "winners": win, "warrants": warr, "flags": flags,
+        "insti": insti, "insti_sum": insti_sum, "insti_missing": insti_missing, "weak_screen": weak, "margin": margin, "sbl": sbl, "brokers": brokers, "winners": win, "warrants": warr, "flags": flags,
         "market_ctx": mkt, "fit": fit,
     }
     if fit:
@@ -275,9 +398,13 @@ def describe(d):
     if d.get("fit") and d["fit"].get("tags"):
         mark = {"ok": "✓", "no": "✗", "warn": "⚠", "info": "·"}
         L.append("  當沖適合度：" + "；".join(f"{mark.get(k, '·')} {t}" for k, t in d["fit"]["tags"]))
-    s = d["insti_sum"]
-    L.append(f"  法人3日：外資 {s['foreign']:+} 投信 {s['trust']:+} 自營 {s['dealer']:+} 張  | 逐日 " +
-             " ".join(f"{k[5:]}:外{v['foreign']:+}/投{v['trust']:+}" for k, v in d["insti"].items()))
+    s, miss = d.get("insti_sum"), d.get("insti_missing") or []
+    days = " ".join(f"{k[5:]}:外{v['foreign']:+}/投{v['trust']:+}" if v else f"{k[5:]}:抓不到" for k, v in (d.get("insti") or {}).items())
+    if not s:
+        L.append(f"  法人3日：抓不到（證交所 / 櫃買沒回資料，不是法人沒買賣）  | 逐日 {days}")
+    else:
+        L.append(f"  法人{'3' if not miss else 3 - len(miss)}日：外資 {s['foreign']:+} 投信 {s['trust']:+} 自營 {s['dealer']:+} 張"
+                 + (f"（{'、'.join(k[5:] for k in miss)} 抓不到，沒算進去）" if miss else "") + f"  | 逐日 {days}")
     m = d["margin"]
     if m:
         ratio = (m["short_now"] / m["fin_now"] * 100) if m["fin_now"] else 0
@@ -310,7 +437,10 @@ def describe(d):
     mc = d["market_ctx"]
     tx = mc.get("tx_night")
     us = mc.get("us", {})
-    L.append(f"  大盤前日：漲 {mc.get('breadth',{}).get('up')} / 跌 {mc.get('breadth',{}).get('down')}  外資 {mc.get('foreign_amt_b')} 億  投信 {mc.get('trust_amt_b')} 億  外資期貨淨OI {(mc.get('foreign_oi') or {}).get('net_oi')}")
+    br, oi = mc.get("breadth") or {}, (mc.get("foreign_oi") or {}).get("net_oi")
+    na = lambda v, fmt="{}": "抓不到" if v is None else fmt.format(v)
+    L.append(f"  大盤前日：漲 {na(br.get('up'))} / 跌 {na(br.get('down'))}  外資 {na(mc.get('foreign_amt_b'), '{:+} 億')}"
+             f"  投信 {na(mc.get('trust_amt_b'), '{:+} 億')}  外資期貨淨OI {na(oi)}")
     if tx:
         L.append(f"  台指夜盤({tx.get('title')})：{tx['c']} ({tx['chg']:+} / {tx['chg_pct']:+.2f}%)  美股：" + "  ".join(f"{v.get('label') or k} {v['pct']:+.2f}%" for k, v in us.items())
                  + ("（期交所美國指數期貨夜盤）" if any(v.get("src") == "taifex" for v in us.values()) else ""))

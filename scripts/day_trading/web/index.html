@@ -340,8 +340,8 @@ main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:
     <div id="rv-notes"><span class="muted">讀取中…</span></div></section>
 </main>
 <main id="main">
-    <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
-    <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低、月線）" style="cursor:pointer"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
   <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div></section>
   <section class="card" id="c-verdict"><h3>多空強度 <span class="small muted" id="eval-t"></span></h3><div id="signal" class="signal hidden"></div><div id="pos" class="pos hidden"></div><div id="verdict"></div></section>
@@ -757,12 +757,14 @@ function drawJB(c,o){
 // ---------------------------------------------------------------- 15 分 K（多日；multitf 週期濾網，2026-11-30）
 // 前幾個交易日（永豐 kbars）+ 今天（盤中 1 分 K 湊）的 15 分 K；5/10/20 MA（黃 / 青 / 紫，跟一般看盤軟體的 5T/10T/20T 一樣）、
 // 布林 20MA ± 2σ（灰色帶）、今天的均價線、昨收 / 昨高 / 昨低 / 月線 / 季線、成交量與 5 / 10 根均量。左上寫方向濾網的判斷（只當參考）。
+// 大盤（o.index，2026-12-01 加）用同一套：量換成成交金額（億），沒有均價線；點數千位以上不寫小數。
 const K15_DIR={up:['15分K 多頭','#ff4d4f'],down:['15分K 空頭','#2ecc71'],flat:['15分K 盤整','#9aa4b2'],na:['15分K 資料不足','#9aa4b2']};
 function drawK15(c,o){
   const dpr=window.devicePixelRatio||1;const W=c.width=c.clientWidth*dpr,H=c.height=c.clientHeight*dpr;const g=c.getContext('2d');g.clearRect(0,0,W,H);
   const F=px=>px*dpr;const font=`${F(11)}px ${getComputedStyle(document.body).fontFamily}`;g.font=font;
   const st=o.k15,bars=((st&&st.bars)||[]).map(b=>({d:b[0],t:b[1],o:b[2],h:b[3],l:b[4],c:b[5],v:b[6]}));
-  if(!bars.length){g.fillStyle='#8b93a3';g.fillText('15 分 K：等待資料…（點圖切回江波圖）',F(10),F(20));return;}
+  const P=o.index?(v=>f(v,Math.abs(v)>=1000?0:2)):fp;   // 大盤：加權 41838 不寫小數、櫃買 303.09 兩位
+  if(!bars.length){g.fillStyle='#8b93a3';g.fillText(`15 分 K：等待資料…（點圖切回${o.index?'分時':'江波圖'}）`,F(10),F(20));return;}
   const n=bars.length,cl=bars.map(b=>b.c);
   const maArr=k=>cl.map((_,i)=>i+1>=k?cl.slice(i+1-k,i+1).reduce((a,b)=>a+b,0)/k:null);
   const ma5=maArr(5),ma10=maArr(10),ma20=maArr(20);
@@ -779,7 +781,7 @@ function drawK15(c,o){
   const pad=(hi-lo)*0.06||last*0.01;hi+=pad;lo-=pad;const Y=v=>y0+(y1-y0)*(hi-v)/(hi-lo);
   // 格線
   g.lineWidth=F(1);for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g.strokeStyle='#232833';g.beginPath();g.moveTo(x0,Y(v));g.lineTo(x1,Y(v));g.stroke();
-    if(Math.abs(Y(v)-Y(last))>F(12)){g.fillStyle='#6b7385';g.fillText(fp(v),x1+F(4),Y(v)+F(4));}}
+    if(Math.abs(Y(v)-Y(last))>F(12)){g.fillStyle='#6b7385';g.fillText(P(v),x1+F(4),Y(v)+F(4));}}
   // 日期分隔
   bars.forEach((b,i)=>{if(i&&b.d===bars[i-1].d)return;const x=x0+slot*i;if(i){g.strokeStyle='#3a4150';g.setLineDash([F(2),F(3)]);g.beginPath();g.moveTo(x,y0);g.lineTo(x,H-padB);g.stroke();g.setLineDash([]);}
     g.fillStyle='#8b93a3';g.fillText(b.d,x+F(3),H-F(4));});
@@ -788,8 +790,10 @@ function drawK15(c,o){
   for(let i=n-1;i>=Math.max(0,st0);i--){if(bb[i])g.lineTo(X(i),Y(bb[i][1]));}if(st0>=0){g.closePath();g.fill();}
   for(const j of [0,1]){g.strokeStyle='#5d6678';g.setLineDash([F(3),F(3)]);g.beginPath();let s0=false;bb.forEach((x,i)=>{if(!x)return;s0?g.lineTo(X(i),Y(x[j])):g.moveTo(X(i),Y(x[j]));s0=true;});g.stroke();g.setLineDash([]);}
   // 日 K 價位
-  lv.forEach(L=>{const col=L.kind==='ma20'?'#ff9f43':L.kind==='ma60'?'#4c8dff':'#7d8596';g.strokeStyle=col;g.setLineDash([F(1),F(3)]);g.beginPath();g.moveTo(x0,Y(L.price));g.lineTo(x1,Y(L.price));g.stroke();g.setLineDash([]);
-    g.fillStyle=col;g.fillText(`${L.label} ${fp(L.price)}`,x0+F(4),Y(L.price)-F(3));});
+  // 兩個價位很近（例如昨收和昨高差不到一格）時，後面的標籤往右排，不疊在一起
+  const placed=[];lv.forEach(L=>{const col=L.kind==='ma20'?'#ff9f43':L.kind==='ma60'?'#4c8dff':'#7d8596',y=Y(L.price);g.strokeStyle=col;g.setLineDash([F(1),F(3)]);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.setLineDash([]);
+    const t=`${L.label} ${P(L.price)}`;let x=x0+F(4);placed.forEach(p=>{if(Math.abs(p.y-y)<F(11))x=Math.max(x,p.x1+F(8));});
+    g.fillStyle=col;g.fillText(t,x,y-F(3));placed.push({y,x1:x+g.measureText(t).width});});
   // K 棒
   const bw=Math.max(F(1.5),slot*0.62);bars.forEach((b,i)=>{const col=b.c>=b.o?'#ff4d4f':'#2ecc71';g.strokeStyle=col;g.fillStyle=col;const x=X(i);
     g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();const yt=Y(Math.max(b.o,b.c)),yb=Y(Math.min(b.o,b.c));g.fillRect(x-bw/2,yt,bw,Math.max(F(1),yb-yt));});
@@ -797,18 +801,20 @@ function drawK15(c,o){
   for(const [a,col] of [[ma20,'#b57bff'],[ma10,'#4fd1e8'],[ma5,'#f5d742']]){g.strokeStyle=col;g.lineWidth=F(1.3);g.beginPath();let s0=false;a.forEach((v,i)=>{if(v==null)return;s0?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v));s0=true;});g.stroke();}
   // 今天的均價線（現在的值，畫在今天那一段）
   const ti=bars.findIndex(b=>b.d==='今天');if(vw&&ti>=0){g.strokeStyle='#ff9f43';g.setLineDash([F(5),F(3)]);g.lineWidth=F(1.2);g.beginPath();g.moveTo(x0+slot*ti,Y(vw));g.lineTo(x1,Y(vw));g.stroke();g.setLineDash([]);
-    g.fillStyle='#ff9f43';g.fillText(`均價 ${fp(vw)}`,x0+slot*ti+F(4),Y(vw)+F(12));}
+    g.fillStyle='#ff9f43';g.fillText(`均價 ${P(vw)}`,x0+slot*ti+F(4),Y(vw)+F(12));}
   // 成交量與均量
   const vy0=H-padB-volH,vmax=Math.max(1,...vol);bars.forEach((b,i)=>{const hh=b.v/vmax*volH;g.fillStyle=b.c>=b.o?'rgba(255,77,79,.6)':'rgba(46,204,113,.6)';g.fillRect(X(i)-bw/2,H-padB-hh,bw,hh);});
   for(const [a,col] of [[vm10,'#4fd1e8'],[vm5,'#f5d742']]){g.strokeStyle=col;g.lineWidth=F(1);g.beginPath();let s0=false;a.forEach((v,i)=>{if(v==null)return;const y=H-padB-v/vmax*volH;s0?g.lineTo(X(i),y):g.moveTo(X(i),y);s0=true;});g.stroke();}
-  g.fillStyle='#6b7385';g.fillText(`量 ${Math.round(vol[n-1]).toLocaleString()}　均量 5:${vm5[n-1]!=null?Math.round(vm5[n-1]).toLocaleString():'-'} 10:${vm10[n-1]!=null?Math.round(vm10[n-1]).toLocaleString():'-'}`,x0+F(4),vy0+F(10));
+  const vt=v=>v!=null?Math.round(v).toLocaleString():'-';
+  g.fillStyle='#6b7385';g.fillText(o.index?`成交金額 ${vt(vol[n-1])} 億　均 5:${vt(vm5[n-1])} 10:${vt(vm10[n-1])}`:`量 ${vt(vol[n-1])}　均量 5:${vt(vm5[n-1])} 10:${vt(vm10[n-1])}`,x0+F(4),vy0+F(10));
   // 最新價
-  const lc=last>=(o.y||last)?'#ff4d4f':'#2ecc71',txt=fp(last),tw=g.measureText(txt).width+F(8);g.fillStyle=lc;g.fillRect(x1+F(2),Y(last)-F(8),tw,F(15));g.fillStyle='#0f1115';g.fillText(txt,x1+F(6),Y(last)+F(4));
+  const lc=last>=(o.y||last)?'#ff4d4f':'#2ecc71',txt=P(last),tw=g.measureText(txt).width+F(8);g.fillStyle=lc;g.fillRect(x1+F(2),Y(last)-F(8),tw,F(15));g.fillStyle='#0f1115';g.fillText(txt,x1+F(6),Y(last)+F(4));
   // 左上：方向濾網；右上：均線值
   const [dl,dc]=K15_DIR[st.dir]||K15_DIR.na;g.font=`bold ${font}`;g.fillStyle=dc;
-  const l1=`${dl}${st.why&&st.why.length?'（'+st.why.join('、')+'）':''}${st.allow?' → '+st.allow:''}`;g.fillText(l1,x0+F(2),F(12));g.font=font;
+  const l1=`${dl}${st.why&&st.why.length?'（'+st.why.join('、')+'）':''}${st.allow?' → '+st.allow:''}`;
+  let t1=l1;while(t1&&g.measureText(t1).width>W-x0-F(8))t1=t1.slice(0,-2);if(t1!==l1)t1+='…';g.fillText(t1,x0+F(2),F(12));g.font=font;
   const mt=[['MA5',ma5[n-1],'#f5d742'],['10',ma10[n-1],'#4fd1e8'],['20',ma20[n-1],'#b57bff']];let xr=x1;
-  for(const [k,v,col] of mt.slice().reverse()){const t=`${k} ${v!=null?fp(v):'-'}`;xr-=g.measureText(t).width+F(8);g.fillStyle=col;g.fillText(t,xr,F(25));}
+  for(const [k,v,col] of mt.slice().reverse()){const t=`${k} ${v!=null?P(v):'-'}`;xr-=g.measureText(t).width+F(8);g.fillStyle=col;g.fillText(t,xr,F(25));}
   const l2=[st.vwap&&st.vwap.text,st.bb&&st.bb.state!=='inside'?st.bb.text:null,st.vol&&st.vol.hot?'出量':null].filter(Boolean).join('｜');
   g.fillStyle='#9aa4b2';let t2=l2;while(t2&&g.measureText(t2).width>xr-x0-F(10))t2=t2.slice(0,-2);if(t2&&t2!==l2)t2+='…';g.fillText(t2||'',x0+F(2),F(25));
 }
@@ -829,6 +835,9 @@ let KD_TF=3;try{const v=Number(localStorage.getItem('kd_tf'));if(KD_TFS.includes
 const JB_MODES=['jb','k','k15'];
 let JB_MODE='jb';try{const v=localStorage.getItem('jb_mode');JB_MODE=JB_MODES.includes(v)?v:(localStorage.getItem('jb_k')==='1'?'k':'jb');}catch(e){}
 function jbToggle(){JB_MODE=JB_MODES[(JB_MODES.indexOf(JB_MODE)+1)%JB_MODES.length];try{localStorage.setItem('jb_mode',JB_MODE);}catch(e){}drawAll();}
+// 大盤圖（加權、櫃買一起）：點圖切換 分時 ↔ 15 分 K（多日，均線、布林、成交金額；只顯示）
+let IDX_MODE='jb';try{IDX_MODE=localStorage.getItem('idx_mode')==='k15'?'k15':'jb';}catch(e){}
+function idxToggle(m){IDX_MODE=m||(IDX_MODE==='k15'?'jb':'k15');try{localStorage.setItem('idx_mode',IDX_MODE);}catch(e){}drawAll();}
 function kdToggle(){KD_TF=KD_TFS[(KD_TFS.indexOf(KD_TF)+1)%KD_TFS.length];try{localStorage.setItem('kd_tf',String(KD_TF));}catch(e){}drawAll();}
 function kdCalc(pts,tf){const bars=[];
   for(const p of pts){const b=Math.floor(p.m/tf);const last=bars[bars.length-1];
@@ -879,8 +888,10 @@ function drawKD(c,o){if(!c)return;
 }
 function drawAll(){if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.latest[CUR];
   for(const [k,id,tid,nm] of [['t00','jb-tse','t-tse','加權'],['o00','jb-otc','t-otc','櫃買']]){const ix=LIVE.index[k];const s=LIVE.index_series[k]||[];
-    $(tid).innerHTML=`${nm} <b class="num ${cls(ix?.chg)}">${ix?f(ix.ref,0):'-'} ${ix?chgTxt(ix.ref,ix.y,0):''}</b>${LIVE.index_stream?'':' <span class="small muted">(MIS 取樣)</span>'}`;
-    drawJB($(id),{series:s,y:ix?.y,last:ix?.ref,stock:false});drawKD($(id.replace('jb-','kd-')),{series:s,stock:false,day:k==='t00'?ev?.info?.kd?.idx_day:null});}
+    const k15=LIVE.k15_idx&&LIVE.k15_idx[k];
+    $(tid).innerHTML=`${nm} <b class="num ${cls(ix?.chg)}">${ix?f(ix.ref,0):'-'} ${ix?chgTxt(ix.ref,ix.y,0):''}</b>${LIVE.index_stream?'':' <span class="small muted">(MIS 取樣)</span>'}`
+      +(k15?` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();idxToggle('k15');">${(K15_DIR[k15.dir]||K15_DIR.na)[0]}${k15.bb&&k15.bb.state!=='inside'?'・'+esc({squeeze:'布林壓縮',break_up:'突破上軌',break_dn:'跌破下軌',over_up:'衝出上軌',over_dn:'跌出下軌'}[k15.bb.state]||''):''}</span>`:'');
+    if(IDX_MODE==='k15')drawK15($(id),{k15,last:ix?.ref,y:ix?.y,index:true});else drawJB($(id),{series:s,y:ix?.y,last:ix?.ref,stock:false});drawKD($(id.replace('jb-','kd-')),{series:s,stock:false,day:k==='t00'?ev?.info?.kd?.idx_day:null});}
   const q=LIVE.quotes[CUR];const s=LIVE.series[CUR]||[];
   $('t-stk').innerHTML=`${CUR} ${esc(q?.name||ev?.name||'')} <b class="num ${cls(q?.chg_pct)}${q?limCls(CUR,q.ref):''}">${q?fp(q.ref):'-'} ${q?chgTxt(q.ref,q.y,dec(q.ref)):''}</b> <span class="small muted">— 價 · <span style="color:var(--vwap)">VWAP</span> · ${LIVE.shioaji?'逐筆分K':'MIS 取樣'} · 線：<span style="color:#9aa4b2">壓/撐</span>＝要先測試的價位、<span class="dn">空進</span>/<span class="up">多進</span>＝測試失敗後才掛的進場價、<span style="color:var(--warn)">損</span>、T1/T2</span>`;
   const k15=LIVE.k15&&LIVE.k15[CUR];

@@ -13,6 +13,7 @@
 
 資料：前幾個交易日的 15 分 K 由 src_shioaji.prior_bars 一次 kbars 查詢拿到（開盤前不算額度）；今天的用盤中 1 分 K 湊。
 只有 MIS（沒有永豐帳號）時只有今天的 15 分 K，20MA 要等 20 根，方向判斷寫「資料不足」。
+大盤（加權 t00、櫃買 o00，2026-12-01 加）也用同一套：量換成成交金額（億元，unit="億"），指數沒有均價線（金額欄給 0 → vwap = None）。
 """
 import statistics
 
@@ -27,12 +28,18 @@ def _m(t):
     return (int(hh) - 9) * 60 + int(mm)
 
 
+def _n(v):
+    """價位 / 指數點數的文字：最多兩位小數、去掉尾巴的 0（62.0 → 62、41838.19 → 41838.19；:g 會把指數截成 41838.2）。"""
+    return f"{float(v):.2f}".rstrip("0").rstrip(".")
+
+
 def _lab(m):
     return f"{9 + m // 60:02d}:{m % 60:02d}"
 
 
 def agg(series, tf, day=""):
-    """盤中 1 分 K [[HH:MM, o, h, l, c, v, amt]] → tf 分 K [{d, t, m0, m1, o, h, l, c, v, a}]。13:30 收盤那筆併進最後一根。"""
+    """盤中 1 分 K [[HH:MM, o, h, l, c, v, amt]] → tf 分 K [{d, t, m0, m1, o, h, l, c, v, a}]。
+    13:30 收盤那筆、和收盤後 15 分鐘內的（指數的收盤值 13:33 左右才出來，收盤集合競價的量也在那筆）併進最後一根。"""
     out = []
     last_b = (269) // tf
     for row in series or []:
@@ -41,7 +48,7 @@ def agg(series, tf, day=""):
             o, h, l, c = (float(x) for x in row[1:5])
         except (TypeError, ValueError, IndexError):
             continue
-        if not 0 <= m <= 270:
+        if not 0 <= m <= 285:
             continue
         v = float(row[5] or 0) if len(row) > 5 else 0.0
         a = float(row[6] or 0) if len(row) > 6 else 0.0
@@ -140,8 +147,8 @@ def vwap_state(series, price):
     return {"vwap": round(vw, 2), "side": side, "text": txt}
 
 
-def vol_state(bars, now_m):
-    """15 分 K 量能：這一根（可能還沒走完）跟前 5、10 根（走完的）均量比。"""
+def vol_state(bars, now_m, unit="張"):
+    """15 分 K 量能：這一根（可能還沒走完）跟前 5、10 根（走完的）均量比。unit：個股「張」、大盤「億」（成交金額）。"""
     if not bars:
         return None
     cur = bars[-1]
@@ -152,7 +159,7 @@ def vol_state(bars, now_m):
     hot = cur["v"] > ma5 and (ma10 is None or cur["v"] > ma10)
     part = cur.get("d") == "today" and (cur.get("m1") or 0) > now_m
     return {"cur": round(cur["v"]), "ma5": round(ma5), "ma10": round(ma10) if ma10 else None, "hot": hot, "partial": part,
-            "text": (f"這根 15 分 K 量 {cur['v']:,.0f} 張{'（還沒走完）' if part else ''}，"
+            "text": (f"這根 15 分 K {'成交金額' if unit == '億' else '量'} {cur['v']:,.0f} {unit}{'（還沒走完）' if part else ''}，"
                      f"5 根均量 {ma5:,.0f}" + (f"、10 根 {ma10:,.0f}" if ma10 else "") + ("：出量" if hot else "：量沒放大（突破、交叉可能是假的）"))}
 
 
@@ -199,18 +206,18 @@ def gap_state(q, tech, vol):
     weak_vol = bool(vol) and not vol.get("hot")
     if o > ph:
         if p >= o:
-            txt = f"開 {o:g} 跳空在昨高 {ph:g} 之上（買盤強、空單被套）：只順勢低接不亂空，跌破開盤價 {o:g} 且量縮反彈無力才轉弱"
+            txt = f"開 {_n(o)} 跳空在昨高 {_n(ph)} 之上（買盤強、空單被套）：只順勢低接不亂空，跌破開盤價 {_n(o)} 且量縮反彈無力才轉弱"
         else:
-            txt = (f"跳空開在昨高 {ph:g} 之上，現在已跌破開盤價 {o:g}" + ("、量縮" if weak_vol else "")
+            txt = (f"跳空開在昨高 {_n(ph)} 之上，現在已跌破開盤價 {_n(o)}" + ("、量縮" if weak_vol else "")
                    + "：開始轉弱，但仍不宜重倉逆勢空")
         return {"kind": "gap_up", "open": o, "prev_high": ph, "below_open": p < o, "text": txt}
     if o < pl:
         if p <= o:
-            txt = f"開 {o:g} 跳空在昨低 {pl:g} 之下（賣壓重、多單被套）：只順勢反彈空不亂接多，站回開盤價 {o:g} 且帶量才轉強"
+            txt = f"開 {_n(o)} 跳空在昨低 {_n(pl)} 之下（賣壓重、多單被套）：只順勢反彈空不亂接多，站回開盤價 {_n(o)} 且帶量才轉強"
         else:
-            txt = f"跳空開在昨低 {pl:g} 之下，現在已站回開盤價 {o:g}" + ("、帶量" if vol and vol.get("hot") else "") + "：開始轉強，但仍不宜重倉逆勢多"
+            txt = f"跳空開在昨低 {_n(pl)} 之下，現在已站回開盤價 {_n(o)}" + ("、帶量" if vol and vol.get("hot") else "") + "：開始轉強，但仍不宜重倉逆勢多"
         return {"kind": "gap_down", "open": o, "prev_low": pl, "above_open": p > o, "text": txt}
-    return {"kind": "inside", "open": o, "text": f"開 {o:g} 在昨日區間內（昨高 {ph:g}、昨低 {pl:g}" + (f"、昨收 {pc:g}" if pc else "") + "）"}
+    return {"kind": "inside", "open": o, "text": f"開 {_n(o)} 在昨日區間內（昨高 {_n(ph)}、昨低 {_n(pl)}" + (f"、昨收 {_n(pc)}" if pc else "") + "）"}
 
 
 def levels(tech):
@@ -269,23 +276,24 @@ def trendlines(series, now_m, tf=5):
     return out
 
 
-def state(prior, series, q, tech, now_m):
+def state(prior, series, q, tech, now_m, unit="張"):
     """
     prior = 前幾個交易日的 15 分 K（src_shioaji.prior_bars）；series = 今天 1 分 K；q = 報價（ref / o）；tech = 盤前日 K 指標；
-    now_m = 現在是 09:00 後第幾分鐘（收盤後 ≥ 270）。回給儀表板與訊號標註用的 dict。
+    now_m = 現在是 09:00 後第幾分鐘（收盤後 ≥ 270）；unit = 量的單位（大盤用「億」）。回給儀表板與訊號標註用的 dict。
     """
     price = q.get("ref")
     today = agg(series, TF, "today")
     bars = [dict(b, m0=None, m1=None) for b in (prior or [])] + today
     done = [b for b in bars if b.get("d") != "today" or b["m1"] <= now_m]
     d = direction(done)
-    vol = vol_state(bars, now_m)
+    vol = vol_state(bars, now_m, unit)
     out = {
         "dir": d["dir"], "allow": d["allow"], "why": d["why"], "ma": d["ma"], "rising": d["rising"], "struct": d["struct"], "n": d["n"],
-        "n_prior": len(prior or []), "vwap": vwap_state(series, price), "vol": vol,
+        "n_prior": len(prior or []), "vwap": vwap_state(series, price), "vol": vol, "unit": unit,
         "bb": boll_state(bars, price, bool(vol and vol.get("hot"))) if price else None,
         "gap": gap_state(q, tech, vol), "levels": levels(tech), "lines": trendlines(series, now_m),
-        "bars": [[("今天" if b.get("d") == "today" else str(b.get("d"))[5:].replace("-", "/")), b["t"], b["o"], b["h"], b["l"], b["c"], round(b["v"])]
+        "bars": [[("今天" if b.get("d") == "today" else str(b.get("d"))[5:].replace("-", "/")), b["t"], b["o"], b["h"], b["l"], b["c"],
+                  round(b["v"]) if unit == "張" else round(b["v"], 1)]
                  for b in bars[-KEEP:]],
     }
     return out

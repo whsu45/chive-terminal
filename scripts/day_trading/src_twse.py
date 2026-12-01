@@ -43,6 +43,29 @@ def daily_history(code, months=5):
     return out
 
 
+def stock_day_all():
+    """證交所 openapi 全市場最近一個交易日的日成交 → {code: {date, o, h, l, c, v（張）}}。
+    openapi.twse.com.tw 跟 www.twse.com.tw 是不同主機：2026-12-01 www 擋連線時 openapi 照常，給 prep 的日 K 備援補前一交易日。
+    只有最近一天（晚上才換成當天），所以 prep 只拿它補「前一交易日」那一根。"""
+    j = http.get_json("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL", headers={"Accept": "application/json"},
+                      cache_ttl=3600)
+    out = {}
+    for r in j if isinstance(j, list) else []:
+        try:
+            d = str(r.get("Date") or "").strip()
+            date = dt.date(int(d[:-4]) + 1911, int(d[-4:-2]), int(d[-2:])).isoformat()
+        except (ValueError, TypeError):
+            continue
+        c = http.to_float(r.get("ClosingPrice"))
+        if c is None:
+            continue
+        out[str(r.get("Code") or "").strip()] = {
+            "date": date, "o": http.to_float(r.get("OpeningPrice")), "h": http.to_float(r.get("HighestPrice")),
+            "l": http.to_float(r.get("LowestPrice")), "c": c, "v": http.to_int(r.get("TradeVolume")) // 1000,
+            "amt": http.to_float(r.get("TradeValue"))}
+    return out
+
+
 def taiex_history(ref, months=3):
     """加權指數日收盤（FMTQIK，每月一張表）→ [(YYYY-MM-DD, 收盤)]，舊到新，只取 ref 之前（不含 ref）。"""
     out = []

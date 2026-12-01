@@ -65,22 +65,24 @@ def daily_factors(d):
                 warns.append(fl)
 
     # 法人 3 日
+    # 法人抓不到時 insti_sum 是 None、insti 那天是 None（prep 不再寫成 0），這裡就不給法人因子；只抓到幾天就用那幾天的量比
     s = d.get("insti_sum") or {}
+    ndays = max(1, 3 - len(d.get("insti_missing") or []))
     fg, tr = s.get("foreign", 0), s.get("trust", 0)
-    fg_pct = fg / (vma5 * 3) * 100
-    tr_pct = tr / (vma5 * 3) * 100
+    fg_pct = fg / (vma5 * ndays) * 100
+    tr_pct = tr / (vma5 * ndays) * 100
     if tr_pct > 3:
-        F.append(("投信連買", 0.8, f"投信3日 +{tr} 張 ({tr_pct:.1f}% 量)，作帳/護盤風險，空單勝率打折"))
+        F.append(("投信連買", 0.8, f"投信{ndays}日 +{tr} 張 ({tr_pct:.1f}% 量)，作帳/護盤風險，空單勝率打折"))
     elif tr_pct < -3:
-        F.append(("投信連賣", -0.4, f"投信3日 {tr} 張"))
+        F.append(("投信連賣", -0.4, f"投信{ndays}日 {tr} 張"))
     if fg_pct > 8:
-        F.append(("外資連買", 0.5, f"外資3日 +{fg} 張 ({fg_pct:.1f}% 量)"))
+        F.append(("外資連買", 0.5, f"外資{ndays}日 +{fg} 張 ({fg_pct:.1f}% 量)"))
     elif fg_pct < -8:
-        F.append(("外資連賣", -0.5, f"外資3日 {fg} 張 ({fg_pct:.1f}% 量)"))
+        F.append(("外資連賣", -0.5, f"外資{ndays}日 {fg} 張 ({fg_pct:.1f}% 量)"))
     # 前日法人 vs 股價：法人買但跌 = 承接；法人賣但漲 = 出貨
     insti = d.get("insti") or {}
     last_key = max(insti.keys()) if insti else None
-    if last_key and t.get("chg_pct") is not None:
+    if last_key and insti[last_key] and t.get("chg_pct") is not None:
         li = insti[last_key]
         if li.get("foreign", 0) + li.get("trust", 0) > vma5 * 0.05 and t["chg_pct"] < -2:
             F.append(("跌勢法人承接", 0.3, f"前日跌 {t['chg_pct']:.1f}% 但外資+投信 +{li['foreign']+li['trust']} 張"))

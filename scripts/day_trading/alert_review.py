@@ -25,6 +25,7 @@ TYPE_ALIASES = {
     "bounce": "反彈動能", "selloff": "殺盤動能", "call-book": "權證急漲+委買厚",
     "short": "建議做空", "long": "建議做多", "halt": "延緩撮合", "other": "其他",
     "golden": "三線黃金交叉", "death": "三線死亡交叉", "golden-pick": "三線黃金交叉（挑法全中）", "death-pick": "三線死亡交叉（挑法全中）",
+    "tl-long": "切線突破做多", "tl-short": "切線跌破做空", "tl-long-pick": "切線突破做多（挑法全中）", "tl-short-pick": "切線跌破做空（挑法全中）",
 }
 
 

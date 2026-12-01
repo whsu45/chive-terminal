@@ -319,6 +319,64 @@ def trendlines(series, now_m, tf=5):
     return out
 
 
+TL1_RISE = 2.0          # 1 分 K 切線突破：線的起點前要先急拉 / 急殺至少這麼多 %
+TL1_PULL = 1.5          # 起點之後要拉回 / 反彈至少這麼多 %，才算一段可以畫線的回檔
+TL1_GAP = 3             # 起點到突破那根至少隔幾根
+TL1_VOL = 1.5           # 突破那根的量至少是前 5 根均量的幾倍（使用者的量能觀念：突破沒量都是假的）
+TL1_WIN = 30            # 急拉要在起點前 30 根內完成、回檔不超過 30 根（圖上的型態是幾分鐘到十幾分鐘的回檔）
+
+
+def tl_break_1m(series, now_m):
+    """
+    1 分 K 切線突破（2026-12-01 使用者的圖：台玻、華經「點跟點對齊畫下來」「突破線買」）。只用走完的 1 分 K，回 [事件]：
+      做多：起點 P1 = 突破前最後一根「高點 ≥ 今天之前所有高點」的 K（急拉的頂，同價取最後一根），P1 前 TL1_WIN 根內要先急拉 ≥TL1_RISE%、
+            之後拉回 ≥TL1_PULL%，突破要在 P1 後 TL1_WIN 根內。從 P1 往右畫一條讓中間每根 K 的高點都在線下的最緩直線（碰到的那根 = 第二個點）= 下降切線；
+            最新那根走完的紅 K 收在線上、前一根還在線下、量 ≥ 前 5 根均量 TL1_VOL 倍 = 帶量突破。
+      做空：對稱，急殺的底 → 反彈 → 讓中間低點都在線上的上升切線，黑 K 收在線下、前一根還在線上 = 跌破。
+    同一個起點只算一次（key = 起點時間）。事件 {side, key, t, close, line, p1, p2, ext（拉回低點 / 反彈高點）, vr（量 ÷ 前 5 根均量）}。
+    只當警示、不進分數、不擋訊號。
+    """
+    bars = [b for b in agg(series, 1) if b["m1"] <= now_m]
+    j = len(bars) - 1
+    if j < TL1_GAP + 2:
+        return []
+    b, pb = bars[j], bars[j - 1]
+    vm = sma([x["v"] for x in bars[:j]], 5)
+    vr = round(b["v"] / vm, 1) if vm else None
+    out = []
+    for side in ("long", "short"):
+        long_ = side == "long"
+        ext_of = (lambda x: x["h"]) if long_ else (lambda x: x["l"])
+        i1, run = None, None
+        for k in range(j):                       # 突破那根之前，最後一個創今天新高（新低）的 K
+            v = ext_of(bars[k])
+            if run is None or (v >= run if long_ else v <= run):
+                i1 = k
+            run = v if run is None else (max(run, v) if long_ else min(run, v))
+        if i1 is None or not TL1_GAP <= j - i1 <= TL1_WIN:
+            continue
+        v1 = ext_of(bars[i1])
+        prior = bars[max(0, i1 - TL1_WIN):i1]
+        if not prior:
+            continue
+        base = min(x["l"] for x in prior) if long_ else max(x["h"] for x in prior)
+        move = (v1 / base - 1) * 100 if long_ else (1 - v1 / base) * 100
+        seg = bars[i1 + 1:j]
+        ext = min(x["l"] for x in seg) if long_ else max(x["h"] for x in seg)
+        pull = (1 - ext / v1) * 100 if long_ else (ext / v1 - 1) * 100
+        if move < TL1_RISE or pull < TL1_PULL:
+            continue
+        sl = [((ext_of(bars[k]) - v1) / (k - i1), k) for k in range(i1 + 1, j)]
+        s, i2 = max(sl) if long_ else min(sl)    # 最緩的線：中間的高點（低點）都不會穿過
+        line = lambda k: v1 + s * (k - i1)
+        lj, lp = line(j), line(j - 1)
+        hit = (b["c"] > lj and b["c"] > b["o"] and pb["c"] <= lp) if long_ else (b["c"] < lj and b["c"] < b["o"] and pb["c"] >= lp)
+        if hit and vr is not None and vr >= TL1_VOL:
+            out.append({"side": side, "key": bars[i1]["t"], "t": b["t"], "close": b["c"], "line": round(lj, 2),
+                        "p1": [bars[i1]["t"], v1], "p2": [bars[i2]["t"], ext_of(bars[i2])], "ext": ext, "vr": vr})
+    return out
+
+
 def state(prior, series, q, tech, now_m, unit="張"):
     """
     prior = 前幾個交易日的 15 分 K（src_shioaji.prior_bars）；series = 今天 1 分 K；q = 報價（ref / o）；tech = 盤前日 K 指標；

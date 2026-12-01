@@ -938,6 +938,7 @@ class Monitor:
         self.tf15 = {}                               # code -> 最近一次 multitf.state（快迴圈算，訊號標註、儀表板 15 分 K 用）
         self.k15_idx_now = {}                        # t00 / o00 -> 最近一次大盤 multitf.state（三線交叉警示附大盤排列）
         self._cross_seen = {}                        # code -> 已經警示過的三線交叉（K 棒時間, 種類），同一根不重複
+        self._tl_seen = {}                           # code -> {(方向, 切線起點時間)}：1 分 K 切線突破，同一條線只警示一次
         self.k15_prior_idx = {}                      # t00 / o00 -> 大盤前幾個交易日的 15 分 K（量 = 成交金額億元；儀表板大盤 15 分 K，只顯示）
         self.idx_chg_now = {}                        # t00 / o00 -> (今天漲跌幅 %, epoch)：快迴圈更新
         self.kd_pos = {}                             # code -> KD 共振通知後追蹤的假想部位（_kd_exit：碰壓力不過 / 碰支撐不破就警示出場）
@@ -2662,6 +2663,9 @@ class Monitor:
                    # 三線交叉（2026-12-01 加，只警示）：挑法全中的另外分一類，之後比較「符合使用者挑法」有沒有比較準
                    ("三線黃金交叉（挑法全中）", r"^📐 15分K 黃金交叉.*做多挑法 2/2"), ("三線死亡交叉（挑法全中）", r"^📐 15分K 死亡交叉.*做空挑法 2/2"),
                    ("三線黃金交叉", r"^📐 15分K 黃金交叉"), ("三線死亡交叉", r"^📐 15分K 死亡交叉"),
+                   # 1 分 K 帶量切線突破（2026-12-01 加，只警示）
+                   ("切線突破做多（挑法全中）", r"^📏 1分K 帶量突破下降切線.*做多挑法 2/2"), ("切線跌破做空（挑法全中）", r"^📏 1分K 帶量跌破上升切線.*做空挑法 2/2"),
+                   ("切線突破做多", r"^📏 1分K 帶量突破下降切線"), ("切線跌破做空", r"^📏 1分K 帶量跌破上升切線"),
                    # 撤單觀察 / 程式單偵測（orderflow.py，2026-11-26 加）：分類後 alert_outcomes 有 10 / 30 分鐘後的價格，之後驗證有沒有用
                    ("撤單觀察", r"^⚠ 撤單觀察"), ("整數撤單", r"^⚠ 整數撤單"), ("固定張數撤掛", r"^⚠ 固定張數(撤單|掛單|掛撤)"),
                    ("掛單牆", r"^⚠ (買單牆|賣單牆)"), ("疑似程式單", r"^⚠ 疑似程式單"), ("固定張數成交", r"^⚠ 固定張數成交"), ("大單拆單", r"^⚠ 大單拆單"), ("固定張數連發", r"^⚠ 固定張數連發")]
@@ -3260,6 +3264,32 @@ class Monitor:
                     out.append(f"前一天認售 {amt(pa)}{why} ✗")
         return ok, 2, out
 
+    def _tl_alert(self, c, series, now):
+        """
+        1 分 K 帶量切線突破警示（2026-12-01 使用者：台玻、華經的圖「點跟點對齊畫下來」「突破線買」，加警示就好）。
+        偵測在 multitf.tl_break_1m；這裡附挑法對照、停損參考（拉回低點下 / 反彈高點上 1 tick）。只進警示欄、不出聲、不進分數。
+        """
+        mi = (now.hour - 9) * 60 + now.minute
+        if not 5 <= mi <= 240:                # 09:05 前資料太少；13:00 後不進場
+            return
+        seen = self._tl_seen.setdefault(c, set())
+        for e in multitf.tl_break_1m(series, mi):
+            key = (e["side"], e["key"])
+            if key in seen:
+                continue
+            seen.add(key)
+            long_ = e["side"] == "long"
+            ok, tot, picks = self._pick_check(c, e["side"])
+            hh, mm = map(int, str(e["t"]).split(":")[:2])
+            end = hh * 60 + mm + 1
+            tk = I.tick_size(e["ext"])
+            stop = round(e["ext"] - tk, 2) if long_ else round(e["ext"] + tk, 2)
+            n = multitf._n
+            self._add_alert(c, now, f"📏 1分K 帶量{'突破下降' if long_ else '跌破上升'}切線（{end // 60:02d}:{end % 60:02d} 收 {n(e['close'])}、量 ×{e['vr']:g}；"
+                                    f"線約 {n(e['line'])}：{e['p1'][0]} {'高' if long_ else '低'} {n(e['p1'][1])} → {e['p2'][0]} {n(e['p2'][1])}，"
+                                    f"{'拉回低' if long_ else '反彈高'} {n(e['ext'])}）：{'做多' if long_ else '做空'}挑法 {ok}/{tot}（{'、'.join(picks)}）"
+                                    f"｜停損參考 {n(stop)}（{'拉回低點下' if long_ else '反彈高點上'} 1 tick）｜只是訊號、不一定要進場（沒回測）")
+
     def _cross_alert(self, c, st, q, now):
         """
         三線交叉盤中警示（2026-12-01 使用者：交叉只是一個訊號，不代表一定要進場，盤中給警示就好）。
@@ -3507,6 +3537,7 @@ class Monitor:
                                              (now.hour - 9) * 60 + now.minute)
                 live["k15"][c] = self.tf15[c]
                 self._cross_alert(c, self.tf15[c], q, now)
+                self._tl_alert(c, live["series"][c], now)
             except Exception as e:
                 if not getattr(self, "_tf15_err", None):
                     self._tf15_err = True

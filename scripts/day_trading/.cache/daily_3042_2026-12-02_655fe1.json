@@ -1,0 +1,2744 @@
+{
+ "version": 9,
+ "code": "3042",
+ "name": "晶技",
+ "market": "tse",
+ "date": "2026-12-02",
+ "prev_date": "2026-12-01",
+ "group": "石英元件",
+ "peers": [
+  "2484",
+  "8081",
+  "3081",
+  "6165"
+ ],
+ "peers_arg": null,
+ "peer_info": {
+  "2484": {
+   "name": "希華",
+   "ex": "tse",
+   "y": 59.7,
+   "prev_chg_pct": 7.374100719424459,
+   "prev_vol": 8603
+  },
+  "8081": {
+   "name": "致新",
+   "ex": "tse",
+   "y": 225.0,
+   "prev_chg_pct": 0.8968609865470878,
+   "prev_vol": 279
+  },
+  "3081": {
+   "name": "聯亞",
+   "ex": "otc",
+   "y": 1680.0,
+   "prev_chg_pct": 9.80392156862746,
+   "prev_vol": 1421
+  },
+  "6165": {
+   "name": "浪凡",
+   "ex": "tse",
+   "y": 36.45,
+   "prev_chg_pct": 4.29184549356223,
+   "prev_vol": 582
+  }
+ },
+ "tech": {
+  "date": "2026-12-01",
+  "close": 137.0,
+  "open": 132.0,
+  "high": 142.0,
+  "low": 132.0,
+  "vol": 5245,
+  "ma5": 125.7,
+  "ma10": 121.15,
+  "ma20": 128.675,
+  "ma60": 167.91666666666666,
+  "bb_up": 151.4440030523956,
+  "bb_dn": 105.90599694760442,
+  "atr14": 10.857142857142858,
+  "rsi14": 48.78567648437506,
+  "vol_ma5": 5410.0,
+  "vol_ma20": 5493.4,
+  "chg_pct": 3.7878787878787845,
+  "high20": 150.5,
+  "low20": 98.0,
+  "high60": 235.5,
+  "low60": 98.0,
+  "prev_high": 133.5,
+  "prev_low": 127.5,
+  "ret5": 12.757201646090532,
+  "ret20": -6.802721088435371,
+  "streak": 2,
+  "atr_pct": 7.924921793534932
+ },
+ "hist_tail": [
+  {
+   "date": "2026-10-19",
+   "o": 181.5,
+   "h": 186.5,
+   "l": 178.0,
+   "c": 182.5,
+   "v": 6244,
+   "amt": 1134487143.0
+  },
+  {
+   "date": "2026-10-20",
+   "o": 180.0,
+   "h": 187.0,
+   "l": 179.0,
+   "c": 179.5,
+   "v": 5138,
+   "amt": 939108827.0
+  },
+  {
+   "date": "2026-10-21",
+   "o": 184.5,
+   "h": 189.0,
+   "l": 179.5,
+   "c": 182.5,
+   "v": 6674,
+   "amt": 1228608110.0
+  },
+  {
+   "date": "2026-10-22",
+   "o": 183.5,
+   "h": 183.5,
+   "l": 168.5,
+   "c": 169.5,
+   "v": 12045,
+   "amt": 2102268666.0
+  },
+  {
+   "date": "2026-10-27",
+   "o": 173.0,
+   "h": 177.0,
+   "l": 170.5,
+   "c": 171.0,
+   "v": 7140,
+   "amt": 1231237685.0
+  },
+  {
+   "date": "2026-10-28",
+   "o": 175.0,
+   "h": 179.5,
+   "l": 175.0,
+   "c": 178.5,
+   "v": 3546,
+   "amt": 629402150.0
+  },
+  {
+   "date": "2026-10-29",
+   "o": 177.0,
+   "h": 179.0,
+   "l": 172.0,
+   "c": 174.0,
+   "v": 2679,
+   "amt": 468157641.0
+  },
+  {
+   "date": "2026-10-30",
+   "o": 166.5,
+   "h": 167.0,
+   "l": 159.0,
+   "c": 163.5,
+   "v": 6544,
+   "amt": 1064048296.0
+  },
+  {
+   "date": "2026-11-02",
+   "o": 162.5,
+   "h": 169.5,
+   "l": 158.5,
+   "c": 163.0,
+   "v": 7887,
+   "amt": 1290814832.0
+  },
+  {
+   "date": "2026-11-03",
+   "o": 159.0,
+   "h": 159.5,
+   "l": 147.0,
+   "c": 147.0,
+   "v": 7808,
+   "amt": 1182450008.0
+  },
+  {
+   "date": "2026-11-04",
+   "o": 148.0,
+   "h": 148.5,
+   "l": 136.5,
+   "c": 144.5,
+   "v": 8962,
+   "amt": 1280662198.0
+  },
+  {
+   "date": "2026-11-05",
+   "o": 142.0,
+   "h": 143.0,
+   "l": 131.0,
+   "c": 132.0,
+   "v": 7328,
+   "amt": 992632193.0
+  },
+  {
+   "date": "2026-11-06",
+   "o": 119.0,
+   "h": 126.5,
+   "l": 119.0,
+   "c": 123.0,
+   "v": 7432,
+   "amt": 907083311.0
+  },
+  {
+   "date": "2026-11-09",
+   "o": 128.5,
+   "h": 135.0,
+   "l": 126.0,
+   "c": 135.0,
+   "v": 3746,
+   "amt": 494469055.0
+  },
+  {
+   "date": "2026-11-10",
+   "o": 139.0,
+   "h": 144.5,
+   "l": 138.0,
+   "c": 141.5,
+   "v": 9141,
+   "amt": 1293019653.0
+  },
+  {
+   "date": "2026-11-11",
+   "o": 139.5,
+   "h": 145.5,
+   "l": 139.5,
+   "c": 145.5,
+   "v": 3948,
+   "amt": 563468490.0
+  },
+  {
+   "date": "2026-11-12",
+   "o": 145.5,
+   "h": 150.5,
+   "l": 140.0,
+   "c": 141.0,
+   "v": 5247,
+   "amt": 762799455.0
+  },
+  {
+   "date": "2026-11-13",
+   "o": 144.5,
+   "h": 150.0,
+   "l": 141.5,
+   "c": 143.5,
+   "v": 6212,
+   "amt": 900900147.0
+  },
+  {
+   "date": "2026-11-16",
+   "o": 143.5,
+   "h": 143.5,
+   "l": 129.5,
+   "c": 130.0,
+   "v": 5416,
+   "amt": 725103542.0
+  },
+  {
+   "date": "2026-11-17",
+   "o": 126.0,
+   "h": 131.0,
+   "l": 122.0,
+   "c": 126.0,
+   "v": 5499,
+   "amt": 695101092.0
+  },
+  {
+   "date": "2026-11-18",
+   "o": 129.0,
+   "h": 131.5,
+   "l": 119.5,
+   "c": 128.5,
+   "v": 5378,
+   "amt": 681246219.0
+  },
+  {
+   "date": "2026-11-19",
+   "o": 126.5,
+   "h": 127.0,
+   "l": 116.0,
+   "c": 117.0,
+   "v": 5488,
+   "amt": 654509533.0
+  },
+  {
+   "date": "2026-11-20",
+   "o": 106.0,
+   "h": 110.0,
+   "l": 105.5,
+   "c": 105.5,
+   "v": 3373,
+   "amt": 358358516.0
+  },
+  {
+   "date": "2026-11-23",
+   "o": 98.0,
+   "h": 112.0,
+   "l": 98.0,
+   "c": 110.5,
+   "v": 5261,
+   "amt": 560104036.0
+  },
+  {
+   "date": "2026-11-24",
+   "o": 121.5,
+   "h": 121.5,
+   "l": 121.5,
+   "c": 121.5,
+   "v": 387,
+   "amt": 47049748.0
+  },
+  {
+   "date": "2026-11-25",
+   "o": 119.0,
+   "h": 121.5,
+   "l": 109.5,
+   "c": 113.5,
+   "v": 4970,
+   "amt": 570229694.0
+  },
+  {
+   "date": "2026-11-26",
+   "o": 117.0,
+   "h": 123.5,
+   "l": 117.0,
+   "c": 123.0,
+   "v": 3422,
+   "amt": 414449217.0
+  },
+  {
+   "date": "2026-11-27",
+   "o": 124.0,
+   "h": 125.5,
+   "l": 119.5,
+   "c": 123.0,
+   "v": 5214,
+   "amt": 639571391.0
+  },
+  {
+   "date": "2026-11-30",
+   "o": 127.5,
+   "h": 133.5,
+   "l": 127.5,
+   "c": 132.0,
+   "v": 8199,
+   "amt": 1069205824.0
+  },
+  {
+   "date": "2026-12-01",
+   "o": 132.0,
+   "h": 142.0,
+   "l": 132.0,
+   "c": 137.0,
+   "v": 5245,
+   "amt": 723331158.0
+  }
+ ],
+ "limit_up": 150.5,
+ "limit_down": 123.5,
+ "insti": {
+  "2026-12-01": {
+   "foreign": 694,
+   "trust": -68,
+   "dealer": 116,
+   "total": 743
+  },
+  "2026-11-30": {
+   "foreign": -163,
+   "trust": -114,
+   "dealer": 291,
+   "total": 14
+  },
+  "2026-11-27": {
+   "foreign": -1382,
+   "trust": 1,
+   "dealer": -36,
+   "total": -1417
+  }
+ },
+ "insti_sum": {
+  "foreign": -851,
+  "trust": -181,
+  "dealer": 371,
+  "total": -660
+ },
+ "insti_missing": [],
+ "weak_screen": {
+  "close": 137.0,
+  "r10": 8.73,
+  "idx_r10": 3.61,
+  "ma60": 167.92,
+  "idx": 41540.04,
+  "idx_ma20": 40582.97,
+  "mkt_weak": false,
+  "foreign": 694,
+  "trust": -68,
+  "under": false,
+  "drop10": false,
+  "below_ma": true,
+  "px100": true,
+  "sell": false,
+  "n_ok": 2,
+  "hit": false
+ },
+ "margin": {
+  "fin_prev": 7219,
+  "fin_now": 7058,
+  "fin_chg": -161,
+  "short_prev": 687,
+  "short_now": 690,
+  "short_chg": 3,
+  "fin_limit": 79498
+ },
+ "sbl": {
+  "sbl_sell": 18,
+  "sbl_return": 0,
+  "sbl_bal": 12067
+ },
+ "brokers": {
+  "day": {
+   "daytrade_net": 0,
+   "daytrade_buy": 0,
+   "foreign_net": 728,
+   "top5_buy": 1025,
+   "top5_sell": -356,
+   "daytrade_names": [],
+   "top_buyers": [
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 570,
+     "sell": 99,
+     "net": 471,
+     "pct": 8.98
+    },
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 666,
+     "sell": 307,
+     "net": 359,
+     "pct": 6.84
+    },
+    {
+     "broker": "永豐金證券",
+     "bid": "0039004100300030",
+     "bhid": "9A00",
+     "buy": 137,
+     "sell": 36,
+     "net": 101,
+     "pct": 1.93
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 132,
+     "sell": 71,
+     "net": 61,
+     "pct": 1.16
+    },
+    {
+     "broker": "富邦-板橋",
+     "bid": "9655",
+     "bhid": "9600",
+     "buy": 51,
+     "sell": 18,
+     "net": 33,
+     "pct": 0.63
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "富邦-敦南",
+     "bid": "9663",
+     "bhid": "9600",
+     "buy": 17,
+     "sell": 115,
+     "net": -98,
+     "pct": 1.87
+    },
+    {
+     "broker": "花旗環球",
+     "bid": "1590",
+     "bhid": "1590",
+     "buy": 0,
+     "sell": 85,
+     "net": -85,
+     "pct": 1.62
+    },
+    {
+     "broker": "摩根大通",
+     "bid": "8440",
+     "bhid": "8440",
+     "buy": 219,
+     "sell": 297,
+     "net": -78,
+     "pct": 1.49
+    },
+    {
+     "broker": "統一",
+     "bid": "5850",
+     "bhid": "5850",
+     "buy": 22,
+     "sell": 81,
+     "net": -59,
+     "pct": 1.12
+    },
+    {
+     "broker": "兆豐證券",
+     "bid": "7000",
+     "bhid": "7000",
+     "buy": 5,
+     "sell": 41,
+     "net": -36,
+     "pct": 0.69
+    }
+   ],
+   "daytrade_buy_pct": 0.0,
+   "foreign_net_pct": 13.87988560533842,
+   "top5_buy_pct": 19.54242135367016,
+   "top5_sell_pct": 6.7874165872259296
+  },
+  "day_date": "2026/12/01",
+  "range4": {
+   "daytrade_net": -343,
+   "daytrade_buy": 64,
+   "foreign_net": -523,
+   "top5_buy": 2251,
+   "top5_sell": -1621,
+   "daytrade_names": [
+    "富邦證券"
+   ],
+   "top_buyers": [
+    {
+     "broker": "元大-館前",
+     "bid": "003900380034004b",
+     "bhid": "9800",
+     "buy": 1226,
+     "sell": 24,
+     "net": 1202,
+     "pct": 5.44
+    },
+    {
+     "broker": "摩根大通",
+     "bid": "8440",
+     "bhid": "8440",
+     "buy": 1052,
+     "sell": 534,
+     "net": 518,
+     "pct": 2.35
+    },
+    {
+     "broker": "永豐金證券",
+     "bid": "0039004100300030",
+     "bhid": "9A00",
+     "buy": 441,
+     "sell": 208,
+     "net": 233,
+     "pct": 1.06
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 649,
+     "sell": 476,
+     "net": 173,
+     "pct": 0.78
+    },
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 1731,
+     "sell": 1606,
+     "net": 125,
+     "pct": 0.57
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 1705,
+     "sell": 2284,
+     "net": -579,
+     "pct": 2.62
+    },
+    {
+     "broker": "凱基-台北",
+     "bid": "9268",
+     "bhid": "9200",
+     "buy": 1311,
+     "sell": 1718,
+     "net": -407,
+     "pct": 1.84
+    },
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 1362,
+     "sell": 1593,
+     "net": -231,
+     "pct": 1.05
+    },
+    {
+     "broker": "港商野村",
+     "bid": "1560",
+     "bhid": "1560",
+     "buy": 95,
+     "sell": 323,
+     "net": -228,
+     "pct": 1.03
+    },
+    {
+     "broker": "新加坡商瑞銀",
+     "bid": "1650",
+     "bhid": "1650",
+     "buy": 689,
+     "sell": 865,
+     "net": -176,
+     "pct": 0.8
+    }
+   ],
+   "daytrade_buy_pct": 0.2898550724637681,
+   "foreign_net_pct": -2.368659420289855,
+   "top5_buy_pct": 10.194746376811596,
+   "top5_sell_pct": 7.341485507246377
+  },
+  "daytraders": {
+   "buy": 0,
+   "buy_pct": null,
+   "expect_sell": 0,
+   "list": [],
+   "source": "dynamic",
+   "stat_days": 61,
+   "stat_last": "2026-11-30"
+  }
+ },
+ "winners": {
+  "winners": [
+   {
+    "broker": "元大-大天母",
+    "count": 8,
+    "cum_net": 44,
+    "buy_days": 5,
+    "sell_days": 3,
+    "last_date": "2026-11-25",
+    "last_net": 30,
+    "scored": 8,
+    "win_rate": 0.75,
+    "avg_capture_pct": 5.060334653457252,
+    "t": 2.9699242375026884,
+    "cum_net_pct": 0.040048057669203045,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常勝"
+   }
+  ],
+  "losers": [
+   {
+    "broker": "凱基-中港",
+    "count": 11,
+    "cum_net": -107,
+    "buy_days": 6,
+    "sell_days": 5,
+    "last_date": "2026-11-25",
+    "last_net": -54,
+    "scored": 11,
+    "win_rate": 0.36363636363636365,
+    "avg_capture_pct": -2.759996057361474,
+    "t": -2.271153051470801,
+    "cum_net_pct": -0.09738959478647104,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常敗"
+   },
+   {
+    "broker": "元大證券",
+    "count": 15,
+    "cum_net": -232,
+    "buy_days": 8,
+    "sell_days": 7,
+    "last_date": "2026-11-30",
+    "last_net": 148,
+    "scored": 15,
+    "win_rate": 0.3333333333333333,
+    "avg_capture_pct": -2.9379056140795154,
+    "t": -2.3123582016427613,
+    "cum_net_pct": -0.21116248589216152,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常敗"
+   },
+   {
+    "broker": "台灣摩根士丹利",
+    "count": 19,
+    "cum_net": -1378,
+    "buy_days": 8,
+    "sell_days": 11,
+    "last_date": "2026-12-01",
+    "last_net": 359,
+    "scored": 18,
+    "win_rate": 0.2777777777777778,
+    "avg_capture_pct": -2.1407756207034963,
+    "t": -2.3398087287876534,
+    "cum_net_pct": -1.2542323515491318,
+    "daytrade": false,
+    "foreign": true,
+    "tag": "常敗"
+   }
+  ],
+  "winners_last_net": 0,
+  "winners_last_net_pct": 0.0,
+  "winners_inventory": 44,
+  "winners_inventory_pct": 0.040048057669203045,
+  "losers_last_net": 359,
+  "losers_last_net_pct": 6.844613918017159,
+  "n_scored": 187
+ },
+ "warrants": {
+  "call_vol": 19514,
+  "put_vol": 0,
+  "call_amt": 13131330.0,
+  "put_amt": 0.0,
+  "n_call": 309,
+  "n_put": 9,
+  "n_call_active": 125,
+  "n_put_active": 0,
+  "call_share": 1.0,
+  "amt_share": 1.0,
+  "hedge_net": 84,
+  "hedge_pct": 1.6015252621544327,
+  "call_amt_5d": 4096132.0,
+  "put_amt_5d": 16286.0,
+  "call_surge": 3.205787801760295,
+  "put_surge": 0.0,
+  "list": [
+   {
+    "code": "030275",
+    "name": "晶技元大68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030332",
+    "name": "晶技富邦64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030420",
+    "name": "晶技群益64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030421",
+    "name": "晶技群益66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030501",
+    "name": "晶技凱基64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030617",
+    "name": "晶技中信64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030637",
+    "name": "晶技永豐65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030638",
+    "name": "晶技永豐65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030639",
+    "name": "晶技永豐65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030640",
+    "name": "晶技永豐65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030692",
+    "name": "晶技台新64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030693",
+    "name": "晶技台新64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030708",
+    "name": "晶技國泰65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030718",
+    "name": "晶技統一6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030719",
+    "name": "晶技統一7A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030765",
+    "name": "晶技凱基64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030768",
+    "name": "晶技凱基64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030845",
+    "name": "晶技群益65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030892",
+    "name": "晶技富邦64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030954",
+    "name": "晶技元大64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031066",
+    "name": "晶技國票6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031231",
+    "name": "晶技凱基66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031351",
+    "name": "晶技元大64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031352",
+    "name": "晶技元大64購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031353",
+    "name": "晶技元大64購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031354",
+    "name": "晶技元大65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031355",
+    "name": "晶技元大66購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033121",
+    "name": "晶技永豐64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033221",
+    "name": "晶技元大64購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033222",
+    "name": "晶技元大64購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033282",
+    "name": "晶技國票65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033283",
+    "name": "晶技國票65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033512",
+    "name": "晶技中信66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033538",
+    "name": "晶技永豐64購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033756",
+    "name": "晶技元大64購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033847",
+    "name": "晶技凱基64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033998",
+    "name": "晶技群益65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033999",
+    "name": "晶技群益69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034185",
+    "name": "晶技元大64購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034330",
+    "name": "晶技群益64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034540",
+    "name": "晶技永豐64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034586",
+    "name": "晶技國票65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034761",
+    "name": "晶技元大64購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034915",
+    "name": "晶技凱基66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034977",
+    "name": "晶技國泰66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035058",
+    "name": "晶技元大64購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035064",
+    "name": "晶技元大64購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035166",
+    "name": "晶技永豐65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035282",
+    "name": "晶技富邦6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035782",
+    "name": "晶技凱基65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035875",
+    "name": "晶技元大64購22",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035876",
+    "name": "晶技元大64購23",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035877",
+    "name": "晶技元大64購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035937",
+    "name": "晶技富邦64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036075",
+    "name": "晶技元大64購25",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036213",
+    "name": "晶技國票65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036354",
+    "name": "晶技群益64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036355",
+    "name": "晶技群益64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036356",
+    "name": "晶技群益64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036357",
+    "name": "晶技群益64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036358",
+    "name": "晶技群益69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036359",
+    "name": "晶技群益69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036360",
+    "name": "晶技群益72購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036489",
+    "name": "晶技永豐64購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036573",
+    "name": "晶技凱基64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036663",
+    "name": "晶技台新64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036744",
+    "name": "晶技元大6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036933",
+    "name": "晶技永豐64購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036994",
+    "name": "晶技國票65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037177",
+    "name": "晶技元大64購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037178",
+    "name": "晶技元大64購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037378",
+    "name": "晶技凱基65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037570",
+    "name": "晶技富邦68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038090",
+    "name": "晶技永豐65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038125",
+    "name": "晶技國泰66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038162",
+    "name": "晶技國票65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038305",
+    "name": "晶技元大68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038467",
+    "name": "晶技群益67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038572",
+    "name": "晶技統一6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038657",
+    "name": "晶技凱基67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038833",
+    "name": "晶技元大65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038852",
+    "name": "晶技元大65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038868",
+    "name": "晶技元大68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038973",
+    "name": "晶技中信65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038974",
+    "name": "晶技中信67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039047",
+    "name": "晶技永豐65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039125",
+    "name": "晶技富邦65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039126",
+    "name": "晶技富邦68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039280",
+    "name": "晶技元大6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039549",
+    "name": "晶技國票65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039588",
+    "name": "晶技台新65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039741",
+    "name": "晶技凱基66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039814",
+    "name": "晶技元大65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039815",
+    "name": "晶技元大65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039816",
+    "name": "晶技元大6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039916",
+    "name": "晶技元大65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039917",
+    "name": "晶技元大65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039918",
+    "name": "晶技元大65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040060",
+    "name": "晶技永豐65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040336",
+    "name": "晶技群益67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040337",
+    "name": "晶技群益67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040820",
+    "name": "晶技統一6C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040966",
+    "name": "晶技國票67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041064",
+    "name": "晶技群益67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041105",
+    "name": "晶技凱基65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041219",
+    "name": "晶技群益67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041294",
+    "name": "晶技國泰66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041347",
+    "name": "晶技元大65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041348",
+    "name": "晶技元大65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041461",
+    "name": "晶技台新65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041462",
+    "name": "晶技台新65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042248",
+    "name": "晶技永豐65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042249",
+    "name": "晶技永豐65購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042331",
+    "name": "晶技國泰67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043267",
+    "name": "晶技國泰67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043366",
+    "name": "晶技永豐65購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043485",
+    "name": "晶技國票65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043632",
+    "name": "晶技群益65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043935",
+    "name": "晶技富邦65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044166",
+    "name": "晶技台新65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044263",
+    "name": "晶技群益69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044294",
+    "name": "晶技國票66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063499",
+    "name": "晶技永豐5C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063903",
+    "name": "晶技永豐61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064017",
+    "name": "晶技統一64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064156",
+    "name": "晶技統一64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064157",
+    "name": "晶技統一74購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064158",
+    "name": "晶技統一74購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064221",
+    "name": "晶技群益5C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071017",
+    "name": "晶技永豐64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071023",
+    "name": "晶技國票61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071033",
+    "name": "晶技群益5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071044",
+    "name": "晶技富邦5C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071059",
+    "name": "晶技元大5C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071082",
+    "name": "晶技凱基5C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071083",
+    "name": "晶技凱基5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071104",
+    "name": "晶技國泰61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071230",
+    "name": "晶技國票61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071304",
+    "name": "晶技凱基61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071312",
+    "name": "晶技國泰62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071360",
+    "name": "晶技國票61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071434",
+    "name": "晶技統一63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071435",
+    "name": "晶技統一65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071436",
+    "name": "晶技統一66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071437",
+    "name": "晶技統一6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071489",
+    "name": "晶技元大5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072752",
+    "name": "晶技中信66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072767",
+    "name": "晶技富邦5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072823",
+    "name": "晶技永豐5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072824",
+    "name": "晶技永豐5C購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072825",
+    "name": "晶技永豐5C購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072826",
+    "name": "晶技永豐5C購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072827",
+    "name": "晶技永豐5C購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072876",
+    "name": "晶技凱基5C購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072930",
+    "name": "晶技元大5C購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072931",
+    "name": "晶技元大63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073074",
+    "name": "晶技群益5C購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073127",
+    "name": "晶技元大5C購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073220",
+    "name": "晶技凱基5C購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073424",
+    "name": "晶技永豐63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073425",
+    "name": "晶技永豐63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073426",
+    "name": "晶技永豐66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073539",
+    "name": "晶技元大5C購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073540",
+    "name": "晶技元大66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073659",
+    "name": "晶技凱基61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "073692",
+    "name": "晶技元大61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074420",
+    "name": "晶技元大64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074474",
+    "name": "晶技群益61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074502",
+    "name": "晶技富邦61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074524",
+    "name": "晶技永豐61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074525",
+    "name": "晶技永豐61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074526",
+    "name": "晶技永豐64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074527",
+    "name": "晶技永豐67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074566",
+    "name": "晶技國票65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074593",
+    "name": "晶技台新61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074594",
+    "name": "晶技台新61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074595",
+    "name": "晶技台新61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074634",
+    "name": "晶技凱基61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074635",
+    "name": "晶技凱基61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074660",
+    "name": "晶技群益61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "074700",
+    "name": "晶技元大64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075786",
+    "name": "晶技統一67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075820",
+    "name": "晶技元大63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075855",
+    "name": "晶技國票61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075901",
+    "name": "晶技凱基61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075902",
+    "name": "晶技凱基61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076136",
+    "name": "晶技統一67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076176",
+    "name": "晶技元大65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076177",
+    "name": "晶技元大66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076198",
+    "name": "晶技中信61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076293",
+    "name": "晶技統一6C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076329",
+    "name": "晶技凱基63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076463",
+    "name": "晶技統一65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076529",
+    "name": "晶技凱基61購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076597",
+    "name": "晶技富邦61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076639",
+    "name": "晶技國泰63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076830",
+    "name": "晶技永豐61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076831",
+    "name": "晶技永豐64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076832",
+    "name": "晶技永豐64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076918",
+    "name": "晶技凱基63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076961",
+    "name": "晶技國票63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077047",
+    "name": "晶技統一63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077180",
+    "name": "晶技群益61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077218",
+    "name": "晶技凱基63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077262",
+    "name": "晶技元大67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077316",
+    "name": "晶技台新61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077317",
+    "name": "晶技台新61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077467",
+    "name": "晶技元大67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077581",
+    "name": "晶技富邦67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077713",
+    "name": "晶技元大61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077764",
+    "name": "晶技凱基67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077944",
+    "name": "晶技元大61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078015",
+    "name": "晶技台新61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078016",
+    "name": "晶技台新61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078017",
+    "name": "晶技台新61購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078199",
+    "name": "晶技元大66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078262",
+    "name": "晶技國票64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078391",
+    "name": "晶技富邦62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078453",
+    "name": "晶技富邦62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078676",
+    "name": "晶技永豐63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078846",
+    "name": "晶技永豐63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078847",
+    "name": "晶技永豐63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078989",
+    "name": "晶技群益62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079045",
+    "name": "晶技元大64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079253",
+    "name": "晶技凱基63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079254",
+    "name": "晶技凱基66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079383",
+    "name": "晶技富邦65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079444",
+    "name": "晶技凱基63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079752",
+    "name": "晶技元大64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079840",
+    "name": "晶技台新65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080398",
+    "name": "晶技富邦62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080437",
+    "name": "晶技群益63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080438",
+    "name": "晶技群益63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080595",
+    "name": "晶技國泰63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080622",
+    "name": "晶技群益62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081000",
+    "name": "晶技凱基66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081247",
+    "name": "晶技元大62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081282",
+    "name": "晶技台新68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081316",
+    "name": "晶技富邦68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081453",
+    "name": "晶技元大62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081555",
+    "name": "晶技凱基63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081601",
+    "name": "晶技國票67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081652",
+    "name": "晶技元大62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081653",
+    "name": "晶技元大66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081724",
+    "name": "晶技凱基67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084250",
+    "name": "晶技中信67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084270",
+    "name": "晶技永豐63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084271",
+    "name": "晶技永豐63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084273",
+    "name": "晶技永豐64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084274",
+    "name": "晶技永豐69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084315",
+    "name": "晶技群益63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084316",
+    "name": "晶技群益65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084354",
+    "name": "晶技凱基66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084355",
+    "name": "晶技凱基69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084413",
+    "name": "晶技富邦63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084484",
+    "name": "晶技元大63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084676",
+    "name": "晶技元大63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084783",
+    "name": "晶技群益63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084873",
+    "name": "晶技元大63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084874",
+    "name": "晶技元大63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084875",
+    "name": "晶技元大63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084959",
+    "name": "晶技凱基69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085076",
+    "name": "晶技永豐69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085119",
+    "name": "晶技元大64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085198",
+    "name": "晶技凱基67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085340",
+    "name": "晶技富邦63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085436",
+    "name": "晶技元大63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085515",
+    "name": "晶技群益63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085653",
+    "name": "晶技永豐64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085654",
+    "name": "晶技永豐66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085817",
+    "name": "晶技凱基63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085866",
+    "name": "晶技台新66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086064",
+    "name": "晶技群益63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086098",
+    "name": "晶技凱基67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086262",
+    "name": "晶技群益63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086333",
+    "name": "晶技台新63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086342",
+    "name": "晶技富邦66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086484",
+    "name": "晶技群益63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086531",
+    "name": "晶技元大64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086581",
+    "name": "晶技凱基63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086736",
+    "name": "晶技元大63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086737",
+    "name": "晶技元大63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086738",
+    "name": "晶技元大64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086915",
+    "name": "晶技群益63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087063",
+    "name": "晶技凱基63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087127",
+    "name": "晶技元大66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087234",
+    "name": "晶技群益63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087350",
+    "name": "晶技元大66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087390",
+    "name": "晶技富邦63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087401",
+    "name": "晶技國泰64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087669",
+    "name": "晶技元大63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087797",
+    "name": "晶技凱基63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088086",
+    "name": "晶技群益63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088433",
+    "name": "晶技凱基63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088930",
+    "name": "晶技群益63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088965",
+    "name": "晶技台新63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089003",
+    "name": "晶技國票6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089068",
+    "name": "晶技凱基63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089142",
+    "name": "晶技元大63購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089286",
+    "name": "晶技群益66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089350",
+    "name": "晶技凱基63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089385",
+    "name": "晶技富邦63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089425",
+    "name": "晶技元大63購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089468",
+    "name": "晶技中信65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089496",
+    "name": "晶技永豐64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089498",
+    "name": "晶技永豐65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089549",
+    "name": "晶技國泰65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089632",
+    "name": "晶技群益64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089895",
+    "name": "晶技元大68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "03540T",
+    "name": "晶技國票61售03",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03819T",
+    "name": "晶技群益63售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03834T",
+    "name": "晶技凱基61售07",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04049T",
+    "name": "晶技國票64售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04390T",
+    "name": "晶技群益63售05",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04475T",
+    "name": "晶技台新63售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04556T",
+    "name": "晶技永豐63售09",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04797T",
+    "name": "晶技永豐64售08",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "05475T",
+    "name": "晶技群益65售05",
+    "right": "put",
+    "ex": "tse"
+   }
+  ]
+ },
+ "flags": [],
+ "market_ctx": {
+  "prev_date": "2026-12-01",
+  "breadth": {
+   "up": 676,
+   "down": 323
+  },
+  "foreign_amt_b": 17.6,
+  "trust_amt_b": 245.8,
+  "tx_night": {
+   "contract": "202612",
+   "o": 41538.0,
+   "h": 42281.0,
+   "l": 41373.0,
+   "c": 42279.0,
+   "chg": 743.0,
+   "chg_pct": 1.79,
+   "vol": 42233,
+   "title": "2026/12/01"
+  },
+  "tx_day_prev": {
+   "contract": "202612",
+   "o": 41297.0,
+   "h": 42343.0,
+   "l": 40965.0,
+   "c": 41542.0,
+   "chg": 292.0,
+   "chg_pct": 0.71,
+   "vol": 37007,
+   "title": null
+  },
+  "foreign_oi": {
+   "net_oi": -110584,
+   "raw": [
+    61910,
+    514085504,
+    62478,
+    518533421,
+    -568,
+    -4447917,
+    8143,
+    67681148,
+    118727,
+    986349408,
+    -110584,
+    -918668260
+   ]
+  },
+  "us": {
+   "SOX": {
+    "date": "2026/12/01",
+    "c": 9880.0,
+    "pct": 3.25,
+    "src": "taifex",
+    "label": "費半期",
+    "vol": 51
+   },
+   "NDX": {
+    "date": "2026/12/01",
+    "c": 27593.0,
+    "pct": 1.66,
+    "src": "taifex",
+    "label": "那斯達克100期",
+    "vol": 379
+   },
+   "SPX": {
+    "date": "2026/12/01",
+    "c": 7413.0,
+    "pct": 0.65,
+    "src": "taifex",
+    "label": "標普期",
+    "vol": 31
+   },
+   "DOW": {
+    "date": "2026/12/01",
+    "c": 50966.0,
+    "pct": 0.15,
+    "src": "taifex",
+    "label": "道瓊期",
+    "vol": 7
+   }
+  }
+ },
+ "fit": {
+  "cap_e8": 34.3,
+  "market": "tse",
+  "mcap_rank": 214,
+  "heavy": false,
+  "amp5": 6.59,
+  "amp_x_cost": 26.3,
+  "tags": [
+   [
+    "ok",
+    "近 5 日平均振幅 6.6%（來回成本的 26 倍）"
+   ],
+   [
+    "ok",
+    "股本 34 億"
+   ]
+  ]
+ }
+}

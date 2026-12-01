@@ -341,9 +341,10 @@
   "group": "被動元件",
   "days": [
    "2026-11-12",
-   "2026-11-23"
+   "2026-11-23",
+   "2026-11-30"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -467,9 +468,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-13"
+   "2026-11-13",
+   "2026-12-02"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -580,9 +582,11 @@
   "group": null,
   "days": [
    "2026-11-13",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-11-30",
+   "2026-12-02"
   ],
-  "launches": 6,
+  "launches": 8,
   "signals": [],
   "notes": []
  },
@@ -871,9 +875,10 @@
   "market": "otc",
   "group": null,
   "days": [
-   "2026-11-23"
+   "2026-11-23",
+   "2026-11-30"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -905,6 +910,105 @@
   "group": null,
   "days": [
    "2026-11-23"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "8358": {
+  "name": "金居",
+  "market": "otc",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 2,
+  "signals": [],
+  "notes": []
+ },
+ "4979": {
+  "name": "華星光",
+  "market": "otc",
+  "group": "光通訊",
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 2,
+  "signals": [],
+  "notes": []
+ },
+ "2413": {
+  "name": "環科",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2316": {
+  "name": "楠梓電",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3221": {
+  "name": "台嘉碩",
+  "market": "otc",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "1303": {
+  "name": "南亞",
+  "market": "tse",
+  "group": "玻纖紗布",
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "1477": {
+  "name": "聚陽",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-02"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3042": {
+  "name": "晶技",
+  "market": "tse",
+  "group": "石英元件",
+  "days": [
+   "2026-12-02"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3624": {
+  "name": "光頡",
+  "market": "otc",
+  "group": null,
+  "days": [
+   "2026-12-02"
   ],
   "launches": 1,
   "signals": [],

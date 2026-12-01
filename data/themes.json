@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-01": 369
  },
- "members_fetched": "2026-12-01",
+ "members_fetched": "2026-12-02",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -3025,8 +3025,7 @@
      "close": 45.3,
      "change": 1.3,
      "pct": 2.95,
-     "volume": 5,
-     "no_trade": true
+     "volume": 5
     },
     {
      "code": "1530",
@@ -4408,8 +4407,7 @@
      "close": 83.9,
      "change": -0.2,
      "pct": -0.24,
-     "volume": 30,
-     "no_trade": true
+     "volume": 30
     },
     {
      "code": "3017",
@@ -5210,18 +5208,6 @@
      "volume": 86
     },
     {
-     "code": "3027",
-     "name": "盛達",
-     "market": "上市",
-     "open": 13.2,
-     "high": 13.6,
-     "low": 13.2,
-     "close": 13.2,
-     "change": 0.0,
-     "pct": 0.0,
-     "volume": 183
-    },
-    {
      "code": "2308",
      "name": "台達電",
      "market": "上市",
@@ -5244,6 +5230,18 @@
      "change": 0.0,
      "pct": 0.0,
      "volume": 1624
+    },
+    {
+     "code": "3027",
+     "name": "盛達",
+     "market": "上市",
+     "open": 13.2,
+     "high": 13.6,
+     "low": 13.2,
+     "close": 13.2,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 183
     },
     {
      "code": "1101",
@@ -5341,18 +5339,6 @@
      "volume": 34812
     },
     {
-     "code": "3231",
-     "name": "緯創",
-     "market": "上市",
-     "open": 166.0,
-     "high": 170.5,
-     "low": 165.0,
-     "close": 167.0,
-     "change": 0.0,
-     "pct": 0.0,
-     "volume": 33058
-    },
-    {
      "code": "2330",
      "name": "台積電",
      "market": "上市",
@@ -5363,6 +5349,18 @@
      "change": 0.0,
      "pct": 0.0,
      "volume": 37637
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "market": "上市",
+     "open": 166.0,
+     "high": 170.5,
+     "low": 165.0,
+     "close": 167.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 33058
     },
     {
      "code": "2382",
@@ -6279,8 +6277,7 @@
      "close": 110.0,
      "change": -1.0,
      "pct": -0.9,
-     "volume": 3,
-     "no_trade": true
+     "volume": 3
     },
     {
      "code": "2634",
@@ -6615,18 +6612,6 @@
      "volume": 1090
     },
     {
-     "code": "3231",
-     "name": "緯創",
-     "market": "上市",
-     "open": 166.0,
-     "high": 170.5,
-     "low": 165.0,
-     "close": 167.0,
-     "change": 0.0,
-     "pct": 0.0,
-     "volume": 33058
-    },
-    {
      "code": "2330",
      "name": "台積電",
      "market": "上市",
@@ -6649,6 +6634,18 @@
      "change": 0.0,
      "pct": 0.0,
      "volume": 17676
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "market": "上市",
+     "open": 166.0,
+     "high": 170.5,
+     "low": 165.0,
+     "close": 167.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 33058
     },
     {
      "code": "2382",
@@ -6722,18 +6719,6 @@
      "volume": 25928
     },
     {
-     "code": "3231",
-     "name": "緯創",
-     "market": "上市",
-     "open": 166.0,
-     "high": 170.5,
-     "low": 165.0,
-     "close": 167.0,
-     "change": 0.0,
-     "pct": 0.0,
-     "volume": 33058
-    },
-    {
      "code": "2308",
      "name": "台達電",
      "market": "上市",
@@ -6744,6 +6729,18 @@
      "change": 0.0,
      "pct": 0.0,
      "volume": 17676
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "market": "上市",
+     "open": 166.0,
+     "high": 170.5,
+     "low": 165.0,
+     "close": 167.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 33058
     },
     {
      "code": "2376",

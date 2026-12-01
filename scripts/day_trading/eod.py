@@ -713,6 +713,15 @@ def describe(r):
                  + (f"  隔日沖昨買 {x['dt_buy']:,} 張（{x['dt_pct']:.1f}% 量）" if x.get("dt_pct") is not None and x.get("dt_buy") is not None else ""))
     if not (g.get("day") or []):
         L.append("   當天沒有紀錄")
+    try:        # 8. 盤後筆記（notes.py）：下一個交易日早盤會提醒的，和這天寫的
+        import notes
+        nxt = cal.next_trading_day(dt.date.fromisoformat(r["date"]))
+        act = notes.active(nxt)
+        old = [n for n in notes.for_date(r["date"]) if n["id"] not in {x["id"] for x in act}]
+        L.append(f"\n8. 筆記 NOTE（{nxt:%m/%d} 早盤會提醒 {len(act)} 則；python3 notes.py 管理）")
+        L += ["   " + notes.line(n) for n in act + old] or ['   沒有（python3 notes.py add <代碼或 -> "內容" 寫一則）']
+    except Exception as e:
+        L.append(f"\n8. 筆記：讀不到（{str(e)[:80]}）")
     return "\n".join(L)
 
 

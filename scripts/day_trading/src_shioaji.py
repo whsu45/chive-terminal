@@ -168,6 +168,57 @@ def backfill_bars(api, contract, code, now=None):
     return n
 
 
+K15_DAYS = 4   # 15 分 K 週期濾網：抓前幾個交易日（20MA 要 20 根，一天 18 根）
+
+
+def prior_bars(code, tf=15, days=K15_DAYS, today=None):
+    """
+    前幾個交易日的 tf 分 K（multitf 的 15 分 K 週期濾網用；今天的由盤中 1 分 K 湊）。一次 kbars 查詢拿 days 天的 1 分 K
+    （開盤前不算盤中額度，盤中算 1 次），存 .cache/k<tf>_<代碼>_<今天>.json，同一天重開直接讀。
+    回 [{"d": YYYY-MM-DD, "t": HH:MM, o, h, l, c, v（張）, a（價 × 張，跟 series 一樣）}]；沒登入或失敗回 []。
+    """
+    import json
+    import tw_calendar as cal
+    today = today or dt.date.today()
+    path = os.path.join(CACHE_DIR, f"k{tf}_{code}_{today:%Y%m%d}.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    if _api is None:
+        return []
+    start = end = cal.prev_trading_day(today)
+    for _ in range(days - 1):
+        start = cal.prev_trading_day(start)
+    k = fetch_kbars(_api, get_contract(_api, code), start.isoformat(), f"{code} 前 {days} 天 {tf} 分 K", end=end.isoformat())
+    acc = {}
+    for ts, o, h, l, c, v, a in zip(k.ts, k.Open, k.High, k.Low, k.Close, k.Volume, k.Amount):
+        t = ns_to_dt(ts)
+        if t.date() >= today:
+            continue
+        m = (t.hour - 9) * 60 + t.minute - (0 if t.strftime("%H:%M") == "13:30" else 1)   # ts 是結束時間：09:01 那根 = 09:00–09:01
+        if not 0 <= m <= 270:
+            continue
+        key = (t.date().isoformat(), min(m // tf, 269 // tf))
+        o, h, l, c, v, a = float(o), float(h), float(l), float(c), int(v), float(a) / 1000.0
+        x = acc.get(key)
+        if x is None:
+            acc[key] = [o, h, l, c, v, a]
+        else:
+            x[1], x[2], x[3], x[4], x[5] = max(x[1], h), min(x[2], l), c, x[4] + v, x[5] + a
+    rows = [{"d": d, "t": f"{9 + b * tf // 60:02d}:{b * tf % 60:02d}", "o": x[0], "h": x[1], "l": x[2], "c": x[3], "v": x[4], "a": round(x[5], 1)}
+            for (d, b), x in sorted(acc.items())]
+    if rows:
+        try:
+            os.makedirs(CACHE_DIR, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(rows, f)
+        except OSError:
+            pass
+    return rows
+
+
 def _live_path(code, day):
     return os.path.join(LIVE_DIR, f"{code}_{day}.json")
 

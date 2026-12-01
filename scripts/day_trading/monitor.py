@@ -32,6 +32,8 @@ import support
 import world_holidays
 import orderflow
 import history
+import notes
+import multitf
 import src_mis
 import src_warrants as W
 import http_client as hc   # 別名不能叫 http：下面 import http.server 會把它蓋掉
@@ -283,6 +285,10 @@ class WebState:
         self.fear = None                  # 恐慌指數（fear_watch）：fear.state()
         self.support = None               # 國安基金護盤期與盤中拉抬偵測（fear_watch）：support.status() + pull
         self._hol = None                  # 國際休市參考（world_holidays.status，純計算、不連網）：holidays() 一天算一次
+        self.notes_scan = {"status": "off"}  # 盤後筆記的自動偵測（notes.auto_scan，背景）：off / running / done / error
+        self.notes_scan_next = None          # 正在偵測時又來一組不同的代碼：排在這裡，跑完接著跑（只留最新的一組）
+        self.notes_push = {"status": "off"}  # 筆記公開版推上 GitHub：off / pending（due 幾點推）/ running / done / error
+        self.notes_push_timer = None
 
     def holidays(self):
         """美、日、韓、新、陸的國定假日 / 股市休市（world_holidays.py）：今天日韓新陸有沒有開、昨晚美股有沒有開、接下來 30 天。只顯示、記錄，不擋。"""
@@ -328,7 +334,7 @@ class WebState:
                                "index": self.index, "updated": self.updated, "interval": self.interval, "shioaji": self.shioaji,
                                "picks": self.picks, "in_session": sess, "adding": self.adding, "winding": self.winding, "max_codes": MAX_CODES,
                                "boot": BOOT_ID, "site": self.site, "gap": self.gap, "fear": self.fear, "support": self.support,
-                               "holidays": self.holidays()},
+                               "holidays": self.holidays(), **notes_view()},
                               ensure_ascii=False, default=str)
 
     def history_json(self, code):
@@ -337,7 +343,12 @@ class WebState:
 
     def picker_json(self):
         with self.lock:
-            return json.dumps({**self.picker, "selected": self.selected, "max_pick": MAX_PICK}, ensure_ascii=False, default=str)
+            p = {**self.picker, "selected": self.selected, "max_pick": MAX_PICK}
+        # 盤後筆記：選股名單是給「資料日的下一個交易日」用的，提醒也看那一天
+        res = p.get("result") or {}
+        day = cal.next_trading_day(dt.date.fromisoformat(res["date"])) if res.get("date") else None
+        p.update(notes_view(day))
+        return json.dumps(p, ensure_ascii=False, default=str)
 
     def select(self, body):
         """POST /api/select {codes: [...]}：選股模式下選定監控標的（只能選一次；要換標的請重開 monitor）。"""
@@ -387,6 +398,11 @@ def tomorrow_json(codes):
             res = eod.tomorrow(codes)
             with WEB.lock:
                 WEB.tomorrow = {"status": "done", "result": res, "ts": time.time()}
+            # 盤後筆記自動偵測：復盤這幾檔 + 下一個交易日的選股名單（名單還沒出就先看復盤這幾檔，出了會再跑一次）
+            sc = res.get("screener") or {}
+            cand = notes.screener_codes(sc) if sc.get("date") == res.get("date") else []
+            day = dt.date.fromisoformat(res["date"])
+            notes_scan_bg(day, list(codes) + [c for c in cand if c not in codes], monitored=notes.monitored_codes(day) or list(codes), why="復盤")
         except BaseException as e:
             with WEB.lock:
                 WEB.tomorrow = {"status": "error", "error": str(e)[:300] or e.__class__.__name__, "ts": time.time()}
@@ -403,6 +419,171 @@ def tomorrow_json(codes):
             WEB.tomorrow = {"status": "running", "started": dt.datetime.now().strftime("%H:%M:%S"), "result": t.get("result")}
             threading.Thread(target=work, daemon=True).start()
         return json.dumps(WEB.tomorrow, ensure_ascii=False, default=str)
+
+
+def notes_view(day=None):
+    """盤後筆記（notes.py）：day（預設盤中看今天、收盤後看下一個交易日）要提醒的。讀檔有快取，/api/state 每次都可以呼叫。"""
+    try:
+        day = day or notes.view_day()
+        return {"notes": notes.active(day), "notes_day": day.isoformat(), "notes_scan": _scan_public()}
+    except Exception as e:
+        return {"notes": [], "notes_error": f"{e.__class__.__name__}: {str(e)[:120]}"}
+
+
+def _scan_public():
+    s = WEB.notes_scan
+    return {k: v for k, v in s.items() if k not in ("sig", "ts")}
+
+
+NOTES_PUSH_DELAY = 300          # 筆記改完幾秒後推上 GitHub（期間再改就重新計時；推之前刪掉，公開版就沒有那則的內容）
+_SYNC_LOCK = threading.Lock()   # git 同時只跑一個：收盤後的資料同步、筆記推送
+
+
+def notes_public():
+    """筆記公開版要不要推（.env NOTES_SYNC=0 關掉）；LOG_SYNC=0（驗證用）時不自動推。"""
+    return os.environ.get("NOTES_SYNC", "1") != "0"
+
+
+def _notes_changed(rec):
+    """notes.on_change：筆記有變動 → NOTES_PUSH_DELAY 秒後只推筆記公開版（sync_logs.py --notes），讓另一台、GitHub 上看得到。"""
+    if os.environ.get("LOG_SYNC", "1") == "0" or not notes_public():
+        return
+    with WEB.lock:
+        if WEB.notes_push_timer:
+            WEB.notes_push_timer.cancel()
+        t = threading.Timer(NOTES_PUSH_DELAY, _notes_push)
+        t.daemon = True
+        WEB.notes_push_timer = t
+        WEB.notes_push = {"status": "pending", "due": (dt.datetime.now() + dt.timedelta(seconds=NOTES_PUSH_DELAY)).strftime("%H:%M")}
+    t.start()
+
+
+def _notes_push():
+    with WEB.lock:
+        WEB.notes_push = {"status": "running"}
+        WEB.notes_push_timer = None
+    try:
+        with _SYNC_LOCK:
+            r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sync_logs.py"), "--notes"],
+                               capture_output=True, text=True, timeout=240)
+        msg = (r.stdout.strip().splitlines() or [""])[-1][-160:]
+        st = {"status": "done" if r.returncode == 0 else "error", "msg": msg + ("" if r.returncode == 0 else " " + r.stderr.strip()[-120:])}
+    except Exception as e:
+        st = {"status": "error", "msg": str(e)[:160]}
+    print(f"[筆記] 公開版推上 GitHub：{st['msg']}")
+    with WEB.lock:
+        if WEB.notes_push.get("status") == "running":
+            WEB.notes_push = {**st, "at": dt.datetime.now().strftime("%H:%M")}
+
+
+notes.on_change = _notes_changed
+
+
+def notes_json(date=None):
+    """GET /api/notes：復盤畫面第 8 塊。target = 現在寫的筆記預設從哪天開始提醒；active = 那天會提醒的；upcoming = 之後才開始的；
+    day = 寫在 date 那天復盤的（含已不再提醒的）。"""
+    try:
+        target = notes.next_remind_day()
+        return json.dumps({"target": target.isoformat(), "active": notes.active(target), "upcoming": notes.upcoming(target),
+                           "day": notes.for_date(date) if date else [], "date": date, "scan": _scan_public(),
+                           "max_text": notes.MAX_TEXT, "max_days": notes.MAX_DAYS, "public": notes_public(), "push": dict(WEB.notes_push),
+                           "auto_push": os.environ.get("LOG_SYNC", "1") != "0", "push_min": NOTES_PUSH_DELAY // 60},
+                          ensure_ascii=False, default=str)
+    except Exception as e:
+        return json.dumps({"error": f"{e.__class__.__name__}: {str(e)[:200]}"}, ensure_ascii=False)
+
+
+def notes_post(body):
+    """POST /api/notes {action: add / dismiss / undismiss / delete / scan, ...}。回 (ok, 結果)；結果附最新的 notes_json 內容。"""
+    if not isinstance(body, dict):
+        return False, {"error": "格式不對"}
+    act = body.get("action")
+    try:
+        if act == "add":
+            code = str(body.get("code") or "").strip().upper()
+            name = str(body.get("name") or "").strip()
+            if code and not name:
+                name = _name_of(code)
+            n, _ = notes.add(body.get("text"), code=code, start=body.get("start") or None, days=body.get("days") or 1,
+                             date=body.get("date") or None, name=name, local=body.get("local") is True)
+            res = {"added": n}
+        elif act in ("dismiss", "undismiss", "delete"):
+            res = {"note": getattr(notes, act)(body.get("id"))}
+        elif act == "scan":
+            res = {"scan": notes_scan_now(force=True)}
+        else:
+            return False, {"error": f"不認得的動作：{act}"}
+    except ValueError as e:
+        return False, {"error": str(e)}
+    d = body.get("view_date")
+    res.update(json.loads(notes_json(d if isinstance(d, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else None)))
+    return True, res
+
+
+def _name_of(code):
+    """筆記的代碼 → 名稱：先找監控中、選股名單、復盤的，都沒有才查一次 MIS（查不到就空白）。"""
+    with WEB.lock:
+        d = (WEB.daily.get(code) or {}).get("name")
+        if not d:
+            res = WEB.picker.get("result") or {}
+            d = next((r.get("name") for k in ("short", "long", "nds", "strong", "warrant") for r in res.get(k) or [] if r.get("code") == code), None)
+    if d:
+        return d
+    try:
+        q = src_mis.fetch([f"tse_{code}.tw", f"otc_{code}.tw"])
+        return (q.get(code) or {}).get("name") or ""
+    except Exception:
+        return ""
+
+
+def notes_scan_bg(day, codes, monitored=None, names=None, why="", force=False):
+    """背景跑盤後筆記的自動偵測（notes.auto_scan）。同時只跑一個；同一天同一組代碼 10 分鐘內不重跑（force 除外）。"""
+    codes = [c for c in dict.fromkeys(codes or []) if c]
+    if not codes:
+        return _scan_public()
+    sig = [day.isoformat(), sorted(codes)]
+    with WEB.lock:
+        s = WEB.notes_scan
+        if s.get("status") == "running":
+            if s.get("sig") != sig:      # 正在跑別組（例如收盤後那次）：排一個，跑完接著跑，名單出來那次才不會被吃掉
+                WEB.notes_scan_next = (day, codes, monitored, names, why)
+            return _scan_public()
+        if not force and s.get("sig") == sig and time.time() - s.get("ts", 0) < 600:
+            return _scan_public()
+        WEB.notes_scan = {"status": "running", "sig": sig, "day": day.isoformat(), "started": dt.datetime.now().strftime("%H:%M:%S"),
+                          "why": why, "n_codes": len(codes)}
+
+    def work():
+        try:
+            r = notes.auto_scan(day, codes, monitored=monitored, names=names)
+            st = {"status": "done", "added": len(r["added"]), "checked": r["checked"], "errors": r["errors"], "target": r["target"]}
+            if r["added"]:
+                print(f"[筆記] 自動偵測 {day}：新增 {len(r['added'])} 則提醒（{r['target']}）：" + "；".join(notes.line(n)[:60] for n in r["added"]))
+        except BaseException as e:
+            st = {"status": "error", "error": f"{e.__class__.__name__}: {str(e)[:200]}"}
+        with WEB.lock:
+            WEB.notes_scan = {**st, "sig": sig, "ts": time.time(), "day": day.isoformat(), "why": why, "n_codes": len(codes),
+                              "at": dt.datetime.now().strftime("%H:%M:%S")}
+            nxt, WEB.notes_scan_next = WEB.notes_scan_next, None
+        if nxt:
+            notes_scan_bg(*nxt)
+
+    threading.Thread(target=work, daemon=True).start()
+    return _scan_public()
+
+
+def notes_scan_now(force=False):
+    """最近一個收盤的交易日：當天監控過的 + 下一個交易日的選股名單（有的話）→ 背景自動偵測。"""
+    import eod
+    day = eod.ref_day()
+    mon = notes.monitored_codes(day)
+    with WEB.lock:
+        mon += [c for c in WEB.codes if c not in mon and day == dt.date.today()]
+        res = (WEB.tomorrow.get("result") or {}).get("screener") or {}
+        if res.get("date") != day.isoformat():
+            res = WEB.picker.get("result") or {}
+    cand = notes.screener_codes(res) if res.get("date") == day.isoformat() else []
+    return notes_scan_bg(day, mon + [c for c in cand if c not in mon], monitored=mon, why="手動" if force else "", force=force)
 
 
 MAX_PICK = 6   # 選股模式最多同時監控幾檔（每檔一條永豐串流與一次盤前資料）
@@ -429,6 +610,12 @@ def run_screener(top=3):
             res = TS.to_dict(TS.screen(TS.default_ref(), top, warr_max_new=2))
         with WEB.lock:
             WEB.picker = {"status": "done", "result": res, "finished": dt.datetime.now().strftime("%H:%M:%S")}
+        try:        # 盤後筆記自動偵測（資料日收盤後的事件 → 今天的提醒）：選股名單 + 那天監控過的；重大訊息開放資料早上才有前一天的
+            day = dt.date.fromisoformat(res["date"])
+            mon = notes.monitored_codes(day)
+            notes_scan_bg(day, mon + [c for c in notes.screener_codes(res) if c not in mon], monitored=mon, why="選股")
+        except Exception as e:
+            print(f"[筆記] 自動偵測沒跑：{str(e)[:100]}")
         print(f"[選股] {res['date']} 完成：做空 {','.join(r['code'] for r in res['short'][:top]) or '無'}"
               f"｜做多 {','.join(r['code'] for r in res['long'][:top]) or '無'}（{'大盤弱，弱勢股做空有效' if res['short_active'] else '大盤不弱，弱勢股做空無效'}；做多只在恐慌開低時做）"
               f"｜隔日沖倒貨候選 {','.join(r['code'] for r in (res.get('nds') or [])[:5]) or '無'}"
@@ -470,6 +657,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(json.dumps(history.all_summary(), ensure_ascii=False, default=str))
         if path == "/api/screener":
             return self._send(WEB.picker_json())
+        if path == "/api/notes":
+            d = (urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("date") or [""])[0]
+            return self._send(notes_json(d if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else None))
         if path in ("/api/review", "/api/review/tomorrow"):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if path == "/api/review":
@@ -480,24 +670,24 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self._send('{"error":"not found"}', code=404)
 
     def do_POST(self):
-        """POST /api/position（持倉面板）、/api/select（選股模式選標的）。只綁 127.0.0.1；要求 JSON（跨站表單送不了）且 Origin 是本機。"""
+        """POST /api/position（持倉面板）、/api/select（選股模式選標的）、/api/notes（盤後筆記）。只綁 127.0.0.1；要求 JSON（跨站表單送不了）且 Origin 是本機。"""
         path = urllib.parse.urlparse(self.path).path
         mon = getattr(WEB, "monitor", None)
-        if not ((path in ("/api/position", "/api/add", "/api/remove") and mon) or path == "/api/select"):
+        if not ((path in ("/api/position", "/api/add", "/api/remove") and mon) or path in ("/api/select", "/api/notes")):
             return self._send('{"error":"not found"}', code=404)
         origin = self.headers.get("Origin") or ""
         host = (urllib.parse.urlparse(origin).hostname or "") if origin else "127.0.0.1"
         if host not in ("127.0.0.1", "localhost") or "application/json" not in (self.headers.get("Content-Type") or ""):
             return self._send('{"error":"forbidden"}', code=403)
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 4096:
+        if n > 8192:         # 筆記最多 500 字（中文一字 3 bytes，JSON 跳脫後約 2KB）
             return self._send('{"error":"too large"}', code=413)
         try:
             body = json.loads(self.rfile.read(n) or b"{}")
         except Exception:
             return self._send('{"error":"bad json"}', code=400)
         code = body.get("code") if isinstance(body, dict) else None
-        ok, res = (WEB.select(body) if path == "/api/select" else mon.add_code(code) if path == "/api/add"
+        ok, res = (WEB.select(body) if path == "/api/select" else notes_post(body) if path == "/api/notes" else mon.add_code(code) if path == "/api/add"
                    else mon.remove_code(code) if path == "/api/remove" else mon.position_action(body))
         self._send(json.dumps(res, ensure_ascii=False, default=str), code=200 if ok else 400)
 
@@ -744,6 +934,12 @@ class Monitor:
         self.runs = {}                               # code -> 目前的連外次 / 連內次（_exhaustion 的回傳；訊號用來看反向是不是還亮著燈）
         self.liq = {}                                # code -> 最近一次流動性統計
         self.kd_live = {}                            # code -> 最近一次 KD 共振判斷（_kd_dual：大盤與個股 3 分 K）
+        self.k15_prior = {}                          # code -> 前幾個交易日的 15 分 K（src_shioaji.prior_bars；multitf 週期濾網）
+        self.tf15 = {}                               # code -> 最近一次 multitf.state（快迴圈算，訊號標註、儀表板 15 分 K 用）
+        self.k15_idx_now = {}                        # t00 / o00 -> 最近一次大盤 multitf.state（三線交叉警示附大盤排列）
+        self._cross_seen = {}                        # code -> 已經警示過的三線交叉（K 棒時間, 種類），同一根不重複
+        self._tl_seen = {}                           # code -> {(方向, 切線起點時間)}：1 分 K 切線突破，同一條線只警示一次
+        self.k15_prior_idx = {}                      # t00 / o00 -> 大盤前幾個交易日的 15 分 K（量 = 成交金額億元；儀表板大盤 15 分 K，只顯示）
         self.idx_chg_now = {}                        # t00 / o00 -> (今天漲跌幅 %, epoch)：快迴圈更新
         self.kd_pos = {}                             # code -> KD 共振通知後追蹤的假想部位（_kd_exit：碰壓力不過 / 碰支撐不破就警示出場）
         self.kd_ep = {}                              # code -> KD 共振的這一段（哪一邊、幾點開始、什麼時候結束），控制通知只發一次
@@ -774,7 +970,37 @@ class Monitor:
             self._add_ex(c)
         self.calibrate_after_close = False
         self._init_stream(codes, use_shioaji, big_lot)
+        self._load_k15(codes, index=True)
         self._ready.set()
+
+    def _load_k15(self, codes, index=False):
+        """前幾個交易日的 15 分 K（multitf 週期濾網）：背景抓，不拖慢啟動。永豐一次 kbars 查詢一檔（開盤前查不算額度，盤中算 1 次），
+        存 .cache/k15_<代碼>_<今天>.json，同一天重開直接讀；沒有永豐帳號就只有今天的 15 分 K。
+        index=True（啟動時）也抓加權、櫃買的（儀表板大盤 15 分 K 與布林，2026-12-01 加；只顯示）。"""
+        import src_shioaji
+
+        def work():
+            if index:
+                for k in ("t00", "o00"):
+                    try:
+                        rows = src_shioaji.prior_bars(k)
+                    except Exception as e:
+                        print(f"[15分K] {k} 大盤前幾天的 15 分 K 沒抓到：{str(e)[:100]}")
+                        continue
+                    if rows:
+                        self.k15_prior_idx[k] = rows
+            got = []
+            for c in codes:
+                try:
+                    rows = src_shioaji.prior_bars(c)
+                except Exception as e:
+                    print(f"[15分K] {c} 前幾天的 15 分 K 沒抓到：{str(e)[:100]}")
+                    continue
+                if rows:
+                    self.k15_prior[c] = rows
+                    got.append(c)
+            print(f"[15分K] 前 {src_shioaji.K15_DAYS} 個交易日的 15 分 K：{len(got)}/{len(codes)} 檔" + ("" if got else "（沒有永豐帳號就只用今天的，20MA 要等 20 根）"))
+        threading.Thread(target=work, daemon=True).start()
 
     def _add_ex(self, c):
         """這檔和它的族群成員加進 MIS 要查的代碼。用重新指定（不是原地改），另一條執行緒正在 sorted(self.ex_codes) 也不會出錯。"""
@@ -862,6 +1088,7 @@ class Monitor:
                     self._backfill_flow(ok)
                 else:
                     note = "；永豐串流訂閱失敗，這檔只有公開報價"
+            self._load_k15([code])
             with self.code_lock:
                 self.codes = self.codes + [code]                 # 新的 list：其他執行緒手上的舊 list 不受影響
             with WEB.lock:
@@ -1529,6 +1756,13 @@ class Monitor:
     ENV_GATE = True
     # 只寫參考、不擋的過濾（2026-11-24 復盤：全期驗證擋了沒有比較好，見 make() 裡的說明）。拿掉就恢復擋。
     REF_ONLY = ("重複過濾", "追價過濾")
+    # 主訊號（支撐壓力的做空 / 做多）只當參考（2026-11-27 使用者決定）：不叮、不跳通知、不寫「建議」，畫面上標「ⓘ 參考做空 / 做多」，
+    # 照樣追蹤假設結果、寫進 signal_outcomes（sig.ref_only = True），過濾照舊判斷。
+    #   原因：照使用者的出場（碰壓力不過 / 碰支撐不破）、使用者的價位（盤中前高前低、大盤、大戶均價、隔日沖均價）重算，
+    #   歷史逐筆每筆 −0.27%、tw_stocker −0.27%、實盤 −0.09%；三個修正（壓力今天擋住過、報酬風險比 ≥0.75、底部不追空）
+    #   最好的組合大樣本仍是每筆 −0.24%，不管怎麼過濾、怎麼出場都沒有優勢，照「沒有適合的就不做」。
+    #   開盤策略（09:05 開高放空）、KD 共振通知、你自己在持倉面板排的單照樣叮。DAYTRADE_MAIN_NOTIFY=1 恢復舊的「▶ 建議」＋叮。
+    MAIN_NOTIFY = os.environ.get("DAYTRADE_MAIN_NOTIFY", "0") == "1"
 
     def _env_ctx(self, c, ev, q, now, inzone, run5):
         """訊號當下的環境（給 env_combos 判斷）：欄位跟 signal_outcomes 的 features 同一套算法（_track_alerts），研究和即時才對得上。"""
@@ -1830,7 +2064,7 @@ class Monitor:
             return None
         verb, side_txt, ext, big_vol, big = b["verb"], b["side_txt"], b["from"], b["big_vol"], b["big_lots"]
         status = f"⚠ 撤單：{self.BURST_SEC} 秒內從 {ext} 被大單{verb}到 {p}（{side_txt} {big_vol} 張，≥{big} 張算大單）"
-        alert = (f"⚠ 撤單 {cur['label']} 掛 {lim}：{self.BURST_SEC} 秒內從 {ext} 被大單{verb}到 {p}（{side_txt} {big_vol} 張），"
+        alert = (f"⚠ 撤單 {'參考' if cur.get('ref_only') else ''}{cur['label']} 掛 {lim}：{self.BURST_SEC} 秒內從 {ext} 被大單{verb}到 {p}（{side_txt} {big_vol} 張），"
                  f"還沒成交的單先撤，這筆不進；已經成交的照停損 {cur['stop']} 走。"
                  f"回測這種被大單{verb}穿才成交的單每筆淨 −0.37%，平均 −0.22%")
         return {**b, "status": status, "alert": alert}
@@ -2016,6 +2250,7 @@ class Monitor:
         v = {k: v for k, v in pos.items() if k != "flags"}
         v["now"] = p; v["can_undo"] = can_undo
         v["burst"] = pos["flags"].get("burst")
+        v["void"] = pos["flags"].get("void")          # 排隊中已碰停損（計畫作廢）
         v["hint"] = pos["flags"].get("hint")
         if pos["state"] == "holding" and p:
             sgn = 1 if pos["side"] == "long" else -1
@@ -2048,7 +2283,19 @@ class Monitor:
                             self._pos_alert(c, now, f"⚠ 撤單 你排的{pos['label']} {qp}：{self.BURST_SEC} 秒內從 {b['from']} 被大單{b['verb']}到 {p}"
                                                     f"（{b['side_txt']} {b['big_vol']} 張），還沒成交就先撤；已經成交的照停損 {pos['stop']} 走")
                             self._notify("exit", c, f"⚠ 撤單：你排的{pos['label']} {qp} 被大單{b['verb']}過來", "還沒成交就先撤")
-                    if (p >= qp) if short else (p <= qp):
+                    # 還沒按成交、價格已經碰到停損：這筆計畫作廢（之後價格回來也一樣），提示撤單。
+                    # 12/01 京元電：排空 200、停損 201，12:26 碰 201、12:32 到 202.5，面板卻一直寫「價格到了 200，成交了就按成交」，
+                    # 12:48 才按成交、10 秒後停損出場；而且沒按成交前，持倉的停損提醒不會響。
+                    if not fl.get("void") and ((p >= pos["stop"]) if short else (p <= pos["stop"])):
+                        fl["void"] = {"time": now.strftime("%H:%M:%S"), "px": p}
+                        self._pos_alert(c, now, f"⛔ 你排的{pos['label']} {qp} 還沒按成交，價格 {p} 已經碰到停損 {pos['stop']}：計畫作廢，還沒成交就撤單；"
+                                                f"其實已經成交的先按「成交」再照停損出場")
+                        self._notify("exit", c, f"⛔ 你排的{pos['label']} {qp} 已碰停損 {pos['stop']}（現價 {p}）", "計畫作廢：還沒成交就撤單，已成交的照停損出場")
+                    if fl.get("void"):
+                        vd = fl["void"]
+                        fl["hint"] = (f"⛔ {vd['time']} 價格 {vd['px']} 已碰停損 {pos['stop']}，這筆計畫作廢（價格回來也一樣）："
+                                      f"還沒成交就撤單；其實已經成交的，先按「成交」再照停損出場")
+                    elif (p >= qp) if short else (p <= qp):
                         fl["hint"] = f"價格到了 {qp}，成交了就按「成交」"
                         if not fl.get("reach"):
                             fl["reach"] = True
@@ -2104,8 +2351,11 @@ class Monitor:
                                 rec["sig"]["cancelled"] = burst
                     elif (p >= lo) if short else (p <= hi):
                         cur.update(filled=True, fill_px=p, fill_ts=now.timestamp(), price=p)
-                        self._add_alert(c, now, f"▶ 掛單成交 {cur['label']} @{p}（進場區 {lo}–{hi}）：停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
-                        self._notify("entry", c, f"▶ 掛單成交 {cur['label']} @{p}", f"停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
+                        if cur.get("ref_only"):
+                            self._add_alert(c, now, f"ⓘ 參考掛單成交 {cur['label']} @{p}（進場區 {lo}–{hi}，只記錄假設結果）：停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
+                        else:
+                            self._add_alert(c, now, f"▶ 掛單成交 {cur['label']} @{p}（進場區 {lo}–{hi}）：停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
+                            self._notify("entry", c, f"▶ 掛單成交 {cur['label']} @{p}", f"停損 {cur['stop']}，目標 {cur['t1']} / {cur['t2']}")
                     elif (p <= cur["t1"]) if short else (p >= cur["t1"]):
                         cur["status"] = f"○ 未成交：沒回到 {lo}–{hi} 就到目標 1，放棄"
                     elif now.timestamp() - cur["since_ts"] > 1200:
@@ -2131,8 +2381,9 @@ class Monitor:
                     res = {"✔": "贏", "✘": "輸", "⏱": "到時結算", "○": "未成交"}.get(cur["status"][:1], "撤單")
                     self._sig_done.setdefault(c, []).append({"side": cur["side"], "lo": cur["zone"][0], "hi": cur["zone"][1], "since": cur["since"],
                                                              "label": cur["label"], "res": res, "ext": (min(ext) if sh else max(ext)) if ext else None})
-                    self._add_alert(c, now, f"{cur['status']}：{cur['label']} @{cur['price']}" if not cur.get("cancelled") else cur["cancelled"]["alert"])
-                    if res != "未成交":
+                    rtag = "參考" if cur.get("ref_only") else ""
+                    self._add_alert(c, now, f"{cur['status']}：{rtag}{cur['label']} @{cur['price']}" if not cur.get("cancelled") else cur["cancelled"]["alert"])
+                    if res != "未成交" and not cur.get("ref_only"):
                         self._notify("exit", c, (cur["cancelled"]["alert"] if cur.get("cancelled") else f"{cur['status'].split('，')[0]}：{cur['label']} @{cur['price']}")[:70],
                                      "模型的訊號結案（你自己的單照持倉面板的停損 / 目標）")
             if cur.get("status") and now.timestamp() - cur["end_ts"] > 120:
@@ -2221,14 +2472,16 @@ class Monitor:
                    "p": ps if short else pl, "zone": [lo, hi], "filled": inzone, "filled_at_alert": inzone,
                    "fill_px": p if inzone else None, "fill_ts": now.timestamp() if inzone else None,
                    "alert_px": p, "chase": round(chase, 3), "rr_now": rr_now and round(rr_now, 2), "rr_zone": rr_zone and round(rr_zone, 2),
-                   "space": space}
+                   "space": space, "ref_only": not self.MAIN_NOTIFY}
+            # 只當參考（MAIN_NOTIFY 關）：文字寫「ⓘ 參考做空」不寫「▶ 建議做空」、不叮；alert_outcomes 的種類名稱照舊（建議做空 / 做多），歷史才接得上
+            hd, verb = ("▶", "建議") if self.MAIN_NOTIFY else ("ⓘ", "參考")
             lim_why = self._limit_block(c, side, p, t1, q)
             if lim_why:
                 # 漲停鎖死買不到、跌停鎖死空不到、目標超過漲跌停：不發，也不追蹤假設結果（根本成交不了）
                 lkey = ("limit", c, side)
                 if now.timestamp() - self._sig_seen.get(lkey, 0) >= 900:
                     self._sig_seen[lkey] = now.timestamp()
-                    self._add_alert(c, now, f"⏸ 漲跌停過濾：原本要建議{label} @{p}，但{lim_why}，不發")
+                    self._add_alert(c, now, f"⏸ 漲跌停過濾：原本要{verb}{label} @{p}，但{lim_why}，不發")
                 return None
             sig["run5"], sig["run5_tk"] = self._run_before(bars, p, side, now)
             # 環境組合（2026-11-18）：當下環境要符合實盤贏過的前 10 種組合之一才發，沒有適合的進場點就不做（env_combos.py）
@@ -2280,6 +2533,13 @@ class Monitor:
                 sig["support_pull"] = {k: pl.get(k) for k in ("time", "r_hw", "r_tx", "r_otc")}
                 sig.setdefault("refs", []).append({"kind": "護盤拉抬", "text": (f"{pl['time'][:5]} 權值股突然被拉（加權 5 分鐘 {pl['r_tx']:+.1f}%）："
                     + ("護盤期這種拉抬 7 次裡 6 次收盤更低，追多小心" if side == "long" else "可能再被拉一段，停損放寬或等拉完再進；護盤期 7 次裡 6 次收盤更低"))})
+            try:        # 15 分 K 週期濾網等（multitf，2026-11-30 加）：只當參考，記 sig["tf15"] 之後分組驗證
+                st15 = self.tf15.get(c)
+                if st15:
+                    sig["tf15"] = multitf.tag(st15, side)
+                    sig.setdefault("refs", []).append({"kind": "15分K", "text": multitf.ref_text(st15, side)})
+            except Exception as e:
+                print(f"[{now:%H:%M:%S}] {c} 15 分 K 參考失敗：{str(e)[:100]}")
             try:
                 sig["kd"] = self._kd_ref(c, q, bars, self._idx_ser("t00"))
                 sig.setdefault("refs", []).append({"kind": "KD", "text": self._kd_text(sig["kd"])})
@@ -2315,7 +2575,7 @@ class Monitor:
                 self._sig_seen[bkey] = now.timestamp()
                 sig.update(blocked=True, block_reason=blk, block_kind=kind)
                 self.sig_block[c] = sig
-                self._add_alert(c, now, f"⏸ {kind}：原本要建議{label} @{p}（{why.split('（')[0]}），但{blk}，不發；照樣追蹤假設進場的結果")
+                self._add_alert(c, now, f"⏸ {kind}：原本要{verb}{label} @{p}（{why.split('（')[0]}），但{blk}，不發；照樣追蹤假設進場的結果")
                 return None
             self._sig_seen[key] = now.timestamp()
             self.signals[c] = sig
@@ -2348,14 +2608,17 @@ class Monitor:
                 sig["liq"] = lq
                 score_txt += f"｜⚠ 掛單薄（最佳一檔約 {lq['l1']:.0f} 張）：單筆 ≤{lq['max_lots']} 張、用限價"
             env_note = f"｜{sig['env_txt'][0]}" if sig.get("env_txt") else ""
-            if inzone:
-                self._notify("entry", c, f"▶ 建議{label} @{p}", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
+            if self.MAIN_NOTIFY:
+                if inzone:
+                    self._notify("entry", c, f"▶ 建議{label} @{p}", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
+                else:
+                    self._notify("entry", c, f"▶ 建議{label} 掛 {lo}–{hi}（現價 {p}，等回再進）", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
             else:
-                self._notify("entry", c, f"▶ 建議{label} 掛 {lo}–{hi}（現價 {p}，等回再進）", f"停損 {stop}，目標 {t1} / {t2}{env_note}")
+                score_txt += "｜ⓘ 只當參考、不建議進場：主訊號照你的出場回測大樣本每筆 −0.24% ～ −0.27%，沒有優勢（照樣記錄結果）"
             if inzone:
-                self._add_alert(c, now, f"▶ 建議{label} @{p}：{why}；停損 {stop}，目標 {t1}{f'（{t1_name}）' if t1_name else ''} / {t2}（報酬風險比 {rr_now:.1f}）{score_txt}")
+                self._add_alert(c, now, f"{hd} {verb}{label} @{p}：{why}；停損 {stop}，目標 {t1}{f'（{t1_name}）' if t1_name else ''} / {t2}（報酬風險比 {rr_now:.1f}）{score_txt}")
             else:
-                self._add_alert(c, now, f"▶ 建議{label} 掛 {lo}–{hi}（現價 {p} 已{'殺低' if short else '追高'}，報酬風險比只剩 {rr_now:.1f}，等回再進）："
+                self._add_alert(c, now, f"{hd} {verb}{label} 掛 {lo}–{hi}（現價 {p} 已{'殺低' if short else '追高'}，報酬風險比只剩 {rr_now:.1f}，等回再進）："
                                         f"{why}；停損 {stop}，目標 {t1} / {t2}{score_txt}")
             return sig
 
@@ -2393,10 +2656,16 @@ class Monitor:
                    ("權證爆量", r"權證.*成交.*張"), ("主力急回補", r"主力 \d+ 分鐘內回補"), ("主力急出", r"主力 \d+ 分鐘內出掉"),
                    ("主力加速出貨", r"再倒"), ("主力加速吃貨", r"再買"), ("主力拉高出貨", r"拉高出貨"),
                    ("反彈動能", r"反彈動能"), ("殺盤動能", r"殺盤動能"), ("權證急漲+委買厚", r"權證急漲 \+ 委買"),
-                   ("建議做空", r"▶ 建議做空"), ("建議做多", r"▶ 建議做多"), ("掛單成交", r"▶ 掛單成交"), ("逆勢過濾", r"⏸ 逆勢過濾"), ("漲跌停過濾", r"⏸ 漲跌停過濾"), ("急漲過濾", r"⏸ 急漲過濾"), ("空間過濾", r"⏸ 空間過濾"), ("重複過濾", r"⏸ 重複過濾"), ("追價過濾", r"⏸ 追價過濾"), ("環境過濾", r"⏸ 環境過濾"), ("恐慌暫停", r"⏸ 恐慌暫停"), ("撤單", r"⚠ 撤單 "), ("延緩撮合", r"延緩撮合"),
+                   ("建議做空", r"▶ 建議做空|ⓘ 參考做空"), ("建議做多", r"▶ 建議做多|ⓘ 參考做多"), ("掛單成交", r"▶ 掛單成交|ⓘ 參考掛單成交"), ("逆勢過濾", r"⏸ 逆勢過濾"), ("漲跌停過濾", r"⏸ 漲跌停過濾"), ("急漲過濾", r"⏸ 急漲過濾"), ("空間過濾", r"⏸ 空間過濾"), ("重複過濾", r"⏸ 重複過濾"), ("追價過濾", r"⏸ 追價過濾"), ("環境過濾", r"⏸ 環境過濾"), ("恐慌暫停", r"⏸ 恐慌暫停"), ("撤單", r"⚠ 撤單 "), ("延緩撮合", r"延緩撮合"),
                    ("掛單薄", r"^⚠ 掛單薄"), ("買盤竭盡", r"^➕ 買盤竭盡"), ("賣盤竭盡", r"^➕ 賣盤竭盡"),
                    ("KD 雙低檔", r"^[➕📶] KD 雙低檔"), ("KD 雙高檔", r"^[➕📶] KD 雙高檔"), ("KD 雙高檔不加分", r"^ⓘ KD 雙高檔"),   # KD 共振（2026-11-26 加）
                    ("KD 雙低檔出場", r"^➖ KD 雙低檔出場"), ("KD 雙高檔出場", r"^➖ KD 雙高檔出場"),
+                   # 三線交叉（2026-12-01 加，只警示）：挑法全中的另外分一類，之後比較「符合使用者挑法」有沒有比較準
+                   ("三線黃金交叉（挑法全中）", r"^📐 15分K 黃金交叉.*做多挑法 2/2"), ("三線死亡交叉（挑法全中）", r"^📐 15分K 死亡交叉.*做空挑法 2/2"),
+                   ("三線黃金交叉", r"^📐 15分K 黃金交叉"), ("三線死亡交叉", r"^📐 15分K 死亡交叉"),
+                   # 1 分 K 帶量切線突破（2026-12-01 加，只警示）
+                   ("切線突破做多（挑法全中）", r"^📏 1分K 帶量突破下降切線.*做多挑法 2/2"), ("切線跌破做空（挑法全中）", r"^📏 1分K 帶量跌破上升切線.*做空挑法 2/2"),
+                   ("切線突破做多", r"^📏 1分K 帶量突破下降切線"), ("切線跌破做空", r"^📏 1分K 帶量跌破上升切線"),
                    # 撤單觀察 / 程式單偵測（orderflow.py，2026-11-26 加）：分類後 alert_outcomes 有 10 / 30 分鐘後的價格，之後驗證有沒有用
                    ("撤單觀察", r"^⚠ 撤單觀察"), ("整數撤單", r"^⚠ 整數撤單"), ("固定張數撤掛", r"^⚠ 固定張數(撤單|掛單|掛撤)"),
                    ("掛單牆", r"^⚠ (買單牆|賣單牆)"), ("疑似程式單", r"^⚠ 疑似程式單"), ("固定張數成交", r"^⚠ 固定張數成交"), ("大單拆單", r"^⚠ 大單拆單"), ("固定張數連發", r"^⚠ 固定張數連發")]
@@ -2448,7 +2717,7 @@ class Monitor:
                 ev = WEB.latest.get(c) or {}
                 inf = ev.get("info") or {}
                 walls = self.walls.get(c, {})
-                extra = {"sig": {k: sg.get(k) for k in ("side", "price", "stop", "t1", "t2", "why", "label", "zone", "filled_at_alert", "alert_px", "chase", "run5", "run5_tk", "rr_now", "rr_zone", "blocked", "block_reason", "block_kind", "cancelled", "exh", "exh_lit", "space", "env", "env_conds", "refs", "filters", "fear", "support_pull", "kd", "kd_dual", "holidays", "orderflow")},
+                extra = {"sig": {k: sg.get(k) for k in ("side", "price", "stop", "t1", "t2", "why", "label", "zone", "filled_at_alert", "alert_px", "chase", "run5", "run5_tk", "rr_now", "rr_zone", "ref_only", "blocked", "block_reason", "block_kind", "cancelled", "exh", "exh_lit", "space", "env", "env_conds", "refs", "filters", "fear", "support_pull", "kd", "kd_dual", "holidays", "orderflow", "tf15")},
                          "features": {"idx_trend_10m": inf.get("idx_trend_10m"), "group_trend_10m": inf.get("group_trend_10m"),
                                       "momentum": (inf.get("momentum") or {}).get("dir"), "vol_pace": inf.get("vol_pace"),
                                       "rs_vs_index": inf.get("rs_vs_index"), "group_avg": inf.get("group_avg"), "chg_pct": inf.get("chg_pct"),
@@ -2662,7 +2931,7 @@ class Monitor:
                **score,
                "ret_10m": (rec["out"].get("10m") or {}).get("ret_pct"), "ret_30m": (rec["out"].get("30m") or {}).get("ret_pct"),
                "suspects": suspects, "why": sg.get("why"), "features": feat, "factors": rec.get("factors"), "exh": sg.get("exh"), "exh_lit": sg.get("exh_lit"),
-               "space": sg.get("space"), "env": sg.get("env"), "env_conds": sg.get("env_conds"), "refs": sg.get("refs"), "filters": sg.get("filters"), "fear": sg.get("fear"), "support_pull": sg.get("support_pull"), "kd": sg.get("kd"), "kd_dual": sg.get("kd_dual"), "holidays": sg.get("holidays"), "orderflow": sg.get("orderflow")}
+               "space": sg.get("space"), "env": sg.get("env"), "env_conds": sg.get("env_conds"), "refs": sg.get("refs"), "filters": sg.get("filters"), "fear": sg.get("fear"), "support_pull": sg.get("support_pull"), "kd": sg.get("kd"), "kd_dual": sg.get("kd_dual"), "holidays": sg.get("holidays"), "orderflow": sg.get("orderflow"), "tf15": sg.get("tf15")}
         if sg.get("blocked"):
             out.update(blocked=True, block_reason=sg.get("block_reason"), block_kind=sg.get("block_kind"))
         if sg.get("cancelled"):
@@ -2912,6 +3181,143 @@ class Monitor:
         L.append([now.strftime("%H:%M:%S"), text])
         del L[:-30]
 
+    def _idx_k15(self, k, q, ref, now):
+        """
+        大盤（t00 加權 / o00 櫃買）的 15 分 K 狀態（multitf.state，量用成交金額億元）。只顯示在儀表板的大盤圖，不進訊號。
+        今天的分 K：永豐指數串流（開高低收 + 累計量差）；只有 MIS 時用取樣湊（沒有量）。
+        日 K 價位：昨收 = 官方參考價、昨高 / 昨低 = 前一個交易日的 15 分 K 湊；月線只有加權、而且加權日 K 已經抓到才有
+        （這裡不去抓：證交所被擋時會拖慢快迴圈）。季線要 60 天日 K，盤中的日 K 只抓兩個月，沒有。
+        """
+        if self.index_stream:
+            series = self.flow_src.index_k(k)
+        else:
+            series = [[kk, v[0], v[1], v[2], v[3], 0, 0] for kk, v in sorted(self.idx_bars[k].items()) if kk != "_v"]
+        tech = {"close": q.get("y")}
+        prior = self.k15_prior_idx.get(k) or []
+        if prior:
+            day = [b for b in prior if b["d"] == prior[-1]["d"]]
+            tech["high"], tech["low"] = max(b["h"] for b in day), min(b["l"] for b in day)
+        if k == "t00" and self._idx_day.get("date") == now.date():
+            closes = [c for _, _, c in (self._idx_day.get("hlc") or [])]
+            if len(closes) >= 20:
+                tech["ma20"] = sum(closes[-20:]) / 20
+        qi = {"ref": ref, "o": q.get("o") or (series[0][1] if series else None)}
+        return multitf.state(prior, series, qi, tech, (now.hour - 9) * 60 + now.minute, unit="億")
+
+    PICK_WARR_AMT = 5e6       # 權證「大買」：前一天成交金額至少這麼多（跟選股腳本 WARR_MIN_AMT 一樣）
+    PICK_WARR_SURGE = 3.0     # 而且是前 5 日均的幾倍（跟選股腳本 WARR_SURGE 一樣）
+
+    def _pick_check(self, c, side):
+        """
+        使用者自己的挑股條件（2026-12-01）：做多 = 法人連買、前一天權證做多；做空 = 弱勢股、前一天權證做空。
+        回 (符合幾個, 共幾個, [每個條件一段文字])；資料抓不到的寫「抓不到」、不算符合。只用盤前資料（prep 的 daily）。
+        """
+        d = self.daily.get(c) or {}
+        w = d.get("warrants") or {}
+        out, ok = [], 0
+        amt = lambda x: f"{x / 1e8:.2f} 億" if x >= 1e8 else f"{x / 1e4:,.0f} 萬"
+        if side == "long":
+            ins = d.get("insti") or {}
+            days = sorted(ins, reverse=True)
+            # 12/01 以前的盤前資料：證交所擋連線時三天都存成 0（沒有 insti_missing 欄位），跟 prep 一樣當成抓不到
+            old_zero = "insti_missing" not in d and ins and all(v and not any(v.values()) for v in ins.values())
+            if not days or ins.get(days[0]) is None or old_zero:
+                out.append("法人連買：抓不到")
+            else:
+                streak = 0
+                for x in days:
+                    v = ins.get(x)
+                    if not v or (v.get("foreign", 0) + v.get("trust", 0)) <= 0:
+                        break
+                    streak += 1
+                v0 = ins[days[0]]
+                net = v0.get("foreign", 0) + v0.get("trust", 0)
+                if streak >= 2:
+                    ok += 1; out.append(f"法人（外資＋投信）連買 {streak} 天 ✓")
+                else:
+                    out.append(f"法人沒有連買（昨天外資＋投信 {net:+,} 張）✗")
+            ca, cs = w.get("call_amt"), w.get("call_surge")
+            if ca is None:
+                out.append("前一天權證做多：抓不到")
+            elif ca >= self.PICK_WARR_AMT and (cs is None or cs >= self.PICK_WARR_SURGE):
+                ok += 1; out.append(f"前一天認購權證大買 {amt(ca)}" + (f"（5 日均 ×{cs:.1f}）" if cs else "") + " ✓")
+            else:
+                out.append(f"前一天認購 {amt(ca)}" + (f"（5 日均 ×{cs:.1f}）" if cs else "") + " ✗")
+        else:
+            ws = d.get("weak_screen")
+            if not ws:
+                out.append("弱勢股：抓不到")
+            elif ws.get("hit"):
+                ok += 1; out.append("弱勢股 5/5 ✓" + ("" if ws.get("mkt_weak") else "（但大盤在 20 日線上）"))
+            else:
+                out.append(f"弱勢股 {ws.get('n_ok', 0)}/5 ✗")
+            pa, ps, ca = w.get("put_amt"), w.get("put_surge"), w.get("call_amt") or 0
+            if pa is None:
+                out.append("前一天權證做空：抓不到")
+            else:
+                # put_surge 是 12/01 才加的欄位：舊的盤前資料沒有 5 日均，改看「認售成交金額比認購大」
+                big = pa >= self.PICK_WARR_AMT and ((ps >= self.PICK_WARR_SURGE) if ps is not None else pa > ca)
+                why = f"（5 日均 ×{ps:.1f}）" if ps is not None else f"（認購 {amt(ca)}）"
+                if big:
+                    ok += 1; out.append(f"前一天認售權證大買 {amt(pa)}{why} ✓")
+                else:
+                    out.append(f"前一天認售 {amt(pa)}{why} ✗")
+        return ok, 2, out
+
+    def _tl_alert(self, c, series, now):
+        """
+        1 分 K 帶量切線突破警示（2026-12-01 使用者：台玻、華經的圖「點跟點對齊畫下來」「突破線買」，加警示就好）。
+        偵測在 multitf.tl_break_1m；這裡附挑法對照、停損參考（拉回低點下 / 反彈高點上 1 tick）。只進警示欄、不出聲、不進分數。
+        """
+        mi = (now.hour - 9) * 60 + now.minute
+        if not 5 <= mi <= 240:                # 09:05 前資料太少；13:00 後不進場
+            return
+        seen = self._tl_seen.setdefault(c, set())
+        for e in multitf.tl_break_1m(series, mi):
+            key = (e["side"], e["key"])
+            if key in seen:
+                continue
+            seen.add(key)
+            long_ = e["side"] == "long"
+            ok, tot, picks = self._pick_check(c, e["side"])
+            hh, mm = map(int, str(e["t"]).split(":")[:2])
+            end = hh * 60 + mm + 1
+            tk = I.tick_size(e["ext"])
+            stop = round(e["ext"] - tk, 2) if long_ else round(e["ext"] + tk, 2)
+            n = multitf._n
+            self._add_alert(c, now, f"📏 1分K 帶量{'突破下降' if long_ else '跌破上升'}切線（{end // 60:02d}:{end % 60:02d} 收 {n(e['close'])}、量 ×{e['vr']:g}；"
+                                    f"線約 {n(e['line'])}：{e['p1'][0]} {'高' if long_ else '低'} {n(e['p1'][1])} → {e['p2'][0]} {n(e['p2'][1])}，"
+                                    f"{'拉回低' if long_ else '反彈高'} {n(e['ext'])}）：{'做多' if long_ else '做空'}挑法 {ok}/{tot}（{'、'.join(picks)}）"
+                                    f"｜停損參考 {n(stop)}（{'拉回低點下' if long_ else '反彈高點上'} 1 tick）｜只是訊號、不一定要進場（沒回測）")
+
+    def _cross_alert(self, c, st, q, now):
+        """
+        三線交叉盤中警示（2026-12-01 使用者：交叉只是一個訊號，不代表一定要進場，盤中給警示就好）。
+        今天剛走完的那根 15 分 K 變成多頭 / 空頭排列時發一則，附使用者挑股條件的對照與大盤排列；
+        只進警示欄（alert_outcomes 會補 10 / 30 分鐘後的價格，之後驗證），不出聲、不進分數、不擋訊號。
+        """
+        last = ((st or {}).get("cross") or {}).get("last")
+        if not last or last.get("d") != "今天" or last.get("ago") != 0:
+            return
+        key = (last["t"], last["kind"])
+        if self._cross_seen.get(c) == key:
+            return
+        self._cross_seen[c] = key
+        hh, mm = map(int, str(last["t"]).split(":")[:2])
+        end = hh * 60 + mm + multitf.TF
+        if end > 13 * 60 + 15:            # 13:15–13:30 那根收完已經收盤，來不及做
+            return
+        golden = last["kind"] == "golden"
+        side = "long" if golden else "short"
+        ok, tot, picks = self._pick_check(c, side)
+        ik = "o00" if (self.daily.get(c) or {}).get("market") == "otc" else "t00"
+        icx = ((self.k15_idx_now.get(ik) or {}).get("cross") or {})
+        itxt = {1: "三線多頭排列", -1: "三線空頭排列", 0: "三線糾結"}.get(icx.get("arr"))
+        self._add_alert(c, now, f"📐 15分K {'黃金' if golden else '死亡'}交叉（{end // 60:02d}:{end % 60:02d} 收 {multitf._n(last['px'])}，"
+                                f"紫線在最{'下' if golden else '上'}面）：{'做多' if golden else '做空'}挑法 {ok}/{tot}（{'、'.join(picks)}）"
+                                + (f"｜{'櫃買' if ik == 'o00' else '大盤'} {itxt}" if itxt else "")
+                                + "｜只是訊號、不一定要進場（回測扣成本後沒優勢）")
+
     @staticmethod
     def _mis_bar(bars, now, price, cumvol):
         """用 MIS 報價湊分 K：同一分鐘內更新 h/l/c，量用累積量差。"""
@@ -3066,7 +3472,7 @@ class Monitor:
                 "quotes": {}, "series": {}, "flow": {}, "warrants": {}, "alerts": {},
                 "shioaji": bool(self.flow_src), "index_stream": self.index_stream, "interval": self.interval,
                 "fast_every": 3 if self.flow_src else 10, "mis_t": dt.datetime.fromtimestamp(self._last_mis_t).strftime("%H:%M:%S"),
-                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
+                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "k15_idx": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
                 "mis_fail": self._mis_fail,
                 "capture": {"mode": mode, "text": self._capture_text(mode)}}
         for k in ("t00", "o00"):
@@ -3083,6 +3489,12 @@ class Monitor:
                     else:
                         self._mis_bar(self.idx_bars[k], now, ref, 0)
                         live["index_series"][k] = [[kk, v[3]] for kk, v in sorted(self.idx_bars[k].items()) if kk != "_v"]
+                    try:        # 大盤 15 分 K、布林、量（成交金額）、昨高低（multitf；只顯示，不進訊號）
+                        live["k15_idx"][k] = self.k15_idx_now[k] = self._idx_k15(k, q, ref, now)
+                    except Exception as e:
+                        if not getattr(self, "_k15_idx_err", None):
+                            self._k15_idx_err = True
+                            print(f"[15分K] 大盤計算失敗（之後同樣的錯不再印）：{e.__class__.__name__}: {str(e)[:120]}")
         if mode == "live" and self._trading_today():
             try:
                 self._index_alerts(live, now)
@@ -3120,6 +3532,16 @@ class Monitor:
             else:
                 self._mis_bar(self.mis_bars[c], now, q["ref"], q.get("v"))
                 live["series"][c] = [[kk] + v for kk, v in sorted(self.mis_bars[c].items()) if kk != "_v"]
+            try:        # 15 分 K 週期濾網、均價線、布林、量能、切線、跳空（multitf；只當參考）
+                self.tf15[c] = multitf.state(self.k15_prior.get(c) or [], live["series"][c], q, self.daily[c].get("tech") or {},
+                                             (now.hour - 9) * 60 + now.minute)
+                live["k15"][c] = self.tf15[c]
+                self._cross_alert(c, self.tf15[c], q, now)
+                self._tl_alert(c, live["series"][c], now)
+            except Exception as e:
+                if not getattr(self, "_tf15_err", None):
+                    self._tf15_err = True
+                    print(f"[15分K] 計算失敗（之後同樣的錯不再印）：{e.__class__.__name__}: {str(e)[:120]}")
             flow = self.flow_src.flow(c, price=q["ref"]) if self.flow_src else None
             self._flow_now[c] = flow
             if flow:
@@ -3328,6 +3750,20 @@ class Monitor:
         寫進每筆估算、警示、訊號紀錄，統計與演化時分開（MIS 模式的訊號時機和勝率都不準，不該混進模型評分）。"""
         return "shioaji" if self.flow_src else "mis"
 
+    def _notes_scan_once(self):
+        """收盤後（13:35 起）對今天監控的幾檔跑一次盤後筆記的自動偵測（尾盤集合競價、重大訊息、處置）。選股名單傍晚才出，
+        那部分在打開復盤（明天的準備）或隔天早上選股時再跑。"""
+        today = dt.date.today()
+        if getattr(self, "_notes_scanned", None) == today or getattr(self, "boot_date", today) != today \
+                or not cal.is_trading_day(today) or dt.datetime.now().strftime("%H:%M") < "13:35" or not self.codes:
+            return
+        self._notes_scanned = today
+        try:
+            notes_scan_bg(today, list(self.codes), monitored=list(self.codes),
+                          names={c: (self.daily.get(c) or {}).get("name") for c in self.codes}, why="收盤後")
+        except Exception as e:
+            print(f"[筆記] 自動偵測沒跑：{str(e)[:100]}")
+
     def _sync_logs_once(self):
         """收盤後把今天的資料 commit + push 回 GitHub（一天一次；LOG_SYNC=0 關掉）。"""
         today = dt.date.today().isoformat()
@@ -3335,8 +3771,9 @@ class Monitor:
             return
         self._synced = today
         try:
-            r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sync_logs.py")],
-                               capture_output=True, text=True, timeout=180)
+            with _SYNC_LOCK:
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sync_logs.py")],
+                                   capture_output=True, text=True, timeout=180)
             print(f"[sync] {r.stdout.strip()[-300:]}" + (f" {r.stderr.strip()[-200:]}" if r.returncode else ""))
         except Exception as e:
             print(f"[sync] 失敗：{str(e)[:120]}")
@@ -3423,6 +3860,7 @@ class Monitor:
                     run_calibration("收盤後補跑校準")
                     self.calibrate_after_close = False
                 self._sync_logs_once()
+                self._notes_scan_once()
                 if not self.web:
                     print("已收盤，監控結束。")
                     break
@@ -3453,6 +3891,8 @@ def main():
         notify.ENABLED = notify.BANNER = False
     elif a.web or not a.once:
         print("[通知] 出現建議進出場點會發聲：進場「叮」、出場「叮咚」" + ("，並跳系統通知橫幅" if sys.platform == "darwin" else "") + "（--no-sound 關掉）")
+        print("[通知] 主訊號（支撐壓力做空 / 做多）" + ("照舊「▶ 建議」＋叮（DAYTRADE_MAIN_NOTIFY=1）" if Monitor.MAIN_NOTIFY
+              else "只當參考：不叮、不寫建議（回測沒有優勢；DAYTRADE_MAIN_NOTIFY=1 恢復）"))
     import signal
     if hasattr(signal, "SIGTERM"):
         # 被新開的 monitor 接管 port 時（start_web → _kill 先送 TERM、3 秒後才強制結束），照樣走 finally：存最後一次逐筆、登出永豐

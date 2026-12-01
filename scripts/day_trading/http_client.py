@@ -1,9 +1,10 @@
-"""只用標準庫的 HTTP 小工具：重試、UA、Referer、簡單檔案快取。"""
+"""只用標準庫的 HTTP 小工具：重試、UA、Referer、簡單檔案快取、網站擋連線時暫停（見 BLOCK_SECS）。"""
 import json
 import os
 import ssl
 import time
 import hashlib
+import http.client as _hc
 import urllib.request
 import urllib.parse
 import urllib.error
@@ -13,6 +14,147 @@ from config import CACHE_DIR, HTTP_TIMEOUT, USER_AGENT, load_env
 
 class HttpError(Exception):
     pass
+
+
+class HostBlocked(HttpError):
+    """這個網站最近擋連線，暫停期間直接失敗、不送出請求。"""
+
+
+# ── 網站擋連線就暫停（每個網站各算各的）──
+# 2026-12-01 證交所 www.twse.com.tw 擋了這台電腦：連線一進去就被斷掉（Remote end closed connection without response）。
+# 原本每個查詢重試 3 次、一檔要 1.5–2 分鐘，monitor 啟動卡了約 10 分鐘，一直撞牆也可能讓封鎖拖更久。
+# 現在：同一個網站連續 DROP_LIMIT 次被直接斷線或回 403，或回 429、或回「太頻繁」的網頁（不是資料），
+# 就停用這個網站 BLOCK_SECS 秒，期間的請求直接拋 HostBlocked，不送出。
+# 只停那一個網站（網址的主機名）：證交所被擋時，MIS（mis.twse.com.tw）、openapi.twse.com.tw、櫃買、Yahoo、MoneyDJ 照常。
+# MIS 是盤中即時報價，只停 60 秒（快迴圈本身另有退避）。逾時、DNS 失敗這類一般網路問題不算，照舊重試。
+# 暫停狀態寫進 .cache/http_block.json：重開 monitor、另外跑 prep 也會遵守，不會一重開又去撞。
+BLOCK_SECS = 600
+BLOCK_SECS_HOST = {"mis.twse.com.tw": 60}
+DROP_LIMIT = 2
+_BLOCK_FILE = os.path.join(CACHE_DIR, "http_block.json")
+_HOSTS = {}            # 主機 → {"drops": 連續被斷幾次, "until": 暫停到（epoch 秒）, "why": 原因}
+_FILE_MT = [None]      # 上次讀 _BLOCK_FILE 時的修改時間（別的程式寫了就重讀）
+_NAMES = {"www.twse.com.tw": "證交所", "mis.twse.com.tw": "證交所即時報價（MIS）", "openapi.twse.com.tw": "證交所 openapi",
+          "www.tpex.org.tw": "櫃買中心", "www.taifex.com.tw": "期交所", "query1.finance.yahoo.com": "Yahoo"}
+# 證交所 / 一般 WAF 擋人時回的網頁關鍵字（只在「應該是 JSON 卻不是」時檢查）
+_BLOCK_PAGE = ("頻繁", "CANNOT BE ACCESSED", "Too Many Requests", "Request Rejected")
+
+
+def _host(url):
+    return urllib.parse.urlparse(url).netloc.lower()
+
+
+def _host_name(h):
+    return _NAMES.get(h, h)
+
+
+def _read_block_file():
+    try:
+        with open(_BLOCK_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _sync_from_file():
+    """別的程式（prep、另一個 monitor）記下的暫停也要遵守；檔案沒變就不重讀。"""
+    try:
+        mt = os.path.getmtime(_BLOCK_FILE)
+    except OSError:
+        return
+    if mt == _FILE_MT[0]:
+        return
+    _FILE_MT[0] = mt
+    now = time.time()
+    for h, v in _read_block_file().items():
+        try:
+            until = float(v.get("until") or 0)
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if until > now and until > _HOSTS.get(h, {}).get("until", 0):
+            _HOSTS.setdefault(h, {"drops": 0}).update(until=until, why=v.get("why") or "擋連線")
+
+
+def _save_blocks():
+    now = time.time()
+    d = {h: v for h, v in _read_block_file().items() if isinstance(v, dict) and float(v.get("until") or 0) > now}
+    for h, v in _HOSTS.items():
+        if v.get("until", 0) > now:
+            d[h] = {"until": v["until"], "why": v.get("why")}
+    try:
+        os.makedirs(os.path.dirname(_BLOCK_FILE), exist_ok=True)
+        tmp = _BLOCK_FILE + f".{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False)
+        os.replace(tmp, _BLOCK_FILE)
+        _FILE_MT[0] = os.path.getmtime(_BLOCK_FILE)
+    except Exception:
+        pass
+
+
+def blocked(url_or_host):
+    """這個網站正在暫停 → (還剩幾秒, 原因)；沒有 → None。"""
+    h = _host(url_or_host) if "/" in url_or_host else url_or_host.lower()
+    _sync_from_file()
+    v = _HOSTS.get(h)
+    if v and v.get("until", 0) > time.time():
+        return v["until"] - time.time(), v.get("why") or "擋連線"
+    return None
+
+
+def _blocked_error(h, left, why, url):
+    mins = max(1, round(left / 60))
+    return HostBlocked(f"{_host_name(h)}暫時擋連線（{why}），約 {mins} 分鐘內不再連：{url.split('?')[0]}")
+
+
+def _block(h, why, url):
+    secs = BLOCK_SECS_HOST.get(h, BLOCK_SECS)
+    _HOSTS.setdefault(h, {}).update(until=time.time() + secs, why=why, drops=0)
+    _save_blocks()
+    print(f"[http] {_host_name(h)}（{h}）擋連線：{why}。{max(1, round(secs / 60))} 分鐘內不再連這個網站，其他網站照常")
+    return _blocked_error(h, secs, why, url)
+
+
+def _block_signal(e):
+    """被網站擋的跡象 → ("now" 立刻暫停 / "drop" 算一次, 原因)；逾時、DNS 這類一般網路問題 → None（照舊重試）。"""
+    if isinstance(e, urllib.error.HTTPError):
+        if e.code == 429:
+            return "now", "回 429 請求太頻繁"
+        if e.code == 403:
+            return "drop", "回 403 拒絕連線"
+        return None
+    r = getattr(e, "reason", e) if isinstance(e, urllib.error.URLError) else e
+    if isinstance(r, (_hc.RemoteDisconnected, ConnectionResetError, ConnectionAbortedError)) or "Remote end closed" in str(r):
+        return "drop", "連線一進去就被斷掉"
+    return None
+
+
+def _open(url, make_req, retries, timeout):
+    """送出請求（含重試）。網站在暫停中就不送；出現被擋的跡象就停止重試、暫停這個網站。"""
+    h = _host(url)
+    b = blocked(h)
+    if b:
+        raise _blocked_error(h, b[0], b[1], url)
+    last = None
+    for i in range(retries + 1):
+        try:
+            with _OPENER.open(make_req(), timeout=timeout) as r:
+                data = r.read()
+            if _HOSTS.get(h, {}).get("drops"):
+                _HOSTS[h]["drops"] = 0
+            return data
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
+            last = e
+            sig = _block_signal(e)
+            if sig:
+                v = _HOSTS.setdefault(h, {})
+                v["drops"] = v.get("drops", 0) + 1
+                if sig[0] == "now" or v["drops"] >= DROP_LIMIT:
+                    raise _block(h, sig[1], url) from e
+            if i < retries:
+                time.sleep(0.8 * (i + 1))
+    raise HttpError(_err_text(url, last))
 
 
 def _ssl_context():
@@ -79,10 +221,13 @@ def _cache_fresh(cp, cache_ttl):
     return time.localtime(mt).tm_yday == time.localtime().tm_yday and time.localtime(mt).tm_year == time.localtime().tm_year
 
 
+def _full_url(url, params=None):
+    return url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params) if params else url
+
+
 def get(url, params=None, headers=None, referer=None, retries=2, timeout=HTTP_TIMEOUT, cache_ttl=0):
     """GET 回 bytes。cache_ttl>0 時以秒為單位使用檔案快取（日資料用）。"""
-    if params:
-        url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    url = _full_url(url, params)
     key = "GET " + url
     cp = _cache_path(key)
     if _cache_fresh(cp, cache_ttl):
@@ -93,21 +238,12 @@ def get(url, params=None, headers=None, referer=None, retries=2, timeout=HTTP_TI
         h["Referer"] = referer
     if headers:
         h.update(headers)
-    last = None
-    for i in range(retries + 1):
-        try:
-            req = urllib.request.Request(url, headers=h)
-            with _OPENER.open(req, timeout=timeout) as r:
-                data = r.read()
-            if cache_ttl > 0:
-                os.makedirs(os.path.dirname(cp), exist_ok=True)
-                with open(cp, "wb") as f:
-                    f.write(data)
-            return data
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
-            last = e
-            time.sleep(0.8 * (i + 1))
-    raise HttpError(_err_text(url, last))
+    data = _open(url, lambda: urllib.request.Request(url, headers=h), retries, timeout)
+    if cache_ttl > 0:
+        os.makedirs(os.path.dirname(cp), exist_ok=True)
+        with open(cp, "wb") as f:
+            f.write(data)
+    return data
 
 
 def post(url, data, headers=None, referer=None, retries=2, timeout=HTTP_TIMEOUT, cache_ttl=0):
@@ -122,21 +258,12 @@ def post(url, data, headers=None, referer=None, retries=2, timeout=HTTP_TIMEOUT,
         h["Referer"] = referer
     if headers:
         h.update(headers)
-    last = None
-    for i in range(retries + 1):
-        try:
-            req = urllib.request.Request(url, data=body, headers=h, method="POST")
-            with _OPENER.open(req, timeout=timeout) as r:
-                out = r.read()
-            if cache_ttl > 0:
-                os.makedirs(os.path.dirname(cp), exist_ok=True)
-                with open(cp, "wb") as f:
-                    f.write(out)
-            return out
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
-            last = e
-            time.sleep(0.8 * (i + 1))
-    raise HttpError(_err_text(url, last))
+    out = _open(url, lambda: urllib.request.Request(url, data=body, headers=h, method="POST"), retries, timeout)
+    if cache_ttl > 0:
+        os.makedirs(os.path.dirname(cp), exist_ok=True)
+        with open(cp, "wb") as f:
+            f.write(out)
+    return out
 
 
 def get_json(url, params=None, **kw):
@@ -150,10 +277,13 @@ def get_json(url, params=None, **kw):
         except json.JSONDecodeError as e:
             last = HttpError(f"{url}: 非 JSON 回應 ({e}; 長度 {len(raw)})")
             if kw.get("cache_ttl"):
+                # 快取檔的 key 跟 get() 一樣是「GET 完整網址」（原本算錯 key，壞掉的回應會被快取一整天）
                 try:
-                    os.remove(_cache_path(url + json.dumps(params or {}, sort_keys=True)))
+                    os.remove(_cache_path("GET " + _full_url(url, params)))
                 except Exception:
                     pass
+            if any(k in txt[:4000] for k in _BLOCK_PAGE):
+                raise _block(_host(url), "回「太頻繁」的網頁、不是資料", url) from e
             time.sleep(1)
     raise last
 

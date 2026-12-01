@@ -926,6 +926,11 @@ def _row(side, f, r):
 def print_report(r):
     m, top = r["mkt"], r["top"]
     print(f"\n══ 當沖盤前選股 {r['date']}（隔天的候選）")
+    try:        # 盤後筆記（notes.py）：名單是給下一個交易日的，提醒也看那一天；沒有筆記檔（例如 GitHub Actions）就什麼都不印
+        import notes as _notes
+        _notes.print_reminders(cal.next_trading_day(_notes._d(r["date"])))
+    except Exception:
+        pass
     print(f"大盤：加權 {m['idx']:.0f}，20 日線 {m['ma20']:.0f} → {'偏弱：弱勢股做空有效' if m['weak'] else '不弱：弱勢股做空無效'}；10 日 {m['r10']:+.1f}%")
     print(f"做多：{LONG_PANIC_RULE}")
     vx = r.get("vix")

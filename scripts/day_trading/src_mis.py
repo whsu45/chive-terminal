@@ -64,7 +64,7 @@ def fetch(ex_codes):
                     trial = mid
                     ref = min(max(mid, lo), hi)
         out[code] = {
-            "code": code, "name": s.get("n"), "ex": s.get("ex"), "t": s.get("t"),
+            "code": code, "name": s.get("n"), "ex": s.get("ex"), "t": s.get("t"), "d": s.get("d"),   # d = 報價日期 YYYYMMDD（收盤後到隔天試撮前仍是前一天）
             "z": z, "ref": ref, "o": http.to_float(s.get("o")), "h": http.to_float(s.get("h")),
             "l": http.to_float(s.get("l")), "y": http.to_float(s.get("y")), "v": http.to_int(s.get("v")),
             "u": http.to_float(s.get("u")), "w": http.to_float(s.get("w")),

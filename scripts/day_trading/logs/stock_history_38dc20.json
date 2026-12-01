@@ -2225,9 +2225,10 @@
    "2026-11-11",
    "2026-11-12",
    "2026-11-24",
-   "2026-11-26"
+   "2026-11-26",
+   "2026-12-01"
   ],
-  "launches": 4,
+  "launches": 5,
   "signals": [],
   "notes": []
  },
@@ -2336,9 +2337,10 @@
   "group": "被動元件",
   "days": [
    "2026-11-12",
-   "2026-11-23"
+   "2026-11-23",
+   "2026-11-30"
   ],
-  "launches": 3,
+  "launches": 4,
   "signals": [
    {
     "date": "2026-11-23",
@@ -4081,9 +4083,11 @@
   "days": [
    "2026-11-16",
    "2026-11-17",
-   "2026-11-19"
+   "2026-11-19",
+   "2026-11-30",
+   "2026-12-01"
   ],
-  "launches": 4,
+  "launches": 6,
   "signals": [
    {
     "date": "2026-11-16",
@@ -4500,9 +4504,10 @@
   "group": "台積電供應鏈",
   "days": [
    "2026-11-17",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-12-01"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [
    {
     "date": "2026-11-17",
@@ -4584,6 +4589,204 @@
     ],
     "exh": null,
     "exh_lit": null
+   },
+   {
+    "date": "2026-12-01",
+    "time": "12:21:11",
+    "src": "shioaji",
+    "side": "short",
+    "label": "做空",
+    "price": 199.5,
+    "stop": 201.0,
+    "t1": 196.5,
+    "t2": 194.5,
+    "zone": [
+     199.5,
+     200.0
+    ],
+    "alert_px": 199.5,
+    "filled_at_alert": true,
+    "fill_min": 1,
+    "chase": 0.333,
+    "run5": 0.25,
+    "run5_tk": 1.0,
+    "rr_now": 2.0,
+    "rr_zone": 2.0,
+    "verdict": "loss",
+    "fast_adverse": true,
+    "first_stop_min": 4,
+    "first_t1_min": null,
+    "scoring": 2,
+    "score_stop": 201.0,
+    "score_tgt": 196.5,
+    "heat_ticks": 2,
+    "tick": 0.5,
+    "exit": "stop",
+    "exit_px": 201.0,
+    "net_pct": -0.987,
+    "mae_ticks": 3.0,
+    "mfe_ticks": 1.0,
+    "ret_10m": 1.0025062656641603,
+    "ret_30m": 0.5012531328320913,
+    "suspects": [
+     "尾盤"
+    ],
+    "why": "反彈 200.0 不過，1 分 K 收 199.5 確認（偏空強度 62）",
+    "features": {
+     "idx_trend_10m": -0.4996112170221556,
+     "group_trend_10m": -1.082965400933994,
+     "momentum": null,
+     "vol_pace": null,
+     "rs_vs_index": 1.2966042688136836,
+     "group_avg": 2.5233963186143016,
+     "chg_pct": 2.570694087403602,
+     "warrant_surge": false,
+     "small_net_pct": -0.6746331871123884,
+     "p_long": 38.12,
+     "p_short": 61.88,
+     "liq_level": "soft",
+     "liq_l1": 68.5,
+     "liq_wide_pct": 33,
+     "wall_bid": {
+      "px": 198.0,
+      "verdict": "未測試",
+      "last": 284
+     },
+     "wall_ask": {
+      "px": 200.5,
+      "verdict": "未測試",
+      "last": 170
+     },
+     "book_imb": 0.26961926961926963,
+     "big_net_10m": -350,
+     "phase": "late",
+     "range_pos": 0.41379310344827586
+    },
+    "factors": [
+     "衝高回落",
+     "略強於大盤",
+     "族群全紅",
+     "站上開盤價",
+     "VWAP之下",
+     "大盤轉弱",
+     "族群急殺"
+    ],
+    "exh": null,
+    "exh_lit": null,
+    "space": null,
+    "env": [
+     10
+    ],
+    "env_conds": [
+     "五檔反向",
+     "做空",
+     "大盤10分同向",
+     "尾盤",
+     "漲跌幅<5%",
+     "現價成交"
+    ],
+    "refs": [
+     {
+      "kind": "15分K",
+      "text": "15分K 多頭，這筆做空有 1 點逆勢：逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望（只提醒、不擋）"
+     },
+     {
+      "kind": "KD",
+      "text": "加權 日 K72/D54、5分 K28/D35・死亡交叉、3分 K21/D41；個股 日 -、5分 K10/D14・低檔、3分 K7/D13・低檔（只顯示、未驗證）"
+     }
+    ],
+    "filters": [],
+    "fear": {
+     "now": 42.32,
+     "prev": 44.28,
+     "chg_pct": -4.43,
+     "level": "極度恐慌",
+     "extreme": true,
+     "surge": false,
+     "pause": false
+    },
+    "support_pull": null,
+    "kd": {
+     "stk_5m": {
+      "k": 9.5,
+      "d": 14.0,
+      "cross": null,
+      "zone": "低檔",
+      "bars": 41
+     },
+     "stk_day": null,
+     "idx_5m": {
+      "k": 27.9,
+      "d": 35.0,
+      "cross": "死亡交叉",
+      "zone": null,
+      "bars": 41
+     },
+     "idx_day": {
+      "k": 71.9,
+      "d": 54.3,
+      "cross": null,
+      "zone": null,
+      "bars": 22
+     },
+     "stk_3m": {
+      "k": 6.9,
+      "d": 13.4,
+      "cross": null,
+      "zone": "低檔",
+      "bars": 68
+     },
+     "idx_3m": {
+      "k": 21.4,
+      "d": 40.9,
+      "cross": null,
+      "zone": null,
+      "bars": 68
+     },
+     "dual": "low"
+    },
+    "kd_dual": {
+     "state": "low",
+     "with": false,
+     "bonus": 0.0,
+     "short_ok": null,
+     "short_why": []
+    },
+    "holidays": {
+     "closed": [],
+     "half": [],
+     "us_prev": null,
+     "us_tonight": null
+    },
+    "orderflow": {
+     "book": [],
+     "prog": [
+      {
+       "kind": "periodic",
+       "lots": 120,
+       "v": 2,
+       "n": 60,
+       "tt": 2,
+       "period": 13.8,
+       "t": "12:17:59"
+      }
+     ]
+    },
+    "tf15": {
+     "dir": "up",
+     "with": false,
+     "against": [
+      "逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望"
+     ],
+     "vwap": "below",
+     "gap": null,
+     "vol_hot": false,
+     "bb": "inside",
+     "line_broken": {
+      "down": false
+     },
+     "n": 85
+    }
    }
   ],
   "notes": []
@@ -6030,9 +6233,11 @@
    "2026-11-18",
    "2026-11-20",
    "2026-11-23",
-   "2026-11-26"
+   "2026-11-26",
+   "2026-11-30",
+   "2026-12-01"
   ],
-  "launches": 4,
+  "launches": 7,
   "signals": [
    {
     "date": "2026-11-18",
@@ -6118,6 +6323,483 @@
      "ticks": 4,
      "rr": 0.44,
      "rr_min": 1.5
+    }
+   },
+   {
+    "date": "2026-12-01",
+    "time": "12:24:26",
+    "src": "shioaji",
+    "side": "short",
+    "label": "做空",
+    "price": 570.0,
+    "stop": 573.0,
+    "t1": 565.0,
+    "t2": 561.0,
+    "zone": [
+     570.0,
+     570.0
+    ],
+    "alert_px": 570.0,
+    "filled_at_alert": true,
+    "fill_min": 1,
+    "chase": 0.375,
+    "run5": -0.35,
+    "run5_tk": -2.0,
+    "rr_now": 1.67,
+    "rr_zone": 1.67,
+    "verdict": "loss",
+    "fast_adverse": true,
+    "first_stop_min": 5,
+    "first_t1_min": null,
+    "scoring": 2,
+    "score_stop": 574.0,
+    "score_tgt": 562.0,
+    "heat_ticks": 3,
+    "tick": 1.0,
+    "exit": "stop",
+    "exit_px": 574.0,
+    "net_pct": -0.937,
+    "mae_ticks": 4.0,
+    "mfe_ticks": 0.0,
+    "ret_10m": 0.7017543859649145,
+    "ret_30m": 0.0,
+    "suspects": [
+     "五檔反向厚",
+     "尾盤"
+    ],
+    "why": "反彈 570.0 不過，1 分 K 收 567.0 確認（偏空強度 66）",
+    "features": {
+     "idx_trend_10m": -0.44806453009432756,
+     "group_trend_10m": -0.8782256477862738,
+     "momentum": null,
+     "vol_pace": null,
+     "rs_vs_index": -0.22370744708903878,
+     "group_avg": 2.749683800593866,
+     "chg_pct": 0.8880994671403242,
+     "warrant_surge": false,
+     "small_net_pct": 4.068554961513669,
+     "p_long": 33.72,
+     "p_short": 66.28,
+     "liq_level": "ok",
+     "liq_l1": 27.8,
+     "liq_wide_pct": 4,
+     "wall_bid": null,
+     "wall_ask": {
+      "px": 580.0,
+      "verdict": "離開五檔（看不到，不判斷）",
+      "last": 176
+     },
+     "book_imb": 0.42450142450142453,
+     "big_net_10m": -406,
+     "phase": "late",
+     "range_pos": 0.2647058823529412
+    },
+    "factors": [
+     "衝高回落",
+     "族群最弱",
+     "族群全紅",
+     "站上開盤價",
+     "VWAP之下",
+     "委買厚",
+     "大盤轉弱",
+     "族群轉弱"
+    ],
+    "exh": null,
+    "exh_lit": null,
+    "space": null,
+    "env": [
+     10
+    ],
+    "env_conds": [
+     "五檔反向",
+     "做空",
+     "大盤10分同向",
+     "尾盤",
+     "漲跌幅<5%",
+     "現價成交",
+     "靠近今高今低"
+    ],
+    "refs": [
+     {
+      "kind": "15分K",
+      "text": "15分K 多頭，這筆做空有 1 點逆勢：逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望（只提醒、不擋）"
+     },
+     {
+      "kind": "KD",
+      "text": "加權 日 K72/D54、5分 K33/D37・死亡交叉、3分 K20/D34・低檔；個股 日 -、5分 K12/D14・低檔、3分 K18/D14・低檔・黃金交叉（只顯示、未驗證）"
+     }
+    ],
+    "filters": [],
+    "fear": {
+     "now": 42.29,
+     "prev": 44.28,
+     "chg_pct": -4.49,
+     "level": "極度恐慌",
+     "extreme": true,
+     "surge": false,
+     "pause": false
+    },
+    "support_pull": null,
+    "kd": {
+     "stk_5m": {
+      "k": 11.6,
+      "d": 14.0,
+      "cross": null,
+      "zone": "低檔",
+      "bars": 41
+     },
+     "stk_day": null,
+     "idx_5m": {
+      "k": 33.4,
+      "d": 36.8,
+      "cross": "死亡交叉",
+      "zone": null,
+      "bars": 41
+     },
+     "idx_day": {
+      "k": 72.0,
+      "d": 54.4,
+      "cross": null,
+      "zone": null,
+      "bars": 22
+     },
+     "stk_3m": {
+      "k": 17.6,
+      "d": 14.5,
+      "cross": "黃金交叉",
+      "zone": "低檔",
+      "bars": 69
+     },
+     "idx_3m": {
+      "k": 19.7,
+      "d": 33.8,
+      "cross": null,
+      "zone": "低檔",
+      "bars": 69
+     },
+     "dual": "low"
+    },
+    "kd_dual": {
+     "state": "low",
+     "with": false,
+     "bonus": 0.0,
+     "short_ok": null,
+     "short_why": []
+    },
+    "holidays": {
+     "closed": [],
+     "half": [],
+     "us_prev": null,
+     "us_tonight": null
+    },
+    "orderflow": {
+     "book": [
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 570.0,
+       "lots": 77,
+       "share": 0.59,
+       "t": "12:16:16"
+      },
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 566.0,
+       "lots": 87,
+       "share": 0.88,
+       "t": "12:19:59"
+      },
+      {
+       "kind": "cancel",
+       "side": "a",
+       "px": 571.0,
+       "lots": 85,
+       "share": 0.97,
+       "t": "12:19:59"
+      },
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 565.0,
+       "lots": 90,
+       "share": 0.81,
+       "t": "12:22:05"
+      },
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 564.0,
+       "lots": 66,
+       "share": 0.99,
+       "t": "12:22:11"
+      },
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 567.0,
+       "lots": 89,
+       "share": 1.1,
+       "t": "12:22:14"
+      },
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 563.0,
+       "lots": 89,
+       "share": 0.84,
+       "t": "12:22:53"
+      },
+      {
+       "kind": "cancel",
+       "side": "b",
+       "px": 566.0,
+       "lots": 79,
+       "share": 1.2,
+       "t": "12:24:17"
+      }
+     ],
+     "prog": [
+      {
+       "kind": "periodic",
+       "lots": 185,
+       "v": 5,
+       "n": 37,
+       "tt": 1,
+       "period": 32.0,
+       "t": "12:24:14"
+      },
+      {
+       "kind": "periodic",
+       "lots": 156,
+       "v": 6,
+       "n": 26,
+       "tt": 1,
+       "period": 36.0,
+       "t": "12:24:14"
+      },
+      {
+       "kind": "fixed",
+       "lots": 335,
+       "v": 5,
+       "n": 67,
+       "tt": 1,
+       "t": "12:12:28"
+      },
+      {
+       "kind": "fixed",
+       "lots": 216,
+       "v": 6,
+       "n": 36,
+       "tt": 1,
+       "t": "12:22:44"
+      }
+     ]
+    },
+    "tf15": {
+     "dir": "up",
+     "with": false,
+     "against": [
+      "逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望"
+     ],
+     "vwap": "below",
+     "gap": null,
+     "vol_hot": false,
+     "bb": "inside",
+     "line_broken": {
+      "down": false,
+      "up": true
+     },
+     "n": 85
+    }
+   },
+   {
+    "date": "2026-12-01",
+    "time": "12:49:50",
+    "src": "shioaji",
+    "side": "short",
+    "label": "做空",
+    "price": 570.0,
+    "stop": 573.0,
+    "t1": 565.0,
+    "t2": 561.0,
+    "zone": [
+     570.0,
+     570.0
+    ],
+    "alert_px": 570.0,
+    "filled_at_alert": true,
+    "fill_min": 1,
+    "chase": 0.375,
+    "run5": null,
+    "run5_tk": null,
+    "rr_now": 1.67,
+    "rr_zone": 1.67,
+    "verdict": "loss",
+    "fast_adverse": false,
+    "first_stop_min": 31,
+    "first_t1_min": null,
+    "scoring": 2,
+    "score_stop": 574.0,
+    "score_tgt": 562.0,
+    "heat_ticks": 3,
+    "tick": 1.0,
+    "exit": "stop",
+    "exit_px": 574.0,
+    "net_pct": -0.937,
+    "mae_ticks": 4.0,
+    "mfe_ticks": 3.0,
+    "ret_10m": 0.17543859649122862,
+    "ret_30m": 0.17543859649122862,
+    "suspects": [
+     "尾盤"
+    ],
+    "why": "反彈 570.0 不過，1 分 K 收 569.0 確認（偏空強度 60）",
+    "features": {
+     "idx_trend_10m": null,
+     "group_trend_10m": null,
+     "momentum": null,
+     "vol_pace": null,
+     "rs_vs_index": -0.7407935998117621,
+     "group_avg": 3.4024570997787054,
+     "chg_pct": 1.0657193605683846,
+     "warrant_surge": false,
+     "small_net_pct": 4.242133608764617,
+     "p_long": 39.77,
+     "p_short": 60.23,
+     "liq_level": "ok",
+     "liq_l1": 27.5,
+     "liq_wide_pct": 1,
+     "wall_bid": null,
+     "wall_ask": null,
+     "book_imb": 0.15294117647058825,
+     "big_net_10m": -59,
+     "phase": "late",
+     "range_pos": 0.2647058823529412
+    },
+    "factors": [
+     "衝高回落",
+     "略弱於大盤",
+     "族群有領漲股",
+     "族群最弱",
+     "族群全紅",
+     "站上開盤價",
+     "VWAP之下"
+    ],
+    "exh": null,
+    "exh_lit": null,
+    "space": null,
+    "env": [
+     10
+    ],
+    "env_conds": [
+     "五檔反向",
+     "做空",
+     "尾盤",
+     "漲跌幅<5%",
+     "現價成交",
+     "靠近今高今低"
+    ],
+    "refs": [
+     {
+      "kind": "重複",
+      "text": "這個價位（570.0）12:24 已經發過做空（輸），之後今低 561.0 沒再跌破"
+     },
+     {
+      "kind": "15分K",
+      "text": "15分K 多頭，這筆做空有 1 點逆勢：逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望（只提醒、不擋）"
+     },
+     {
+      "kind": "KD",
+      "text": "加權 日 K73/D55、5分 K75/D56、3分 K76/D58；個股 日 -、5分 K29/D24、3分 K39/D32（只顯示、未驗證）"
+     }
+    ],
+    "filters": [
+     {
+      "kind": "重複過濾",
+      "text": "這個價位（570.0）12:24 已經發過做空（輸），之後今低 561.0 沒再跌破"
+     }
+    ],
+    "fear": {
+     "now": 42.17,
+     "prev": 44.28,
+     "chg_pct": -4.77,
+     "level": "極度恐慌",
+     "extreme": true,
+     "surge": false,
+     "pause": false
+    },
+    "support_pull": null,
+    "kd": {
+     "stk_5m": {
+      "k": 28.8,
+      "d": 23.6,
+      "cross": null,
+      "zone": null,
+      "bars": 44
+     },
+     "stk_day": null,
+     "idx_5m": {
+      "k": 74.6,
+      "d": 56.0,
+      "cross": null,
+      "zone": null,
+      "bars": 44
+     },
+     "idx_day": {
+      "k": 73.1,
+      "d": 54.7,
+      "cross": null,
+      "zone": null,
+      "bars": 22
+     },
+     "stk_3m": {
+      "k": 39.2,
+      "d": 31.9,
+      "cross": null,
+      "zone": null,
+      "bars": 72
+     },
+     "idx_3m": {
+      "k": 76.3,
+      "d": 58.3,
+      "cross": null,
+      "zone": null,
+      "bars": 72
+     },
+     "dual": "low"
+    },
+    "kd_dual": {
+     "state": "low",
+     "with": false,
+     "bonus": 0.0,
+     "short_ok": null,
+     "short_why": []
+    },
+    "holidays": {
+     "closed": [],
+     "half": [],
+     "us_prev": null,
+     "us_tonight": null
+    },
+    "orderflow": {
+     "book": [],
+     "prog": []
+    },
+    "tf15": {
+     "dir": "up",
+     "with": false,
+     "against": [
+      "逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望"
+     ],
+     "vwap": "below_fail",
+     "gap": null,
+     "vol_hot": false,
+     "bb": "inside",
+     "line_broken": {
+      "down": false
+     },
+     "n": 87
     }
    }
   ],
@@ -7023,9 +7705,10 @@
   "group": "DRAM原廠",
   "days": [
    "2026-11-24",
-   "2026-11-27"
+   "2026-11-27",
+   "2026-12-01"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -7046,9 +7729,10 @@
   "group": null,
   "days": [
    "2026-11-24",
-   "2026-11-26"
+   "2026-11-26",
+   "2026-11-30"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -7057,9 +7741,11 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-25"
+   "2026-11-25",
+   "2026-11-30",
+   "2026-12-01"
   ],
-  "launches": 1,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -7068,9 +7754,10 @@
   "market": "tse",
   "group": "DRAM原廠",
   "days": [
-   "2026-11-25"
+   "2026-11-25",
+   "2026-11-30"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -7124,9 +7811,10 @@
   "group": "光通訊",
   "days": [
    "2026-11-25",
-   "2026-11-27"
+   "2026-11-27",
+   "2026-11-30"
   ],
-  "launches": 2,
+  "launches": 4,
   "signals": [],
   "notes": []
  },
@@ -7135,9 +7823,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-25"
+   "2026-11-25",
+   "2026-12-01"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -7146,9 +7835,10 @@
   "market": "otc",
   "group": null,
   "days": [
-   "2026-11-26"
+   "2026-11-26",
+   "2026-11-30"
   ],
-  "launches": 1,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -7213,6 +7903,72 @@
   "group": null,
   "days": [
    "2026-11-27"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2413": {
+  "name": "環科",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 2,
+  "signals": [],
+  "notes": []
+ },
+ "2316": {
+  "name": "楠梓電",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 2,
+  "signals": [],
+  "notes": []
+ },
+ "1303": {
+  "name": "南亞",
+  "market": "tse",
+  "group": "玻纖紗布",
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "6443": {
+  "name": "元晶",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-11-30"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2327": {
+  "name": "國巨*",
+  "market": "tse",
+  "group": "被動元件",
+  "days": [
+   "2026-12-01"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "00631L": {
+  "name": "元大台灣50正2",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-01"
   ],
   "launches": 1,
   "signals": [],

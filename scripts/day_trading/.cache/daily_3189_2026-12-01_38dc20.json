@@ -1,0 +1,434 @@
+{
+ "version": 9,
+ "code": "3189",
+ "name": "景碩",
+ "market": "tse",
+ "date": "2026-12-01",
+ "prev_date": "2026-11-30",
+ "group": null,
+ "peers": [],
+ "peers_arg": null,
+ "peer_info": {},
+ "tech": {},
+ "hist_tail": [],
+ "limit_up": 636.0,
+ "limit_down": 522.0,
+ "insti": {
+  "2026-11-30": {
+   "foreign": 0,
+   "trust": 0,
+   "dealer": 0,
+   "total": 0
+  },
+  "2026-11-27": {
+   "foreign": 0,
+   "trust": 0,
+   "dealer": 0,
+   "total": 0
+  },
+  "2026-11-26": {
+   "foreign": 0,
+   "trust": 0,
+   "dealer": 0,
+   "total": 0
+  }
+ },
+ "insti_sum": {
+  "foreign": 0,
+  "trust": 0,
+  "dealer": 0,
+  "total": 0
+ },
+ "weak_screen": null,
+ "margin": null,
+ "sbl": {
+  "sbl_sell": 209,
+  "sbl_return": 47,
+  "sbl_bal": 6712
+ },
+ "brokers": {
+  "day": {
+   "daytrade_net": 105,
+   "daytrade_buy": 642,
+   "foreign_net": 1466,
+   "top5_buy": 3171,
+   "top5_sell": -2280,
+   "daytrade_names": [
+    "富邦證券",
+    "國票-敦北法人",
+    "富邦-南屯",
+    "台新"
+   ],
+   "top_buyers": [
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 2599,
+     "sell": 525,
+     "net": 2074,
+     "pct": 7.48
+    },
+    {
+     "broker": "永豐金-信義",
+     "bid": "0039004100390052",
+     "bhid": "9A00",
+     "buy": 540,
+     "sell": 4,
+     "net": 536,
+     "pct": 1.93
+    },
+    {
+     "broker": "富邦證券",
+     "bid": "9600",
+     "bhid": "9600",
+     "buy": 973,
+     "sell": 782,
+     "net": 191,
+     "pct": 0.69
+    },
+    {
+     "broker": "國票-敦北法人",
+     "bid": "0037003700390063",
+     "bhid": "7790",
+     "buy": 201,
+     "sell": 11,
+     "net": 190,
+     "pct": 0.68
+    },
+    {
+     "broker": "富邦-仁愛",
+     "bid": "9676",
+     "bhid": "9600",
+     "buy": 231,
+     "sell": 51,
+     "net": 180,
+     "pct": 0.65
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 2281,
+     "sell": 2958,
+     "net": -677,
+     "pct": 2.44
+    },
+    {
+     "broker": "國泰證券",
+     "bid": "8880",
+     "bhid": "8880",
+     "buy": 204,
+     "sell": 837,
+     "net": -633,
+     "pct": 2.28
+    },
+    {
+     "broker": "摩根大通",
+     "bid": "8440",
+     "bhid": "8440",
+     "buy": 432,
+     "sell": 831,
+     "net": -399,
+     "pct": 1.44
+    },
+    {
+     "broker": "兆豐-新竹",
+     "bid": "0037003000300056",
+     "bhid": "7000",
+     "buy": 63,
+     "sell": 364,
+     "net": -301,
+     "pct": 1.09
+    },
+    {
+     "broker": "元大-台北",
+     "bid": "0039003800300068",
+     "bhid": "9800",
+     "buy": 16,
+     "sell": 286,
+     "net": -270,
+     "pct": 0.97
+    }
+   ],
+   "daytrade_buy_pct": 2.31
+  },
+  "day_date": "2026/11/30",
+  "range4": {
+   "daytrade_net": -3943,
+   "daytrade_buy": 837,
+   "foreign_net": 2653,
+   "top5_buy": 4479,
+   "top5_sell": -6320,
+   "daytrade_names": [
+    "國票-敦北法人",
+    "富邦證券",
+    "台新",
+    "富邦-南屯"
+   ],
+   "top_buyers": [
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 12098,
+     "sell": 9955,
+     "net": 2143,
+     "pct": 1.54
+    },
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 6367,
+     "sell": 5064,
+     "net": 1303,
+     "pct": 0.94
+    },
+    {
+     "broker": "永豐金-信義",
+     "bid": "0039004100390052",
+     "bhid": "9A00",
+     "buy": 893,
+     "sell": 365,
+     "net": 528,
+     "pct": 0.38
+    },
+    {
+     "broker": "國票-敦北法人",
+     "bid": "0037003700390063",
+     "bhid": "7790",
+     "buy": 679,
+     "sell": 418,
+     "net": 261,
+     "pct": 0.19
+    },
+    {
+     "broker": "富邦證券",
+     "bid": "9600",
+     "bhid": "9600",
+     "buy": 1544,
+     "sell": 1300,
+     "net": 244,
+     "pct": 0.18
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "凱基-台北",
+     "bid": "9268",
+     "bhid": "9200",
+     "buy": 6643,
+     "sell": 9890,
+     "net": -3247,
+     "pct": 2.34
+    },
+    {
+     "broker": "摩根大通",
+     "bid": "8440",
+     "bhid": "8440",
+     "buy": 2878,
+     "sell": 4012,
+     "net": -1134,
+     "pct": 0.82
+    },
+    {
+     "broker": "凱基-城中",
+     "bid": "9227",
+     "bhid": "9200",
+     "buy": 2282,
+     "sell": 3196,
+     "net": -914,
+     "pct": 0.66
+    },
+    {
+     "broker": "國泰證券",
+     "bid": "8880",
+     "bhid": "8880",
+     "buy": 472,
+     "sell": 1135,
+     "net": -663,
+     "pct": 0.48
+    },
+    {
+     "broker": "統一-南京",
+     "bid": "0035003800350055",
+     "bhid": "5850",
+     "buy": 268,
+     "sell": 630,
+     "net": -362,
+     "pct": 0.26
+    }
+   ]
+  },
+  "daytraders": {
+   "buy": 642,
+   "buy_pct": 2.31,
+   "expect_sell": 400,
+   "list": [
+    {
+     "broker": "富邦證券",
+     "net": 191,
+     "buy": 973,
+     "sell": 782,
+     "pct": 0.69,
+     "n": 308,
+     "rate": 0.575,
+     "mean_f": 0.552,
+     "here_n": 0,
+     "here_flip": 0
+    },
+    {
+     "broker": "國票-敦北法人",
+     "net": 190,
+     "buy": 201,
+     "sell": 11,
+     "pct": 0.68,
+     "n": 122,
+     "rate": 0.648,
+     "mean_f": 0.633,
+     "here_n": 0,
+     "here_flip": 0
+    },
+    {
+     "broker": "富邦-南屯",
+     "net": 147,
+     "buy": 179,
+     "sell": 32,
+     "pct": 0.53,
+     "n": 37,
+     "rate": 0.784,
+     "mean_f": 0.78,
+     "here_n": 0,
+     "here_flip": 0
+    },
+    {
+     "broker": "台新",
+     "net": 114,
+     "buy": 244,
+     "sell": 130,
+     "pct": 0.41,
+     "n": 115,
+     "rate": 0.557,
+     "mean_f": 0.52,
+     "here_n": 0,
+     "here_flip": 0
+    }
+   ],
+   "source": "dynamic",
+   "stat_days": 61,
+   "stat_last": "2026-11-27"
+  }
+ },
+ "winners": {
+  "winners": [],
+  "losers": [],
+  "winners_last_net": 0,
+  "winners_last_net_pct": 0.0,
+  "winners_inventory": 0,
+  "winners_inventory_pct": 0,
+  "losers_last_net": 0,
+  "losers_last_net_pct": 0.0,
+  "n_scored": 0
+ },
+ "warrants": null,
+ "flags": [],
+ "market_ctx": {
+  "prev_date": "2026-11-30",
+  "breadth": {
+   "up": 788,
+   "down": 235
+  },
+  "foreign_amt_b": null,
+  "trust_amt_b": null,
+  "tx_night": {
+   "contract": "202612",
+   "o": 41305.0,
+   "h": 41489.0,
+   "l": 40906.0,
+   "c": 41130.0,
+   "chg": -120.0,
+   "chg_pct": -0.29,
+   "vol": 37007,
+   "title": "2026/11/30"
+  },
+  "tx_day_prev": {
+   "contract": "202612",
+   "o": 40005.0,
+   "h": 41305.0,
+   "l": 40000.0,
+   "c": 41282.0,
+   "chg": 1932.0,
+   "chg_pct": 4.91,
+   "vol": 45928,
+   "title": null
+  },
+  "foreign_oi": {
+   "net_oi": -109983,
+   "raw": [
+    68310,
+    547601243,
+    70764,
+    568322497,
+    -2454,
+    -20721254,
+    8387,
+    69224365,
+    118370,
+    976605494,
+    -109983,
+    -907381129
+   ]
+  },
+  "us": {
+   "SOX": {
+    "date": "2026/11/30",
+    "c": 9500.0,
+    "pct": 1.23,
+    "src": "taifex",
+    "label": "費半期",
+    "vol": 54
+   },
+   "NDX": {
+    "date": "2026/11/30",
+    "c": 27147.0,
+    "pct": 0.21,
+    "src": "taifex",
+    "label": "那斯達克100期",
+    "vol": 334
+   },
+   "SPX": {
+    "date": "2026/11/30",
+    "c": 7364.0,
+    "pct": 0.18,
+    "src": "taifex",
+    "label": "標普期",
+    "vol": 11
+   },
+   "DOW": {
+    "date": "2026/11/30",
+    "c": 50945.0,
+    "pct": -0.17,
+    "src": "taifex",
+    "label": "道瓊期",
+    "vol": 24
+   }
+  }
+ },
+ "fit": {
+  "cap_e8": 52.69,
+  "market": "tse",
+  "mcap_rank": 59,
+  "heavy": false,
+  "amp5": null,
+  "amp_x_cost": null,
+  "tags": [
+   [
+    "info",
+    "股本 53 億（偏大）"
+   ]
+  ]
+ }
+}

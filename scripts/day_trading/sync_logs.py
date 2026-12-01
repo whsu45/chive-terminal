@@ -2,12 +2,17 @@
 """
 把每天本機拿到的資料 commit 回 GitHub：
   logs/*.jsonl、logs/*.json（monitor 估算紀錄、警示/訊號結果、交戰紀錄；每台電腦一個裝置 ID 後綴，兩台不會撞檔）、.cache/daily_*.json（盤前資料）、.cache/calibration_*.json
-不碰 .env、.cache/http/（原始 HTTP 快取 450MB）、.cache/ticks/、logs/trades.jsonl（你的實際交易，個人資料）。
+  logs/notes_*.jsonl（盤後筆記的公開版：個資和自己的交易金額已換成〔略〕，見 notes.py；.env 設 NOTES_SYNC=0 就不推）
+不碰 .env、.cache/http/（原始 HTTP 快取 450MB）、.cache/ticks/、logs/trades.jsonl（你的實際交易，個人資料）、
+logs/notes-local_*.jsonl（盤後筆記的原文，只留這台）。
     python3 sync_logs.py            # add + commit + push
     python3 sync_logs.py --no-push  # 只 commit
+    python3 sync_logs.py --notes    # 只推盤後筆記的公開版（monitor 在筆記改完 5 分鐘後會自己跑）
 monitor.py 收盤後（13:35）會自動跑一次；環境變數 LOG_SYNC=0 關掉。
+只 commit 這裡加的資料檔（git commit -- 檔名），你自己 git add 了一半的程式不會被一起 commit 進去。
 """
 import os
+import re
 import sys
 import glob
 import subprocess
@@ -15,6 +20,27 @@ import datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRIVATE = {"trades.jsonl"}   # 持倉面板的實際交易紀錄：repo 是公開的，不推（也在 .gitignore）
+LOCAL_RE = re.compile(r"notes-local(_[a-z0-9-]+)?\.jsonl")   # 盤後筆記原文：只留這台（也在 .gitignore）
+NOTES_RE = re.compile(r"notes(_[a-z0-9-]+)?\.jsonl")         # 盤後筆記公開版
+
+
+def _notes_sync():
+    try:
+        from config import load_env
+        load_env()
+    except Exception:
+        pass
+    return os.environ.get("NOTES_SYNC", "1") != "0"
+
+
+def _notes_public_ok(path):
+    """公開版每一列都有 pub: 1。沒標的（還沒轉成公開版的舊原文檔）不推。"""
+    import json
+    try:
+        with open(path, encoding="utf-8") as f:
+            return all(json.loads(ln).get("pub") == 1 for ln in f if ln.strip())
+    except (OSError, ValueError, AttributeError):
+        return False
 
 
 def git(*args, check=True):
@@ -24,23 +50,40 @@ def git(*args, check=True):
     return r.stdout.strip()
 
 
-def main(push=True):
+def main(push=True, notes_only=False):
     root = git("rev-parse", "--show-toplevel")
-    rel = os.path.relpath(HERE, root)
+    sync_notes = _notes_sync()
+    if sync_notes:
+        try:        # 從原文重新產生這台的公開版（規則改過也會套用到舊筆記）
+            sys.path.insert(0, HERE)
+            import notes as _notes
+            _notes.export_public()
+        except Exception as e:
+            print(f"盤後筆記公開版沒更新：{str(e)[:120]}")
     paths = []
-    for pat in ("logs/*.jsonl", "logs/*.json", ".cache/daily_*.json", ".cache/calibration_*.json", "model_params.json"):
-        paths += [os.path.relpath(p, root) for p in glob.glob(os.path.join(HERE, pat))
-                  if os.path.basename(p) not in PRIVATE]
+    pats = ("logs/notes_*.jsonl",) if notes_only else ("logs/*.jsonl", "logs/*.json", ".cache/daily_*.json", ".cache/calibration_*.json", "model_params.json")
+    for pat in pats:
+        for p in glob.glob(os.path.join(HERE, pat)):
+            b = os.path.basename(p)
+            if b in PRIVATE or LOCAL_RE.fullmatch(b):
+                continue
+            if NOTES_RE.fullmatch(b):
+                if not sync_notes:
+                    continue
+                if not _notes_public_ok(p):
+                    print(f"{b} 不是公開版格式（還有沒略過的原文），這次不推"); continue
+            paths.append(os.path.relpath(p, root))
     if not paths:
         print("沒有資料檔"); return 0
     subprocess.run(["git", "add", "--", *paths], cwd=root, capture_output=True, text=True)
-    staged = subprocess.run(["git", "diff", "--cached", "--name-only", "--", rel], cwd=root, capture_output=True, text=True).stdout.split()
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only", "--", *paths], cwd=root, capture_output=True, text=True).stdout.split()
     if not staged:
         print("資料沒有變動，不用 commit"); return 0
     today = dt.date.today().isoformat()
     names = sorted({os.path.basename(p) for p in staged})
-    msg = f"day_trading 資料 {today}：{', '.join(names[:6])}{'…' if len(names) > 6 else ''}（{len(staged)} 檔）"
-    r = subprocess.run(["git", "commit", "-q", "-m", msg], cwd=root, capture_output=True, text=True)
+    kind = "盤後筆記（公開版）" if notes_only else "資料"
+    msg = f"day_trading {kind} {today}：{', '.join(names[:6])}{'…' if len(names) > 6 else ''}（{len(staged)} 檔）"
+    r = subprocess.run(["git", "commit", "-q", "-m", msg, "--", *staged], cwd=root, capture_output=True, text=True)
     if r.returncode != 0:
         print(f"commit 失敗：{r.stderr.strip()[:200]}"); return 1
     sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
@@ -63,4 +106,4 @@ def main(push=True):
 
 
 if __name__ == "__main__":
-    sys.exit(main(push="--no-push" not in sys.argv))
+    sys.exit(main(push="--no-push" not in sys.argv, notes_only="--notes" in sys.argv))

@@ -1,5 +1,88 @@
 [
  {
+  "date": "2026-12-01",
+  "composite": 2.76,
+  "sox": 4.71,
+  "top3Up": [
+   {
+    "key": "networking",
+    "title": "網通／光通訊",
+    "pct": 6.21
+   },
+   {
+    "key": "semis",
+    "title": "半導體",
+    "pct": 4.54
+   },
+   {
+    "key": "semicap",
+    "title": "半導體設備",
+    "pct": 4.29
+   }
+  ],
+  "top3Down": [
+   {
+    "key": "cyber",
+    "title": "資安",
+    "pct": -0.51
+   },
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": 0
+   },
+   {
+    "key": "internet",
+    "title": "網路平台",
+    "pct": 0.93
+   }
+  ],
+  "taiexNext": null
+ },
+ {
+  "date": "2026-11-30",
+  "composite": 3.33,
+  "sox": 2.74,
+  "top3Up": [
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": 9.14
+   },
+   {
+    "key": "cyber",
+    "title": "資安",
+    "pct": 8.51
+   },
+   {
+    "key": "networking",
+    "title": "網通／光通訊",
+    "pct": 5.24
+   }
+  ],
+  "top3Down": [
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": -1.94
+   },
+   {
+    "key": "software",
+    "title": "軟體／雲端",
+    "pct": 0
+   },
+   {
+    "key": "semis",
+    "title": "半導體",
+    "pct": 1.31
+   }
+  ],
+  "taiexNext": {
+   "date": "2026-12-01",
+   "pct": 1.02
+  }
+ },
+ {
   "date": "2026-11-27",
   "composite": 4.18,
   "sox": 4.69,
@@ -37,7 +120,10 @@
     "pct": 2.37
    }
   ],
-  "taiexNext": null
+  "taiexNext": {
+   "date": "2026-11-30",
+   "pct": 4.61
+  }
  },
  {
   "date": "2026-11-25",

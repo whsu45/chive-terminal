@@ -8,7 +8,7 @@
         沒有永豐時用 MIS 每 10 秒的五檔快照（比較粗）。
   每次五檔變動，跟上一次比每個價位的張數：
     - 只比「前後都看得到」的價位：價格往反方向走、某個價位被擠到第 6 檔以外時，五檔看不到它不代表撤單（11/26 日月光 508 的誤報）。
-    - 張數減少的部分先扣掉同一價位前後 1 秒內的成交（逐筆），剩下的才算撤單；沒有逐筆（MIS）時只算「前後都不是最佳一檔」的價位
+    - 張數減少的部分先扣掉同一價位前後 1 秒內、吃這一邊的成交（逐筆，看內外盤），剩下的才算撤單；沒有逐筆（MIS）時只算「前後都不是最佳一檔」的價位
       （連續交易只會在最佳一檔成交，其他價位減少一定是撤單）。
   警示：
     a. 大量撤單：同一價位 60 秒內撤掉 ≥ max(30 張, 該價位這段的高點一半)，且那個價位夠大（≥ max(20 張, 五檔中位數 2 倍)）。
@@ -86,6 +86,7 @@ class BookWatch:
     SIG_MIN = 20        # 價位至少幾張才看（另外要 ≥ 五檔中位數 2 倍）
     LAG = 2.0           # 五檔減少後等幾秒再結算（等逐筆進來扣成交）
     MATCH = 1.0         # 成交與五檔變化的時間差容許（秒）
+    EPS = 0.05          # 永豐串流的逐筆和五檔變動通常同一毫秒；這麼近的算「同一次」
     FIX_WIN = 1200      # 固定張數看最近 20 分鐘
     FIX_MIN = 5         # 固定張數至少幾張才看
     COOL = 180          # 同一價位大量撤單的冷卻（秒）
@@ -95,7 +96,7 @@ class BookWatch:
         self.prev = None            # {"b": {px: v}, "a": {...}, "far_b", "far_a", "best_b", "best_a", "n_b", "n_a"}
         self.prev_ts = 0.0
         self.pend = collections.deque()      # 還沒結算的減少 (ts, 上一份五檔的時間, side, px, lots, before, after, 價格可能碰過)
-        self.trades = collections.deque()    # [ts, px, 剩下可扣的張數]（最近 300 秒）
+        self.trades = collections.deque()    # [ts, px, 剩下可扣的張數, 內外盤 tt]（最近 300 秒）
         self.cancels = collections.deque()   # 結算後的撤單 (ts, side, px, lots, before, after)
         self.adds = collections.deque()      # 掛單增加 (ts, side, px, lots)
         self.sizes = collections.Counter()   # 今天所有撤單 / 掛單事件的張數分布（固定張數的基準）
@@ -154,8 +155,27 @@ class BookWatch:
                     touched = bool(bests) and (px <= max(bests) if side == "a" else px >= min(bests))
                     self.pend.append((ts, t_prev, side, px, v0 - v1, v0, v1, touched))
 
-    def feed_trade(self, ts, px, vol):
-        self.trades.append([ts, float(px), int(vol)])
+    def feed_trade(self, ts, px, vol, tt=0):
+        self.trades.append([ts, float(px), int(vol), int(tt or 0)])
+
+    @staticmethod
+    def _side_ok(tt, side):
+        """這筆成交可能是哪一邊的掛單被吃：外盤（tt=1，買方往上買）吃的是委賣，內盤（tt=2）吃的是委買；不知道（0）兩邊都算。
+        2026-12-01 日月光 567：567 從委買變成委賣之後的 20 張外盤成交，被算進委買 567 的「這段只成交 73 張」（實際委買那邊 53 張）。"""
+        return not tt or (tt == 2 if side == "b" else tt == 1)
+
+    def _take(self, side, px, lo, hi, need, skip=None):
+        """從 [lo, hi] 之間、這個價位、這一邊的成交扣 need 張，回還沒扣到的張數。"""
+        for tr in self.trades:
+            if tr[0] > hi:
+                break
+            if tr[0] >= lo and tr[2] > 0 and abs(tr[1] - px) < 1e-6 and self._side_ok(tr[3], side) and not (skip and skip(tr)):
+                use = min(need, tr[2])
+                tr[2] -= use
+                need -= use
+                if need <= 0:
+                    break
+        return need
 
     def _settle(self, now_ts):
         while self.trades and self.trades[0][0] < now_ts - 300:
@@ -164,17 +184,14 @@ class BookWatch:
         while self.pend and self.pend[0][0] <= now_ts - self.LAG:
             ts, t_prev, side, px, lots, v0, v1, touched = self.pend.popleft()
             if self.has_ticks:
-                # 扣掉「上一份五檔到這一份」之間（前後各放寬 MATCH 秒）在這個價位的成交：串流每次變動間隔很短，MIS 快照間隔 10 秒
-                need = lots
-                for tr in self.trades:
-                    if tr[0] > ts + self.MATCH:
-                        break
-                    if tr[0] >= min(ts, t_prev or ts) - self.MATCH and abs(tr[1] - px) < 1e-6 and tr[2] > 0:
-                        use = min(need, tr[2])
-                        tr[2] -= use
-                        need -= use
-                        if need <= 0:
-                            break
+                # 扣掉「上一份五檔到這一份」之間（往前放寬 MATCH 秒）在這個價位、這一邊的成交：串流每次變動間隔很短，MIS 快照間隔 10 秒。
+                # 先扣這次變動當下和之前的；不夠才往後看 MATCH 秒，而且不拿「之後另一次減少當下的成交」——那筆是那一次的。
+                # 原本一律往後看 1 秒，前一次真的撤單會吃掉下一次減少的成交，撤單被算到下一次（12/01 日月光 567 12:22:10 那幾筆）。
+                need = self._take(side, px, min(ts, t_prev or ts) - self.MATCH, ts + self.EPS, lots)
+                if need > 0:
+                    later = [p[0] for p in self.pend if p[2] == side and p[3] == px]
+                    need = self._take(side, px, ts + self.EPS, ts + self.MATCH, need,
+                                      skip=(lambda tr: any(abs(t - tr[0]) <= self.EPS for t in later)) if later else None)
                 c = need
             else:
                 c = 0 if touched else lots           # 沒有逐筆：價格碰過的價位分不出成交或撤單，不算
@@ -190,11 +207,13 @@ class BookWatch:
         vals = list((s.get("b") or {}).values()) + list((s.get("a") or {}).values())
         return max(self.SIG_MIN, 2 * statistics.median(vals)) if vals else self.SIG_MIN
 
-    def _traded_at(self, px, t0, t1):
-        return sum(v for ts, p, v in self._trade_log if t0 <= ts <= t1 and abs(p - px) < 1e-6)
+    def _traded_at(self, px, t0, t1, side=None):
+        """t0～t1 在這個價位成交幾張；給 side 就只算吃這一邊的（內外盤，見 _side_ok）。"""
+        return sum(tr[2] for tr in self._trade_log
+                   if t0 <= tr[0] <= t1 and abs(tr[1] - px) < 1e-6 and (side is None or self._side_ok(tr[3] if len(tr) > 3 else 0, side)))
 
     def check(self, now_ts, trade_log=None):
-        """結算到 now_ts - LAG 為止的變化，回新的偵測 [dict]。trade_log：最近的逐筆 [(ts, px, vol)]（算這段在該價位成交幾張）。"""
+        """結算到 now_ts - LAG 為止的變化，回新的偵測 [dict]。trade_log：最近的逐筆 [(ts, px, vol, tt)]（算這段在該價位成交幾張）。"""
         self._trade_log = trade_log or []
         new = self._settle(now_ts)
         alerts = []
@@ -221,17 +240,21 @@ class BookWatch:
                 continue
             self.cool[key] = now_ts
             cur = (self.prev or {}).get(side, {}).get(px, 0)
-            traded = self._traded_at(px, min(e[6] for e in evs) - self.MATCH, now_ts) if self.has_ticks else None
+            traded = self._traded_at(px, min(e[6] for e in evs) - self.MATCH, now_ts, side) if self.has_ticks else None
             big1 = max(e[3] for e in evs)
             rnd = big1 if (big1 >= 50 and (big1 % 50 == 0 or (big1 >= 100 and big1 % 10 == 0))) else None
             secs = int(evs[-1][0] - evs[0][0])
             when = "一次" if len(evs) == 1 else "一分鐘內" if secs >= 45 else f"{max(1, secs)} 秒內"
+            # 撤 >100%：60 秒內累計撤掉的比這段最多時的掛單還多 = 邊撤邊補（12/01 日月光 567：81 張的價位撤了 89 張，中間又補了 70 多張）。
+            # 現在的張數還有這段高點的 3/4 以上：撤掉的又補回來了，掛單沒有變少，不說「支撐變薄 / 壓力變輕」。
+            refill = cur >= 0.75 * hi
             txt = (f"⚠ 撤單觀察：{SIDE_WORD[side]} {px:g} {when}撤掉 {C} 張（{hi} → {cur}"
-                   + (f"，這段只成交 {traded} 張" if traded is not None else "") + f"；撤 {C / hi:.0%}）"
+                   + (f"，這段只成交 {traded} 張" if traded is not None else "") + f"；撤 {C / hi:.0%}"
+                   + ("，邊撤邊補" if C > hi else "") + "）"
                    + (f"，其中一次就撤整 {rnd} 張" if rnd else "")
-                   + ("：下方支撐變薄" if side == "b" else "：上方壓力變輕"))
+                   + ("：撤了又補回來，掛單沒有變少" if refill else "：下方支撐變薄" if side == "b" else "：上方壓力變輕"))
             a = {"kind": "cancel", "side": side, "px": px, "lots": C, "before": hi, "after": cur, "traded": traded,
-                 "share": round(C / hi, 2), "round": rnd, "t": _hms(now_ts), "text": txt}
+                 "share": round(C / hi, 2), "round": rnd, "refill": refill, "t": _hms(now_ts), "text": txt}
             alerts.append(a)
             self.recent.append(a)
         # b. 整數撤單（一次撤掉整數張、而且夠大；已經算在大量撤單裡的不重複報）
@@ -523,9 +546,9 @@ class OrderFlow:
         bw, pw = s["book"], s["prog"]
         bw.has_ticks = has_ticks
         for ts, px, vol, tt in ticks:
-            bw.feed_trade(ts, px, vol)
+            bw.feed_trade(ts, px, vol, tt)
             pw.feed(ts, px, vol, tt)
-            s["trades"].append((ts, float(px), int(vol)))
+            s["trades"].append((ts, float(px), int(vol), int(tt or 0)))
         if tick_i is not None:
             s["tick_i"] = tick_i
         for ts, bids, asks in book_events:

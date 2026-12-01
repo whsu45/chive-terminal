@@ -6,6 +6,7 @@
   },
   "twse": {
     "intraday_taiex_url": "https://www.twse.com.tw/exchangeReport/MI_5MINS_INDEX",
+    "market_turnover_url": "https://www.twse.com.tw/exchangeReport/FMTQIK",
     "daily_all_url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
   },
   "yahoo_finance": {

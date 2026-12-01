@@ -139,7 +139,7 @@ def generate_index_html(history_records, tw_kline_data, us_kline_data):
     utc_time_str = utc_now.strftime('%Y/%m/%d %H:%M:%S')
     tw_time_str = tw_now.strftime('%Y/%m/%d %H:%M:%S')
 
-    tw_kline_svg = generate_svg_kline_chart(tw_kline_data, "台股加權指數")
+    tw_kline_svg = generate_svg_kline_chart(tw_kline_data, "台股加權指數", vol_label="成交金額", vol_unit="億")
     us_kline_svg = generate_svg_kline_chart(us_kline_data, "美股 NASDAQ 指數")
     world_hol_html = world_holidays_html(tw_now)
 

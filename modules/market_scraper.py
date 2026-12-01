@@ -1,3 +1,4 @@
+import time
 from datetime import datetime, timezone
 from .utils import DATA_SOURCES
 
@@ -76,11 +77,61 @@ def _attach_ma_and_trim(ohlc_list, months=3):
     return [d for d in ohlc_list if d["time"] >= cutoff]
 
 
+def fetch_twse_turnover(session, start_date, end_date):
+    """
+    證交所「每日市場成交資訊」(FMTQIK)：回傳 {YYYY-MM-DD: 成交金額(元)}，涵蓋 start_date～end_date 的月份。
+    Yahoo 的 ^TWII 成交量和證交所對不上（2026/11/24 Yahoo 301 萬、證交所 4,326 億元），台股量能以證交所為準。
+    一個月一次請求、間隔 1 秒；證交所擋連線或回傳異常就停，圖上那幾天不畫量。
+    """
+    out = {}
+    url = DATA_SOURCES.get("twse", {}).get("market_turnover_url", "https://www.twse.com.tw/exchangeReport/FMTQIK")
+    y, m = int(start_date[:4]), int(start_date[5:7])
+    end_y, end_m = int(end_date[:4]), int(end_date[5:7])
+    first = True
+    while (y, m) <= (end_y, end_m):
+        if not first:
+            time.sleep(1)
+        first = False
+        try:
+            resp = session.get(url, params={"response": "json", "date": f"{y:04d}{m:02d}01"},
+                               headers={'User-Agent': 'Mozilla/5.0'}, timeout=10)
+            body = resp.json() if resp.status_code == 200 else {}
+        except Exception as e:
+            print(f"TWSE 成交金額抓取失敗 {y}-{m:02d}: {e}")
+            break
+        if body.get("stat") != "OK":
+            # 本月第一個交易日開盤前還沒資料屬正常；其他情況多半是被擋，停止
+            if (y, m) != (end_y, end_m):
+                print(f"TWSE 成交金額沒有資料 {y}-{m:02d}: {body.get('stat')}")
+                break
+        for row in body.get("data", []):
+            try:
+                ry, rm, rd = (int(x) for x in row[0].split("/"))
+                out[f"{ry + 1911:04d}-{rm:02d}-{rd:02d}"] = int(row[2].replace(",", ""))
+            except (ValueError, IndexError, AttributeError):
+                continue
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return out
+
+
+def _finish_ohlc(session, ohlc_list, is_tw):
+    data = _attach_ma_and_trim(ohlc_list)
+    if is_tw and data:
+        # 台股量能改用證交所成交金額（元）；抓不到的日子留空、不畫
+        turnover = fetch_twse_turnover(session, data[0]["time"], data[-1]["time"])
+        for d in data:
+            d["vol"] = turnover.get(d["time"])
+    return data
+
+
 def fetch_ohlc_3m(session, symbol):
     ohlc_list = []
     headers = {'User-Agent': 'Mozilla/5.0'}
 
-    yf_symbol = "^TWII" if "TW" in symbol or "TAIEX" in symbol else "^IXIC"
+    is_tw = "TW" in symbol or "TAIEX" in symbol
+    yf_symbol = "^TWII" if is_tw else "^IXIC"
     base_url = DATA_SOURCES["yahoo_finance"]["chart_api_url"]
     url = f"{base_url.format(symbol=yf_symbol)}?interval=1d&range=6mo"  # 多抓 3 個月供月線暖機
     try:
@@ -111,7 +162,7 @@ def fetch_ohlc_3m(session, symbol):
                         "close": round(closes[i], 1)
                     })
             if len(ohlc_list) > 10:
-                return _attach_ma_and_trim(ohlc_list)
+                return _finish_ohlc(session, ohlc_list, is_tw)
     except Exception as e:
         print(f"Yahoo OHLC fetch error for {yf_symbol}: {e}")
 
@@ -136,7 +187,7 @@ def fetch_ohlc_3m(session, symbol):
                             "close": round(float(c), 1)
                         })
             if len(ohlc_list) > 10:
-                return _attach_ma_and_trim(ohlc_list)
+                return _finish_ohlc(session, ohlc_list, is_tw)
     except Exception as e:
         print(f"Stooq OHLC fetch error for {stooq_symbol}: {e}")
 

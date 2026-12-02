@@ -1,0 +1,2279 @@
+{
+ "version": 9,
+ "code": "1815",
+ "name": "富喬",
+ "market": "otc",
+ "date": "2026-12-02",
+ "prev_date": "2026-12-01",
+ "group": "玻纖紗布",
+ "peers": [
+  "1802",
+  "5340",
+  "1303"
+ ],
+ "peers_arg": null,
+ "peer_info": {
+  "1802": {
+   "name": "台玻",
+   "ex": "tse",
+   "y": 68.2,
+   "prev_chg_pct": 10.000000000000009,
+   "prev_vol": 303321
+  },
+  "5340": {
+   "name": "建榮",
+   "ex": "otc",
+   "y": 80.1,
+   "prev_chg_pct": 9.726027397260273,
+   "prev_vol": 8951
+  },
+  "1303": {
+   "name": "南亞",
+   "ex": "tse",
+   "y": 267.0,
+   "prev_chg_pct": 3.0888030888030826,
+   "prev_vol": 118290
+  }
+ },
+ "tech": {
+  "date": "2026-12-01",
+  "close": 124.5,
+  "open": 120.0,
+  "high": 124.5,
+  "low": 119.0,
+  "vol": 42717,
+  "ma5": 110.1,
+  "ma10": 109.65,
+  "ma20": 119.8,
+  "ma60": 125.54166666666667,
+  "bb_up": 146.01716994643013,
+  "bb_dn": 93.58283005356985,
+  "atr14": 12.15,
+  "rsi14": 52.233974570221314,
+  "vol_ma5": 52782.6,
+  "vol_ma20": 94100.35,
+  "chg_pct": 9.691629955947146,
+  "high20": 150.5,
+  "low20": 90.4,
+  "high60": 161.5,
+  "low60": 90.4,
+  "prev_high": 113.5,
+  "prev_low": 107.0,
+  "ret5": 10.666666666666668,
+  "ret20": -4.961832061068705,
+  "streak": 2,
+  "atr_pct": 9.759036144578314
+ },
+ "hist_tail": [
+  {
+   "date": "2026-10-19",
+   "v": 197215,
+   "amt": 29279745.0,
+   "o": 140.0,
+   "h": 154.0,
+   "l": 136.0,
+   "c": 154.0
+  },
+  {
+   "date": "2026-10-20",
+   "v": 189090,
+   "amt": 29627789.0,
+   "o": 156.0,
+   "h": 161.5,
+   "l": 150.5,
+   "c": 154.0
+  },
+  {
+   "date": "2026-10-21",
+   "v": 139936,
+   "amt": 21019396.0,
+   "o": 158.0,
+   "h": 158.5,
+   "l": 145.0,
+   "c": 147.0
+  },
+  {
+   "date": "2026-10-22",
+   "v": 150488,
+   "amt": 22123562.0,
+   "o": 148.5,
+   "h": 156.0,
+   "l": 137.0,
+   "c": 139.0
+  },
+  {
+   "date": "2026-10-27",
+   "v": 74499,
+   "amt": 9974982.0,
+   "o": 141.0,
+   "h": 142.0,
+   "l": 128.5,
+   "c": 131.0
+  },
+  {
+   "date": "2026-10-28",
+   "v": 76336,
+   "amt": 10630199.0,
+   "o": 136.0,
+   "h": 144.0,
+   "l": 134.5,
+   "c": 144.0
+  },
+  {
+   "date": "2026-10-29",
+   "v": 112214,
+   "amt": 15898685.0,
+   "o": 146.0,
+   "h": 149.0,
+   "l": 136.5,
+   "c": 137.0
+  },
+  {
+   "date": "2026-10-30",
+   "v": 58882,
+   "amt": 7525273.0,
+   "o": 132.5,
+   "h": 133.5,
+   "l": 124.0,
+   "c": 126.5
+  },
+  {
+   "date": "2026-11-02",
+   "v": 89703,
+   "amt": 11837906.0,
+   "o": 122.5,
+   "h": 139.0,
+   "l": 122.0,
+   "c": 139.0
+  },
+  {
+   "date": "2026-11-03",
+   "v": 147450,
+   "amt": 19649919.0,
+   "o": 133.5,
+   "h": 137.5,
+   "l": 128.0,
+   "c": 131.0
+  },
+  {
+   "date": "2026-11-04",
+   "v": 202016,
+   "amt": 27206970.0,
+   "o": 134.0,
+   "h": 143.5,
+   "l": 127.0,
+   "c": 135.0
+  },
+  {
+   "date": "2026-11-05",
+   "v": 99744,
+   "amt": 12523894.0,
+   "o": 130.0,
+   "h": 132.0,
+   "l": 121.5,
+   "c": 121.5
+  },
+  {
+   "date": "2026-11-06",
+   "v": 109775,
+   "amt": 12990994.0,
+   "o": 109.5,
+   "h": 125.5,
+   "l": 109.5,
+   "c": 117.5
+  },
+  {
+   "date": "2026-11-09",
+   "v": 70068,
+   "amt": 8871168.0,
+   "o": 121.0,
+   "h": 129.0,
+   "l": 121.0,
+   "c": 129.0
+  },
+  {
+   "date": "2026-11-10",
+   "v": 160928,
+   "amt": 21518626.0,
+   "o": 134.5,
+   "h": 140.5,
+   "l": 126.0,
+   "c": 128.0
+  },
+  {
+   "date": "2026-11-11",
+   "v": 122350,
+   "amt": 16750577.0,
+   "o": 133.0,
+   "h": 140.5,
+   "l": 131.0,
+   "c": 140.5
+  },
+  {
+   "date": "2026-11-12",
+   "v": 248864,
+   "amt": 35351994.0,
+   "o": 143.0,
+   "h": 150.5,
+   "l": 133.0,
+   "c": 137.0
+  },
+  {
+   "date": "2026-11-13",
+   "v": 131202,
+   "amt": 18895790.0,
+   "o": 143.0,
+   "h": 148.0,
+   "l": 140.5,
+   "c": 142.0
+  },
+  {
+   "date": "2026-11-16",
+   "v": 108790,
+   "amt": 14765075.0,
+   "o": 141.5,
+   "h": 143.5,
+   "l": 129.0,
+   "c": 131.0
+  },
+  {
+   "date": "2026-11-17",
+   "v": 93683,
+   "amt": 11351647.0,
+   "o": 126.5,
+   "h": 127.5,
+   "l": 118.0,
+   "c": 118.0
+  },
+  {
+   "date": "2026-11-18",
+   "v": 117879,
+   "amt": 13980776.0,
+   "o": 122.0,
+   "h": 124.5,
+   "l": 110.0,
+   "c": 122.0
+  },
+  {
+   "date": "2026-11-19",
+   "v": 59332,
+   "amt": 6736073.0,
+   "o": 120.5,
+   "h": 121.5,
+   "l": 110.0,
+   "c": 110.0
+  },
+  {
+   "date": "2026-11-20",
+   "v": 13690,
+   "amt": 1361356.0,
+   "o": 99.0,
+   "h": 102.0,
+   "l": 99.0,
+   "c": 99.0
+  },
+  {
+   "date": "2026-11-23",
+   "v": 76844,
+   "amt": 7553988.0,
+   "o": 90.4,
+   "h": 104.5,
+   "l": 90.4,
+   "c": 102.5
+  },
+  {
+   "date": "2026-11-24",
+   "v": 2929,
+   "amt": 329554.0,
+   "o": 112.5,
+   "h": 112.5,
+   "l": 112.5,
+   "c": 112.5
+  },
+  {
+   "date": "2026-11-25",
+   "v": 69881,
+   "amt": 7519440.0,
+   "o": 106.5,
+   "h": 115.5,
+   "l": 101.5,
+   "c": 101.5
+  },
+  {
+   "date": "2026-11-26",
+   "v": 54118,
+   "amt": 5821121.0,
+   "o": 105.5,
+   "h": 111.0,
+   "l": 105.0,
+   "c": 107.5
+  },
+  {
+   "date": "2026-11-27",
+   "v": 48729,
+   "amt": 5191707.0,
+   "o": 107.5,
+   "h": 111.0,
+   "l": 103.0,
+   "c": 103.5
+  },
+  {
+   "date": "2026-11-30",
+   "v": 48468,
+   "amt": 5360138.0,
+   "o": 108.5,
+   "h": 113.5,
+   "l": 107.0,
+   "c": 113.5
+  },
+  {
+   "date": "2026-12-01",
+   "v": 42717,
+   "amt": 5246040.0,
+   "o": 120.0,
+   "h": 124.5,
+   "l": 119.0,
+   "c": 124.5
+  }
+ ],
+ "limit_up": 136.5,
+ "limit_down": 112.5,
+ "insti": {
+  "2026-12-01": {
+   "foreign": 6672,
+   "trust": -1,
+   "dealer": 272,
+   "total": 6944
+  },
+  "2026-11-30": {
+   "foreign": 6569,
+   "trust": -264,
+   "dealer": 868,
+   "total": 7174
+  },
+  "2026-11-27": {
+   "foreign": -2185,
+   "trust": 0,
+   "dealer": -137,
+   "total": -2322
+  }
+ },
+ "insti_sum": {
+  "foreign": 11056,
+  "trust": -265,
+  "dealer": 1003,
+  "total": 11796
+ },
+ "insti_missing": [],
+ "weak_screen": {
+  "close": 124.5,
+  "r10": 5.51,
+  "idx_r10": 3.61,
+  "ma60": 125.54,
+  "idx": 41540.04,
+  "idx_ma20": 40582.97,
+  "mkt_weak": false,
+  "foreign": 6672,
+  "trust": -1,
+  "under": false,
+  "drop10": false,
+  "below_ma": true,
+  "px100": true,
+  "sell": false,
+  "n_ok": 2,
+  "hit": false
+ },
+ "margin": {
+  "fin_prev": 41075,
+  "fin_now": 38725,
+  "fin_chg": -2350,
+  "short_prev": 1193,
+  "short_now": 1743,
+  "short_chg": 550,
+  "fin_limit": 153656,
+  "fin_use_pct": 25.2
+ },
+ "sbl": null,
+ "brokers": {
+  "day": {
+   "daytrade_net": 683,
+   "daytrade_buy": 2124,
+   "foreign_net": 6989,
+   "top5_buy": 11766,
+   "top5_sell": -5716,
+   "daytrade_names": [
+    "凱基-站前",
+    "凱基-台北"
+   ],
+   "top_buyers": [
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 4400,
+     "sell": 182,
+     "net": 4218,
+     "pct": 9.87
+    },
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 9739,
+     "sell": 6771,
+     "net": 2968,
+     "pct": 6.95
+    },
+    {
+     "broker": "國票-安和",
+     "bid": "003700370039005a",
+     "bhid": "7790",
+     "buy": 2256,
+     "sell": 505,
+     "net": 1751,
+     "pct": 4.1
+    },
+    {
+     "broker": "凱基-站前",
+     "bid": "0039003200300046",
+     "bhid": "9200",
+     "buy": 2234,
+     "sell": 649,
+     "net": 1585,
+     "pct": 3.71
+    },
+    {
+     "broker": "富邦-新店",
+     "bid": "9661",
+     "bhid": "9600",
+     "buy": 1506,
+     "sell": 262,
+     "net": 1244,
+     "pct": 2.91
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "群益金鼎",
+     "bid": "9100",
+     "bhid": "9100",
+     "buy": 218,
+     "sell": 3814,
+     "net": -3596,
+     "pct": 8.42
+    },
+    {
+     "broker": "凱基-信義",
+     "bid": "9216",
+     "bhid": "9200",
+     "buy": 1,
+     "sell": 1021,
+     "net": -1020,
+     "pct": 2.39
+    },
+    {
+     "broker": "國泰-敦南",
+     "bid": "8888",
+     "bhid": "8880",
+     "buy": 475,
+     "sell": 1019,
+     "net": -544,
+     "pct": 1.27
+    },
+    {
+     "broker": "第一金-台中",
+     "bid": "5382",
+     "bhid": "5380",
+     "buy": 7,
+     "sell": 295,
+     "net": -288,
+     "pct": 0.67
+    },
+    {
+     "broker": "富邦證券",
+     "bid": "9600",
+     "bhid": "9600",
+     "buy": 526,
+     "sell": 794,
+     "net": -268,
+     "pct": 0.63
+    }
+   ],
+   "daytrade_buy_pct": 4.97,
+   "foreign_net_pct": 16.361167684996605,
+   "top5_buy_pct": 27.544069105976543,
+   "top5_sell_pct": 13.381089495985204
+  },
+  "day_date": "2026/12/01",
+  "range4": {
+   "daytrade_net": 793,
+   "daytrade_buy": 1848,
+   "foreign_net": 14632,
+   "top5_buy": 23024,
+   "top5_sell": -6951,
+   "daytrade_names": [
+    "凱基-站前"
+   ],
+   "top_buyers": [
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 30126,
+     "sell": 21190,
+     "net": 8936,
+     "pct": 4.61
+    },
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 11761,
+     "sell": 6439,
+     "net": 5322,
+     "pct": 2.74
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 5619,
+     "sell": 1999,
+     "net": 3620,
+     "pct": 1.87
+    },
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 6466,
+     "sell": 3214,
+     "net": 3252,
+     "pct": 1.68
+    },
+    {
+     "broker": "國票-安和",
+     "bid": "003700370039005a",
+     "bhid": "7790",
+     "buy": 2844,
+     "sell": 950,
+     "net": 1894,
+     "pct": 0.98
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "群益金鼎",
+     "bid": "9100",
+     "bhid": "9100",
+     "buy": 961,
+     "sell": 4551,
+     "net": -3590,
+     "pct": 1.85
+    },
+    {
+     "broker": "國泰-敦南",
+     "bid": "8888",
+     "bhid": "8880",
+     "buy": 4906,
+     "sell": 6213,
+     "net": -1307,
+     "pct": 0.67
+    },
+    {
+     "broker": "凱基-信義",
+     "bid": "9216",
+     "bhid": "9200",
+     "buy": 9,
+     "sell": 1064,
+     "net": -1055,
+     "pct": 0.54
+    },
+    {
+     "broker": "富邦-新竹",
+     "bid": "9647",
+     "bhid": "9600",
+     "buy": 143,
+     "sell": 751,
+     "net": -608,
+     "pct": 0.31
+    },
+    {
+     "broker": "元大-大雅",
+     "bid": "0039003800330069",
+     "bhid": "9800",
+     "buy": 425,
+     "sell": 816,
+     "net": -391,
+     "pct": 0.2
+    }
+   ],
+   "daytrade_buy_pct": 0.9524202193452627,
+   "foreign_net_pct": 7.541024160963141,
+   "top5_buy_pct": 11.866083944916303,
+   "top5_sell_pct": 3.5823987795827494
+  },
+  "daytraders": {
+   "buy": 2124,
+   "buy_pct": 4.97,
+   "expect_sell": 1475,
+   "list": [
+    {
+     "broker": "凱基-站前",
+     "net": 1585,
+     "buy": 2234,
+     "sell": 649,
+     "pct": 3.71,
+     "n": 66,
+     "rate": 0.727,
+     "mean_f": 0.742,
+     "here_n": 0,
+     "here_flip": 0
+    },
+    {
+     "broker": "凱基-台北",
+     "net": 539,
+     "buy": 1991,
+     "sell": 1452,
+     "pct": 1.26,
+     "n": 360,
+     "rate": 0.564,
+     "mean_f": 0.555,
+     "here_n": 5,
+     "here_flip": 3
+    }
+   ],
+   "source": "dynamic",
+   "stat_days": 61,
+   "stat_last": "2026-11-30"
+  }
+ },
+ "winners": {
+  "winners": [
+   {
+    "broker": "新光",
+    "count": 13,
+    "cum_net": 843,
+    "buy_days": 9,
+    "sell_days": 4,
+    "last_date": "2026-11-27",
+    "last_net": 53,
+    "scored": 13,
+    "win_rate": 0.6923076923076923,
+    "avg_capture_pct": 3.8906197235066857,
+    "t": 2.7600578514159895,
+    "cum_net_pct": 0.04479260704131281,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常勝"
+   },
+   {
+    "broker": "國泰-敦南",
+    "count": 17,
+    "cum_net": -69,
+    "buy_days": 7,
+    "sell_days": 10,
+    "last_date": "2026-12-01",
+    "last_net": -544,
+    "scored": 16,
+    "win_rate": 0.625,
+    "avg_capture_pct": 2.6229164942301715,
+    "t": 2.491271617305419,
+    "cum_net_pct": -0.003666298796975782,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常勝"
+   }
+  ],
+  "losers": [
+   {
+    "broker": "國票-台中",
+    "count": 7,
+    "cum_net": -189,
+    "buy_days": 3,
+    "sell_days": 4,
+    "last_date": "2026-11-27",
+    "last_net": -66,
+    "scored": 7,
+    "win_rate": 0.14285714285714285,
+    "avg_capture_pct": -4.437826202935264,
+    "t": -2.0687885855661223,
+    "cum_net_pct": -0.010042470617803228,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常敗"
+   },
+   {
+    "broker": "凱基",
+    "count": 7,
+    "cum_net": 976,
+    "buy_days": 5,
+    "sell_days": 2,
+    "last_date": "2026-12-01",
+    "last_net": 261,
+    "scored": 6,
+    "win_rate": 0.0,
+    "avg_capture_pct": -3.357876563270755,
+    "t": -2.21216808896357,
+    "cum_net_pct": 0.051859530809396565,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常敗"
+   },
+   {
+    "broker": "新加坡商瑞銀",
+    "count": 17,
+    "cum_net": -2470,
+    "buy_days": 8,
+    "sell_days": 9,
+    "last_date": "2026-12-01",
+    "last_net": 862,
+    "scored": 16,
+    "win_rate": 0.1875,
+    "avg_capture_pct": -2.622636364200782,
+    "t": -2.539408847006804,
+    "cum_net_pct": -0.13124286997869827,
+    "daytrade": false,
+    "foreign": true,
+    "tag": "常敗"
+   },
+   {
+    "broker": "永豐金-信義",
+    "count": 7,
+    "cum_net": 226,
+    "buy_days": 4,
+    "sell_days": 3,
+    "last_date": "2026-11-19",
+    "last_net": -295,
+    "scored": 7,
+    "win_rate": 0.0,
+    "avg_capture_pct": -5.778628108033341,
+    "t": -5.375974021779249,
+    "cum_net_pct": 0.012008456929225024,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常敗"
+   }
+  ],
+  "winners_last_net": -544,
+  "winners_last_net_pct": -1.2734976707165766,
+  "winners_inventory": 774,
+  "winners_inventory_pct": 0.04112630824433703,
+  "losers_last_net": 1123,
+  "losers_last_net_pct": 2.628929934218227,
+  "n_scored": 169
+ },
+ "warrants": {
+  "call_vol": 12773,
+  "put_vol": 117,
+  "call_amt": 11348660.0,
+  "put_amt": 87190.0,
+  "n_call": 219,
+  "n_put": 13,
+  "n_call_active": 131,
+  "n_put_active": 4,
+  "call_share": 0.9909231962761831,
+  "amt_share": 0.9847514614130126,
+  "hedge_net": 199,
+  "hedge_pct": 0.4658566846922771,
+  "call_amt_5d": 10822702.0,
+  "put_amt_5d": 608274.0,
+  "call_surge": 1.0485976607320426,
+  "put_surge": 0.14334000795694046,
+  "list": [
+   {
+    "code": "702592",
+    "name": "富喬國票5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "702593",
+    "name": "富喬國票62購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "702627",
+    "name": "富喬富邦5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "702641",
+    "name": "富喬中信5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "703355",
+    "name": "富喬凱基61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "703372",
+    "name": "富喬國票61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "703389",
+    "name": "富喬統一65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "703401",
+    "name": "富喬中信61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "703419",
+    "name": "富喬元大5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "703420",
+    "name": "富喬元大61購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704257",
+    "name": "富喬永豐5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704258",
+    "name": "富喬永豐64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704287",
+    "name": "富喬統一61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704288",
+    "name": "富喬統一61購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704289",
+    "name": "富喬統一61購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704290",
+    "name": "富喬統一61購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704291",
+    "name": "富喬統一64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704292",
+    "name": "富喬統一65購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704293",
+    "name": "富喬統一6C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704294",
+    "name": "富喬統一71購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "704295",
+    "name": "富喬統一71購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "705311",
+    "name": "富喬統一62購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "705312",
+    "name": "富喬統一62購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "705347",
+    "name": "富喬永豐61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "705348",
+    "name": "富喬永豐65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "707964",
+    "name": "富喬富邦61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "707972",
+    "name": "富喬元大5C購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709200",
+    "name": "富喬永豐61購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709201",
+    "name": "富喬永豐66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709202",
+    "name": "富喬永豐68購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709211",
+    "name": "富喬凱基61購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709212",
+    "name": "富喬凱基61購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709236",
+    "name": "富喬國泰5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709328",
+    "name": "富喬元大61購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709366",
+    "name": "富喬凱基62購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709458",
+    "name": "富喬富邦66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709512",
+    "name": "富喬元大61購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709550",
+    "name": "富喬元大61購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709562",
+    "name": "富喬群益5C購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709586",
+    "name": "富喬元大64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709595",
+    "name": "富喬國票5C購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709650",
+    "name": "富喬凱基5C購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709658",
+    "name": "富喬台新5C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709659",
+    "name": "富喬台新5C購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709680",
+    "name": "富喬群益5C購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709730",
+    "name": "富喬元大64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709779",
+    "name": "富喬凱基5C購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709811",
+    "name": "富喬中信5C購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709914",
+    "name": "富喬統一64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709915",
+    "name": "富喬統一64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709916",
+    "name": "富喬統一66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709967",
+    "name": "富喬統一66購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "709972",
+    "name": "富喬台新5C購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710022",
+    "name": "富喬統一63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710023",
+    "name": "富喬統一65購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710024",
+    "name": "富喬統一6C購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710031",
+    "name": "富喬富邦63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710143",
+    "name": "富喬凱基5C購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710200",
+    "name": "富喬永豐5C購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710231",
+    "name": "富喬群益5C購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710237",
+    "name": "富喬中信66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710267",
+    "name": "富喬凱基63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710340",
+    "name": "富喬元大65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710369",
+    "name": "富喬國泰61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710386",
+    "name": "富喬元大65購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710436",
+    "name": "富喬凱基63購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710445",
+    "name": "富喬元大5C購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710482",
+    "name": "富喬元大61購06",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710483",
+    "name": "富喬元大62購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710484",
+    "name": "富喬元大62購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710567",
+    "name": "富喬永豐61購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710568",
+    "name": "富喬永豐66購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710586",
+    "name": "富喬元大64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710587",
+    "name": "富喬元大65購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710608",
+    "name": "富喬凱基61購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710630",
+    "name": "富喬元大61購08",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710631",
+    "name": "富喬元大64購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "710770",
+    "name": "富喬凱基61購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711059",
+    "name": "富喬台新61購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711272",
+    "name": "富喬富邦61購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711291",
+    "name": "富喬台新61購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711536",
+    "name": "富喬富邦61購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711769",
+    "name": "富喬國票63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711820",
+    "name": "富喬富邦67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711877",
+    "name": "富喬凱基61購07",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711885",
+    "name": "富喬國泰63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711886",
+    "name": "富喬國泰63購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711957",
+    "name": "富喬永豐63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711973",
+    "name": "富喬凱基62購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711985",
+    "name": "富喬元大67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "711991",
+    "name": "富喬永豐65購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712135",
+    "name": "富喬元大64購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712139",
+    "name": "富喬中信64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712179",
+    "name": "富喬統一6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712211",
+    "name": "富喬中信64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712320",
+    "name": "富喬中信64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712329",
+    "name": "富喬永豐64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712330",
+    "name": "富喬永豐67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712379",
+    "name": "富喬富邦62購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712385",
+    "name": "富喬統一65購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712404",
+    "name": "富喬凱基68購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712454",
+    "name": "富喬台新65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712467",
+    "name": "富喬凱基63購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712491",
+    "name": "富喬元大63購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712494",
+    "name": "富喬元大64購06",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712506",
+    "name": "富喬國票66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "712511",
+    "name": "富喬國泰63購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714969",
+    "name": "富喬凱基63購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714970",
+    "name": "富喬凱基63購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714971",
+    "name": "富喬凱基63購06",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714972",
+    "name": "富喬凱基63購07",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714973",
+    "name": "富喬凱基63購09",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714974",
+    "name": "富喬凱基63購10",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714984",
+    "name": "富喬國票64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714985",
+    "name": "富喬國票65購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714996",
+    "name": "富喬元大63購07",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "714997",
+    "name": "富喬元大63購08",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715019",
+    "name": "富喬永豐63購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715020",
+    "name": "富喬永豐63購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715021",
+    "name": "富喬永豐63購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715022",
+    "name": "富喬永豐64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715034",
+    "name": "富喬中信64購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715035",
+    "name": "富喬國泰64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715036",
+    "name": "富喬國泰64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715038",
+    "name": "富喬富邦63購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715052",
+    "name": "富喬統一68購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715053",
+    "name": "富喬統一69購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715054",
+    "name": "富喬統一6A購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715055",
+    "name": "富喬統一79購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715088",
+    "name": "富喬凱基65購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715160",
+    "name": "富喬富邦6C購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715193",
+    "name": "富喬永豐65購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715208",
+    "name": "富喬台新63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715209",
+    "name": "富喬台新63購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715250",
+    "name": "富喬永豐64購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715276",
+    "name": "富喬元大63購10",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715277",
+    "name": "富喬元大63購11",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715278",
+    "name": "富喬元大63購12",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715279",
+    "name": "富喬元大64購07",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715316",
+    "name": "富喬統一6C購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715317",
+    "name": "富喬統一6C購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715337",
+    "name": "富喬台新63購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715338",
+    "name": "富喬台新63購06",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715357",
+    "name": "富喬凱基65購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715358",
+    "name": "富喬凱基67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715368",
+    "name": "富喬康和63購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715384",
+    "name": "富喬元大63購13",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715385",
+    "name": "富喬元大63購14",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715456",
+    "name": "富喬凱基65購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715478",
+    "name": "富喬台新66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715494",
+    "name": "富喬元大63購15",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715495",
+    "name": "富喬元大63購16",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715510",
+    "name": "富喬國票64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715529",
+    "name": "富喬國泰64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715530",
+    "name": "富喬國泰64購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715591",
+    "name": "富喬元大69購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715665",
+    "name": "富喬富邦66購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715675",
+    "name": "富喬台新64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715730",
+    "name": "富喬元大6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715840",
+    "name": "富喬國票64購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715841",
+    "name": "富喬國票64購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715869",
+    "name": "富喬元大64購08",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "715912",
+    "name": "富喬凱基66購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716159",
+    "name": "富喬元大64購09",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716249",
+    "name": "富喬凱基6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716321",
+    "name": "富喬富邦6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716333",
+    "name": "富喬國票66購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716361",
+    "name": "富喬元大64購10",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716482",
+    "name": "富喬凱基65購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716483",
+    "name": "富喬凱基66購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716496",
+    "name": "富喬中信6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716562",
+    "name": "富喬凱基64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716603",
+    "name": "富喬元大64購11",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716626",
+    "name": "富喬國票65購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716635",
+    "name": "富喬中信64購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716646",
+    "name": "富喬永豐65購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716647",
+    "name": "富喬永豐66購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716648",
+    "name": "富喬永豐67購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716707",
+    "name": "富喬元大64購12",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716743",
+    "name": "富喬國泰65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716750",
+    "name": "富喬統一6A購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716751",
+    "name": "富喬統一7A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716756",
+    "name": "富喬富邦64購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716772",
+    "name": "富喬台新64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716773",
+    "name": "富喬台新64購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716914",
+    "name": "富喬凱基64購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716932",
+    "name": "富喬永豐67購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716933",
+    "name": "富喬永豐6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716956",
+    "name": "富喬元大64購13",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "716965",
+    "name": "富喬富邦7A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717007",
+    "name": "富喬台新67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717008",
+    "name": "富喬台新6A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717027",
+    "name": "富喬凱基65購06",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717047",
+    "name": "富喬元大64購14",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717048",
+    "name": "富喬元大64購15",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717049",
+    "name": "富喬元大64購16",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717067",
+    "name": "富喬永豐71購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717068",
+    "name": "富喬永豐74購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717069",
+    "name": "富喬永豐77購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717070",
+    "name": "富喬永豐7A購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717103",
+    "name": "富喬國票65購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717152",
+    "name": "富喬國泰67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "717168",
+    "name": "富喬富邦7A購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719776",
+    "name": "富喬凱基65購07",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719777",
+    "name": "富喬凱基65購08",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719778",
+    "name": "富喬凱基65購09",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719781",
+    "name": "富喬中信65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719782",
+    "name": "富喬中信66購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719783",
+    "name": "富喬永豐65購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719784",
+    "name": "富喬永豐65購06",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719785",
+    "name": "富喬永豐67購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719786",
+    "name": "富喬永豐69購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719787",
+    "name": "富喬永豐6B購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719788",
+    "name": "富喬元大65購04",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719791",
+    "name": "富喬國票65購05",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719792",
+    "name": "富喬國票66購03",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719793",
+    "name": "富喬國票67購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719799",
+    "name": "富喬富邦65購01",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "719800",
+    "name": "富喬富邦67購02",
+    "right": "call",
+    "ex": "otc"
+   },
+   {
+    "code": "72610U",
+    "name": "富喬國票5C售02",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "72614U",
+    "name": "富喬中信5C售02",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "72868U",
+    "name": "富喬群益5C售01",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "72921U",
+    "name": "富喬台新5C售03",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "72928U",
+    "name": "富喬凱基5C售04",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73033U",
+    "name": "富喬台新62售01",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73036U",
+    "name": "富喬國票63售02",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73037U",
+    "name": "富喬國票65售01",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73145U",
+    "name": "富喬凱基63售08",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73148U",
+    "name": "富喬永豐63售02",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73153U",
+    "name": "富喬元大63售09",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73161U",
+    "name": "富喬台新63售03",
+    "right": "put",
+    "ex": "otc"
+   },
+   {
+    "code": "73162U",
+    "name": "富喬台新63售04",
+    "right": "put",
+    "ex": "otc"
+   }
+  ]
+ },
+ "flags": [],
+ "market_ctx": {
+  "prev_date": "2026-12-01",
+  "breadth": {
+   "up": 676,
+   "down": 323
+  },
+  "foreign_amt_b": 17.6,
+  "trust_amt_b": 245.8,
+  "tx_night": {
+   "contract": "202612",
+   "o": 41538.0,
+   "h": 42281.0,
+   "l": 41373.0,
+   "c": 42279.0,
+   "chg": 743.0,
+   "chg_pct": 1.79,
+   "vol": 42233,
+   "title": "2026/12/01"
+  },
+  "tx_day_prev": {
+   "contract": "202612",
+   "o": 41297.0,
+   "h": 42343.0,
+   "l": 40965.0,
+   "c": 41542.0,
+   "chg": 292.0,
+   "chg_pct": 0.71,
+   "vol": 37007,
+   "title": null
+  },
+  "foreign_oi": {
+   "net_oi": -110584,
+   "raw": [
+    61910,
+    514085504,
+    62478,
+    518533421,
+    -568,
+    -4447917,
+    8143,
+    67681148,
+    118727,
+    986349408,
+    -110584,
+    -918668260
+   ]
+  },
+  "us": {
+   "SOX": {
+    "date": "2026/12/01",
+    "c": 9880.0,
+    "pct": 3.25,
+    "src": "taifex",
+    "label": "費半期",
+    "vol": 51
+   },
+   "NDX": {
+    "date": "2026/12/01",
+    "c": 27593.0,
+    "pct": 1.66,
+    "src": "taifex",
+    "label": "那斯達克100期",
+    "vol": 379
+   },
+   "SPX": {
+    "date": "2026/12/01",
+    "c": 7413.0,
+    "pct": 0.65,
+    "src": "taifex",
+    "label": "標普期",
+    "vol": 31
+   },
+   "DOW": {
+    "date": "2026/12/01",
+    "c": 50966.0,
+    "pct": 0.15,
+    "src": "taifex",
+    "label": "道瓊期",
+    "vol": 7
+   }
+  }
+ },
+ "fit": {
+  "cap_e8": 61.46,
+  "market": "otc",
+  "mcap_rank": 151,
+  "heavy": false,
+  "amp5": 7.38,
+  "amp_x_cost": 29.5,
+  "tags": [
+   [
+    "ok",
+    "近 5 日平均振幅 7.4%（來回成本的 30 倍）"
+   ],
+   [
+    "info",
+    "股本 61 億（偏大）"
+   ]
+  ]
+ }
+}

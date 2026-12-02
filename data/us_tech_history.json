@@ -1,47 +1,47 @@
 [
  {
   "date": "2026-12-02",
-  "composite": -0.93,
-  "sox": -1.93,
+  "composite": -0.91,
+  "sox": -1.84,
   "top3Up": [
-   {
-    "key": "devices",
-    "title": "消費電子",
-    "pct": 0.06
-   },
-   {
-    "key": "software",
-    "title": "軟體／雲端",
-    "pct": -0.2
-   },
    {
     "key": "cyber",
     "title": "資安",
-    "pct": -0.22
+    "pct": 0.35
+   },
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": 0.02
+   },
+   {
+    "key": "networking",
+    "title": "網通／光通訊",
+    "pct": -0.54
    }
   ],
   "top3Down": [
    {
     "key": "ev",
     "title": "電動車／自駕",
-    "pct": -2
-   },
-   {
-    "key": "semis",
-    "title": "半導體",
-    "pct": -1.76
+    "pct": -2.05
    },
    {
     "key": "semicap",
     "title": "半導體設備",
-    "pct": -1.73
+    "pct": -1.68
+   },
+   {
+    "key": "semis",
+    "title": "半導體",
+    "pct": -1.6
    }
   ],
   "taiexNext": null
  },
  {
   "date": "2026-12-01",
-  "composite": 2.89,
+  "composite": 2.91,
   "sox": 4.71,
   "top3Up": [
    {
@@ -52,7 +52,7 @@
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": 5.16
+    "pct": 5.38
    },
    {
     "key": "semis",
@@ -84,18 +84,18 @@
  },
  {
   "date": "2026-11-30",
-  "composite": 3.23,
+  "composite": 3.33,
   "sox": 2.74,
   "top3Up": [
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": 9.14
+   },
    {
     "key": "cyber",
     "title": "資安",
     "pct": 8.51
-   },
-   {
-    "key": "memory",
-    "title": "記憶體／儲存",
-    "pct": 8.16
    },
    {
     "key": "networking",
@@ -127,18 +127,18 @@
  },
  {
   "date": "2026-11-27",
-  "composite": 4.39,
+  "composite": 4.18,
   "sox": 4.69,
   "top3Up": [
-   {
-    "key": "memory",
-    "title": "記憶體／儲存",
-    "pct": 9.67
-   },
    {
     "key": "networking",
     "title": "網通／光通訊",
     "pct": 7.96
+   },
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": 7.57
    },
    {
     "key": "aiserver",
@@ -170,7 +170,7 @@
  },
  {
   "date": "2026-11-25",
-  "composite": -0.32,
+  "composite": -0.24,
   "sox": -0.65,
   "top3Up": [
    {
@@ -193,7 +193,7 @@
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": -3.19
+    "pct": -2.39
    },
    {
     "key": "semicap",
@@ -213,7 +213,7 @@
  },
  {
   "date": "2026-11-24",
-  "composite": -3.88,
+  "composite": -3.82,
   "sox": -7.88,
   "top3Up": [
    {
@@ -241,7 +241,7 @@
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": -9.3
+    "pct": -8.69
    },
    {
     "key": "semis",
@@ -256,18 +256,18 @@
  },
  {
   "date": "2026-11-23",
-  "composite": 9.49,
+  "composite": 9.61,
   "sox": 14.03,
   "top3Up": [
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": 15.56
+   },
    {
     "key": "aiserver",
     "title": "AI 伺服器／資料中心硬體",
     "pct": 14.87
-   },
-   {
-    "key": "memory",
-    "title": "記憶體／儲存",
-    "pct": 14.34
    },
    {
     "key": "semis",
@@ -299,7 +299,7 @@
  },
  {
   "date": "2026-11-20",
-  "composite": -7.89,
+  "composite": -7.81,
   "sox": -10.73,
   "top3Up": [
    {
@@ -322,7 +322,7 @@
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": -13.58
+    "pct": -12.75
    },
    {
     "key": "networking",

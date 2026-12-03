@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-02",
-  "composite": -0.96,
+  "composite": -0.92,
   "sox": -2.59,
   "top3Up": [
    {
@@ -22,14 +22,14 @@
   ],
   "top3Down": [
    {
-    "key": "memory",
-    "title": "記憶體／儲存",
-    "pct": -3.28
-   },
-   {
     "key": "semicap",
     "title": "半導體設備",
     "pct": -2.9
+   },
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": -2.85
    },
    {
     "key": "semis",
@@ -37,7 +37,10 @@
     "pct": -2.37
    }
   ],
-  "taiexNext": null
+  "taiexNext": {
+   "date": "2026-12-03",
+   "pct": 1.5
+  }
  },
  {
   "date": "2026-12-01",

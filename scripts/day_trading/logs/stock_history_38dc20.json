@@ -10339,9 +10339,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-25"
+   "2026-11-25",
+   "2026-12-03"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -10522,6 +10523,261 @@
   "group": "航運",
   "days": [
    "2026-12-02"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3661": {
+  "name": "世芯-KY",
+  "market": "tse",
+  "group": "矽智財IC設計",
+  "days": [
+   "2026-12-03"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2367": {
+  "name": "燿華",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-03"
+  ],
+  "launches": 1,
+  "signals": [
+   {
+    "date": "2026-12-03",
+    "time": "11:30:37",
+    "src": "shioaji",
+    "side": "short",
+    "label": "做空",
+    "price": 45.25,
+    "stop": 45.95,
+    "t1": 45.0,
+    "t2": 44.0,
+    "zone": [
+     45.15,
+     45.4
+    ],
+    "alert_px": 45.25,
+    "filled_at_alert": true,
+    "fill_min": 1,
+    "chase": 0.737,
+    "run5": 0.77,
+    "run5_tk": 7.0,
+    "rr_now": 0.36,
+    "rr_zone": 0.19,
+    "verdict": "loss",
+    "fast_adverse": false,
+    "first_stop_min": 45,
+    "first_t1_min": null,
+    "scoring": 2,
+    "score_stop": 45.45,
+    "score_tgt": 44.85,
+    "heat_ticks": 3,
+    "tick": 0.05,
+    "exit": "stop",
+    "exit_px": 45.45,
+    "net_pct": -0.677,
+    "mae_ticks": 4.0,
+    "mfe_ticks": 4.0,
+    "ret_10m": 0.11049723756906271,
+    "ret_30m": 0.11049723756906271,
+    "suspects": [
+     "主力 10 分鐘反向"
+    ],
+    "why": "反彈 45.4 不過，1 分 K 收 45.35 確認（偏空強度 64）",
+    "features": {
+     "idx_trend_10m": 0.03774807285210624,
+     "group_trend_10m": null,
+     "momentum": null,
+     "vol_pace": 4.799434829663458,
+     "rs_vs_index": -1.5588088919788357,
+     "group_avg": null,
+     "chg_pct": 0.0,
+     "warrant_surge": false,
+     "small_net_pct": 6.480649158183717,
+     "p_long": 36.47,
+     "p_short": 63.53,
+     "liq_level": "ok",
+     "liq_l1": 36.0,
+     "liq_wide_pct": 6,
+     "wall_bid": null,
+     "wall_ask": null,
+     "book_imb": 0.12173913043478261,
+     "big_net_10m": 100,
+     "phase": "mid",
+     "range_pos": 0.5
+    },
+    "factors": [
+     "弱於大盤",
+     "散戶追價",
+     "量能爆增",
+     "前日認購爆量"
+    ],
+    "exh": null,
+    "exh_lit": null,
+    "space": {
+     "text": "到前方第一個支撐 45.0（整數）只有 7 tick，報酬風險比 0.6 不到 1.5",
+     "t1": 45.0,
+     "t1_name": "整數",
+     "ticks": 7,
+     "rr": 0.58,
+     "rr_min": 1.5
+    },
+    "env": [
+     3
+    ],
+    "env_conds": [
+     "主力10分反向",
+     "五檔反向",
+     "做空",
+     "漲跌幅<5%",
+     "現價成交"
+    ],
+    "refs": [
+     {
+      "kind": "追價",
+      "text": "前 5 分鐘已經跌了 0.8%（7 檔）才確認，太晚了：回測這種訊號不管追價還是等回，都比任意時點進場差"
+     },
+     {
+      "kind": "15分K",
+      "text": "15分K 多頭，這筆做空有 1 點逆勢：逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望（只提醒、不擋）｜三線糾結（沒有排列），上次是 今天 10:45 那根死亡交叉（45.25）"
+     },
+     {
+      "kind": "KD",
+      "text": "加權 日 K79/D67、5分 K75/D80・死亡交叉、3分 K73/D78・死亡交叉；個股 日 K86/D70・高檔、5分 K49/D57・死亡交叉、3分 K42/D50（只顯示、未驗證）"
+     }
+    ],
+    "filters": [
+     {
+      "kind": "追價過濾",
+      "text": "前 5 分鐘已經跌了 0.8%（7 檔）才確認，太晚了：回測這種訊號不管追價還是等回，都比任意時點進場差"
+     }
+    ],
+    "fear": {
+     "now": 39.47,
+     "prev": 42.01,
+     "chg_pct": -6.05,
+     "level": "緊張",
+     "extreme": true,
+     "surge": false,
+     "pause": false
+    },
+    "support_pull": null,
+    "kd": {
+     "stk_5m": {
+      "k": 49.2,
+      "d": 57.3,
+      "cross": "死亡交叉",
+      "zone": null,
+      "bars": 31
+     },
+     "stk_day": {
+      "k": 85.6,
+      "d": 69.8,
+      "cross": null,
+      "zone": "高檔",
+      "bars": 31
+     },
+     "idx_5m": {
+      "k": 74.8,
+      "d": 79.9,
+      "cross": "死亡交叉",
+      "zone": null,
+      "bars": 31
+     },
+     "idx_day": {
+      "k": 79.3,
+      "d": 67.1,
+      "cross": null,
+      "zone": null,
+      "bars": 24
+     },
+     "stk_3m": {
+      "k": 41.9,
+      "d": 49.9,
+      "cross": null,
+      "zone": null,
+      "bars": 50
+     },
+     "idx_3m": {
+      "k": 73.3,
+      "d": 78.3,
+      "cross": "死亡交叉",
+      "zone": null,
+      "bars": 51
+     },
+     "dual": null
+    },
+    "kd_dual": {
+     "state": null,
+     "with": null,
+     "bonus": 0.0,
+     "short_ok": null,
+     "short_why": []
+    },
+    "holidays": {
+     "closed": [],
+     "half": [],
+     "us_prev": null,
+     "us_tonight": null
+    },
+    "orderflow": {
+     "book": [],
+     "prog": [
+      {
+       "kind": "burst",
+       "px": 44.3,
+       "v": 24,
+       "n": 4,
+       "tt": 2,
+       "t": "09:18:48"
+      },
+      {
+       "kind": "burst",
+       "px": 45.5,
+       "v": 24,
+       "n": 4,
+       "tt": 1,
+       "t": "09:21:25"
+      }
+     ]
+    },
+    "tf15": {
+     "dir": "up",
+     "with": false,
+     "against": [
+      "逆 15 分 K 多頭（底底高、頭頭高）：濾網說只做多或觀望"
+     ],
+     "vwap": "below",
+     "gap": "gap_up",
+     "vol_hot": false,
+     "bb": "squeeze",
+     "line_broken": {
+      "up": false
+     },
+     "n": 82,
+     "cross": {
+      "arr": 0,
+      "with": null,
+      "kind": "death",
+      "ago": 2
+     }
+    }
+   }
+  ],
+  "notes": []
+ },
+ "2484": {
+  "name": "希華",
+  "market": "tse",
+  "group": "石英元件",
+  "days": [
+   "2026-12-03"
   ],
   "launches": 1,
   "signals": [],

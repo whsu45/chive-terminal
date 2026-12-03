@@ -55,7 +55,7 @@
     "dt": {
      "buy": 1663,
      "buy_pct": 0.67,
-     "expect_sell": 1036,
+     "expect_sell": 1026,
      "list": [
       {
        "broker": "富邦證券",
@@ -63,9 +63,9 @@
        "buy": 3818,
        "sell": 2696,
        "pct": 0.45,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       },
       {
        "broker": "國票證券",
@@ -150,7 +150,7 @@
     "dt": {
      "buy": 9866,
      "buy_pct": 10.35,
-     "expect_sell": 6180,
+     "expect_sell": 6133,
      "list": [
       {
        "broker": "富邦證券",
@@ -158,9 +158,9 @@
        "buy": 3982,
        "sell": 118,
        "pct": 4.05,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       },
       {
        "broker": "凱基-城中",
@@ -168,9 +168,9 @@
        "buy": 1431,
        "sell": 55,
        "pct": 1.44,
-       "n": 170,
-       "rate": 0.829,
-       "mean_f": 0.808
+       "n": 164,
+       "rate": 0.823,
+       "mean_f": 0.802
       },
       {
        "broker": "凱基-台北",
@@ -178,9 +178,9 @@
        "buy": 5301,
        "sell": 3998,
        "pct": 1.37,
-       "n": 356,
-       "rate": 0.556,
-       "mean_f": 0.552
+       "n": 343,
+       "rate": 0.56,
+       "mean_f": 0.55
       },
       {
        "broker": "統一-城中",
@@ -188,9 +188,9 @@
        "buy": 1275,
        "sell": 77,
        "pct": 1.26,
-       "n": 81,
-       "rate": 0.704,
-       "mean_f": 0.665
+       "n": 78,
+       "rate": 0.692,
+       "mean_f": 0.653
       },
       {
        "broker": "國票-敦北法人",
@@ -198,9 +198,9 @@
        "buy": 1100,
        "sell": 74,
        "pct": 1.08,
-       "n": 116,
-       "rate": 0.647,
-       "mean_f": 0.628
+       "n": 108,
+       "rate": 0.639,
+       "mean_f": 0.62
       }
      ],
      "source": "dynamic"
@@ -273,7 +273,7 @@
     "dt": {
      "buy": 13464,
      "buy_pct": 15.99,
-     "expect_sell": 8386,
+     "expect_sell": 8273,
      "list": [
       {
        "broker": "富邦證券",
@@ -281,9 +281,9 @@
        "buy": 9178,
        "sell": 1120,
        "pct": 9.57,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       },
       {
        "broker": "凱基-城中",
@@ -291,9 +291,9 @@
        "buy": 3020,
        "sell": 126,
        "pct": 3.44,
-       "n": 170,
-       "rate": 0.829,
-       "mean_f": 0.808
+       "n": 164,
+       "rate": 0.823,
+       "mean_f": 0.802
       },
       {
        "broker": "國票-敦北法人",
@@ -301,9 +301,9 @@
        "buy": 1963,
        "sell": 39,
        "pct": 2.28,
-       "n": 116,
-       "rate": 0.647,
-       "mean_f": 0.628
+       "n": 108,
+       "rate": 0.639,
+       "mean_f": 0.62
       },
       {
        "broker": "統一-城中",
@@ -311,9 +311,9 @@
        "buy": 669,
        "sell": 81,
        "pct": 0.7,
-       "n": 81,
-       "rate": 0.704,
-       "mean_f": 0.665
+       "n": 78,
+       "rate": 0.692,
+       "mean_f": 0.653
       }
      ],
      "source": "dynamic"
@@ -463,7 +463,7 @@
     "dt": {
      "buy": 2011,
      "buy_pct": 7.55,
-     "expect_sell": 1179,
+     "expect_sell": 1166,
      "list": [
       {
        "broker": "富邦證券",
@@ -471,9 +471,9 @@
        "buy": 2496,
        "sell": 1534,
        "pct": 3.61,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       },
       {
        "broker": "元大-忠孝",
@@ -491,9 +491,9 @@
        "buy": 404,
        "sell": 2,
        "pct": 1.51,
-       "n": 67,
-       "rate": 0.597,
-       "mean_f": 0.561
+       "n": 66,
+       "rate": 0.591,
+       "mean_f": 0.554
       },
       {
        "broker": "國票-敦北法人",
@@ -501,9 +501,9 @@
        "buy": 211,
        "sell": 21,
        "pct": 0.71,
-       "n": 116,
-       "rate": 0.647,
-       "mean_f": 0.628
+       "n": 108,
+       "rate": 0.639,
+       "mean_f": 0.62
       }
      ],
      "source": "dynamic"
@@ -559,7 +559,7 @@
    "fit": {
     "cap_e8": 7.0,
     "market": "tse",
-    "mcap_rank": 928,
+    "mcap_rank": 927,
     "heavy": false,
     "amp5": 10.01,
     "amp_x_cost": 40.0,
@@ -578,7 +578,7 @@
     "dt": {
      "buy": 1074,
      "buy_pct": 2.46,
-     "expect_sell": 837,
+     "expect_sell": 849,
      "list": [
       {
        "broker": "元大-竹科",
@@ -586,9 +586,9 @@
        "buy": 902,
        "sell": 249,
        "pct": 1.5,
-       "n": 60,
-       "rate": 0.817,
-       "mean_f": 0.808
+       "n": 55,
+       "rate": 0.836,
+       "mean_f": 0.827
       },
       {
        "broker": "國票證券",
@@ -616,9 +616,9 @@
        "buy": 124,
        "sell": 73,
        "pct": 0.12,
-       "n": 81,
-       "rate": 0.704,
-       "mean_f": 0.665
+       "n": 78,
+       "rate": 0.692,
+       "mean_f": 0.653
       }
      ],
      "source": "dynamic"
@@ -963,11 +963,6 @@
  "short": [],
  "long": [],
  "punished": [
-  "2313",
-  "2485",
-  "3653",
-  "6225",
-  "6908",
   "7717",
   "3691",
   "5013"
@@ -998,7 +993,7 @@
    "fit": {
     "cap_e8": 15.94,
     "market": "tse",
-    "mcap_rank": 631,
+    "mcap_rank": 632,
     "heavy": false,
     "amp5": 6.08,
     "amp_x_cost": 24.3,
@@ -1025,9 +1020,9 @@
        "buy": 700,
        "sell": 546,
        "pct": 1.5,
-       "n": 356,
-       "rate": 0.556,
-       "mean_f": 0.552
+       "n": 343,
+       "rate": 0.56,
+       "mean_f": 0.55
       }
      ],
      "source": "dynamic"
@@ -1098,7 +1093,7 @@
    "fit": {
     "cap_e8": 38.21,
     "market": "tse",
-    "mcap_rank": 234,
+    "mcap_rank": 235,
     "heavy": false,
     "amp5": 6.25,
     "amp_x_cost": 25.0,
@@ -1201,7 +1196,7 @@
     "dt": {
      "buy": 79,
      "buy_pct": 1.3,
-     "expect_sell": 44,
+     "expect_sell": 43,
      "list": [
       {
        "broker": "富邦證券",
@@ -1209,9 +1204,9 @@
        "buy": 113,
        "sell": 34,
        "pct": 1.3,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       }
      ],
      "source": "dynamic"
@@ -1309,9 +1304,9 @@
        "buy": 572,
        "sell": 523,
        "pct": 0.61,
-       "n": 356,
-       "rate": 0.556,
-       "mean_f": 0.552
+       "n": 343,
+       "rate": 0.56,
+       "mean_f": 0.55
       }
      ],
      "source": "dynamic"
@@ -1381,9 +1376,9 @@
    ],
    "plan": "不因為這個條件預設方向。隔天開高 3% 以上的那一小部分，回測開盤到收盤平均 −0.9%（78 次、中位數 −0.2%，次數少）：開高不追，要做等 monitor 的訊號。",
    "fit": {
-    "cap_e8": 22.74,
+    "cap_e8": 22.93,
     "market": "tse",
-    "mcap_rank": 235,
+    "mcap_rank": 233,
     "heavy": false,
     "amp5": 5.13,
     "amp_x_cost": 20.5,
@@ -1402,7 +1397,7 @@
     "dt": {
      "buy": 53,
      "buy_pct": 0.26,
-     "expect_sell": 30,
+     "expect_sell": 29,
      "list": [
       {
        "broker": "凱基-信義",
@@ -1410,9 +1405,9 @@
        "buy": 57,
        "sell": 4,
        "pct": 0.26,
-       "n": 67,
-       "rate": 0.597,
-       "mean_f": 0.561
+       "n": 66,
+       "rate": 0.591,
+       "mean_f": 0.554
       }
      ],
      "source": "dynamic"
@@ -1489,7 +1484,7 @@
    "fit": {
     "cap_e8": 48.34,
     "market": "tse",
-    "mcap_rank": 122,
+    "mcap_rank": 121,
     "heavy": false,
     "amp5": 8.14,
     "amp_x_cost": 32.6,
@@ -1536,9 +1531,9 @@
        "buy": 619,
        "sell": 569,
        "pct": 0.32,
-       "n": 356,
-       "rate": 0.556,
-       "mean_f": 0.552
+       "n": 343,
+       "rate": 0.56,
+       "mean_f": 0.55
       }
      ],
      "source": "dynamic"
@@ -1626,7 +1621,7 @@
     "dt": {
      "buy": 89,
      "buy_pct": 1.6,
-     "expect_sell": 49,
+     "expect_sell": 48,
      "list": [
       {
        "broker": "富邦證券",
@@ -1634,9 +1629,9 @@
        "buy": 125,
        "sell": 36,
        "pct": 1.6,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       }
      ],
      "source": "dynamic"
@@ -1707,7 +1702,7 @@
    "fit": {
     "cap_e8": 35.38,
     "market": "tse",
-    "mcap_rank": 121,
+    "mcap_rank": 120,
     "heavy": false,
     "amp5": 5.6,
     "amp_x_cost": 22.4,
@@ -1726,7 +1721,7 @@
     "dt": {
      "buy": 158,
      "buy_pct": 3.83,
-     "expect_sell": 90,
+     "expect_sell": 89,
      "list": [
       {
        "broker": "凱基-台北",
@@ -1734,9 +1729,9 @@
        "buy": 372,
        "sell": 225,
        "pct": 3.56,
-       "n": 356,
-       "rate": 0.556,
-       "mean_f": 0.552
+       "n": 343,
+       "rate": 0.56,
+       "mean_f": 0.55
       },
       {
        "broker": "富邦-南屯",
@@ -1837,7 +1832,7 @@
     "dt": {
      "buy": 150,
      "buy_pct": 3.8,
-     "expect_sell": 83,
+     "expect_sell": 82,
      "list": [
       {
        "broker": "凱基-台北",
@@ -1845,9 +1840,9 @@
        "buy": 333,
        "sell": 183,
        "pct": 3.8,
-       "n": 356,
-       "rate": 0.556,
-       "mean_f": 0.552
+       "n": 343,
+       "rate": 0.56,
+       "mean_f": 0.55
       }
      ],
      "source": "dynamic"
@@ -1941,7 +1936,7 @@
     "dt": {
      "buy": 155,
      "buy_pct": 1.47,
-     "expect_sell": 86,
+     "expect_sell": 84,
      "list": [
       {
        "broker": "富邦證券",
@@ -1949,9 +1944,9 @@
        "buy": 209,
        "sell": 54,
        "pct": 1.47,
-       "n": 302,
-       "rate": 0.573,
-       "mean_f": 0.552
+       "n": 287,
+       "rate": 0.561,
+       "mean_f": 0.543
       }
      ],
      "source": "dynamic"
@@ -2274,6 +2269,6 @@
   }
  ],
  "schema": 2,
- "generated_at": "2026-12-03 23:11",
+ "generated_at": "2026-12-04 05:47",
  "generated_by": "GitHub Actions"
 }

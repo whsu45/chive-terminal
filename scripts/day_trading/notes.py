@@ -14,6 +14,15 @@
     python3 notes.py add 2330 "內容" --local           # 只存這台，不放進公開版
     python3 notes.py public                            # 看推上 GitHub 的公開版（略過了哪些）
     python3 notes.py scan [YYYY-MM-DD] [--codes 3189,8046]   # 自動偵測（預設：那天監控過的 + 下一個交易日的選股名單）
+    python3 notes.py import strategies/etf_0050_0056_202612.json   # 匯入一份有時效的策略（同一個 key 不重複加）
+    python3 notes.py show --at 2026-12-18T13:24              # 模擬某個時間點會看到哪些（驗證時效用）
+
+有時效的策略筆記（2026-12-05 加，0050／0056 換股策略）：
+  t_from / t_until  每個提醒日的時段（HH:MM）。t_from 之前顯示「HH:MM 開始」，過了 t_until 那天就作廢（不顯示）。
+  end_t             最後一天（until）幾點作廢，例如 12/18 13:30 生效後被動買賣就沒了。
+  tag / bias        影響因子：短標籤（「0050 新增·偏多」）＋方向 long / short / warn，顯示在個股「因子」區（參考、不計分），
+                    跟筆記一起作廢。
+  plain             研究文件（沒有自己的成交）：公開版只略過個資，不略過「買進、停損、價位」這些策略字眼。
 
 自動偵測（只寫提醒、不進分數、不擋訊號；都只提醒下一個交易日）：
   1. 尾盤集合競價爆量：收盤那一盤成交 ≥ 全天 25% 且 ≥ 1 億（MIS 收盤後的 tv / v）。當沖常看的中小型股平常多在一成以下，
@@ -55,6 +64,7 @@ MI_URLS = (("上市", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"),
 KINDS = {"auction": "尾盤爆量", "mi": "重大訊息", "disposal": "處置"}
 _ID_RE = re.compile(r"[0-9A-Za-z-]{6,64}")
 _CODE_RE = re.compile(r"[0-9A-Z]{4,6}")
+_HM_RE = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
 _lock = threading.RLock()
 _cache = {"sig": None, "notes": {}, "keys": set()}
 on_change = None                    # monitor 設：筆記有變動時呼叫（排一次推上 GitHub）
@@ -146,13 +156,14 @@ def _kind(c):
     return None
 
 
-def redact(text):
+def redact(text, pii_only=False):
     """
     手動筆記 → (公開版文字, 略過幾處)。以子句（，；、→ 分開）為單位換成〔略〕：
       個資（email、電話、身分證、帳號、卡號、地址、姓名…）；
       有數字、又講到自己的交易：「我」、損益／本金／手續費，或沒有法人／公司／回測等主詞的 買賣／進出場／停損／賺賠／成本／持股。
     同一句（。！？換行 分開）只要有一個子句是自己的交易，同句其他帶數字的子句也一起略過（「540 進，2 張，530 出」不會只剩「2 張」）。
     寧可多略：原文留在這台，另一台和 GitHub 上看到的是公開版。
+    pii_only = 研究文件（plain 筆記，例如 ETF 換股策略）：只略過個資，策略裡的買賣、停損、價位照留。
     """
     t = str(text or "")
     out, n = [], 0
@@ -162,6 +173,8 @@ def redact(text):
             continue
         parts = re.split(r"([，；、→;／]|,(?!\d{3}))", sent)
         kinds = [None if i % 2 else _kind(p) for i, p in enumerate(parts)]
+        if pii_only:
+            kinds = [k if k == "pii" else None for k in kinds]
         mine = any(k in ("me", "trade") for k in kinds)
         for i, p in enumerate(parts):
             if i % 2 == 0 and (kinds[i] or (mine and _DIGIT.search(p) and not _PUBLIC.search(p))):
@@ -242,7 +255,7 @@ def export_public():
                     r = {k: r[k] for k in ("op", "id", "created", "date", "code", "from", "until", "source", "kind", "key", "at") if k in r}
                     r["text"] = ""
                 elif r.get("source") != "auto":
-                    r["text"], h = redact(r.get("text"))
+                    r["text"], h = redact(r.get("text"), pii_only=bool(r.get("plain")))
                     r.pop("detail", None)
                     if h:
                         r["hidden"] = h
@@ -289,7 +302,7 @@ def _load():
             n["dismissed"], n["deleted"] = None, None
             n["mine"] = r["_dev"] == config.DEVICE_ID
             if n["mine"] and n.get("source") != "auto" and not n.get("local"):
-                pub, h = redact(n.get("text"))      # 這台寫的：附上公開版長什麼樣子（畫面上給你看略過了哪些）
+                pub, h = redact(n.get("text"), pii_only=bool(n.get("plain")))   # 這台寫的：附上公開版長什麼樣子（畫面上給你看略過了哪些）
                 n.pop("hidden", None)
                 if h:
                     n["pub_text"], n["hidden"] = pub, h
@@ -334,10 +347,26 @@ def _clean_text(text, limit=MAX_TEXT):
     return t[:limit]
 
 
-def add(text, code="", start=None, days=1, date=None, source="manual", kind=None, key=None, name=None, detail=None, now=None, local=False):
+def _hm(x, what):
+    """'HH:MM' 或空 → 字串或 None；格式不對丟 ValueError。"""
+    if x in (None, ""):
+        return None
+    t = str(x).strip()
+    if len(t) == 4 and t[1] == ":":
+        t = "0" + t
+    if not _HM_RE.fullmatch(t):
+        raise ValueError(f"{what}格式不對：{x}（HH:MM）")
+    return t
+
+
+def add(text, code="", start=None, days=1, date=None, source="manual", kind=None, key=None, name=None, detail=None, now=None, local=False,
+        until=None, t_from=None, t_until=None, end_t=None, tag=None, bias=None, plain=False):
     """
     新增一則。code 空白 = 大盤／全市場；start 預設 next_remind_day()；days = 連續提醒幾個交易日；date = 寫在哪一天的復盤。
     自動偵測給 key：同一個 key 加過（就算已經刪掉）就不再加。local = 只存這台（不放進公開版）。回 (note, 是不是新加的)；格式不對丟 ValueError。
+    有時效的策略（2026-12-05）：until = 直接給最後一天（取代 days；tw_calendar 不知道未來的休市日，例如 12/25，寫明日期比數交易日準）；
+    t_from / t_until = 每天的時段，過了 t_until 那天作廢；end_t = 最後一天幾點作廢；tag / bias = 影響因子（參考、不計分）；
+    plain = 研究文件，公開版只略過個資。
     """
     raw = str(text or "")
     t = _clean_text(raw, MAX_TEXT if source == "manual" else 300)
@@ -362,6 +391,19 @@ def add(text, code="", start=None, days=1, date=None, source="manual", kind=None
     if s0 > dt.date.today() + dt.timedelta(days=400):
         raise ValueError("開始日期太遠了（一年內）")
     s, e = window(s0, days)
+    if until:
+        e = _d(until)
+        if e is None:
+            raise ValueError(f"日期格式不對：{until}（YYYY-MM-DD）")
+        if e < s:
+            raise ValueError(f"最後一天 {e} 在開始日 {s} 之前")
+        if (e - s).days > MAX_DAYS * 7 // 5 + 4:
+            raise ValueError(f"提醒期間太長（最多約 {MAX_DAYS} 個交易日）")
+    t_from, t_until, end_t = _hm(t_from, "開始時間"), _hm(t_until, "作廢時間"), _hm(end_t, "最後一天作廢時間")
+    if t_from and t_until and t_from >= t_until:
+        raise ValueError(f"時段不對：{t_from}–{t_until}")
+    if bias not in (None, "", "long", "short", "warn"):
+        raise ValueError(f"bias 只能是 long / short / warn：{bias}")
     notes, keys = _load()
     if key and key in keys:
         old = next((n for n in notes.values() if n.get("key") == key), None)
@@ -379,6 +421,14 @@ def add(text, code="", start=None, days=1, date=None, source="manual", kind=None
         rec["detail"] = _clean_text(detail, 600)
     if local and source != "auto":
         rec["local"] = True
+    for k, v in (("t_from", t_from), ("t_until", t_until), ("end_t", end_t)):
+        if v:
+            rec[k] = v
+    if tag:
+        rec["tag"] = _clean_text(tag, 16)
+        rec["bias"] = bias or "warn"
+    if plain and source != "auto":
+        rec["plain"] = True
     _append(rec)
     notes, _ = _load()
     return notes.get(nid) or rec, True
@@ -416,10 +466,82 @@ def all_notes(include_deleted=False):
     return sorted((dict(n) for n in notes.values() if include_deleted or not n.get("deleted")), key=lambda n: (n.get("from") or "", _order(n)))
 
 
-def active(day=None):
-    """day（預設 view_day()）要提醒的：還沒刪、沒按不再提醒、day 在提醒期間內。手動的排前面。"""
-    day = (_d(day) or view_day()).isoformat()
-    return sorted((n for n in all_notes() if not n.get("dismissed") and (n.get("from") or "") <= day <= (n.get("until") or "")), key=_order)
+def cutoff(n, day):
+    """這則在 day（ISO 字串）當天幾點作廢（HH:MM）：每天的 t_until、最後一天的 end_t，取早的；都沒有回 None（照舊到收盤後換天）。"""
+    cs = [n.get("t_until")] + ([n.get("end_t")] if day == n.get("until") else [])
+    cs = [c for c in cs if c]
+    return min(cs) if cs else None
+
+
+def _md(iso):
+    return str(iso or "")[5:10].replace("-", "/")
+
+
+def when_text(n, day=None, hm=None):
+    """時效說明 → (文字, 狀態)。文字像「每天 09:15–10:30」「12/18 13:00–13:20」「12/18 13:30 作廢」；
+    hm = 現在幾點（只有 day 是今天才給）：狀態 'wait'（還沒到 t_from）、'live'（時段內／今天會作廢）、''。"""
+    tf, tu, et = n.get("t_from"), n.get("t_until"), n.get("end_t")
+    if not (tf or tu or et):
+        return "", ""
+    multi = n.get("from") != n.get("until")
+    win = f"{tf}–{tu}" if tf and tu else (f"{tu} 前" if tu else (f"{tf} 起" if tf else ""))
+    txt = ("每天 " if multi else _md(n.get("from")) + " ") + win if win else ""
+    if et and not (tu and et >= tu):        # 每天的 t_until 比較早的話，最後一天的 end_t 不用另外寫
+        txt = (txt + "，" if txt else "") + f"{_md(n.get('until'))} {et} 作廢"
+    if hm is None:
+        return txt, ""
+    cut = cutoff(n, day)
+    if tf and hm < tf:
+        return txt + f"（{tf} 開始）", "wait"
+    if cut:
+        m = (int(cut[:2]) * 60 + int(cut[3:])) - (int(hm[:2]) * 60 + int(hm[3:]))
+        return txt + (f"（進行中，剩 {m} 分）" if m <= 90 else f"（今天 {cut} 作廢）"), "live"
+    return txt, ""
+
+
+def _timed(n, day, hm):
+    t, st = when_text(n, day, hm)
+    if t:
+        n = {**n, "t_text": t, "t_state": st}
+    return n
+
+
+def active(day=None, now=None):
+    """
+    day（預設 view_day()）要提醒的：還沒刪、沒按不再提醒、day 在提醒期間內。手動的排前面。
+    day 是今天時，過了 cutoff()（每天的 t_until、最後一天的 end_t）就作廢、不列出（策略和它的影響因子一起拿掉）。
+    now 給模擬時間（驗證用），預設台灣現在時間。每則附 t_text（時效說明）、t_state（wait / live）。
+    """
+    now = now or cal.now_tw()
+    day = (_d(day) or view_day(now)).isoformat()
+    hm = now.strftime("%H:%M") if day == now.date().isoformat() else None
+    out = []
+    for n in all_notes():
+        if n.get("dismissed") or not ((n.get("from") or "") <= day <= (n.get("until") or "")):
+            continue
+        cut = cutoff(n, day)
+        if hm and cut and hm >= cut:
+            continue
+        out.append(_timed(n, day, hm))
+    return sorted(out, key=_order)
+
+
+def voided(day=None, now=None):
+    """day 是今天時，今天已經過了時效、作廢的（復盤第 8 塊列出來，看得到哪些拿掉了）。"""
+    now = now or cal.now_tw()
+    day = (_d(day) or now.date()).isoformat()
+    if day != now.date().isoformat():
+        return []
+    hm = now.strftime("%H:%M")
+    out = []
+    for n in all_notes():
+        if n.get("dismissed") or not ((n.get("from") or "") <= day <= (n.get("until") or "")):
+            continue
+        cut = cutoff(n, day)
+        if cut and hm >= cut:
+            t, _ = when_text(n, day)
+            out.append({**n, "t_text": t, "voided_at": cut})
+    return sorted(out, key=_order)
 
 
 def upcoming(day=None):
@@ -607,20 +729,56 @@ def screener_codes(res):
 
 def line(n, day=None):
     who = f"{n['code']} {n.get('name') or ''}".strip() if n.get("code") else "大盤"
-    src = f"自動·{n.get('kind') or ''}" if n.get("source") == "auto" else ("手動·只存這台" if n.get("local") else "手動")
+    src = f"自動·{n.get('kind') or ''}" if n.get("source") == "auto" else ("手動·只存這台" if n.get("local") else ("手動·" + n["kind"] if n.get("kind") else "手動"))
+    if n.get("tag"):
+        who += f"［{n['tag']}］"
+    tt = n.get("t_text") or when_text(n)[0]
+    if tt:
+        who += f"〔⏱ {tt}〕"
     win = n["from"][5:].replace("-", "/") + ("" if n["from"] == n["until"] else "–" + n["until"][5:].replace("-", "/"))
     tail = f"（{src}，{(n.get('date') or '')[5:].replace('-', '/')} 寫，提醒 {win}" + ("，已不再提醒" if n.get("dismissed") else "") + "）"
     return f"📌 {who}：{n['text'].replace(chr(10), '／')}{tail}"
 
 
-def print_reminders(day, out=sys.stdout):
-    """選股報表、指令列用：day 要提醒的筆記。沒有就不印。"""
-    ns = active(day)
+def print_reminders(day, out=sys.stdout, now=None):
+    """選股報表、指令列用：day 要提醒的筆記（已過時效的不印）。沒有就不印。"""
+    ns = active(day, now=now)
     if ns:
         print(f"\n📌 提醒（{_d(day):%m/%d}，{len(ns)} 則；盤後筆記，python3 notes.py 管理）", file=out)
         for n in ns:
             print("   " + line(n), file=out)
     return ns
+
+
+# ------------------------------------------------------------------ 匯入一份策略
+
+def import_file(path, verbose=False):
+    """
+    匯入一份有時效的策略 JSON（例如 strategies/etf_0050_0056_202612.json）：
+      {"key": "etf2612", "kind": "0050/0056 換股", "date": "2026-12-04", "plain": true,
+       "notes": [{"id": "1301-factor", "code": "1301", "name": "台塑", "from": "2026-12-07", "until": "2026-12-18",
+                  "end_t": "13:30", "t_from": null, "t_until": null, "tag": "0050 新增·偏多", "bias": "long", "text": "…"}, …]}
+    每則的 key = 檔案 key + ":" + id，同一個 key 加過（就算刪掉、不再提醒）就不再加，重跑不會重複。回 (新增幾則, 已經有幾則)。
+    """
+    with open(path, encoding="utf-8") as f:
+        spec = json.load(f)
+    base = str(spec.get("key") or "").strip()
+    if not base:
+        raise ValueError("策略檔要有 key")
+    rows = spec.get("notes") or []
+    ids = [str(r.get("id") or "") for r in rows]
+    if "" in ids or len(set(ids)) != len(ids):
+        raise ValueError("每則都要有不重複的 id")
+    n_new = n_old = 0
+    for r in rows:
+        n, new = add(r["text"], code=r.get("code") or "", start=r["from"], until=r.get("until") or r["from"], date=r.get("date") or spec.get("date"),
+                     kind=r.get("kind") or spec.get("kind"), key=f"{base}:{r['id']}", name=r.get("name"),
+                     t_from=r.get("t_from"), t_until=r.get("t_until"), end_t=r.get("end_t"), tag=r.get("tag"), bias=r.get("bias"),
+                     plain=bool(r.get("plain", spec.get("plain"))), local=bool(r.get("local")))
+        n_new, n_old = n_new + new, n_old + (not new)
+        if verbose:
+            print(("＋ " if new else "＝ ") + line(n))
+    return n_new, n_old
 
 
 # ------------------------------------------------------------------ 指令列
@@ -631,7 +789,7 @@ def _main(argv):
         a = argv[i]
         if a.startswith("--"):
             k = a[2:]
-            if k in ("days", "from", "codes") and i + 1 < len(argv):
+            if k in ("days", "from", "codes", "at") and i + 1 < len(argv):
                 opt[k] = argv[i + 1]
                 i += 1
             else:
@@ -640,10 +798,23 @@ def _main(argv):
             args.append(a)
         i += 1
     cmd = args[0] if args else "show"
+    at = None
+    if opt.get("at"):               # 模擬時間：--at 2026-12-18T13:24（驗證時效）
+        try:
+            at = dt.datetime.fromisoformat(str(opt["at"]))
+        except ValueError:
+            raise SystemExit(f"--at 格式不對：{opt['at']}（YYYY-MM-DDTHH:MM）")
     if cmd == "show":
-        d = view_day()
-        if not print_reminders(d):
+        d = view_day(at)
+        if at:
+            print(f"（模擬時間 {at:%Y-%m-%d %H:%M}）")
+        if not print_reminders(d, now=at):
             print(f"{d:%m/%d} 沒有要提醒的筆記")
+        gone = voided(d, now=at)
+        if gone:
+            print(f"\n今天已過時效、作廢（不再顯示）：{len(gone)} 則")
+            for n in gone:
+                print("   " + line(n))
         up = upcoming(d)
         if up:
             print("\n之後排程：")
@@ -668,6 +839,11 @@ def _main(argv):
             print(f"   公開版（推上 GitHub、另一台看到的）略過 {n['hidden']} 處：{n['pub_text']}")
         else:
             print("   公開版跟原文一樣（沒有偵測到個資或自己的交易金額）")
+    elif cmd == "import":
+        if len(args) < 2:
+            raise SystemExit("用法：python3 notes.py import <策略.json>")
+        n_new, n_old = import_file(args[1], verbose=True)
+        print(f"新增 {n_new} 則、已經有的 {n_old} 則（同一個 key 不重複加）")
     elif cmd == "list":
         for n in all_notes(include_deleted=bool(opt.get("all"))):
             if opt.get("all") or not n.get("dismissed"):

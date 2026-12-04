@@ -494,6 +494,7 @@ def notes_json(date=None):
     try:
         target = notes.next_remind_day()
         return json.dumps({"target": target.isoformat(), "active": notes.active(target), "upcoming": notes.upcoming(target),
+                           "voided": notes.voided(), "today": cal.now_tw().date().isoformat(),
                            "day": notes.for_date(date) if date else [], "date": date, "scan": _scan_public(),
                            "max_text": notes.MAX_TEXT, "max_days": notes.MAX_DAYS, "public": notes_public(), "push": dict(WEB.notes_push),
                            "auto_push": os.environ.get("LOG_SYNC", "1") != "0", "push_min": NOTES_PUSH_DELAY // 60},

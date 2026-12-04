@@ -74,6 +74,7 @@ header .addbox .msg{font-size:12px;color:var(--muted);max-width:340px}header .ad
 .chip{padding:4px 8px;border-radius:999px;font-size:12px;background:var(--panel2);border:1px solid var(--line);cursor:help;white-space:nowrap}
 .chip.pos{border-color:#5a2426;background:#2a1517}.chip.neg{border-color:#1f5a3a;background:#122a1d}.chip.zero{opacity:.7}
 .chip b{font-family:var(--mono);margin-left:4px}
+.chip.warn{border-color:#6b5520;background:#221d0c}
 .plan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .plan .box{background:var(--panel2);border-radius:10px;padding:10px;border-top:3px solid var(--line)}
 .plan .box.short{border-top-color:var(--dn)}.plan .box.long{border-top-color:var(--up)}
@@ -231,7 +232,10 @@ main#review.hidden{display:none}
 .pk-foot button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:#1b2a46;color:var(--fg);padding:8px 18px}
 .pk-foot button:disabled{opacity:.5;cursor:default}
 .pk-err{color:var(--up);font-size:13px}
-.pk-notes{padding:10px 12px;border-radius:10px;background:#221d0c;border:1px solid #6b5520;margin-bottom:12px}
+.pk-notes{padding:10px 12px;border-radius:10px;background:#221d0c;border:1px solid #6b5520;margin-bottom:12px;max-height:360px;overflow:auto}
+.rv-tag.t-live{border-color:#b8860b;color:#ffd166}.rv-tag.t-wait{opacity:.8}
+.nt-tag{display:inline-block;padding:0 7px;margin-left:6px;border-radius:999px;font-size:11px;line-height:18px;border:1px solid var(--line);white-space:nowrap}
+.nt-tag.b-long{border-color:#5a2426;background:#2a1517}.nt-tag.b-short{border-color:#1f5a3a;background:#122a1d}.nt-tag.b-warn{border-color:#6b5520;background:#221d0c}
 .nt{padding:6px 8px;border-left:3px solid #ffd166;background:var(--panel2);border-radius:6px;margin:6px 0;font-size:13px}
 .nt.auto{border-left-color:#9ecbff}.nt.off{opacity:.55}
 .nt-t{white-space:pre-wrap;line-height:1.5}
@@ -1241,7 +1245,7 @@ function render(){const ev=STATE.latest[CUR];const d=STATE.daily[CUR]||{};
     $('shioaji').innerHTML=STATE.shioaji?'<span class="up">● 永豐串流</span>':'<span class="muted">○ 公開報價</span>';}
   const pk=(STATE.picks||{})[CUR];
   const nts=(STATE.notes||[]).filter(n=>!n.code||n.code===CUR);   // 盤後筆記：這一檔的、大盤的
-  $('pre').textContent=(nts.length?`【📌 提醒 ${mdD(STATE.notes_day)}】\n`+nts.map(n=>`• ${n.code?'':'大盤：'}${n.text}（${n.source==='auto'?'自動·'+(n.kind||''):'手動'}）`).join('\n')+'\n\n':'')+(pk?`【選股】${pk.side==='short'?'做空・弱勢股':'做多・急跌反彈（季線上）'} #${pk.rank}${pk.active?'':'（大盤環境不符）'}\n`
+  $('pre').textContent=(nts.length?`【📌 提醒 ${mdD(STATE.notes_day)}】\n`+nts.map(n=>`• ${n.code?'':'大盤：'}${n.tag?'［'+n.tag+'］':''}${n.t_text?'⏱'+n.t_text+' ':''}${n.text}（${n.source==='auto'?'自動·'+(n.kind||''):n.kind?'手動·'+n.kind:'手動'}）`).join('\n')+'\n\n':'')+(pk?`【選股】${pk.side==='short'?'做空・弱勢股':'做多・急跌反彈（季線上）'} #${pk.rank}${pk.active?'':'（大盤環境不符）'}\n`
     +pk.reasons.map(x=>'• '+x).join('\n')+`\n→ ${pk.plan}\n\n`:'')+(STATE.describe?.[CUR]||'');
   if(!ev){$('verdict').textContent='等待第一次估算…';if(!LIVE)$('price').textContent='等待報價…';return;}
   const i=ev.info||{};
@@ -1257,7 +1261,9 @@ function render(){const ev=STATE.latest[CUR];const d=STATE.daily[CUR]||{};
   renderMeasured();loadWatch();
   const chip=([n,s,t])=>`<span class="chip ${s>0?'pos':s<0?'neg':'zero'}" title="${esc(t)}">${esc(n)}<b>${s>0?'+':''}${f(s,1)}</b></span>`;
   $('factors').innerHTML=`<div class="small muted" style="margin-bottom:4px">盤前</div><div class="chips">${(ev.daily_factors||[]).map(chip).join('')||'<span class="muted">無</span>'}</div>
-   <div class="small muted" style="margin:8px 0 4px">盤中</div><div class="chips">${(ev.intraday_factors||[]).map(chip).join('')||'<span class="muted">無</span>'}</div>`;
+   <div class="small muted" style="margin:8px 0 4px">盤中</div><div class="chips">${(ev.intraday_factors||[]).map(chip).join('')||'<span class="muted">無</span>'}</div>`
+   +(()=>{const tg=(STATE.notes||[]).filter(n=>n.tag&&n.code===CUR);   // 策略筆記的影響因子：過了時效伺服器就不回傳，這裡跟著消失
+     return tg.length?`<div class="small muted" style="margin:8px 0 4px">策略（筆記，參考・不計分）</div><div class="chips">${tg.map(n=>`<span class="chip ${n.bias==='long'?'pos':n.bias==='short'?'neg':'warn'}" title="${esc(n.text+(n.t_text?'\n⏱ '+n.t_text:''))}">📌 ${esc(n.tag)}</span>`).join('')}</div>`:'';})();
   const pl=ev.plan||{};const act=activeSide(ev);
   const box=(k,o,title)=>o?`<div class="box ${k} ${k===act?'':'dim'}"><h4>${title}${k===act?' <span class="small muted">主計畫</span>':''}</h4>${o.note?`<div class="note">⚠ ${esc(o.note)}</div>`:''}<div class="entry">${esc(o.entry)}</div><table>
     <tr><td>停損</td><td class="num">${fp(o.stop)} <span class="muted">(${f(o.risk_pct,1)}%)</span></td></tr><tr><td>目標 1</td><td class="num">${fp(o.t1)} <span class="muted">(${f(o.reward_pct,1)}%)</span></td></tr><tr><td>目標 2</td><td class="num">${fp(o.t2)}</td></tr></table>
@@ -1474,14 +1480,17 @@ let NT=null,NT_FROM_SET=false,NT_T=null;
 const mdD=d=>d?String(d).slice(5).replace('-','/'):'';
 function ntItem(n,compact){
   const who=n.code?`<b>${esc(n.code)} ${esc(n.name||'')}</b>`:'<b>大盤</b>';
-  const src=n.source==='auto'?`自動·${esc(n.kind||'')}`:'手動';
+  const src=n.source==='auto'?`自動·${esc(n.kind||'')}`:n.kind?`手動·${esc(n.kind)}`:'手動';
   const win=n.from===n.until?mdD(n.from):`${mdD(n.from)}–${mdD(n.until)}`;
+  // 有時效的策略（2026-12-05）：⏱ 時段／作廢時間；過了伺服器就不再回傳這則（連同影響因子）
+  const tt=n.t_text?`<span class="rv-tag ${n.t_state==='live'?'t-live':n.t_state==='wait'?'t-wait':''}" title="過了這個時間，這則策略和它的影響因子就作廢、不再顯示">⏱ ${esc(n.t_text)}</span>`:'';
+  const tg=n.tag?`<span class="nt-tag b-${n.bias==='long'||n.bias==='short'?n.bias:'warn'}" title="影響因子（參考、不計分），跟這則一起作廢">${esc(n.tag)}</span>`:'';
   const id=esc(n.id);
   const acts=n.dismissed?`<span class="rv-tag">已不再提醒</span>${compact?'':`<button class="nt-b" onclick="ntAct('undismiss','${id}')">恢復</button>`}`
     :`<button class="nt-b" onclick="ntAct('dismiss','${id}')" title="這則以後都不顯示（紀錄還在）">不再提醒</button>`;
-  return `<div class="nt ${n.source==='auto'?'auto':''} ${n.dismissed?'off':''}"${n.detail?` title="${esc(n.detail)}"`:''}><div class="nt-t">📌 ${who}　${esc(n.text)}</div>
+  return `<div class="nt ${n.source==='auto'?'auto':''} ${n.dismissed?'off':''}"${n.detail?` title="${esc(n.detail)}"`:''}><div class="nt-t">📌 ${who}${tg}　${esc(n.text)}</div>
     ${!compact&&n.hidden?`<div class="nt-pub"><b>公開版略過 ${n.hidden} 處</b>（GitHub、另一台看到的）：${esc(n.pub_text||'')}</div>`:''}
-    <div class="nt-m"><span class="rv-tag">${src}</span>${n.local?'<span class="rv-tag" title="不在公開版，不推上 GitHub">🔒 只存這台</span>':''}${n.mine===false?'<span class="rv-tag">另一台寫的</span>':''}<span class="rv-tag">${mdD(n.date)} 寫 · 提醒 ${win}</span>${acts}${!compact&&n.source!=='auto'?`<button class="nt-b" onclick="ntAct('delete','${id}')">刪除</button>`:''}</div></div>`;}
+    <div class="nt-m">${tt}<span class="rv-tag">${src}</span>${n.local?'<span class="rv-tag" title="不在公開版，不推上 GitHub">🔒 只存這台</span>':''}${n.mine===false?'<span class="rv-tag">另一台寫的</span>':''}<span class="rv-tag">${mdD(n.date)} 寫 · 提醒 ${win}</span>${acts}${!compact&&n.source!=='auto'?`<button class="nt-b" onclick="ntAct('delete','${id}')">刪除</button>`:''}</div></div>`;}
 function ntPushTxt(N){if(!N.public)return '筆記只存這台（.env 設了 NOTES_SYNC=0）';
   const base='筆記會推上 GitHub（公開）：個資、自己的張數／金額／損益自動換成〔略〕，原文只留這台';const p=N.push||{};
   if(p.status==='pending')return `${base}。<b>${esc(p.due||'')}</b> 推（這之前刪掉就不會推出去）`;
@@ -1506,7 +1515,10 @@ function ntRender(){const el=$('rv-notes');if(!el)return;
     +`<div class="nt-row small muted" style="margin:0 0 6px">${ntPushTxt(NT)}</div>`;
   h+=`<div class="nt-h">${mdD(t)}（${t===todayIso()?'今天':'下一個交易日'}）早盤會提醒 ${act.length} 則</div>`+(act.length?act.map(n=>ntItem(n)).join(''):'<div class="rv-note">沒有</div>');
   if(up.length)h+=`<div class="nt-h">之後才開始提醒</div>`+up.map(n=>ntItem(n)).join('');
-  const seen=new Set([...act,...up].map(n=>n.id)),old=(NT.day||[]).filter(n=>!seen.has(n.id));
+  const vd=NT.voided||[];
+  if(vd.length)h+=`<details style="margin-top:6px"><summary class="nt-h" style="cursor:pointer">${mdD(NT.today)}（今天）已過時效、作廢 ${vd.length} 則（不再顯示，影響因子也拿掉）</summary>`
+    +vd.map(n=>`<div class="rv-note">⏱ ${esc(n.voided_at)} 作廢 · ${n.code?esc(n.code+' '+(n.name||'')):'大盤'}${n.tag?'［'+esc(n.tag)+'］':''}：${esc(n.text)}</div>`).join('')+'</details>';
+  const seen=new Set([...act,...up,...vd].map(n=>n.id)),old=(NT.day||[]).filter(n=>!seen.has(n.id));
   if(old.length)h+=`<div class="nt-h">${mdD(NT.date)} 寫的（已過了提醒期間或不再提醒）</div>`+old.map(n=>ntItem(n)).join('');
   el.innerHTML=h;}
 async function ntPost(body){const r=await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,view_date:RV&&RV.date||null})});
@@ -1527,19 +1539,19 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='nt-text'&&e.
 // 選股頁：最上面列提醒、名單卡片標 📌（不重畫整個選股頁，勾選狀態不會被洗掉）
 let PK_NOTES_KEY='';
 function renderPkNotes(force){const el=$('pk-notes');if(!el||!PICK)return;const ns=PICK.notes||[],sc=PICK.notes_scan||{};
-  const key=JSON.stringify(ns.map(n=>[n.id,n.text,n.dismissed]))+'|'+sc.status+'|'+(sc.at||'');
+  const key=JSON.stringify(ns.map(n=>[n.id,n.text,n.dismissed,n.t_text,n.t_state]))+'|'+sc.status+'|'+(sc.at||'');
   if(!force&&key===PK_NOTES_KEY)return;PK_NOTES_KEY=key;
   const run=sc.status==='running';
   el.classList.toggle('hidden',!ns.length&&!run);
   el.innerHTML=`<div class="nt-h">📌 提醒（${mdD(PICK.notes_day)}，${ns.length} 則）<span class="small muted" style="font-weight:400;margin-left:6px">盤後筆記；在復盤畫面第 8 塊寫或管理</span></div>`
     +ns.map(n=>ntItem(n,true)).join('')+(run?`<div class="small muted"><span class="spin"></span>正在自動偵測 ${esc(sc.day||'')} 收盤後的事件（尾盤集合競價、重大訊息、處置）…</div>`:'');
   const by={};ns.forEach(n=>{(by[n.code||'']=by[n.code||'']||[]).push(n);});
-  document.querySelectorAll('#picker .pk-pin').forEach(x=>{const L=by[x.dataset.code]||[];x.textContent=L.map(n=>'📌 '+n.text).join('\n');x.style.display=L.length?'':'none';});}
+  document.querySelectorAll('#picker .pk-pin').forEach(x=>{const L=by[x.dataset.code]||[];x.textContent=L.map(n=>'📌 '+(n.tag?'［'+n.tag+'］':'')+(n.t_text?'⏱'+n.t_text+' ':'')+n.text).join('\n');x.style.display=L.length?'':'none';});}
 // 頂端 📌 數字：盤中是今天的提醒、收盤後是下一個交易日的；點一下到復盤第 8 塊
 function renderNotesChip(){const el=$('notes-chip');if(!el)return;const ns=(STATE&&STATE.notes)||[];
   if(!ns.length){el.textContent='';el.className='fear';el.title='';el.onclick=null;return;}
   el.className='fear note';el.textContent='📌 '+ns.length;
-  el.title=`${mdD(STATE.notes_day)} 的提醒（盤後筆記，點一下到復盤第 8 塊）：\n`+ns.map(n=>`${n.code?n.code+' '+(n.name||''):'大盤'}：${n.text}`).join('\n');
+  el.title=`${mdD(STATE.notes_day)} 的提醒（盤後筆記，點一下到復盤第 8 塊）：\n`+ns.map(n=>`${n.code?n.code+' '+(n.name||''):'大盤'}：${n.t_text?'⏱'+n.t_text+' ':''}${n.text}`).join('\n');
   el.onclick=()=>{if(VIEW!=='review'){VIEW='review';applyView();}setTimeout(()=>{const c=$('rv-c-notes');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},400);};}
 // ── 版面（2026-11-26）：盤中、復盤兩個畫面的每個區塊都能拖標題列換位置；拉右邊調寬（12 欄格線，吸附到整欄）、
 // 拉下緣調高（之後內容超出就在區塊裡捲動，圖表和警示清單跟著撐滿）、拉右下角兩個一起；雙擊邊框還原那一邊。

@@ -388,6 +388,7 @@ def get_contract(api, code):
 OPEN_AUCTION_END = 9 * 3600 + 5 * 60      # 當天第一筆、而且在 09:05 前 → 開盤集合競價（延緩開盤也涵蓋；歷史 339 個股票日最晚 09:02）
 CLOSE_AUCTION_START = 13 * 3600 + 25 * 60  # 13:25 之後只剩 13:30 收盤集合競價和 14:30 盤後定價
 DIST_AMOUNTS = (200000, 500000)           # flow()["dist"] 散戶那一段再細分的級距下緣（單筆金額）；再上去就是散戶 / 主力門檻
+MERGE_SEC = float(os.environ.get("FLOW_MERGE_SEC", "1") or 1)   # 拆單合併：同方向、和上一筆相隔不到這麼多秒的連續成交，視為同一張單
 
 
 def _auction_kind(ts, first):
@@ -763,6 +764,150 @@ def index_series(key):
         return [[k, v[3]] for k, v in sorted(acc["bars"].items())]
 
 
+# ── 美國那斯達克 100 期貨（期交所 UNF 近月）：盤中看 NQ 的即時走勢 ──
+# 永豐 API 只有台灣的商品（沒有 CME 的 NQ1!）；期交所的 UNF 跟 NQ 是同一個指數、同月到期，價位幾乎一樣。
+# 成交很少（2026-12-04 到 11:55 才 125 口，最後一筆停了 8 分鐘），但造市商的買賣報價每秒更新 1～2 次、一次動 1 點，跟著 NQ 走，
+# 所以線用「買一、賣一的中間價」畫。造市商換報價的空檔只剩零星掛單，價差會從約 30 點跳到 99 點：價差超過 US_FUT_MAX_SPREAD 的那一筆不算。
+# 只留日盤（08:45–13:45）的分 K；夜盤的報價只更新最新價。
+US_FUT_MAX_SPREAD = 0.0015      # 買賣價差 ÷ 中價 超過 0.15% 不採用（正常約 0.11%）
+US_FUT_DAY = ("08:45", "13:45")
+_us_fut = {}    # "UNF" -> {code, name, ref, ref_day, day, bars{"HH:MM": [o,h,l,c,0,0]}, mid, bid, ask, quote_t, trade, trade_t, vol, snap_try}
+
+
+def _us_fut_contract(api, cat="UNF", today=None):
+    """近月合約（不用 R1/R2 這種連續月代碼，snapshot 查不到）；到期日當天起換下一個月。"""
+    today = today or dt.date.today()
+    with _api_lock:
+        grp = getattr(api.Contracts.Futures, cat, None)
+        items = list(grp) if grp is not None else []
+    items = [c for c in items if getattr(c, "code", "") and not c.code[len(cat):].startswith("R")
+             and getattr(c, "delivery_date", None) and c.delivery_date > today]
+    return min(items, key=lambda c: c.delivery_date) if items else None
+
+
+def start_us_fut_stream(cat="UNF"):
+    """訂閱 UNF 近月的買賣報價與成交（on_bidask_fop_v1 / on_tick_fop_v1），用一次 kbars 回補今天日盤的分 K（成交價）。回合約代碼或 None。"""
+    api = login()
+    if api is None:
+        return None
+    import shioaji as sj
+    c = None
+    for _ in range(40):              # 期貨合約在背景下載，可能比股票晚好
+        try:
+            c = _us_fut_contract(api, cat)
+        except Exception:
+            c = None
+        if c is not None:
+            break
+        time.sleep(0.5)
+    if c is None:
+        return None
+    code = c.code
+    today = dt.date.today()
+    with _lock:
+        acc = _us_fut[cat] = {"code": code, "name": c.name, "ref": float(c.reference or 0) or None, "ref_day": today, "day": today,
+                              "bars": {}, "mid": None, "bid": None, "ask": None, "quote_t": None, "trade": None, "trade_t": None, "vol": 0, "snap_try": 0.0}
+
+    def _day_bar(ts, price):
+        """（在 _lock 裡）換日就清掉分 K；只有日盤時間的報價進分 K。"""
+        if not isinstance(ts, dt.datetime):
+            return
+        if ts.date() != acc["day"]:
+            acc["day"], acc["bars"] = ts.date(), {}
+        if US_FUT_DAY[0] <= ts.strftime("%H:%M") <= US_FUT_DAY[1]:
+            _bar_update(acc, ts, price, 0)
+
+    def _on_ba(exchange, ba):
+        try:
+            if getattr(ba, "code", None) != code or getattr(ba, "simtrade", 0):
+                return
+            b, a = float(ba.bid_price[0] or 0), float(ba.ask_price[0] or 0)
+            ts = getattr(ba, "datetime", None) or dt.datetime.now()
+            with _lock:
+                acc["bid"], acc["ask"] = b or None, a or None
+                if b > 0 and a > 0 and (a - b) <= US_FUT_MAX_SPREAD * (a + b) / 2:
+                    mid = (a + b) / 2
+                    acc["mid"], acc["quote_t"] = mid, ts
+                    _day_bar(ts, mid)
+        except Exception:
+            pass
+
+    def _on_tk(exchange, t):
+        try:
+            if getattr(t, "code", None) != code or getattr(t, "simtrade", 0):
+                return
+            px = float(t.close)
+            with _lock:
+                acc["trade"], acc["trade_t"] = px, t.datetime
+                acc["vol"] = int(getattr(t, "total_volume", 0) or 0) or acc["vol"] + int(t.volume or 0)
+                chg = getattr(t, "price_chg", None)
+                if chg is not None and isinstance(t.datetime, dt.datetime):
+                    acc["ref"], acc["ref_day"] = round(px - float(chg), 2), t.datetime.date()   # 參考價（昨結算）= 成交價 − 漲跌
+        except Exception:
+            pass
+
+    with _api_lock:
+        api.on_bidask_fop_v1()(_on_ba)
+        api.on_tick_fop_v1()(_on_tk)
+    try:                              # 開盤後才啟動：用成交價的 1 分 K 補前面那段（成交少，有些分鐘是空的）
+        if dt.datetime.now().strftime("%H:%M") > US_FUT_DAY[0]:
+            k = fetch_kbars(api, c, today.isoformat(), f"美國那斯達克100期貨 {code}")
+            cur = dt.datetime.now().strftime("%H:%M")
+            with _lock:
+                vol = 0
+                for ts, o, h, l, cl, v in zip(k.ts, k.Open, k.High, k.Low, k.Close, k.Volume):
+                    t = ns_to_dt(ts)
+                    m = (t - dt.timedelta(minutes=1)).strftime("%H:%M")      # ts 是結束時間
+                    if t.date() != today or not US_FUT_DAY[0] <= m <= US_FUT_DAY[1]:
+                        continue
+                    vol += int(v)
+                    if m >= cur or m in acc["bars"]:
+                        continue
+                    acc["bars"][m] = [float(o), float(h), float(l), float(cl), 0, 0.0]
+                acc["vol"] = max(acc["vol"], vol)      # 日盤到現在的口數（之後由成交的 total_volume 更新）
+    except Exception as e:
+        print(f"[shioaji] {code} 回補分K失敗：{str(e)[:80]}")
+    try:
+        with _api_lock:
+            api.quote.subscribe(c, quote_type=sj.QuoteType.BidAsk, version=sj.QuoteVersion.v1)
+            api.quote.subscribe(c, quote_type=sj.QuoteType.Tick, version=sj.QuoteVersion.v1)
+    except Exception as e:
+        print(f"[shioaji] {code} 訂閱失敗：{str(e)[:80]}")
+        return None
+    return code
+
+
+def us_fut_view(cat="UNF"):
+    """儀表板用：{code, name, ref（昨結算）, mid, bid, ask, quote_t, trade, trade_t, vol, base（09:00 的價）, series [[HH:MM, 中價收], ...]}。
+    monitor 跨日沒重開時，參考價在第一筆成交前用 snapshot 補（最多 10 分鐘試一次；不在 callback 裡碰 api）。"""
+    with _lock:
+        acc = _us_fut.get(cat)
+        if not acc:
+            return None
+        need_ref = acc["ref_day"] != dt.date.today() and time.time() - acc["snap_try"] > 600
+        if need_ref:
+            acc["snap_try"] = time.time()
+        code = acc["code"]
+    if need_ref and _api is not None and "08:45" <= dt.datetime.now().strftime("%H:%M") <= "13:45":
+        try:
+            c = _us_fut_contract(_api, cat)
+            if c is not None and c.code == code:
+                with _api_lock:
+                    s = _api.snapshots([c])[0]
+                if s.close and getattr(s, "change_price", None) is not None:
+                    with _lock:
+                        acc["ref"], acc["ref_day"] = round(float(s.close) - float(s.change_price), 2), dt.date.today()
+        except Exception:
+            pass
+    with _lock:
+        bars = sorted(acc["bars"].items())
+        base = next((v[0] for k, v in bars if k >= "09:00"), None)
+        hms = lambda t: t.strftime("%H:%M:%S") if isinstance(t, dt.datetime) else None
+        return {"code": acc["code"], "name": acc["name"], "ref": acc["ref"], "mid": acc["mid"], "bid": acc["bid"], "ask": acc["ask"],
+                "quote_t": hms(acc["quote_t"]), "trade": acc["trade"], "trade_t": hms(acc["trade_t"]), "vol": acc["vol"], "base": base,
+                "series": [[k, round(v[3], 2)] for k, v in bars if "09:00" <= k <= "13:30"]}     # 圖的時間軸是 09:00–13:30
+
+
 def last_price(code):
     with _lock:
         acc = _state.get(code)
@@ -980,6 +1125,49 @@ def index_last(key):
         return acc["last"] if acc else None
 
 
+def merge_orders(ticks, big, small, window_s=None):
+    """
+    拆單合併：大單常被拆成好幾筆連續成交（同一秒內吃好幾檔、或一張大單分批成交），逐筆看會被算成好幾張小單。
+    這裡把「同方向、和上一筆相隔 ≤ window_s 秒」的連續成交串成一張單，再用合併後的張數分大戶 / 散戶。
+    反方向或沒分內外盤的成交（集合競價）會切斷串接。不做藏單判斷。只供顯示與記錄比較，不進訊號。
+    """
+    w = MERGE_SEC if window_s is None else window_s
+    out = {"window_s": w, "big_buy": 0, "big_sell": 0, "small_buy": 0, "small_sell": 0, "mid_buy": 0, "mid_sell": 0,
+           "big_n_buy": 0, "big_n_sell": 0, "small_n_buy": 0, "small_n_sell": 0, "orders": 0}
+
+    def close(side, lots):
+        if not side:
+            return
+        role = "big" if lots >= big else ("small" if lots < small or lots == 1 else "mid")
+        s = "buy" if side == 1 else "sell"
+        out[f"{role}_{s}"] += lots
+        if role != "mid":
+            out[f"{role}_n_{s}"] += 1
+        out["orders"] += 1
+
+    side = 0; lots = 0; last_ts = None
+    for ts, _p, v, tt in ticks:
+        if tt not in (1, 2):
+            close(side, lots); side = 0; lots = 0; last_ts = None
+            continue
+        gap = None
+        if last_ts is not None:
+            try:
+                gap = (ts - last_ts).total_seconds() if isinstance(ts, dt.datetime) else float(ts) - float(last_ts)
+            except (TypeError, ValueError):
+                gap = None
+        if tt == side and gap is not None and 0 <= gap <= w:
+            lots += v
+        else:
+            close(side, lots); side = tt; lots = v
+        last_ts = ts
+    close(side, lots)
+    out["big_net"] = out["big_buy"] - out["big_sell"]
+    out["small_net"] = out["small_buy"] - out["small_sell"]
+    out["mid_net"] = out["mid_buy"] - out["mid_sell"]
+    return out
+
+
 def flow(code, window_min=None, price=None):
     """
     目前累積的主力/散戶分流。window_min 給了就只算最近 N 分鐘。
@@ -1005,6 +1193,7 @@ def flow(code, window_min=None, price=None):
     ice_keys = {(i["size"], 1 if i["side"] == "買" else 2) for i in ice if i["regular"] or i["share_cnt"] >= 0.2}
 
     bb = bs = sb = ss = mb = ms = hb = hs = 0
+    nbb = nbs = nsb = nss = 0              # 單筆算法的筆數（大戶含藏單）
     vol = 0; amt = 0.0; unsided = 0
     # 單筆大小分佈：每一級的買 / 賣張數。大戶的門檻各家不一樣（籌碼K線只分兩級、門檻依個股調整），有了分佈就能換任何門檻來看
     per_lot = max(ref, 0.01) * 1000
@@ -1024,14 +1213,14 @@ def flow(code, window_min=None, price=None):
                 d["buy" if is_buy else "sell"] += v; d["n"] += 1
                 break
         if (v, tt) in ice_keys:            # 規律小單 → 主力藏單
-            if is_buy: hb += v
-            else: hs += v
+            if is_buy: hb += v; nbb += 1
+            else: hs += v; nbs += 1
         elif v >= big:
-            if is_buy: bb += v
-            else: bs += v
+            if is_buy: bb += v; nbb += 1
+            else: bs += v; nbs += 1
         elif v < small or v == 1:          # 1 張單一律視為散戶（高價股 1 張就超過散戶金額門檻）
-            if is_buy: sb += v
-            else: ss += v
+            if is_buy: sb += v; nsb += 1
+            else: ss += v; nss += 1
         else:
             if is_buy: mb += v
             else: ms += v
@@ -1065,6 +1254,8 @@ def flow(code, window_min=None, price=None):
     big_net = (bb - bs) + (hb - hs)
     return {"big_net": big_net, "small_net": sb - ss, "mid_net": mb - ms, "hidden_net": hb - hs,
             "big_buy": bb + hb, "big_sell": bs + hs, "small_buy": sb, "small_sell": ss,
+            "big_n_buy": nbb, "big_n_sell": nbs, "small_n_buy": nsb, "small_n_sell": nss,
+            "merged": merge_orders(ticks, big, small),
             "buy_vol": bb + sb + mb + hb, "sell_vol": bs + ss + ms + hs, "volume": vol, "vwap": amt / vol_day, "partial": partial,
             "big_net_pct": big_net / vol * 100, "small_net_pct": (sb - ss) / vol * 100,
             "hidden_net_pct": (hb - hs) / vol * 100,

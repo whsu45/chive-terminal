@@ -343,6 +343,7 @@ main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:
     <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低、月線）" style="cursor:pointer"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart" id="c-nq"><h3 id="t-nq">那指期</h3><canvas id="jb-nq" class="fill" title="期交所「美國那斯達克100期貨」近月（UNF），跟 CME 的 NQ1! 同一個指數、同月到期，價位幾乎一樣；永豐 API 沒有 CME 的商品。UNF 成交很少，所以線用造市商買一、賣一的中間價畫（每秒更新 1～2 次，即時）；價差太大的那幾筆（造市商換報價的空檔）略過。紅 / 綠 = 比昨天結算高 / 低。只顯示、不進訊號"></canvas></div>
   <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div></section>
   <section class="card" id="c-verdict"><h3>多空強度 <span class="small muted" id="eval-t"></span></h3><div id="signal" class="signal hidden"></div><div id="pos" class="pos hidden"></div><div id="verdict"></div></section>
   <section class="card" id="c-alerts"><h3>警示 <span class="small muted" id="alerts-n"></span></h3><div class="alerts fill" id="alerts"></div></section>
@@ -705,7 +706,7 @@ function drawJB(c,o){
     if(Math.abs(Y(v)-lastY)<F(13)||Math.abs(Y(v)-Y(ref))<F(13))continue;   // 跟最新價 / 昨收標籤重疊就不印
     g.fillStyle=sg>0?'#ff4d4f':'#2ecc71';g.globalAlpha=.85;g.fillText(`${sg>0?'+':'-'}${k*stepP}% ${o.stock?fp(v):f(v,0)}`,x1+F(4),Y(v)+F(4));g.globalAlpha=1;}}
   g.setLineDash([F(4),F(4)]);g.strokeStyle='#8b93a3';g.beginPath();g.moveTo(x0,Y(ref));g.lineTo(x1,Y(ref));g.stroke();g.setLineDash([]);
-  g.fillStyle='#8b93a3';g.fillText('昨收 '+(o.stock?fp(ref):f(ref,0)),x1+F(4),Y(ref)+F(4));
+  g.fillStyle='#8b93a3';g.fillText((o.refLabel||'昨收')+' '+(o.stock?fp(ref):f(ref,0)),x1+F(4),Y(ref)+F(4));
   // 時段分隔與時間軸
   const ticks=[['09:00',0],['10:00',60],['10:30',90],['11:00',120],['12:00',180],['13:00',240],['13:30',270]];
   ticks.forEach(([lab,m])=>{const strong=(m===90||m===180);g.strokeStyle=strong?'#3a4150':'#232833';g.setLineDash(strong?[F(2),F(3)]:[]);g.beginPath();g.moveTo(X(m),y0);g.lineTo(X(m),H-padB);g.stroke();g.setLineDash([]);
@@ -892,7 +893,17 @@ function drawKD(c,o){if(!c)return;
     if(x1-g.measureText(t).width>=used){g.font=`${a&&!nob?'bold ':''}${F(11)}px ${getComputedStyle(document.body).fontFamily}`;
       g.fillStyle=!a?(ps?'#9ecbff':'#8b93a3'):nob?'#f0b429':(a==='low'?'#ff4d4f':'#2ecc71');g.fillText(t,x1-g.measureText(t).width,F(11));}}
 }
-function drawAll(){if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.latest[CUR];
+// 那指期（monitor：src_shioaji.us_fut_view，期交所美國那斯達克100期貨近月的造市報價中間價，即時）
+function drawNQ(){const cv=$('jb-nq'),el=$('t-nq');if(!cv||!el)return;const d=LIVE&&LIVE.nq;
+  if(!d){el.innerHTML=`那指期 <span class="small muted">${LIVE&&!LIVE.shioaji?'要永豐串流才有（期交所美國那斯達克100期貨）':'還沒訂到'}</span>`;cv.getContext('2d').clearRect(0,0,cv.width,cv.height);return;}
+  const px=d.mid??d.trade,secs=t=>{if(!t)return null;const [h,m,x]=t.split(':').map(Number);return h*3600+m*60+x;};
+  const n=new Date(),now=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),qa=secs(d.quote_t),stale=qa!=null&&now-qa>60;
+  const so=d.base&&px?(px/d.base-1)*100:null;
+  el.innerHTML=`那指期 <span class="small muted">${esc(d.code)}</span> <b class="num ${cls(px&&d.ref?px-d.ref:0)}">${px?f(px,0):'-'} ${px&&d.ref?chgTxt(px,d.ref,0):''}</b>`
+    +(so!=null?` <span class="small">09:00 後 <b class="num ${cls(so)}">${so>0?'+':''}${f(so,2)}%</b></span>`:'')
+    +(d.quote_t?` <span class="small ${stale?'':'muted'}" style="${stale?'color:#f0b429':''}" title="造市商報價：買 ${d.bid??'-'}／賣 ${d.ask??'-'}；最後成交 ${d.trade??'-'}（${d.trade_t||'-'}），今天 ${d.vol||0} 口">${stale?'報價停在 ':'報價 '}${d.quote_t}</span>`:' <span class="small muted">還沒收到報價（日盤 08:45 開始）</span>');
+  drawJB(cv,{series:d.series||[],y:d.ref,last:px,stock:false,refLabel:'昨結'});}
+function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.latest[CUR];
   for(const [k,id,tid,nm] of [['t00','jb-tse','t-tse','加權'],['o00','jb-otc','t-otc','櫃買']]){const ix=LIVE.index[k];const s=LIVE.index_series[k]||[];
     const k15=LIVE.k15_idx&&LIVE.k15_idx[k];
     $(tid).innerHTML=`${nm} <b class="num ${cls(ix?.chg)}">${ix?f(ix.ref,0):'-'} ${ix?chgTxt(ix.ref,ix.y,0):''}</b>${LIVE.index_stream?'':' <span class="small muted">(MIS 取樣)</span>'}`
@@ -1035,13 +1046,21 @@ function fsAt(fs,idx,m){let v=0;for(const r of fs){if(fsMins(r[0])<=m)v=r[idx];e
 function drawFlowSeries(fl){const fs=(LIVE&&LIVE.flow_series&&LIVE.flow_series[CUR])||[];const box=$('fs');if(!fl||!fs.length){box.style.display='none';return;}box.style.display='';
   const th=fl.thresholds||{},last=fs[fs.length-1],lm=fsMins(last[0]),px=last[8]||0;
   const wan=n=>px?`，約 ${Math.round(n*px*1000/1e4)} 萬`:'';
-  const say=(nm,def,idx)=>{const cum=last[idx],d=cum-fsAt(fs,idx,lm-FS_WIN);
-    const c=cum===0?'開盤至今買賣打平':`開盤至今<span class="${cum>0?'up':'dn'}">${cum>0?'買超':'賣超'} <b>${Math.abs(cum)}</b> 張</span>`;
+  const nf=n=>Number(n||0).toLocaleString('en-US');
+  const net=(n,u)=>n===0?'買賣打平':`<span class="${n>0?'up':'dn'}">${n>0?'買超':'賣超'} <b>${nf(Math.abs(n))}</b> ${u}</span>`;
+  // 開盤至今：買多少、賣多少、各幾筆 → 淨額（只買超 385 張看不出是 564 買對 179 賣，還是幾千張對幾千張）
+  const bs=(o,k,u)=>o&&o[k+'_buy']!=null&&o[k+'_n_buy']!=null?`買 <b>${nf(o[k+'_buy'])}</b>（${nf(o[k+'_n_buy'])} ${u}）／賣 <b>${nf(o[k+'_sell'])}</b>（${nf(o[k+'_n_sell'])} ${u}）→ ${net(o[k+'_buy']-o[k+'_sell'],'張')}`:null;
+  const say=(nm,def,idx,k)=>{const cum=last[idx],d=cum-fsAt(fs,idx,lm-FS_WIN);
+    const full=bs(fl.window_min?null:fl,k,'筆');
+    const c=full?`開盤至今 ${full}`:(cum===0?'開盤至今買賣打平':`開盤至今${net(cum,'張')}`);
     const shrink=cum&&d&&Math.sign(d)!==Math.sign(cum)?`（${cum<0?'賣超':'買超'}在縮小）`:'';
     const r=d===0?`最近 ${FS_WIN} 分鐘沒有淨買賣`:`最近 ${FS_WIN} 分鐘<span class="${d>0?'up':'dn'}">${d>0?'買進':'賣出'} <b>${Math.abs(d)}</b> 張</span>${shrink}`;
-    return `<b>${nm}</b><span class="def">（${def}）</span>：${c}｜${r}`;};
-  $('fs-big-t').innerHTML=say('大戶',th.big_lots?`單筆 ≥${th.big_lots} 張${wan(th.big_lots)}`:'大單',1);
-  $('fs-small-t').innerHTML=say('散戶',th.small_lots?`單筆 <${th.small_lots} 張${wan(th.small_lots)}`:'小單',2);
+    // 拆單合併：同方向、相隔 ≤1 秒的連續成交當成同一張單再分大小（大單常被拆成好幾筆成交，單筆算法會把它切成好幾張小單）
+    const m=fl.window_min?null:fl.merged,mg=bs(m,k,'張單');
+    const ml=mg?`<br><span class="def" title="大單常被拆成好幾筆成交（一秒內吃好幾檔、或分批成交），單筆算法會把它算成好幾張小單。這裡把同方向、和上一筆相隔 ≤${m.window_s} 秒的連續成交串成一張單，用合併後的張數分大戶 / 散戶；反方向或集合競價會切斷。只供對照，訊號仍用上面的單筆算法">拆單合併（${m.window_s} 秒內同方向連續成交算一張單）：${mg}</span>`:'';
+    return `<b>${nm}</b><span class="def">（${def}）</span>：${c}｜${r}${ml}`;};
+  $('fs-big-t').innerHTML=say('大戶',th.big_lots?`單筆 ≥${th.big_lots} 張${wan(th.big_lots)}`:'大單',1,'big');
+  $('fs-small-t').innerHTML=say('散戶',th.small_lots?`單筆 <${th.small_lots} 張${wan(th.small_lots)}`:'小單',2,'small');
   const ckAmt=(LIVE&&LIVE.chipk_amount)||350000,ckW=Math.round(ckAmt/1e4);
   if(last.length>=8&&px&&px*1000>=ckAmt){
     // 股價 ≥ 350 元：一張就超過推估的門檻，照這個門檻分會全部算大戶、散戶 0（11/18 一檔 542 元的就是這樣），不顯示誤導的數字

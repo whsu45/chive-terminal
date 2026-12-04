@@ -1259,6 +1259,11 @@ class Monitor:
                         print(f"[shioaji] 指數串流 {idx_ok or '失敗，改用 MIS 10 秒取樣'}")
                     except Exception as e:
                         print(f"[shioaji] 指數串流失敗：{str(e)[:80]}")
+                    try:        # 那指期：期交所美國那斯達克100期貨近月的造市報價（即時；永豐沒有 CME 的 NQ1!），只顯示、不進訊號
+                        nq = src_shioaji.start_us_fut_stream("UNF")
+                        print(f"[shioaji] 美國那斯達克100期貨 {nq or '訂閱失敗'}")
+                    except Exception as e:
+                        print(f"[shioaji] 美國那斯達克100期貨訂閱失敗：{str(e)[:80]}")
                     u = src_shioaji.usage()
                     print(f"[shioaji] 串流已啟動 {ok}" + (f"，今日流量 {u['used_mb']:.0f}/{u['limit_mb']:.0f} MB" if u else "")
                           + f"；今日盤中 ticks 查詢已用 {src_shioaji.ticks_usage()}/{src_shioaji.ticks_budget()}（用完就不再查；逐筆每分鐘存本機，重啟先讀本機的）")
@@ -3488,7 +3493,7 @@ class Monitor:
                 "shioaji": bool(self.flow_src), "index_stream": self.index_stream, "interval": self.interval,
                 "fast_every": 3 if self.flow_src else 10, "mis_t": dt.datetime.fromtimestamp(self._last_mis_t).strftime("%H:%M:%S"),
                 "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "k15_idx": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
-                "mis_fail": self._mis_fail,
+                "mis_fail": self._mis_fail, "nq": (self.flow_src.us_fut_view("UNF") if self.flow_src else None),
                 "capture": {"mode": mode, "text": self._capture_text(mode)}}
         for k in ("t00", "o00"):
             q = quotes.get(k)

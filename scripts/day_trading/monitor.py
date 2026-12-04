@@ -667,6 +667,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(mon.quote_json() if mon else '{"on": false}')
         if path.startswith("/api/history/"):
             return self._send(WEB.history_json(path.rsplit("/", 1)[-1]))
+        if path.startswith("/api/prev/"):       # 個股昨天的 1 分 K 收盤（只讀本機存檔，不在這裡查永豐）
+            code = path.rsplit("/", 1)[-1]
+            d = None
+            if code.isalnum() and len(code) <= 8:
+                try:
+                    import src_shioaji
+                    d = src_shioaji.prev_day_1m(code)
+                except Exception:
+                    d = None
+            return self._send(json.dumps(d or {"rows": []}, ensure_ascii=False))
         if path == "/api/watchlist":
             return self._send(json.dumps(history.all_summary(), ensure_ascii=False, default=str))
         if path == "/api/screener":
@@ -1014,6 +1024,10 @@ class Monitor:
                 if rows:
                     self.k15_prior[c] = rows
                     got.append(c)
+                try:        # 個股圖疊「昨天走勢」：prior_bars 剛查過就已經存好；今天稍早存的 15 分 K 沒有它時，另外查一次昨天的 1 分 K
+                    src_shioaji.prev_day_1m(c, fetch=True)
+                except Exception as e:
+                    print(f"[昨天走勢] {c} 沒抓到：{str(e)[:100]}")
             print(f"[15分K] 前 {src_shioaji.K15_DAYS} 個交易日的 15 分 K：{len(got)}/{len(codes)} 檔" + ("" if got else "（沒有永豐帳號就只用今天的，20MA 要等 20 根）"))
         threading.Thread(target=work, daemon=True).start()
 

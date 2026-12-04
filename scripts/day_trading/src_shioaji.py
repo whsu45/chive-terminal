@@ -199,6 +199,7 @@ def prior_bars(code, tf=15, days=K15_DAYS, today=None):
         start = cal.prev_trading_day(start)
     k = fetch_kbars(_api, contract, start.isoformat(), f"{code} 前 {days} 天 {tf} 分 K", end=end.isoformat())
     acc = {}
+    prev1 = []        # 昨天（end 那天）的 1 分 K 收盤：儀表板個股圖疊「昨天走勢」用（prev_day_1m），同一次查詢、不多花額度
     for ts, o, h, l, c, v, a in zip(k.ts, k.Open, k.High, k.Low, k.Close, k.Volume, k.Amount):
         t = ns_to_dt(ts)
         if t.date() >= today:
@@ -207,6 +208,8 @@ def prior_bars(code, tf=15, days=K15_DAYS, today=None):
         m = (t.hour - 9) * 60 + t.minute - (0 if not idx and t.strftime("%H:%M") == "13:30" else 1)
         if not 0 <= m <= 285:
             continue
+        if t.date() == end and m <= 270:
+            prev1.append([f"{9 + m // 60:02d}:{m % 60:02d}", float(c)])
         key = (t.date().isoformat(), min(m // tf, 269 // tf))
         o, h, l, c = float(o), float(h), float(l), float(c)
         v, a = (round(float(a) / 1e8, 4), 0.0) if idx else (int(v), float(a) / 1000.0)
@@ -225,7 +228,58 @@ def prior_bars(code, tf=15, days=K15_DAYS, today=None):
                 json.dump(rows, f)
         except OSError:
             pass
+    if prev1 and not idx:
+        _save_prev1(code, today, end, prev1)
     return rows
+
+
+def _prev1_path(code, today):
+    return os.path.join(CACHE_DIR, f"k1prev_{code}_{today:%Y%m%d}.json")
+
+
+def _save_prev1(code, today, day, rows):
+    import json
+    try:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        with open(_prev1_path(code, today), "w", encoding="utf-8") as f:
+            json.dump({"d": day.isoformat(), "rows": rows}, f)
+    except OSError:
+        pass
+
+
+def prev_day_1m(code, today=None, fetch=False):
+    """
+    個股前一個交易日的 1 分 K 收盤 {"d": YYYY-MM-DD, "rows": [[HH:MM, 收], ...]}（給儀表板個股圖疊「昨天走勢」）。
+    平常是 prior_bars() 順手存的（不多花額度）；fetch=True 而且沒有存檔時（例如今天稍早已經存了 15 分 K、那時還沒有這個功能）
+    才另外查一次 kbars（只查昨天，盤中算 1 次額度）。都沒有回 None。
+    """
+    import json
+    import tw_calendar as cal
+    today = today or dt.date.today()
+    try:
+        with open(_prev1_path(code, today), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    if not fetch or _api is None:
+        return None
+    contract = get_contract(_api, code)
+    if contract is None:
+        return None
+    day = cal.prev_trading_day(today)
+    k = fetch_kbars(_api, contract, day.isoformat(), f"{code} 昨天 1 分 K（個股圖疊昨天走勢）")
+    rows = []
+    for ts, c in zip(k.ts, k.Close):
+        t = ns_to_dt(ts)
+        if t.date() != day:
+            continue
+        m = (t.hour - 9) * 60 + t.minute - (0 if t.strftime("%H:%M") == "13:30" else 1)
+        if 0 <= m <= 270:
+            rows.append([f"{9 + m // 60:02d}:{m % 60:02d}", float(c)])
+    if not rows:
+        return None
+    _save_prev1(code, today, day, rows)
+    return {"d": day.isoformat(), "rows": rows}
 
 
 def _live_path(code, day):

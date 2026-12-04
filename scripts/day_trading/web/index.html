@@ -29,6 +29,7 @@ main>.card{grid-column:span 4}main>.card.span2{grid-column:span 8}
 .card.chart{padding:8px 10px}
 .card.chart canvas{width:100%;height:230px;display:block}
 .card.chart.stock canvas{height:300px}
+.ov{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:-2px 0 4px}.ov label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none}.ov input{margin:0;cursor:pointer}.ov .sw{display:inline-block;width:16px;height:0;border-top:2px solid}
 .card.chart canvas.kd,.card.chart.stock canvas.kd{height:92px;margin-top:6px;cursor:pointer;border-top:1px solid var(--line)}
 .price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .price .big{font-size:44px;font-weight:700;line-height:1}
@@ -342,7 +343,7 @@ main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:
 <main id="main">
     <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低、月線）" style="cursor:pointer"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
-    <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><div class="ov" id="ov-stk" title="疊在個股江波圖 / K 線上（15 分 K 不疊）；勾選存在這個瀏覽器"><label title="昨天的 1 分 K 收盤，畫在今天的價位上（昨天 13:30 收盤 = 今天的昨收）：看昨天的高低點和走勢在今天的哪裡"><input type="checkbox" id="ov-prev" onchange="ovSet()"><i class="sw" style="border-top-style:dashed;border-color:#8b93a3"></i><span id="ov-prev-l">昨天走勢</span></label><label title="同市場的大盤（上市對加權、上櫃對櫃買）今天的走勢，換算成跟個股同一個 % 刻度（個股昨收 ×（指數 ÷ 指數昨收）），線在個股上面 = 個股比大盤弱"><input type="checkbox" id="ov-idx" onchange="ovSet()"><i class="sw" style="border-color:#b37feb"></i><span id="ov-idx-l">大盤</span></label></div><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart" id="c-nq"><h3 id="t-nq">那指期</h3><canvas id="jb-nq" class="fill" title="期交所「美國那斯達克100期貨」近月（UNF），跟 CME 的 NQ1! 同一個指數、同月到期，價位幾乎一樣；永豐 API 沒有 CME 的商品。UNF 成交很少，所以線用造市商買一、賣一的中間價畫（每秒更新 1～2 次，即時）；價差太大的那幾筆（造市商換報價的空檔）略過。紅 / 綠 = 比昨天結算高 / 低。只顯示、不進訊號"></canvas></div>
   <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div></section>
   <section class="card" id="c-verdict"><h3>多空強度 <span class="small muted" id="eval-t"></span></h3><div id="signal" class="signal hidden"></div><div id="pos" class="pos hidden"></div><div id="verdict"></div></section>
@@ -696,6 +697,10 @@ function drawJB(c,o){
   let up=0,dn=0;pts.forEach(p=>{up=Math.max(up,p.c-ref);dn=Math.max(dn,ref-p.c);if(o.stock){up=Math.max(up,p.h-ref);dn=Math.max(dn,ref-p.l);}});
   const lv=[];if(o.plan){for(const side of ['short','long']){const pl=o.plan[side];if(!pl)continue;[pl.trigger_px,pl.entry_px,pl.stop,pl.t1,pl.t2].forEach(v=>{if(v!=null&&Math.abs(v-ref)/ref<0.1)lv.push(v);});}}
   lv.forEach(v=>{up=Math.max(up,v-ref);dn=Math.max(dn,ref-v);});
+  // 疊圖（只有個股圖）：昨天走勢用實際價位；大盤換算成個股的 % 刻度 = 個股昨收 ×（指數 ÷ 指數昨收）。都算進上下範圍，線才不會被切掉
+  const ovP=o.ov&&o.ov.prev?o.ov.prev.map(r=>({t:r[0],c:r[1]})).filter(p=>p.c!=null):[];
+  const ovI=o.ov&&o.ov.idx&&o.ov.idx.y?o.ov.idx.rows.map(r=>({t:r[0],c:r[1]==null?null:ref*r[1]/o.ov.idx.y})).filter(p=>p.c!=null&&isFinite(p.c)):[];
+  ovP.concat(ovI).forEach(p=>{up=Math.max(up,p.c-ref);dn=Math.max(dn,ref-p.c);});
   const minDev=ref*0.004;up=Math.max(up,minDev)*1.12;dn=Math.max(dn,minDev)*1.12;
   const Y=v=>y0+(y1-y0)*(up-(v-ref))/(up+dn);
   // 格線：以整齊的百分比為間距（每邊最多 4 條），右側標 % 與價位
@@ -715,6 +720,13 @@ function drawJB(c,o){
   const n=new Date();const nm=(n.getHours()-9)*60+n.getMinutes();if(nm>0&&nm<270){g.strokeStyle='#4c8dff';g.globalAlpha=.5;g.beginPath();g.moveTo(X(nm),y0);g.lineTo(X(nm),y1);g.stroke();g.globalAlpha=1;}
   // 成交量
   if(o.stock&&volH){const mv=Math.max(1,...pts.map(p=>p.v||0));const bw=Math.max(F(1),(x1-x0)/270*0.8);pts.forEach(p=>{const hgt=(p.v||0)/mv*volH;g.fillStyle=p.c>=p.o?'rgba(255,77,79,.55)':'rgba(46,204,113,.55)';g.fillRect(X(mins(p.t))-bw/2,H-padB-hgt,bw,hgt);});}
+  // 疊圖（畫在價格線底下）：昨天 = 灰色虛線、名稱標在線頭；大盤 = 紫線、名稱和漲跌標在線尾
+  const ovLine=(arr,col,dash,lab,atStart)=>{if(arr.length<2)return;g.save();g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=F(1.3);g.globalAlpha=.85;g.beginPath();
+    arr.forEach((p,i)=>{const x=X(mins(p.t)),y=Y(p.c);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();g.restore();
+    const e=atStart?arr[0]:arr[arr.length-1],tw=g.measureText(lab).width;let lx=X(mins(e.t))+F(4);if(lx+tw>x1)lx=X(mins(e.t))-tw-F(4);
+    g.fillStyle=col;g.fillText(lab,lx,Y(e.c)-F(5));};
+  ovLine(ovP,'#8b93a3',[F(4),F(3)],'昨天',true);
+  if(ovI.length){const rs=o.ov.idx.rows.filter(r=>r[1]!=null),pc=(rs[rs.length-1][1]/o.ov.idx.y-1)*100;ovLine(ovI,'#b37feb',[],`${o.ov.idx.name} ${pc>0?'+':''}${pc.toFixed(2)}%`,false);}
   // 價格線（分段上色 + 與昨收間淡填色）
   // 個股可切成 K 線（點個股圖切換，週期跟 KD 圖同一個：3 / 5 / 1 分 K）；紅 = 收 ≥ 開、綠 = 收 < 開
   if(o.stock&&JB_MODE==='k'){const kb=[];for(const p of pts){const m=mins(p.t),b=Math.floor(m/KD_TF),L=kb[kb.length-1];
@@ -903,6 +915,17 @@ function drawNQ(){const cv=$('jb-nq'),el=$('t-nq');if(!cv||!el)return;const d=LI
     +(so!=null?` <span class="small">09:00 後 <b class="num ${cls(so)}">${so>0?'+':''}${f(so,2)}%</b></span>`:'')
     +(d.quote_t?` <span class="small ${stale?'':'muted'}" style="${stale?'color:#f0b429':''}" title="造市商報價：買 ${d.bid??'-'}／賣 ${d.ask??'-'}；最後成交 ${d.trade??'-'}（${d.trade_t||'-'}），今天 ${d.vol||0} 口">${stale?'報價停在 ':'報價 '}${d.quote_t}</span>`:' <span class="small muted">還沒收到報價（日盤 08:45 開始）</span>');
   drawJB(cv,{series:d.series||[],y:d.ref,last:px,stock:false,refLabel:'昨結'});}
+// 個股圖疊圖（2026-12-04）：昨天走勢、大盤（同市場的加權 / 櫃買）。勾選即時生效、存在這個瀏覽器（ov_stk）
+let OV={prev:true,idx:true};try{OV=Object.assign(OV,JSON.parse(localStorage.getItem('ov_stk')||'{}'));}catch(e){}
+$('ov-prev').checked=!!OV.prev;$('ov-idx').checked=!!OV.idx;
+function ovSet(){OV={prev:$('ov-prev').checked,idx:$('ov-idx').checked};try{localStorage.setItem('ov_stk',JSON.stringify(OV));}catch(e){}drawAll();}
+// 昨天的 1 分 K：每檔每天抓一次（/api/prev/代碼，monitor 只讀本機存檔）；還沒準備好就 15 秒後再試
+const PREV={};
+function prevGet(c){const day=new Date().toDateString();let p=PREV[c];if(p&&p.day!==day)p=null;
+  if(p&&(p.rows.length||p.loading||Date.now()-p.at<15000))return p;
+  p=PREV[c]={rows:[],d:null,day,at:Date.now(),loading:true};
+  fetch('/api/prev/'+encodeURIComponent(c)+'?_='+Date.now()).then(r=>r.json()).then(j=>{PREV[c]={rows:j.rows||[],d:j.d||null,day,at:Date.now(),loading:false};if(c===CUR)drawAll();})
+    .catch(()=>{PREV[c]={rows:[],d:null,day,at:Date.now(),loading:false};});return p;}
 function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.latest[CUR];
   for(const [k,id,tid,nm] of [['t00','jb-tse','t-tse','加權'],['o00','jb-otc','t-otc','櫃買']]){const ix=LIVE.index[k];const s=LIVE.index_series[k]||[];
     const k15=LIVE.k15_idx&&LIVE.k15_idx[k];
@@ -913,7 +936,11 @@ function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.
   $('t-stk').innerHTML=`${CUR} ${esc(q?.name||ev?.name||'')} <b class="num ${cls(q?.chg_pct)}${q?limCls(CUR,q.ref):''}">${q?fp(q.ref):'-'} ${q?chgTxt(q.ref,q.y,dec(q.ref)):''}</b> <span class="small muted">— 價 · <span style="color:var(--vwap)">VWAP</span> · ${LIVE.shioaji?'逐筆分K':'MIS 取樣'} · 線：<span style="color:#9aa4b2">壓/撐</span>＝要先測試的價位、<span class="dn">空進</span>/<span class="up">多進</span>＝測試失敗後才掛的進場價、<span style="color:var(--warn)">損</span>、T1/T2</span>`;
   const k15=LIVE.k15&&LIVE.k15[CUR];
   if(k15){const [dl]=K15_DIR[k15.dir]||K15_DIR.na;$('t-stk').insertAdjacentHTML('beforeend',` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();JB_MODE='k15';try{localStorage.setItem('jb_mode','k15');}catch(e){}drawAll();">${dl}${k15.allow?'・'+esc(k15.allow.replace(/（.*）/,'')):''}</span>`);}
-  drawJB($('jb-stk'),{series:s,y:q?.y,last:q?.ref,stock:true,plan:ev?.plan,side:activeSide(ev),k15});drawKD($('kd-stk'),{series:s,stock:true,day:ev?.info?.kd?.stk_day,dual:LIVE.kd_dual&&LIVE.kd_dual[CUR]});}
+  const mk=(STATE&&(STATE.daily[CUR]||{}).market)==='otc'?'o00':'t00',ixn=mk==='o00'?'櫃買':'加權',pv=prevGet(CUR),ixs=(LIVE.index_series||{})[mk]||[],ixy=(LIVE.index||{})[mk]?.y;
+  $('ov-prev-l').textContent=pv.rows.length?`昨天走勢（${(pv.d||'').slice(5).replace('-','/')}）`:pv.loading?'昨天走勢（讀取中）':'昨天走勢（沒有資料）';
+  $('ov-idx-l').textContent=`大盤（${ixn}）`;$('ov-stk').style.opacity=JB_MODE==='k15'?.45:1;
+  const ov={prev:OV.prev&&pv.rows.length?pv.rows:null,idx:OV.idx&&ixs.length&&ixy?{rows:ixs,y:ixy,name:ixn}:null};
+  drawJB($('jb-stk'),{series:s,y:q?.y,last:q?.ref,stock:true,plan:ev?.plan,side:activeSide(ev),k15,ov});drawKD($('kd-stk'),{series:s,stock:true,day:ev?.info?.kd?.stk_day,dual:LIVE.kd_dual&&LIVE.kd_dual[CUR]});}
 window.addEventListener('resize',()=>{drawAll();drawChart();});
 
 // ---------------------------------------------------------------- 即時區（10 秒）

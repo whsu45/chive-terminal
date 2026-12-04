@@ -376,9 +376,10 @@
   "group": "DRAM原廠",
   "days": [
    "2026-11-13",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-12-04"
   ],
-  "launches": 4,
+  "launches": 5,
   "signals": [],
   "notes": []
  },
@@ -492,9 +493,10 @@
   "group": null,
   "days": [
    "2026-11-13",
-   "2026-11-17"
+   "2026-11-17",
+   "2026-12-04"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [
    {
     "date": "2026-11-13",
@@ -785,9 +787,10 @@
   "group": "台積電供應鏈",
   "days": [
    "2026-11-16",
-   "2026-11-23"
+   "2026-11-23",
+   "2026-12-02"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -853,9 +856,10 @@
   "market": "tse",
   "group": "化合物半導體",
   "days": [
-   "2026-11-18"
+   "2026-11-18",
+   "2026-12-02"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -953,9 +957,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-02"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -1009,6 +1014,39 @@
   "group": null,
   "days": [
    "2026-12-02"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2484": {
+  "name": "希華",
+  "market": "tse",
+  "group": "石英元件",
+  "days": [
+   "2026-12-04"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2481": {
+  "name": "強茂",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-04"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2367": {
+  "name": "燿華",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-04"
   ],
   "launches": 1,
   "signals": [],

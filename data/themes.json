@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-04": 369
  },
- "members_fetched": "2026-12-04",
+ "members_fetched": "2026-12-05",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -14,19 +14,6 @@
    "title": "資安概念股",
    "desc": "資安概念股指營收來自資訊安全產品與服務的台股，環節涵蓋資安監控中心（SOC）委外、滲透測試與健診、資安軟體與雲端防護、防駭與流量安全設備，以及企業資安系統整合。",
    "members": [
-    {
-     "code": "6865",
-     "name": "偉康科技",
-     "market": "上櫃",
-     "open": 34.1,
-     "high": 34.1,
-     "low": 34.1,
-     "close": 34.1,
-     "change": 3.1,
-     "pct": 10.0,
-     "volume": 155,
-     "date": "2026-12-03"
-    },
     {
      "code": "6690",
      "name": "安碁資訊",
@@ -37,8 +24,19 @@
      "close": 280.5,
      "change": 25.5,
      "pct": 10.0,
-     "volume": 459,
-     "date": "2026-12-03"
+     "volume": 459
+    },
+    {
+     "code": "6865",
+     "name": "偉康科技",
+     "market": "上櫃",
+     "open": 34.1,
+     "high": 34.1,
+     "low": 34.1,
+     "close": 34.1,
+     "change": 3.1,
+     "pct": 10.0,
+     "volume": 155
     },
     {
      "code": "6245",
@@ -50,8 +48,7 @@
      "close": 97.4,
      "change": 8.8,
      "pct": 9.93,
-     "volume": 1808,
-     "date": "2026-12-03"
+     "volume": 1808
     },
     {
      "code": "6148",
@@ -63,8 +60,7 @@
      "close": 57.6,
      "change": 5.2,
      "pct": 9.92,
-     "volume": 4181,
-     "date": "2026-12-03"
+     "volume": 4181
     },
     {
      "code": "7765",
@@ -76,8 +72,7 @@
      "close": 405.5,
      "change": 36.5,
      "pct": 9.89,
-     "volume": 3902,
-     "date": "2026-12-03"
+     "volume": 3902
     },
     {
      "code": "3029",
@@ -89,8 +84,7 @@
      "close": 151.5,
      "change": 13.5,
      "pct": 9.78,
-     "volume": 14891,
-     "date": "2026-12-03"
+     "volume": 14891
     },
     {
      "code": "6112",
@@ -102,8 +96,7 @@
      "close": 55.3,
      "change": 3.6,
      "pct": 6.96,
-     "volume": 15309,
-     "date": "2026-12-03"
+     "volume": 15309
     },
     {
      "code": "2480",
@@ -115,8 +108,7 @@
      "close": 207.0,
      "change": 13.0,
      "pct": 6.7,
-     "volume": 6040,
-     "date": "2026-12-03"
+     "volume": 6040
     },
     {
      "code": "6752",
@@ -128,8 +120,7 @@
      "close": 102.5,
      "change": 5.6,
      "pct": 5.78,
-     "volume": 830,
-     "date": "2026-12-03"
+     "volume": 830
     },
     {
      "code": "6214",
@@ -141,8 +132,7 @@
      "close": 188.5,
      "change": 5.5,
      "pct": 3.01,
-     "volume": 4090,
-     "date": "2026-12-03"
+     "volume": 4090
     },
     {
      "code": "6689",
@@ -154,8 +144,7 @@
      "close": 69.4,
      "change": 1.4,
      "pct": 2.06,
-     "volume": 6152,
-     "date": "2026-12-03"
+     "volume": 6152
     },
     {
      "code": "2453",
@@ -167,8 +156,7 @@
      "close": 65.5,
      "change": -0.2,
      "pct": -0.3,
-     "volume": 17612,
-     "date": "2026-12-03"
+     "volume": 17612
     },
     {
      "code": "2468",
@@ -180,8 +168,7 @@
      "close": 75.3,
      "change": -0.4,
      "pct": -0.53,
-     "volume": 51701,
-     "date": "2026-12-03"
+     "volume": 51701
     },
     {
      "code": "3664",
@@ -193,9 +180,7 @@
      "close": 6.0,
      "change": -0.45,
      "pct": -6.98,
-     "volume": 61,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 61
     }
    ],
    "avg_pct": 5.44,
@@ -218,8 +203,7 @@
      "close": 2595.0,
      "change": 235.0,
      "pct": 9.96,
-     "volume": 267,
-     "date": "2026-12-03"
+     "volume": 267
     },
     {
      "code": "6533",
@@ -231,8 +215,7 @@
      "close": 248.5,
      "change": 20.0,
      "pct": 8.75,
-     "volume": 4613,
-     "date": "2026-12-03"
+     "volume": 4613
     },
     {
      "code": "3035",
@@ -244,8 +227,7 @@
      "close": 186.5,
      "change": 3.5,
      "pct": 1.91,
-     "volume": 24914,
-     "date": "2026-12-03"
+     "volume": 24914
     },
     {
      "code": "3443",
@@ -257,8 +239,7 @@
      "close": 6730.0,
      "change": 110.0,
      "pct": 1.66,
-     "volume": 3601,
-     "date": "2026-12-03"
+     "volume": 3601
     },
     {
      "code": "3661",
@@ -270,8 +251,7 @@
      "close": 4220.0,
      "change": 20.0,
      "pct": 0.48,
-     "volume": 5660,
-     "date": "2026-12-03"
+     "volume": 5660
     },
     {
      "code": "6643",
@@ -283,8 +263,7 @@
      "close": 362.5,
      "change": -4.5,
      "pct": -1.23,
-     "volume": 541,
-     "date": "2026-12-03"
+     "volume": 541
     },
     {
      "code": "6531",
@@ -296,8 +275,7 @@
      "close": 553.0,
      "change": -37.0,
      "pct": -6.27,
-     "volume": 2893,
-     "date": "2026-12-03"
+     "volume": 2893
     }
    ],
    "avg_pct": 2.18,
@@ -320,8 +298,7 @@
      "close": 68.4,
      "change": 5.7,
      "pct": 9.09,
-     "volume": 3140,
-     "date": "2026-12-03"
+     "volume": 3140
     },
     {
      "code": "6462",
@@ -333,8 +310,7 @@
      "close": 80.6,
      "change": 5.7,
      "pct": 7.61,
-     "volume": 3356,
-     "date": "2026-12-03"
+     "volume": 3356
     },
     {
      "code": "3035",
@@ -346,8 +322,7 @@
      "close": 186.5,
      "change": 3.5,
      "pct": 1.91,
-     "volume": 24914,
-     "date": "2026-12-03"
+     "volume": 24914
     },
     {
      "code": "3443",
@@ -359,8 +334,7 @@
      "close": 6730.0,
      "change": 110.0,
      "pct": 1.66,
-     "volume": 3601,
-     "date": "2026-12-03"
+     "volume": 3601
     },
     {
      "code": "3661",
@@ -372,8 +346,7 @@
      "close": 4220.0,
      "change": 20.0,
      "pct": 0.48,
-     "volume": 5660,
-     "date": "2026-12-03"
+     "volume": 5660
     },
     {
      "code": "8227",
@@ -385,8 +358,7 @@
      "close": 216.5,
      "change": 0.5,
      "pct": 0.23,
-     "volume": 7448,
-     "date": "2026-12-03"
+     "volume": 7448
     },
     {
      "code": "6695",
@@ -398,8 +370,7 @@
      "close": 48.5,
      "change": -0.5,
      "pct": -1.02,
-     "volume": 798,
-     "date": "2026-12-03"
+     "volume": 798
     },
     {
      "code": "2454",
@@ -411,8 +382,7 @@
      "close": 3850.0,
      "change": -145.0,
      "pct": -3.63,
-     "volume": 10639,
-     "date": "2026-12-03"
+     "volume": 10639
     }
    ],
    "avg_pct": 2.04,
@@ -435,8 +405,7 @@
      "close": 58.6,
      "change": 5.3,
      "pct": 9.94,
-     "volume": 1813,
-     "date": "2026-12-03"
+     "volume": 1813
     },
     {
      "code": "8050",
@@ -448,8 +417,7 @@
      "close": 54.0,
      "change": 1.6,
      "pct": 3.05,
-     "volume": 1687,
-     "date": "2026-12-03"
+     "volume": 1687
     },
     {
      "code": "3479",
@@ -461,8 +429,7 @@
      "close": 106.5,
      "change": 2.0,
      "pct": 1.91,
-     "volume": 799,
-     "date": "2026-12-03"
+     "volume": 799
     },
     {
      "code": "8114",
@@ -474,8 +441,7 @@
      "close": 150.0,
      "change": 1.0,
      "pct": 0.67,
-     "volume": 140,
-     "no_trade": true
+     "volume": 140
     },
     {
      "code": "3088",
@@ -487,8 +453,7 @@
      "close": 108.0,
      "change": 0.5,
      "pct": 0.47,
-     "volume": 366,
-     "date": "2026-12-03"
+     "volume": 366
     },
     {
      "code": "6579",
@@ -500,8 +465,7 @@
      "close": 140.5,
      "change": 0.5,
      "pct": 0.36,
-     "volume": 154,
-     "no_trade": true
+     "volume": 154
     },
     {
      "code": "2397",
@@ -513,8 +477,7 @@
      "close": 58.4,
      "change": 0.2,
      "pct": 0.34,
-     "volume": 177,
-     "date": "2026-12-03"
+     "volume": 177
     },
     {
      "code": "3022",
@@ -526,8 +489,7 @@
      "close": 74.8,
      "change": -0.1,
      "pct": -0.13,
-     "volume": 2572,
-     "date": "2026-12-03"
+     "volume": 2572
     },
     {
      "code": "6166",
@@ -539,8 +501,7 @@
      "close": 98.2,
      "change": -0.2,
      "pct": -0.2,
-     "volume": 1461,
-     "date": "2026-12-03"
+     "volume": 1461
     },
     {
      "code": "3416",
@@ -564,8 +525,7 @@
      "close": 41.1,
      "change": -0.6,
      "pct": -1.44,
-     "volume": 32,
-     "no_trade": true
+     "volume": 32
     },
     {
      "code": "6414",
@@ -589,8 +549,7 @@
      "close": 200.5,
      "change": -6.0,
      "pct": -2.91,
-     "volume": 194,
-     "no_trade": true
+     "volume": 194
     },
     {
      "code": "3594",
@@ -637,8 +596,7 @@
      "close": 107.5,
      "change": 7.0,
      "pct": 6.97,
-     "volume": 13780,
-     "date": "2026-12-03"
+     "volume": 13780
     },
     {
      "code": "4952",
@@ -650,8 +608,7 @@
      "close": 40.5,
      "change": 0.3,
      "pct": 0.75,
-     "volume": 149,
-     "date": "2026-12-03"
+     "volume": 149
     },
     {
      "code": "5471",
@@ -663,9 +620,7 @@
      "close": 39.95,
      "change": 0.05,
      "pct": 0.13,
-     "volume": 297,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 297
     },
     {
      "code": "6202",
@@ -677,8 +632,7 @@
      "close": 43.6,
      "change": 0.05,
      "pct": 0.11,
-     "volume": 889,
-     "date": "2026-12-03"
+     "volume": 889
     },
     {
      "code": "3122",
@@ -690,9 +644,7 @@
      "close": 17.25,
      "change": -0.15,
      "pct": -0.86,
-     "volume": 25,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 25
     },
     {
      "code": "8024",
@@ -704,8 +656,7 @@
      "close": 11.2,
      "change": -0.1,
      "pct": -0.88,
-     "volume": 95,
-     "date": "2026-12-03"
+     "volume": 95
     },
     {
      "code": "6494",
@@ -717,9 +668,7 @@
      "close": 37.9,
      "change": -0.5,
      "pct": -1.3,
-     "volume": 108,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 108
     },
     {
      "code": "6907",
@@ -731,9 +680,7 @@
      "close": 106.0,
      "change": -1.5,
      "pct": -1.4,
-     "volume": 545,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 545
     },
     {
      "code": "6716",
@@ -745,8 +692,7 @@
      "close": 71.4,
      "change": -1.8,
      "pct": -2.46,
-     "volume": 109,
-     "date": "2026-12-03"
+     "volume": 109
     }
    ],
    "avg_pct": 0.12,
@@ -852,8 +798,7 @@
      "close": 80.6,
      "change": 5.7,
      "pct": 7.61,
-     "volume": 3356,
-     "date": "2026-12-03"
+     "volume": 3356
     },
     {
      "code": "4919",
@@ -865,8 +810,7 @@
      "close": 107.5,
      "change": 7.0,
      "pct": 6.97,
-     "volume": 13780,
-     "date": "2026-12-03"
+     "volume": 13780
     },
     {
      "code": "5274",
@@ -878,8 +822,7 @@
      "close": 12135.0,
      "change": 610.0,
      "pct": 5.29,
-     "volume": 1029,
-     "date": "2026-12-03"
+     "volume": 1029
     },
     {
      "code": "6202",
@@ -891,8 +834,7 @@
      "close": 43.6,
      "change": 0.05,
      "pct": 0.11,
-     "volume": 889,
-     "date": "2026-12-03"
+     "volume": 889
     },
     {
      "code": "3227",
@@ -904,8 +846,7 @@
      "close": 190.0,
      "change": -2.0,
      "pct": -1.04,
-     "volume": 770,
-     "date": "2026-12-03"
+     "volume": 770
     },
     {
      "code": "6138",
@@ -917,8 +858,7 @@
      "close": 199.0,
      "change": -2.5,
      "pct": -1.24,
-     "volume": 237,
-     "date": "2026-12-03"
+     "volume": 237
     },
     {
      "code": "2401",
@@ -930,8 +870,7 @@
      "close": 21.4,
      "change": -0.3,
      "pct": -1.38,
-     "volume": 1314,
-     "date": "2026-12-03"
+     "volume": 1314
     },
     {
      "code": "3034",
@@ -943,8 +882,7 @@
      "close": 449.0,
      "change": -7.0,
      "pct": -1.54,
-     "volume": 1949,
-     "date": "2026-12-03"
+     "volume": 1949
     },
     {
      "code": "8081",
@@ -956,8 +894,7 @@
      "close": 222.0,
      "change": -4.0,
      "pct": -1.77,
-     "volume": 150,
-     "date": "2026-12-03"
+     "volume": 150
     },
     {
      "code": "2379",
@@ -969,8 +906,7 @@
      "close": 696.0,
      "change": -13.0,
      "pct": -1.83,
-     "volume": 3136,
-     "date": "2026-12-03"
+     "volume": 3136
     },
     {
      "code": "5269",
@@ -982,8 +918,7 @@
      "close": 1160.0,
      "change": -25.0,
      "pct": -2.11,
-     "volume": 385,
-     "date": "2026-12-03"
+     "volume": 385
     },
     {
      "code": "2458",
@@ -995,8 +930,7 @@
      "close": 107.0,
      "change": -3.0,
      "pct": -2.73,
-     "volume": 919,
-     "date": "2026-12-03"
+     "volume": 919
     },
     {
      "code": "4966",
@@ -1008,9 +942,7 @@
      "close": 384.0,
      "change": -11.0,
      "pct": -2.78,
-     "volume": 420,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 420
     },
     {
      "code": "2454",
@@ -1022,8 +954,7 @@
      "close": 3850.0,
      "change": -145.0,
      "pct": -3.63,
-     "volume": 10639,
-     "date": "2026-12-03"
+     "volume": 10639
     },
     {
      "code": "6415",
@@ -1035,8 +966,7 @@
      "close": 337.0,
      "change": -26.0,
      "pct": -7.16,
-     "volume": 2989,
-     "date": "2026-12-03"
+     "volume": 2989
     }
    ],
    "avg_pct": -0.48,
@@ -1155,8 +1085,7 @@
      "close": 27.95,
      "change": -0.7,
      "pct": -2.44,
-     "volume": 909,
-     "no_trade": true
+     "volume": 909
     },
     {
      "code": "4572",
@@ -1168,8 +1097,7 @@
      "close": 106.0,
      "change": -4.0,
      "pct": -3.64,
-     "volume": 12,
-     "no_trade": true
+     "volume": 12
     },
     {
      "code": "8033",
@@ -1204,8 +1132,7 @@
      "close": 309.0,
      "change": 6.0,
      "pct": 1.98,
-     "volume": 8808,
-     "date": "2026-12-03"
+     "volume": 8808
     },
     {
      "code": "1590",
@@ -1217,8 +1144,7 @@
      "close": 977.0,
      "change": 7.0,
      "pct": 0.72,
-     "volume": 789,
-     "date": "2026-12-03"
+     "volume": 789
     },
     {
      "code": "8374",
@@ -1230,8 +1156,7 @@
      "close": 61.6,
      "change": -0.3,
      "pct": -0.48,
-     "volume": 906,
-     "date": "2026-12-03"
+     "volume": 906
     },
     {
      "code": "2464",
@@ -1243,8 +1168,7 @@
      "close": 179.0,
      "change": -1.0,
      "pct": -0.56,
-     "volume": 33034,
-     "date": "2026-12-03"
+     "volume": 33034
     },
     {
      "code": "2359",
@@ -1256,8 +1180,7 @@
      "close": 93.6,
      "change": -1.4,
      "pct": -1.47,
-     "volume": 8641,
-     "date": "2026-12-03"
+     "volume": 8641
     },
     {
      "code": "6215",
@@ -1269,9 +1192,7 @@
      "close": 74.0,
      "change": -2.8,
      "pct": -3.65,
-     "volume": 842,
-     "no_trade": true,
-     "date": "2026-12-03"
+     "volume": 842
     },
     {
      "code": "6188",
@@ -1283,8 +1204,7 @@
      "close": 49.8,
      "change": -2.0,
      "pct": -3.86,
-     "volume": 1785,
-     "date": "2026-12-03"
+     "volume": 1785
     }
    ],
    "avg_pct": -1.05,
@@ -1319,8 +1239,7 @@
      "close": 56.7,
      "change": 2.3,
      "pct": 4.23,
-     "volume": 1313,
-     "no_trade": true
+     "volume": 1313
     },
     {
      "code": "6158",
@@ -1332,8 +1251,7 @@
      "close": 15.3,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 36,
-     "no_trade": true
+     "volume": 36
     },
     {
      "code": "3003",
@@ -1417,8 +1335,7 @@
      "close": 100.5,
      "change": -2.5,
      "pct": -2.43,
-     "volume": 100,
-     "no_trade": true
+     "volume": 100
     },
     {
      "code": "8147",
@@ -1430,8 +1347,7 @@
      "close": 92.3,
      "change": -2.4,
      "pct": -2.53,
-     "volume": 93,
-     "no_trade": true
+     "volume": 93
     },
     {
      "code": "2392",
@@ -1514,8 +1430,7 @@
      "close": 39.2,
      "change": -0.1,
      "pct": -0.25,
-     "volume": 42,
-     "no_trade": true
+     "volume": 42
     },
     {
      "code": "2208",
@@ -1539,8 +1454,7 @@
      "close": 87.5,
      "change": -2.3,
      "pct": -2.56,
-     "volume": 200,
-     "no_trade": true
+     "volume": 200
     },
     {
      "code": "9958",
@@ -1718,8 +1632,7 @@
      "close": 61.2,
      "change": 0.2,
      "pct": 0.33,
-     "volume": 94,
-     "no_trade": true
+     "volume": 94
     },
     {
      "code": "4961",
@@ -1743,8 +1656,7 @@
      "close": 37.8,
      "change": -0.1,
      "pct": -0.26,
-     "volume": 155,
-     "no_trade": true
+     "volume": 155
     },
     {
      "code": "5299",
@@ -1780,8 +1692,7 @@
      "close": 199.0,
      "change": -2.5,
      "pct": -1.24,
-     "volume": 237,
-     "date": "2026-12-03"
+     "volume": 237
     },
     {
      "code": "3438",
@@ -1805,8 +1716,7 @@
      "close": 222.0,
      "change": -4.0,
      "pct": -1.77,
-     "volume": 150,
-     "date": "2026-12-03"
+     "volume": 150
     },
     {
      "code": "6719",
@@ -1842,8 +1752,7 @@
      "close": 337.0,
      "change": -26.0,
      "pct": -7.16,
-     "volume": 2989,
-     "date": "2026-12-03"
+     "volume": 2989
     }
    ],
    "avg_pct": -1.67,
@@ -1973,8 +1882,7 @@
      "close": 101.5,
      "change": 3.8,
      "pct": 3.89,
-     "volume": 412,
-     "no_trade": true
+     "volume": 412
     },
     {
      "code": "3596",
@@ -2105,8 +2013,7 @@
      "close": 44.6,
      "change": -0.1,
      "pct": -0.22,
-     "volume": 39,
-     "no_trade": true
+     "volume": 39
     },
     {
      "code": "6667",
@@ -2190,8 +2097,7 @@
      "close": 235.0,
      "change": -8.5,
      "pct": -3.49,
-     "volume": 166,
-     "no_trade": true
+     "volume": 166
     },
     {
      "code": "6613",
@@ -2404,8 +2310,7 @@
      "close": 52.8,
      "change": 3.3,
      "pct": 6.67,
-     "volume": 427,
-     "no_trade": true
+     "volume": 427
     },
     {
      "code": "1530",
@@ -2417,8 +2322,7 @@
      "close": 25.95,
      "change": 0.5,
      "pct": 1.96,
-     "volume": 33,
-     "no_trade": true
+     "volume": 33
     },
     {
      "code": "1540",
@@ -2442,8 +2346,7 @@
      "close": 45.5,
      "change": -0.05,
      "pct": -0.11,
-     "volume": 3,
-     "no_trade": true
+     "volume": 3
     },
     {
      "code": "4510",
@@ -2467,8 +2370,7 @@
      "close": 23.0,
      "change": -0.5,
      "pct": -2.13,
-     "volume": 15,
-     "no_trade": true
+     "volume": 15
     },
     {
      "code": "4513",
@@ -2480,8 +2382,7 @@
      "close": 13.4,
      "change": -0.3,
      "pct": -2.19,
-     "volume": 91,
-     "no_trade": true
+     "volume": 91
     },
     {
      "code": "6609",
@@ -2648,8 +2549,7 @@
      "close": 13.1,
      "change": -0.45,
      "pct": -3.32,
-     "volume": 76,
-     "no_trade": true
+     "volume": 76
     },
     {
      "code": "3211",
@@ -2699,18 +2599,6 @@
      "volume": 1199
     },
     {
-     "code": "4967",
-     "name": "十銓",
-     "market": "上市",
-     "open": 241.0,
-     "high": 243.0,
-     "low": 235.0,
-     "close": 235.0,
-     "change": -4.0,
-     "pct": -1.67,
-     "volume": 876
-    },
-    {
      "code": "2344",
      "name": "華邦電",
      "market": "上市",
@@ -2721,6 +2609,18 @@
      "change": -2.0,
      "pct": -1.67,
      "volume": 63166
+    },
+    {
+     "code": "4967",
+     "name": "十銓",
+     "market": "上市",
+     "open": 241.0,
+     "high": 243.0,
+     "low": 235.0,
+     "close": 235.0,
+     "change": -4.0,
+     "pct": -1.67,
+     "volume": 876
     },
     {
      "code": "3260",
@@ -2839,8 +2739,7 @@
      "close": 53.8,
      "change": -0.4,
      "pct": -0.74,
-     "volume": 96,
-     "no_trade": true
+     "volume": 96
     },
     {
      "code": "1773",
@@ -2864,8 +2763,7 @@
      "close": 229.0,
      "change": -6.0,
      "pct": -2.55,
-     "volume": 198,
-     "no_trade": true
+     "volume": 198
     },
     {
      "code": "1727",
@@ -2984,8 +2882,7 @@
      "close": 124.0,
      "change": 1.0,
      "pct": 0.81,
-     "volume": 189,
-     "no_trade": true
+     "volume": 189
     },
     {
      "code": "3015",
@@ -3128,8 +3025,7 @@
      "close": 248.5,
      "change": 20.0,
      "pct": 8.75,
-     "volume": 4613,
-     "date": "2026-12-03"
+     "volume": 4613
     },
     {
      "code": "2388",
@@ -3177,8 +3073,7 @@
      "close": 3850.0,
      "change": -145.0,
      "pct": -3.63,
-     "volume": 10639,
-     "date": "2026-12-03"
+     "volume": 10639
     },
     {
      "code": "3037",
@@ -3241,7 +3136,7 @@
      "volume": 25756
     }
    ],
-   "avg_pct": -2.82,
+   "avg_pct": -2.81,
    "up": 1,
    "down": 9,
    "flat": 0
@@ -3285,8 +3180,7 @@
      "close": 35.4,
      "change": -0.6,
      "pct": -1.67,
-     "volume": 39,
-     "no_trade": true
+     "volume": 39
     },
     {
      "code": "3317",
@@ -3477,8 +3371,7 @@
      "close": 42.45,
      "change": -1.65,
      "pct": -3.74,
-     "volume": 87,
-     "no_trade": true
+     "volume": 87
     },
     {
      "code": "8033",
@@ -3609,8 +3502,7 @@
      "close": 44.65,
      "change": -2.1,
      "pct": -4.49,
-     "volume": 132,
-     "no_trade": true
+     "volume": 132
     },
     {
      "code": "3008",
@@ -4419,8 +4311,7 @@
      "close": 22.85,
      "change": -0.55,
      "pct": -2.35,
-     "volume": 177,
-     "no_trade": true
+     "volume": 177
     },
     {
      "code": "2308",
@@ -4596,125 +4487,6 @@
    "flat": 0
   },
   {
-   "slug": "broadcom-supply-chain",
-   "title": "博通概念股",
-   "desc": "博通概念股指 Broadcom（博通）官方新聞稿具名的台灣合作夥伴：替博通客製 AI 晶片做晶圓代工與封裝的公司、用博通 Tomahawk 交換晶片做資料中心交換器的網通與伺服器廠，以及供應 CPO 共同封裝光學零組件的公司。",
-   "members": [
-    {
-     "code": "3380",
-     "name": "明泰",
-     "market": "上市",
-     "open": 28.5,
-     "high": 28.75,
-     "low": 27.85,
-     "close": 27.95,
-     "change": -0.4,
-     "pct": -1.41,
-     "volume": 1302
-    },
-    {
-     "code": "3231",
-     "name": "緯創",
-     "market": "上市",
-     "open": 169.0,
-     "high": 169.5,
-     "low": 164.0,
-     "close": 164.0,
-     "change": -3.0,
-     "pct": -1.8,
-     "volume": 15996
-    },
-    {
-     "code": "2317",
-     "name": "鴻海",
-     "market": "上市",
-     "open": 229.0,
-     "high": 229.5,
-     "low": 223.0,
-     "close": 223.0,
-     "change": -5.0,
-     "pct": -2.19,
-     "volume": 22494
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "上市",
-     "open": 2330.0,
-     "high": 2335.0,
-     "low": 2255.0,
-     "close": 2260.0,
-     "change": -55.0,
-     "pct": -2.38,
-     "volume": 26439
-    },
-    {
-     "code": "2356",
-     "name": "英業達",
-     "market": "上市",
-     "open": 43.15,
-     "high": 43.5,
-     "low": 41.7,
-     "close": 41.85,
-     "change": -1.15,
-     "pct": -2.67,
-     "volume": 12954
-    },
-    {
-     "code": "2308",
-     "name": "台達電",
-     "market": "上市",
-     "open": 1300.0,
-     "high": 1305.0,
-     "low": 1190.0,
-     "close": 1200.0,
-     "change": -35.0,
-     "pct": -2.83,
-     "volume": 24849
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "market": "上市",
-     "open": 279.0,
-     "high": 280.5,
-     "low": 270.0,
-     "close": 270.0,
-     "change": -8.0,
-     "pct": -2.88,
-     "volume": 7112
-    },
-    {
-     "code": "6285",
-     "name": "啟碁",
-     "market": "上市",
-     "open": 223.0,
-     "high": 223.0,
-     "low": 207.0,
-     "close": 207.0,
-     "change": -13.5,
-     "pct": -6.12,
-     "volume": 13111
-    },
-    {
-     "code": "2345",
-     "name": "智邦",
-     "market": "上市",
-     "open": 1740.0,
-     "high": 1770.0,
-     "low": 1565.0,
-     "close": 1565.0,
-     "change": -155.0,
-     "pct": -9.01,
-     "volume": 4945
-    }
-   ],
-   "avg_pct": -3.48,
-   "up": 0,
-   "down": 9,
-   "flat": 0
-  },
-  {
    "slug": "foplp",
    "title": "FOPLP 概念股",
    "desc": "FOPLP 概念股指投入扇出型面板級封裝（Fan-Out Panel Level Packaging）的台股。這項技術把晶片排在方形面板上做重佈線與封裝，取代圓形晶圓，單次可處理的面積更大、邊角浪費更少。",
@@ -4867,6 +4639,125 @@
    "avg_pct": -3.48,
    "up": 0,
    "down": 12,
+   "flat": 0
+  },
+  {
+   "slug": "broadcom-supply-chain",
+   "title": "博通概念股",
+   "desc": "博通概念股指 Broadcom（博通）官方新聞稿具名的台灣合作夥伴：替博通客製 AI 晶片做晶圓代工與封裝的公司、用博通 Tomahawk 交換晶片做資料中心交換器的網通與伺服器廠，以及供應 CPO 共同封裝光學零組件的公司。",
+   "members": [
+    {
+     "code": "3380",
+     "name": "明泰",
+     "market": "上市",
+     "open": 28.5,
+     "high": 28.75,
+     "low": 27.85,
+     "close": 27.95,
+     "change": -0.4,
+     "pct": -1.41,
+     "volume": 1302
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "market": "上市",
+     "open": 169.0,
+     "high": 169.5,
+     "low": 164.0,
+     "close": 164.0,
+     "change": -3.0,
+     "pct": -1.8,
+     "volume": 15996
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "market": "上市",
+     "open": 229.0,
+     "high": 229.5,
+     "low": 223.0,
+     "close": 223.0,
+     "change": -5.0,
+     "pct": -2.19,
+     "volume": 22494
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "上市",
+     "open": 2330.0,
+     "high": 2335.0,
+     "low": 2255.0,
+     "close": 2260.0,
+     "change": -55.0,
+     "pct": -2.38,
+     "volume": 26439
+    },
+    {
+     "code": "2356",
+     "name": "英業達",
+     "market": "上市",
+     "open": 43.15,
+     "high": 43.5,
+     "low": 41.7,
+     "close": 41.85,
+     "change": -1.15,
+     "pct": -2.67,
+     "volume": 12954
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "market": "上市",
+     "open": 1300.0,
+     "high": 1305.0,
+     "low": 1190.0,
+     "close": 1200.0,
+     "change": -35.0,
+     "pct": -2.83,
+     "volume": 24849
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "market": "上市",
+     "open": 279.0,
+     "high": 280.5,
+     "low": 270.0,
+     "close": 270.0,
+     "change": -8.0,
+     "pct": -2.88,
+     "volume": 7112
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "market": "上市",
+     "open": 223.0,
+     "high": 223.0,
+     "low": 207.0,
+     "close": 207.0,
+     "change": -13.5,
+     "pct": -6.12,
+     "volume": 13111
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "market": "上市",
+     "open": 1740.0,
+     "high": 1770.0,
+     "low": 1565.0,
+     "close": 1565.0,
+     "change": -155.0,
+     "pct": -9.01,
+     "volume": 4945
+    }
+   ],
+   "avg_pct": -3.48,
+   "up": 0,
+   "down": 9,
    "flat": 0
   },
   {
@@ -5206,8 +5097,7 @@
      "close": 229.0,
      "change": -6.0,
      "pct": -2.55,
-     "volume": 198,
-     "no_trade": true
+     "volume": 198
     },
     {
      "code": "3583",
@@ -5541,8 +5431,7 @@
      "close": 553.0,
      "change": -37.0,
      "pct": -6.27,
-     "volume": 2893,
-     "date": "2026-12-03"
+     "volume": 2893
     },
     {
      "code": "3131",
@@ -5768,8 +5657,7 @@
      "close": 82.6,
      "change": -1.1,
      "pct": -1.31,
-     "volume": 11,
-     "no_trade": true
+     "volume": 11
     },
     {
      "code": "3338",
@@ -5781,8 +5669,7 @@
      "close": 45.35,
      "change": -1.05,
      "pct": -2.26,
-     "volume": 222,
-     "no_trade": true
+     "volume": 222
     },
     {
      "code": "8996",
@@ -5928,18 +5815,6 @@
      "volume": 762
     },
     {
-     "code": "6584",
-     "name": "南俊國際",
-     "market": "上櫃",
-     "open": 319.0,
-     "high": 319.0,
-     "low": 300.5,
-     "close": 301.0,
-     "change": -14.0,
-     "pct": -4.44,
-     "volume": 424
-    },
-    {
      "code": "2376",
      "name": "技嘉",
      "market": "上市",
@@ -5950,6 +5825,18 @@
      "change": -12.0,
      "pct": -4.44,
      "volume": 6717
+    },
+    {
+     "code": "6584",
+     "name": "南俊國際",
+     "market": "上櫃",
+     "open": 319.0,
+     "high": 319.0,
+     "low": 300.5,
+     "close": 301.0,
+     "change": -14.0,
+     "pct": -4.44,
+     "volume": 424
     },
     {
      "code": "2377",
@@ -6163,8 +6050,7 @@
      "close": 25.3,
      "change": -0.75,
      "pct": -2.88,
-     "volume": 238,
-     "no_trade": true
+     "volume": 238
     },
     {
      "code": "3691",

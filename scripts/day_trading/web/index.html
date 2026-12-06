@@ -31,6 +31,7 @@ main>.card{grid-column:span 4}main>.card.span2{grid-column:span 8}
 .card.chart.stock canvas{height:300px}
 .ov{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:-2px 0 4px}.ov label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none}.ov input{margin:0;cursor:pointer}.ov .sw{display:inline-block;width:16px;height:0;border-top:2px solid}
 .card.chart canvas.kd,.card.chart.stock canvas.kd{height:92px;margin-top:6px;cursor:pointer;border-top:1px solid var(--line)}
+.card.chart.stock canvas.kd.kd-sub{margin-top:2px;border-top:1px dashed var(--line)}.card.chart canvas.kd.off{display:none}
 .price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .price .big{font-size:44px;font-weight:700;line-height:1}
 .price .chg{font-size:22px;font-weight:600}
@@ -211,6 +212,12 @@ main#review.hidden{display:none}
 .pk-col.warr .pk-wgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:900px){.pk-col.warr .pk-wgrid{grid-template-columns:1fr}}
 .pk-col.warr .pk-note{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.5}
 .pk-col .off{font-size:12px;color:var(--warn);font-weight:400;margin-left:6px}
+/* 「昨天監控過」：前一個交易日監控過的個股（history.watched），不是選股條件選的，預設不勾 */
+.pk-col.prev h3{color:#9ecbff;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pk-col.prev h3 .nt-b{font-size:12px}
+.pk-col.prev .pk-wgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media (max-width:900px){.pk-col.prev .pk-wgrid{grid-template-columns:1fr}}
+.pk-col.prev .pk-note{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.5}
+.pk-card .trd{font-size:11px;font-weight:700;color:var(--warn);border:1px solid #6b5520;background:#221d0c;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
+.pk-card .also{font-size:12px;color:var(--muted)}.pk-card .also b{color:var(--fg);font-weight:600}
 .pk-card{display:grid;grid-template-columns:24px 1fr;gap:4px 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
 .pk-card:hover{border-color:var(--accent)}
 .pk-card.on{border-color:var(--accent);background:#141c2c}
@@ -283,7 +290,21 @@ main>.card.sized>h3{flex:0 0 auto}
 main>.card.sized>.lay-body{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 main>.card.sized>.lay-body>*{flex:0 0 auto}
 main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:1 1 0;min-height:80px;height:auto}
-#lay-reset.hidden,#lay-btn.hidden{display:none}
+#lay-reset.hidden,#lay-btn.hidden,#lay-vis.hidden{display:none}
+/* 區塊顯示 / 隱藏（頂端「👁 區塊」選單）：勾掉的區塊不佔位置，其他區塊自動補上 */
+main>.card.lay-hide{display:none!important}
+.lay-vis-w{position:relative;display:inline-flex}
+.lay-menu{position:fixed;z-index:60;width:280px;max-height:72vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.55);color:var(--fg);font-size:13px;cursor:default}
+.lay-menu.hidden{display:none}
+.lay-menu .lm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;padding:2px 6px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.lay-menu .lm-h span{font-weight:400;font-size:12px;color:var(--muted)}
+.lay-menu label{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;cursor:pointer;user-select:none}
+.lay-menu label:hover{background:var(--panel2)}
+.lay-menu label input{margin:0;cursor:pointer}
+.lay-menu label.off{color:var(--muted)}
+.lay-menu .lm-f{display:flex;gap:6px;padding:6px 6px 2px;border-top:1px solid var(--line);margin-top:4px}
+.lay-menu .lm-n{font-size:11px;color:var(--muted);padding:4px 6px 2px;line-height:1.5}
+.lay-empty{grid-column:1 / -1;padding:40px 12px;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -300,6 +321,7 @@ main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:
     <span id="shioaji"></span>
     <span class="phase" id="phase"></span>
     <button class="vbtn" id="view-btn" onclick="toggleView()" title="收盤後的回顧：成績單、每個訊號的結果、被擋掉的訊號、警示、明天的準備">復盤</button>
+    <span class="lay-vis-w"><button class="vbtn hidden" id="lay-vis" onclick="layVisOpen(event)">👁 區塊</button><div class="lay-menu hidden" id="lay-menu"></div></span>
     <button class="vbtn" id="lay-btn" onclick="layLock()"></button><button class="vbtn hidden" id="lay-reset" onclick="layReset()" title="把目前這個畫面（盤中或復盤）的區塊位置和大小還原成預設">↺ 重設版面</button>
     <span class="clock num" id="clock"></span>
   </div>
@@ -310,6 +332,7 @@ main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:
   <div class="pk-notes hidden" id="pk-notes"></div>
   <div class="pk-mkt" id="pk-mkt"></div>
   <div class="pk-cols"><div class="pk-col short" id="pk-short"></div><div class="pk-col long" id="pk-long"></div></div>
+  <div class="pk-col prev" id="pk-prev" style="margin-top:14px"></div>
   <div class="pk-col short" id="pk-nds" style="margin-top:14px"></div>
   <div class="pk-col warr strong" id="pk-strong" style="margin-top:14px"></div>
   <div class="pk-col warr" id="pk-warr" style="margin-top:14px"></div>
@@ -347,7 +370,7 @@ main>.card.sized>.lay-body>canvas.fill,main>.card.sized>.lay-body>div.fill{flex:
 <main id="main">
     <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低、月線）" style="cursor:pointer"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
-    <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><div class="ov" id="ov-stk" title="疊在個股江波圖 / K 線上（15 分 K 不疊）；勾選存在這個瀏覽器"><label title="昨天的 1 分 K 收盤，畫在今天的價位上（昨天 13:30 收盤 = 今天的昨收）：看昨天的高低點和走勢在今天的哪裡"><input type="checkbox" id="ov-prev" onchange="ovSet()"><i class="sw" style="border-top-style:dashed;border-color:#8b93a3"></i><span id="ov-prev-l">昨天走勢</span></label><label title="同市場的大盤（上市對加權、上櫃對櫃買）今天的走勢，換算成跟個股同一個 % 刻度（個股昨收 ×（指數 ÷ 指數昨收）），線在個股上面 = 個股比大盤弱"><input type="checkbox" id="ov-idx" onchange="ovSet()"><i class="sw" style="border-color:#b37feb"></i><span id="ov-idx-l">大盤</span></label></div><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><div class="ov" id="ov-stk" title="疊在個股江波圖 / K 線上（15 分 K 不疊）；勾選存在這個瀏覽器"><label title="昨天的 1 分 K 收盤，畫在今天的價位上（昨天 13:30 收盤 = 今天的昨收）：看昨天的高低點和走勢在今天的哪裡"><input type="checkbox" id="ov-prev" onchange="ovSet()"><i class="sw" style="border-top-style:dashed;border-color:#8b93a3"></i><span id="ov-prev-l">昨天走勢</span></label><label title="同市場的大盤（上市對加權、上櫃對櫃買）今天的走勢，換算成跟個股同一個 % 刻度（個股昨收 ×（指數 ÷ 指數昨收）），線在個股上面 = 個股比大盤弱"><input type="checkbox" id="ov-idx" onchange="ovSet()"><i class="sw" style="border-color:#b37feb"></i><span id="ov-idx-l">大盤</span></label><label title="同市場大盤（上市看加權、上櫃看櫃買）的 KD，畫在個股 KD 圖下面，週期跟個股 KD 一樣（點 KD 圖依序切 3 / 5 / 1 分 K），時間軸對齊：一眼看個股和大盤的 KD 是不是同步（例如一起高檔、一起死亡交叉）"><input type="checkbox" id="ov-kdidx" onchange="ovSet()"><i class="sw" style="border-color:#4c8dff"></i><span id="ov-kdidx-l">大盤 KD</span></label></div><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas><canvas id="kd-stk-idx" class="kd kd-sub" onclick="kdToggle()" title="同市場大盤（加權 / 櫃買）的 KD，週期跟上面的個股 KD 一樣、時間軸對齊。點一下依序切換 3 分 K → 5 分 K → 1 分 K（三張 KD 圖一起切）；上面勾「大盤 KD」可以收起來"></canvas></div>
     <div class="card chart" id="c-nq"><h3 id="t-nq">那指期</h3><canvas id="jb-nq" class="fill" title="期交所「美國那斯達克100期貨」近月（UNF），跟 CME 的 NQ1! 同一個指數、同月到期，價位幾乎一樣；永豐 API 沒有 CME 的商品。UNF 成交很少，所以線用造市商買一、賣一的中間價畫（每秒更新 1～2 次，即時）；價差太大的那幾筆（造市商換報價的空檔）略過。紅 / 綠 = 比昨天結算高 / 低。只顯示、不進訊號"></canvas></div>
   <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div></section>
   <section class="card" id="c-verdict"><h3>多空強度 <span class="small muted" id="eval-t"></span></h3><div id="signal" class="signal hidden"></div><div id="pos" class="pos hidden"></div><div id="verdict"></div></section>
@@ -615,6 +638,27 @@ function pkCard(side,r,top,active,sel){
     <ul>${r.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     ${r.fit&&r.fit.tags&&r.fit.tags.length?`<div class="fit"><span class="muted">當沖適合度</span>${r.fit.tags.map(([k,t])=>`<span class="ft ${esc(k)}">${({ok:'✓',no:'✗',warn:'⚠',info:'·'})[k]||'·'} ${esc(t)}</span>`).join('')}</div>`:''}
     <div class="pl">→ ${esc(r.plan)}</div></label>`;}
+// 「昨天監控過」（2026-12-07 使用者要求：當天當沖、監控過的個股放進隔天的選股清單）。名單來自 monitor 的 prev_watch（history.watched），
+// 不是選股條件選出來的 → 預設不勾（沒有適合的就不做）；「全勾這區」一次勾起來。同一檔也在選股名單時，勾一邊另一邊跟著勾（pkCount）
+function pkPrevCard(r,also,sel){const on=sel?sel.includes(r.code):false;const L=r.last,g=r.sig||{};
+  const mk=r.market==='otc'?'上櫃':r.market==='tse'?'上市':'';
+  const st=(L?`最後 ${esc(L.time)} ${fp(L.price,r.code)}${L.chg!=null?'（'+pct(L.chg)+'）':''}`:'沒有盤中紀錄')+`｜監控 ${r.days} 天`+(mk?'｜'+mk:'');
+  const sg=g.n?`訊號 ${g.n} 次：${[g.short?'做空 '+g.short:'',g.long?'做多 '+g.long:''].filter(Boolean).join('、')}｜${g.win} 勝 ${g.loss} 敗`:'';
+  return `<label class="pk-card ${on?'on':''}"><input type="checkbox" value="${esc(r.code)}" ${on?'checked':''} onchange="pkCount(this)">
+    <div class="t">${esc(r.code)} ${esc(r.name||'')}${r.traded?'<span class="trd" title="那天在持倉面板有成交（只看這台電腦的紀錄）">有當沖</span>':''}</div>
+    <div class="st">${st}</div>${sg?`<div class="st">${sg}</div>`:''}
+    <div class="pk-pin" data-code="${esc(r.code)}" style="display:none"></div>
+    ${also.length?`<div class="also">也在選股名單：<b>${esc(also.join('、'))}</b></div>`:''}</label>`;}
+function renderPkPrev(p,res){const el=$('pk-prev');if(!el)return;const pv=p.prev;
+  if(!pv||!(pv.list||[]).length){el.innerHTML=pv&&pv.date?`<div class="small muted">📋 ${esc(mdD(pv.date))} 沒有監控過的個股</div>`:(pv&&pv.error?`<div class="small muted">📋 讀不到前一天監控過的個股：${esc(pv.error)}</div>`:'');return;}
+  const where={};if(res)for(const k of ['short','long','nds','strong','warrant'])(res[k]||[]).forEach(r=>{(where[r.code]=where[r.code]||[]).push((res.nds_title&&k==='nds'?res.nds_title:PK_TITLE[k]||'隔日沖倒貨').replace(/^[^\s]+\s*/,''));});
+  const n=pv.list.length,tr=pv.list.filter(r=>r.traded).length;
+  el.innerHTML=`<h3>📋 ${esc(mdD(pv.date))} 監控過的個股 <span class="small muted">${n} 檔${tr?`，其中 ${tr} 檔有當沖`:''}</span>${p.selected?'':`<button class="nt-b" type="button" onclick="pkPrevAll()" id="pk-prev-all">全勾這區</button>`}</h3>`
+    +`<div class="pk-def"><b>定義</b>：前一個交易日在 monitor 監控過的個股（Mac、Windows 合併；另一台的要等它收盤後同步、這台拉下來才有）。做熟悉的股票用，不是選股條件選出來的，所以不預設勾選</div>`
+    +`<div class="pk-wgrid">${pv.list.map(r=>pkPrevCard(r,where[r.code]||[],p.selected)).join('')}</div>`;}
+function pkPrevAll(){const xs=[...document.querySelectorAll('#pk-prev input[type=checkbox]:not(:disabled)')];if(!xs.length)return;
+  const on=!xs.every(x=>x.checked);xs.forEach(x=>{x.checked=on;pkCount(x);});pkPrevBtn();}
+function pkPrevBtn(){const b=$('pk-prev-all');if(!b)return;const xs=[...document.querySelectorAll('#pk-prev input[type=checkbox]')];b.textContent=xs.length&&xs.every(x=>x.checked)?'全部取消':'全勾這區';}
 function renderPicker(){
   const p=PICK||{};const res=p.result;const sent=!!p.selected;
   $('pk-status').innerHTML=p.status==='running'?`<span class="spin"></span>執行選股中（${esc(p.started||'')} 開始；第一次要補抓全市場資料會久一點）…`
@@ -659,7 +703,8 @@ function renderPicker(){
       +(res.warrant_error?`<div class="pk-empty">⚠ 這一區現在不列：${esc(res.warrant_error)}</div>`
         :W.length?`<div class="pk-wgrid">${W.map(r=>pkCard('warrant',r,res.top,true,p.selected)).join('')}</div>`:'<div class="pk-empty">沒有符合條件的標的</div>'):'';
   }else{$('pk-mkt').innerHTML=p.status==='running'?'等待選股結果…':'沒有選股結果';$('pk-short').innerHTML='';$('pk-long').innerHTML='';$('pk-warr').innerHTML='';$('pk-strong').innerHTML='';$('pk-nds').innerHTML='';}
-  if(sent){const listed=new Set([...(res?.short||[]),...(res?.long||[]),...(res?.warrant||[]),...(res?.strong||[]),...(res?.nds||[])].map(r=>r.code));$('pk-manual').value=p.selected.filter(c=>!listed.has(c)).join(', ');}
+  renderPkPrev(p,res);
+  if(sent){const listed=new Set([...(res?.short||[]),...(res?.long||[]),...(res?.warrant||[]),...(res?.strong||[]),...(res?.nds||[]),...((p.prev&&p.prev.list)||[])].map(r=>r.code));$('pk-manual').value=p.selected.filter(c=>!listed.has(c)).join(', ');}
   $('pk-go').disabled=sent||PICK_SENT;$('pk-manual').disabled=sent;
   document.querySelectorAll('#picker input[type=checkbox]').forEach(x=>x.disabled=sent);
   pkCount();renderPkNotes(true);}
@@ -670,7 +715,7 @@ const pkMax=()=>(PICK&&PICK.max_pick)||6;
 function pkCount(el){
   // 同一檔可能同時出現在兩區（例如做空和觀察名單），勾/取消一個時另一個跟著變，數字才不會「取消了卻還算在裡面」
   if(el)document.querySelectorAll('#picker input[type=checkbox]').forEach(x=>{if(x!==el&&x.value===el.value)x.checked=el.checked;});
-  document.querySelectorAll('#picker .pk-card').forEach(c=>c.classList.toggle('on',c.querySelector('input').checked));
+  document.querySelectorAll('#picker .pk-card').forEach(c=>c.classList.toggle('on',c.querySelector('input').checked));pkPrevBtn();
   const cs=pkCodes(),n=cs.length,mx=pkMax(),over=n>mx,sent=!!(PICK&&PICK.selected);
   $('pk-count').innerHTML=n?`已選 <b class="${over?'up':''}">${n}</b> / 最多 ${mx} 檔：${esc(cs.join('、'))}`:`尚未選擇（最多 ${mx} 檔）`;
   if(!sent){$('pk-err').textContent=over?`多選了 ${n-mx} 檔，請取消 ${n-mx} 檔再開始監控`:'';$('pk-go').disabled=over||PICK_SENT;}}
@@ -872,11 +917,12 @@ function drawKD(c,o){if(!c)return;
   const F=px=>px*dpr;g.font=`${F(11)}px ${getComputedStyle(document.body).fontFamily}`;
   const pts=(o.series||[]).map(b=>{const [hh,mm]=String(b[0]).split(':').map(Number);const m=(hh-9)*60+mm;
     return o.stock?{m,h:b[2],l:b[3],c:b[4]}:{m,h:b[1],l:b[1],c:b[1]};}).filter(p=>p.c!=null&&p.h!=null&&p.l!=null&&p.m>=0&&p.m<=270);
-  const padL=F(6),padR=F(o.stock?96:84),padT=F(16),padB=F(4);const x0=padL,x1=W-padR,y0=padT,y1=H-padB;
+  // align：疊在個股 KD 下面的大盤 KD，右邊留一樣寬，時間軸才對齊
+  const padL=F(6),padR=F(o.stock||o.align?96:84),padT=F(16),padB=F(4);const x0=padL,x1=W-padR,y0=padT,y1=H-padB;
   const X=m=>x0+(x1-x0)*m/270,Y=v=>y0+(y1-y0)*(100-v)/100;
   // 日 KD（monitor._kd_ref：前一天為止的日 K + 今天盤中這一根）寫在標題後面；只顯示、不影響訊號
   const dy=o.day,dayTxt=dy?` · 日 K${dy.k.toFixed(0)}/D${dy.d.toFixed(0)}${dy.zone?'・'+dy.zone:''}${dy.cross?'・'+dy.cross:''}`:'';
-  const head=`KD(9,3,3) ${KD_TF}分K${dayTxt}`;g.fillStyle='#8b93a3';g.fillText(head,x0,F(11));
+  const head=`${o.label?o.label+' ':''}KD(9,3,3) ${KD_TF}分K${dayTxt}`;g.fillStyle='#8b93a3';g.fillText(head,x0,F(11));
   if(!pts.length){g.fillText('等待分時資料…',x0+g.measureText(head).width+F(10),F(11));return;}
   // 超買 / 超賣區與格線
   g.fillStyle='rgba(255,77,79,.07)';g.fillRect(x0,Y(100),x1-x0,Y(80)-Y(100));g.fillStyle='rgba(46,204,113,.07)';g.fillRect(x0,Y(20),x1-x0,Y(0)-Y(20));
@@ -920,9 +966,10 @@ function drawNQ(){const cv=$('jb-nq'),el=$('t-nq');if(!cv||!el)return;const d=LI
     +(d.quote_t?` <span class="small ${stale?'':'muted'}" style="${stale?'color:#f0b429':''}" title="造市商報價：買 ${d.bid??'-'}／賣 ${d.ask??'-'}；最後成交 ${d.trade??'-'}（${d.trade_t||'-'}），今天 ${d.vol||0} 口">${stale?'報價停在 ':'報價 '}${d.quote_t}</span>`:' <span class="small muted">還沒收到報價（日盤 08:45 開始）</span>');
   drawJB(cv,{series:d.series||[],y:d.ref,last:px,stock:false,refLabel:'昨結'});}
 // 個股圖疊圖（2026-12-04）：昨天走勢、大盤（同市場的加權 / 櫃買）。勾選即時生效、存在這個瀏覽器（ov_stk）
-let OV={prev:true,idx:true};try{OV=Object.assign(OV,JSON.parse(localStorage.getItem('ov_stk')||'{}'));}catch(e){}
-$('ov-prev').checked=!!OV.prev;$('ov-idx').checked=!!OV.idx;
-function ovSet(){OV={prev:$('ov-prev').checked,idx:$('ov-idx').checked};try{localStorage.setItem('ov_stk',JSON.stringify(OV));}catch(e){}drawAll();}
+// 2026-12-07：個股 KD 圖下面加同市場大盤的 KD（kdidx，預設開）
+let OV={prev:true,idx:true,kdidx:true};try{OV=Object.assign(OV,JSON.parse(localStorage.getItem('ov_stk')||'{}'));}catch(e){}
+$('ov-prev').checked=!!OV.prev;$('ov-idx').checked=!!OV.idx;$('ov-kdidx').checked=!!OV.kdidx;$('kd-stk-idx').classList.toggle('off',!OV.kdidx);
+function ovSet(){OV={prev:$('ov-prev').checked,idx:$('ov-idx').checked,kdidx:$('ov-kdidx').checked};$('kd-stk-idx').classList.toggle('off',!OV.kdidx);try{localStorage.setItem('ov_stk',JSON.stringify(OV));}catch(e){}drawAll();}
 // 昨天的 1 分 K：每檔每天抓一次（/api/prev/代碼，monitor 只讀本機存檔）；還沒準備好就 15 秒後再試
 const PREV={};
 function prevGet(c){const day=new Date().toDateString();let p=PREV[c];if(p&&p.day!==day)p=null;
@@ -942,9 +989,10 @@ function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.
   if(k15){const [dl]=K15_DIR[k15.dir]||K15_DIR.na;$('t-stk').insertAdjacentHTML('beforeend',` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();JB_MODE='k15';try{localStorage.setItem('jb_mode','k15');}catch(e){}drawAll();">${dl}${k15.allow?'・'+esc(k15.allow.replace(/（.*）/,'')):''}</span>`);}
   const mk=(STATE&&(STATE.daily[CUR]||{}).market)==='otc'?'o00':'t00',ixn=mk==='o00'?'櫃買':'加權',pv=prevGet(CUR),ixs=(LIVE.index_series||{})[mk]||[],ixy=(LIVE.index||{})[mk]?.y;
   $('ov-prev-l').textContent=pv.rows.length?`昨天走勢（${(pv.d||'').slice(5).replace('-','/')}）`:pv.loading?'昨天走勢（讀取中）':'昨天走勢（沒有資料）';
-  $('ov-idx-l').textContent=`大盤（${ixn}）`;$('ov-stk').style.opacity=JB_MODE==='k15'?.45:1;
+  $('ov-idx-l').textContent=`大盤（${ixn}）`;$('ov-kdidx-l').textContent=`${ixn} KD`;$('ov-stk').style.opacity=JB_MODE==='k15'?.45:1;
   const ov={prev:OV.prev&&pv.rows.length?pv.rows:null,idx:OV.idx&&ixs.length&&ixy?{rows:ixs,y:ixy,name:ixn}:null};
-  drawJB($('jb-stk'),{series:s,y:q?.y,last:q?.ref,stock:true,plan:ev?.plan,side:activeSide(ev),k15,ov});drawKD($('kd-stk'),{series:s,stock:true,day:ev?.info?.kd?.stk_day,dual:LIVE.kd_dual&&LIVE.kd_dual[CUR]});}
+  drawJB($('jb-stk'),{series:s,y:q?.y,last:q?.ref,stock:true,plan:ev?.plan,side:activeSide(ev),k15,ov});drawKD($('kd-stk'),{series:s,stock:true,label:'個股',day:ev?.info?.kd?.stk_day,dual:LIVE.kd_dual&&LIVE.kd_dual[CUR]});
+  if(OV.kdidx)drawKD($('kd-stk-idx'),{series:ixs,stock:false,align:true,label:ixn,day:mk==='t00'?ev?.info?.kd?.idx_day:null});}   // 日 KD 只有加權的
 window.addEventListener('resize',()=>{drawAll();drawChart();});
 
 // ---------------------------------------------------------------- 即時區（10 秒）
@@ -1580,21 +1628,62 @@ function layOrder(box){const v=layName(box),def=LAY_ORDER[v]||[],saved=(LAY[v]&&
   if(saved){ids=saved.filter(id=>def.includes(id));def.forEach((id,i)=>{if(ids.includes(id))return;
     let k=-1;for(let j=i-1;j>=0;j--){k=ids.indexOf(def[j]);if(k>=0)break;}ids.splice(k+1,0,id);});}
   ids.forEach(id=>{const c=$(id);if(c&&c.parentElement===box)box.appendChild(c);});}
-function layApply(box){layOrder(box);layCards(box).forEach(laySize);}
+// 區塊顯示 / 隱藏（2026-12-07）：頂端「👁 區塊」選單，勾掉的區塊不顯示、其他區塊自動補位。盤中、復盤各存一份（LAY[v].hide），
+// 跟版面一樣存在這個瀏覽器；鎖定版面時也能用（隱藏不會是誤拖）。只是不顯示：內容照常更新，警示聲音、通知照常。
+const LAY_LABEL={'c-tse':'加權','c-otc':'櫃買','c-stk':'個股（江波圖 / K 線 / KD）','c-nq':'那指期','c-plan':'模組 A 進出場計畫','c-factors':'因子','c-gap':'開盤策略','c-flow':'大戶 / 散戶'};
+const LAY_NAMES={};   // 其餘用標題列的固定文字（layInit 時抓，拿掉括號說明）
+const layLabel=card=>LAY_LABEL[card.id]||LAY_NAMES[card.id]||card.id;
+const layHidden=v=>(LAY[v]&&LAY[v].hide)||[];
+const layCurBox=()=>VIEW==='review'?$('review'):$('main');
+function layVis(box){const hide=layHidden(layName(box)),cards=layCards(box);
+  cards.forEach(c=>c.classList.toggle('lay-hide',hide.includes(c.id)));
+  let em=box.querySelector(':scope>.lay-empty');const none=cards.length&&cards.every(c=>hide.includes(c.id));
+  if(none&&!em){em=document.createElement('div');em.className='lay-empty';em.textContent='所有區塊都隱藏了：點頂端「👁 區塊」勾回要看的';box.appendChild(em);}
+  else if(!none&&em)em.remove();}
+function layVisSet(id,on){const box=layCurBox();if(!box)return;const st=laySt(layName(box)),h=new Set(st.hide||[]);
+  if(on)h.delete(id);else h.add(id);
+  if(h.size)st.hide=[...h];else delete st.hide;laySave();layVis(box);layBtns();layRedraw();}
+function layVisAll(on){const box=layCurBox();if(!box)return;const st=laySt(layName(box));
+  if(on)delete st.hide;else st.hide=layCards(box).map(c=>c.id);laySave();layVis(box);layBtns();layRedraw();}
+// 只有內容變了（畫面、順序、勾選）才重畫：layBtns 每次輪詢都會跑，一直重畫會吃掉剛好按下去的那一下
+function layMenu(){const m=$('lay-menu');if(!m||m.classList.contains('hidden'))return;const box=layCurBox();if(!box)return;
+  const v=layName(box),hide=layHidden(v),cards=layCards(box);
+  const key=v+'|'+cards.map(c=>c.id+(hide.includes(c.id)?'-':'+')).join(',');if(m.dataset.key===key)return;m.dataset.key=key;
+  m.innerHTML=`<div class="lm-h">${v==='review'?'復盤':'盤中'}畫面的區塊<span>勾 = 顯示　${cards.length-cards.filter(c=>hide.includes(c.id)).length}/${cards.length}</span></div>`
+    +cards.map(c=>{const on=!hide.includes(c.id);return `<label class="${on?'':'off'}"><input type="checkbox" data-id="${c.id}"${on?' checked':''} onchange="layVisSet(this.dataset.id,this.checked)">${esc(layLabel(c))}</label>`;}).join('')
+    +`<div class="lm-f"><button class="nt-b" onclick="layVisAll(true)">全部顯示</button><button class="nt-b" onclick="layVisAll(false)" title="先全部勾掉，再勾回想看的幾個">全部隱藏</button></div>`
+    +`<div class="lm-n">順序跟畫面上一樣（拖標題列換位置）。隱藏只是不顯示：內容照常更新，警示聲音、通知照常。存在這個瀏覽器，盤中、復盤各一份；「↺ 重設版面」會一起還原成全部顯示。</div>`;}
+// 選單對齊按鈕右緣、往下開；窄螢幕（按鈕靠左）就夾在畫面內
+function layMenuPos(){const m=$('lay-menu'),b=$('lay-vis');if(!m||!b||m.classList.contains('hidden'))return;
+  const r=b.getBoundingClientRect(),w=Math.min(280,innerWidth-24);m.style.width=w+'px';m.style.top=Math.round(r.bottom+8)+'px';
+  m.style.left=Math.round(Math.max(12,Math.min(r.right-w,innerWidth-12-w)))+'px';}
+function layVisOpen(e){if(e)e.stopPropagation();const m=$('lay-menu');if(!m)return;m.classList.toggle('hidden');m.dataset.key='';layMenu();layMenuPos();}
+window.addEventListener('resize',layMenuPos);
+// 點選單外面就關；用 composedPath（勾選後選單會重畫，點到的元素可能已經不在畫面上）
+document.addEventListener('click',e=>{const m=$('lay-menu');if(m&&!m.classList.contains('hidden')&&!e.composedPath().some(n=>n.classList&&n.classList.contains('lay-vis-w')))m.classList.add('hidden');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('lay-menu');if(m)m.classList.add('hidden');}});
+function layApply(box){layOrder(box);layCards(box).forEach(laySize);layVis(box);}
 function layBtns(){const b=$('lay-btn'),r=$('lay-reset');if(!b)return;const off=VIEW!=='review'&&PICKER_ON;
   b.classList.toggle('hidden',off);r.classList.toggle('hidden',off||!!LAY.locked);
+  const vb=$('lay-vis'),box=layCurBox();
+  if(vb&&box){const n=layCards(box).length,k=layCards(box).filter(c=>layHidden(layName(box)).includes(c.id)).length;
+    vb.classList.toggle('hidden',off);vb.classList.toggle('on',k>0);vb.textContent=k?`👁 區塊 ${n-k}/${n}`:'👁 區塊';
+    vb.title=k?`這個畫面隱藏了 ${k} 個區塊；點一下選要顯示哪些`:'選要顯示哪些區塊（勾掉 = 隱藏，其他區塊自動補位；存在這個瀏覽器）';
+    if(off)$('lay-menu').classList.add('hidden');else{layMenu();layMenuPos();}}
   b.textContent=LAY.locked?'🔒 版面':'🔓 版面';
   b.title=LAY.locked?'版面已鎖定：區塊不能拖、不能調大小。點一下解鎖'
     :'拖區塊的標題列換位置；拉右邊調寬、拉下緣調高、拉右下角兩個一起；雙擊邊框還原那一邊。版面存在這個瀏覽器。點一下鎖定（避免盤中誤拖）';
   document.body.classList.toggle('lay-lock',!!LAY.locked);}
 function layLock(){LAY.locked=!LAY.locked;laySave();layBtns();}
 function layReset(){const box=VIEW==='review'?$('review'):$('main');if(!box)return;
-  if(!confirm(`把${VIEW==='review'?'復盤':'盤中'}畫面的區塊位置和大小還原成預設？`))return;
-  delete LAY[layName(box)];laySave();layApply(box);layRedraw();}
+  if(!confirm(`把${VIEW==='review'?'復盤':'盤中'}畫面的區塊位置和大小還原成預設？（隱藏的區塊也會全部顯示）`))return;
+  delete LAY[layName(box)];laySave();layApply(box);layBtns();layRedraw();}
 function layRedraw(){try{if(VIEW==='review'){drawReview();return;}
   drawAll();drawChart();const ev=(STATE&&STATE.latest&&STATE.latest[CUR])||{};const fl=LIVE&&LIVE.flow&&(LIVE.flow[CUR]||ev.flow);if(fl)drawFlowSeries(fl);}catch(e){}}
 function layInit(){layBoxes().forEach(box=>{LAY_ORDER[layName(box)]=layCards(box).map(c=>c.id);
     layCards(box).forEach(c=>{const h3=c.querySelector(':scope>h3'),body=document.createElement('div');body.className='lay-body';
+      if(h3){const t=h3.cloneNode(true);t.querySelectorAll('.small').forEach(x=>x.remove());
+        LAY_NAMES[c.id]=t.textContent.replace(/（[^）]*）/g,'').replace(/\s+/g,' ').trim();}
       [...c.childNodes].forEach(n=>{if(n!==h3)body.appendChild(n);});c.appendChild(body);
       for(const d of ['e','s','se']){const h=document.createElement('div');h.className='rz rz-'+d;h.dataset.d=d;
       h.title=d==='e'?'拉：調寬（雙擊還原寬度）':d==='s'?'拉：調高（雙擊還原成自動高度）':'拉：寬高一起調（雙擊兩個都還原）';c.appendChild(h);}});

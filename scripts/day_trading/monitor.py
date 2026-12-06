@@ -602,10 +602,23 @@ STARTUP_WAIT = 1800  # monitor 啟動中按「加入監控」的，最多排隊�
 WEB = WebState()
 
 
+def prev_watch():
+    """選股頁「昨天監控過」那一區（2026-12-07）：最近一個收盤的交易日（eod.ref_day：開盤前、盤中是前一個交易日，收盤後是今天）
+    監控過的個股，各台合併（history.watched）。很快（掃那天的 monitor 紀錄 + 交戰紀錄），選股開始前先算好。"""
+    import eod
+    try:
+        return history.watched(eod.ref_day())
+    except Exception as e:
+        return {"error": f"{e.__class__.__name__}: {str(e)[:120]}", "list": []}
+
+
 def run_screener(top=3):
     """背景執行 theme_screener，結果放 WEB.picker 給網頁顯示。"""
+    prev = prev_watch()
+    if prev.get("list"):
+        print(f"[選股] {prev['date']} 監控過的 {len(prev['list'])} 檔放進選股頁（不預設勾選）：{','.join(r['code'] for r in prev['list'])}")
     with WEB.lock:
-        WEB.picker = {"status": "running", "started": dt.datetime.now().strftime("%H:%M:%S")}
+        WEB.picker = {"status": "running", "started": dt.datetime.now().strftime("%H:%M:%S"), "prev": prev}
     try:
         import theme_screener as TS
         res = None
@@ -619,7 +632,7 @@ def run_screener(top=3):
             print("[選股] 沒有可用的預算結果，本機現在算（第一次要補抓資料會久一點）")
             res = TS.to_dict(TS.screen(TS.default_ref(), top, warr_max_new=2))
         with WEB.lock:
-            WEB.picker = {"status": "done", "result": res, "finished": dt.datetime.now().strftime("%H:%M:%S")}
+            WEB.picker = {"status": "done", "result": res, "finished": dt.datetime.now().strftime("%H:%M:%S"), "prev": prev}
         try:        # 盤後筆記自動偵測（資料日收盤後的事件 → 今天的提醒）：選股名單 + 那天監控過的；重大訊息開放資料早上才有前一天的
             day = dt.date.fromisoformat(res["date"])
             mon = notes.monitored_codes(day)
@@ -632,7 +645,7 @@ def run_screener(top=3):
               + ("｜今天沒有適合的個股：不做" if res.get("no_trade") else ""))
     except BaseException as e:      # screen() 資料不足時會 SystemExit
         with WEB.lock:
-            WEB.picker = {"status": "error", "error": str(e)[:300] or e.__class__.__name__}
+            WEB.picker = {"status": "error", "error": str(e)[:300] or e.__class__.__name__, "prev": prev}
         print(f"[選股] 失敗：{str(e)[:200]}（網頁仍可手動輸入代碼）")
 
 

@@ -6,6 +6,7 @@
 model.evaluate 會拿 summary() 當參考：該股某一邊的訊號勝率夠差就壓那一邊的勝率並警告；儀表板開「交戰紀錄」卡。
 """
 import os
+import re
 import json
 import threading
 import datetime as dt
@@ -147,3 +148,65 @@ def all_summary():
     out = [summary(c, e) for c, e in db.items()]
     out.sort(key=lambda s: (-s["days"], -s["n_signals"]))
     return out
+
+
+# monitor_YYYYMMDD_<裝置>.jsonl 每列開頭固定是 time、code、name、price（json.dumps 的順序），用 regex 掃，不整列解析（一天的檔可到 20 MB）
+_ROW_RE = re.compile(r'\{"time": "(\d\d:\d\d)(?::\d\d)?", "code": "([0-9A-Z]{4,6})", "name": "((?:[^"\\]|\\.)*)", "price": (-?[0-9.]+|null)')
+_CHG_RE = re.compile(r'"chg_pct": (-?[0-9.]+(?:[eE]-?\d+)?)')
+
+
+def watched(day):
+    """
+    day 那天監控過的個股（各台合併）→ 下一個交易日選股頁的「昨天監控過」那一區（2026-12-07 使用者要求：當天當沖、監控過的放進隔天的選股清單）。
+    - 名單：交戰紀錄裡那天有監控日的 + 那天 monitor 紀錄裡出現過的（兩邊聯集，各台合併）
+    - last：那天 monitor 紀錄的最後一筆（時間、價、漲跌 %），沒有紀錄就 None
+    - sig：那天的訊號數與勝敗（交戰紀錄）
+    - traded：那天在持倉面板有成交（logs/trades.jsonl，只有這台電腦、不進 git；只給 True/False，不帶價格張數）
+    排序：有成交的在前，再依訊號數、監控天數。
+    """
+    iso = day if isinstance(day, str) else day.isoformat()
+    db = _merged()
+    codes = [c for c, e in db.items() if iso in (e.get("days") or [])]
+    last = {}
+    for _, path in dev_files(LOG_DIR, "monitor_" + iso.replace("-", ""), ".jsonl"):
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    m = _ROW_RE.match(line)
+                    if not m:
+                        continue
+                    t, c, name, px = m.groups()
+                    if c not in codes:
+                        codes.append(c)
+                    if px == "null" or (c in last and last[c]["time"] >= t):
+                        continue
+                    ch = _CHG_RE.search(line)
+                    last[c] = {"time": t, "price": float(px), "chg": round(float(ch.group(1)), 2) if ch else None, "name": name}
+        except OSError:
+            continue
+    traded = set()
+    try:
+        with open(os.path.join(LOG_DIR, "trades.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("date") == iso and e.get("action") == "fill" and e.get("code"):
+                    traded.add(str(e["code"]))
+    except OSError:
+        pass
+    out = []
+    for c in codes:
+        e = db.get(c) or _EMPTY()
+        sig = [s for s in (e.get("signals") or []) if s.get("date") == iso]
+        days = e.get("days") or []
+        lt = last.get(c)
+        out.append({"code": c, "name": e.get("name") or (lt or {}).get("name") or "", "market": e.get("market"),
+                    "days": len(days), "first": days[0] if days else None, "traded": c in traded,
+                    "sig": {"n": len(sig), "win": sum(1 for s in sig if s.get("verdict") == "win"),
+                            "loss": sum(1 for s in sig if s.get("verdict") == "loss"),
+                            "short": sum(1 for s in sig if s.get("side") == "short"), "long": sum(1 for s in sig if s.get("side") == "long")},
+                    "last": {k: v for k, v in lt.items() if k != "name"} if lt else None})
+    out.sort(key=lambda r: (not r["traded"], -r["sig"]["n"], -r["days"]))
+    return {"date": iso, "list": out}

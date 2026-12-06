@@ -3026,7 +3026,7 @@
    "2026-11-23",
    "2026-12-07"
   ],
-  "launches": 3,
+  "launches": 4,
   "signals": [],
   "notes": []
  },
@@ -3746,7 +3746,7 @@
   "days": [
    "2026-12-07"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -3757,7 +3757,7 @@
   "days": [
    "2026-12-07"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -3768,7 +3768,7 @@
   "days": [
    "2026-12-07"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -3779,7 +3779,7 @@
   "days": [
    "2026-12-07"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -3790,7 +3790,18 @@
   "days": [
    "2026-12-07"
   ],
-  "launches": 1,
+  "launches": 2,
+  "signals": [],
+  "notes": []
+ },
+ "2105": {
+  "name": "正新",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-07"
+  ],
+  "launches": 2,
   "signals": [],
   "notes": []
  }

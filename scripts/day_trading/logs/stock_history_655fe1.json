@@ -3023,9 +3023,10 @@
   "group": "台積電供應鏈",
   "days": [
    "2026-11-17",
-   "2026-11-23"
+   "2026-11-23",
+   "2026-12-07"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -3736,6 +3737,61 @@
     }
    }
   ],
+  "notes": []
+ },
+ "2324": {
+  "name": "仁寶",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-07"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2891": {
+  "name": "中信金",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-07"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "1301": {
+  "name": "台塑",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-07"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "3706": {
+  "name": "神達",
+  "market": "tse",
+  "group": "AI伺服器ODM",
+  "days": [
+   "2026-12-07"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2880": {
+  "name": "華南金",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-07"
+  ],
+  "launches": 1,
+  "signals": [],
   "notes": []
  }
 }

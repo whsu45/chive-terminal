@@ -572,12 +572,20 @@ def closing_auction(day, codes):
     MIS 的報價日期要是 day、最後一盤在 13:30 以後才算（隔天試撮後就變成新的一天，這時查不到就跳過）。
     """
     import src_mis
+    import http_client as http
+    import time
     ymd = day.strftime("%Y%m%d")
     codes = [c for c in dict.fromkeys(codes) if c]
     out = {}
     for i in range(0, len(codes), 20):
         part = codes[i:i + 20]
-        q = src_mis.fetch([f"{ex}_{c}.tw" for c in part for ex in ("tse", "otc")])
+        syms = [f"{ex}_{c}.tw" for c in part for ex in ("tse", "otc")]
+        try:
+            q = src_mis.fetch(syms)
+        except http.HttpError:
+            # MIS 偶爾連兩次回空白的 200（12/07 10:50 那次），一天只跑一次，隔 3 秒再試一次
+            time.sleep(3)
+            q = src_mis.fetch(syms)
         for c, x in q.items():
             if c not in part or x.get("d") != ymd or (x.get("t") or "") < "13:30:00":
                 continue
@@ -661,7 +669,14 @@ def auto_scan(day, codes, monitored=None, names=None):
         if new:
             added.append(n)
 
-    if codes:
+    # MIS 只有「最近一盤」的報價：day 13:30 收盤後才有收盤那一盤，下一個交易日 08:30 試撮一開始就換成新的一天。
+    # 過了這段時間（例如隔天盤中打開復盤）去查只會白打 MIS、每檔都對不上日期，所以直接略過，不當成錯誤
+    now = dt.datetime.now()
+    auction_ok = dt.datetime.combine(day, dt.time(13, 30)) <= now < dt.datetime.combine(target, dt.time(8, 30))
+    if codes and not auction_ok:
+        checked["尾盤爆量"] = f"略過（{target:%m/%d} 08:30 後 MIS 已換成新的一天）" if now >= dt.datetime.combine(target, dt.time(8, 30)) \
+            else f"略過（{day:%m/%d} 13:30 收盤後才有）"
+    elif codes:
         try:
             ca = closing_auction(day, codes)
             checked["尾盤爆量"] = len(ca)
@@ -680,6 +695,7 @@ def auto_scan(day, codes, monitored=None, names=None):
                     f"auction:market:{day.isoformat()}")
         except Exception as e:
             errs.append(f"尾盤集合競價：{str(e)[:100]}")
+    if codes:
         rows, e2 = material_info(day, target, codes)
         errs += e2
         checked["重大訊息"] = len(rows)

@@ -66,11 +66,11 @@ def status(d=None):
 
 
 def open_block(d, mkt_gap):
-    """護盤期、大盤開高（全市場開盤跳空中位數 ≥ GAP_UP）→ 回擋的理由；否則 None。"""
+    """護盤期、大盤開高（全市場開盤跳空中位數 ≥ GAP_UP）→ 回擋的理由；否則 None。開盤策略用它擋「只A」（A且B、只B 照樣建議）。"""
     if mkt_gap is None or not in_period(d) or mkt_gap < GAP_UP:
         return None
-    return (f"國安基金護盤期・大盤開高（全市場開盤跳空中位數 {mkt_gap:+.2f}%）：護盤期這種日子開盤放空每天平均 −0.6%"
-            f"（4 天；11/09 −4.7%），平開或開低的日子 +2.9～+4.0%，今天不建議放空，只記錄")
+    return (f"國安基金護盤期・大盤開高（全市場開盤跳空中位數 {mkt_gap:+.2f}%）：護盤期這種日子只A 開盤放空每天平均賠"
+            f"（11/09 −4.7%），B 組實盤照樣賺（11/23–12/02），所以只擋只A（2026-12-07 起；之前是全部不建議）")
 
 
 class PullDetector:

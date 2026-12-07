@@ -580,6 +580,13 @@ def _section(fn, *a):
 
 # ------------------------------------------------------------------ 7. 開高放空觀察（gapfade.py；只記錄、不建議下單）
 
+def _safe_regime_split(gapfade, rows):
+    try:
+        return gapfade.regime_split(rows)
+    except Exception:
+        return None
+
+
 def gapfade_review(iso):
     """當天的開高放空觀察清單＋累計與每日統計（各台合併、同一天同一檔只算一台）。"""
     import gapfade
@@ -590,7 +597,8 @@ def gapfade_review(iso):
             "by_day": [{"date": d, **gapfade.stats([r for r in rows if r["date"] == d]),
                         "top10": gapfade.stats([r for r in rows if r["date"] == d and r.get("top10")])} for d in days[:30]],
             "basis": gapfade.BASIS, "rule": gapfade.rule(), "groups": [list(g) for g in gapfade.GROUPS],
-            "cum_dt": gapfade.dt_split(rows), "dt_big": gapfade.DT_BIG}
+            "cum_dt": gapfade.dt_split(rows), "dt_big": gapfade.DT_BIG,
+            "by_regime": _safe_regime_split(gapfade, rows), "regime_subs": [g for g, _ in gapfade.SUBS]}
 
 
 # ------------------------------------------------------------------ 6. 明天的準備（要連線）

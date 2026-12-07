@@ -2,10 +2,16 @@
 """
 開盤策略（2026-11-18 加觀察；2026-11-20 起 A、B 兩組變成建議）：09:05 掃全市場，挑出建議放空的股票，13:25 前回補。
 
-  建議（會叮一聲通知、寫在卡片最上面）：成立的 A、B 候選裡，昨日成交值最大的 5 檔（REC_N）。
-    - A 開高 2～7% 放空：任何恐慌程度都建議（使用者 11/20 決定）。
-    - B 隔日沖倒貨放空：前一天臺指 VIX <40 才建議；≥40（極度恐慌）只記錄。
+  建議（會叮一聲通知、寫在卡片最上面）：成立的 A、B 候選裡挑 5 檔（REC_N），不夠就少建議幾檔（pick()）。
+    2026-12-07 起依大盤盤勢（regime.py：前一個交易日加權指數收盤 vs 季線與季線方向 → 大空頭 / 大多頭 / 轉折；
+    vs 5、10 日線 → 短線空頭 / 多頭 / 盤整）：
+    - 只A（開高 2～7% 但不是 B）：大空頭不建議（照樣記錄，標「只A：大空頭不建議」）；國安基金護盤期大盤開高也不建議。
+    - A且B：都建議。只B（B 隔日沖倒貨、不是 A）：前一天臺指 VIX <40 才建議；≥40（極度恐慌）只記錄。
+    - 排序：不是大多頭 → 前 10% → A且B → 其他，同一層看昨日成交值；大多頭 → 只看昨日成交值（原本的排法）。
+    - 盤勢算不出來（抓不到加權指數）→ 原本的規則：A 都建議、只看昨日成交值排。
+    - 護盤期大盤開高 12/07 前是全部不建議；改成只擋只A（實盤 11/23–12/02 B 組在這種日子照樣賺）。
     - C 恐慌開低做多：只記錄，不建議。
+    紀錄每筆多 regime_big / regime_short / skip，之後可以分盤勢看成績。
   建議的單：09:05 叮一聲（進場）；接近漲停（離漲停 1.5% 內）叮咚提醒考慮先回補（鎖死會買不回來，回測不設停損最好，所以只是提醒）；
   13:20 叮咚提醒 13:25 前回補。通知走 monitor 的 notify（不用開網頁）。
 
@@ -75,7 +81,10 @@ DT_MAX_FETCH = 40                                # 每天最多補抓幾檔的�
 DT_TRIES = 2                                     # 抓分點表最多試幾次（失敗不影響追蹤，只是這天的紀錄沒有隔日沖欄位）
 
 BASIS = [
-    "建議：成立的 A、B 裡昨日成交值最大的 5 檔，09:05 放空、13:25 前回補、不設停損（接近漲停只提醒）。A 任何恐慌程度都建議；B 前一天臺指 VIX <40 才建議；C 只記錄",
+    "建議（12/07 起依盤勢）：成立的 A、B 裡挑 5 檔，09:05 放空、13:25 前回補、不設停損（接近漲停只提醒）。只A 大空頭和護盤期大盤開高不建議；"
+    "只B 前一天臺指 VIX <40 才建議；不是大多頭時 前 10% → A且B → 其他 再看昨日成交值，大多頭只看昨日成交值；C 只記錄",
+    "盤勢分組回測（tw_stocker 2024/03–2026/04、486 天，大空頭只有約 58 天、多半在 2025/03–05）：A且B、前 10% 每個盤勢都賺，短線空頭時最好；"
+    "只A 大多頭每天平均 +0.3～+0.7%，大空頭賠或很弱。實盤 11/23–12/07（都在大空頭）只A 每個盤勢都賠",
     "A 2026 全市場依前一天 VIX：<30 勝率 57%/每筆 +0.50%、30～40 56%/+0.29%、≥40 47%/−0.42%（每天平均 +0.43%、17 天 9 天賺，大反彈日會大賠）",
     "B 2026 全市場依前一天 VIX：<30 勝率 63%/+0.87%、30～40 57%/+0.41%、≥40 50%/−0.28%（≥40 不建議）",
     "舊依據 A：回測 tw_stocker（120 檔上市股、2024/02–2026/04）150 元以內、09:05 空 13:20 補，2,027 筆、勝率 56%、每筆 +0.42%，測試段（2025/07 起）+0.28%；"
@@ -89,6 +98,48 @@ BASIS = [
 def side_of(r):
     """C 組是做多，其餘放空（加 side 之前的紀錄都是放空）。"""
     return r.get("side") or ("long" if "C" in (r.get("tags") or []) else "short")
+
+
+def _grp(c):
+    """前10% / A且B / 只A / 只B（建議排序用的分層名稱）。"""
+    ta = set(c.get("tags") or [])
+    return "前10%" if c.get("top10") else ("A且B" if {"A", "B"} <= ta else ("只A" if "A" in ta else ("只B" if "B" in ta else "/".join(sorted(ta)))))
+
+
+def pick(cands, extreme=False, big=None, sup_blk=None, n=REC_N):
+    """開盤策略要建議哪幾檔（2026-12-07 起依盤勢）。改 cands 裡每檔的 active / skip / rec / rec_rank，回建議清單（最多 n 檔）。
+    extreme = 前一天臺指 VIX ≥40；big = 大趨勢（regime.py：大空頭 / 大多頭 / 轉折，算不出來 None）；sup_blk = 國安基金護盤期大盤開高的說明。
+      - 只A（A 但不是 B）：大空頭不建議；護盤期大盤開高不建議。
+      - 只B：前一天 VIX ≥40 不成立（原本的規則）。A且B 都建議。C（做多）只記錄。
+      - 排序：不是大多頭 → 前 10% → A且B → 其他，同一層再看昨日成交值；大多頭或盤勢算不出來 → 只看昨日成交值（原本的排法）。
+    依據：tw_stocker 2024/03–2026/04 分盤勢回測，A且B、前 10% 每個盤勢都賺；只A 大多頭賺、大空頭賠或很弱；
+    實盤 11/23–12/07（都在大空頭）只A 每個盤勢都賠。"""
+    for c in cands:
+        ta = set(c.get("tags") or [])
+        c["skip"] = None
+        c["rec"] = False
+        c["rec_rank"] = None
+        if c.get("side") != "short":
+            c["active"] = False
+            continue
+        only_a, only_b = ta == {"A"}, "B" in ta and "A" not in ta
+        if only_a and big == "大空頭":
+            c["skip"] = "只A：大空頭不建議"
+        elif only_a and sup_blk:
+            c["skip"] = "只A：護盤期大盤開高不建議"
+        elif only_b and extreme:
+            c["skip"] = "只B：前一天 VIX ≥40 不成立"
+        c["active"] = c["skip"] is None and bool(ta & {"A", "B"})
+    act = [c for c in cands if c["active"]]
+    if big and big != "大多頭":
+        key = lambda c: (not c.get("top10"), not {"A", "B"} <= set(c.get("tags") or []), -(c.get("val") or 0))
+    else:
+        key = lambda c: -(c.get("val") or 0)
+    recs = sorted(act, key=key)[:n]
+    for k, c in enumerate(recs, 1):
+        c["rec"] = True
+        c["rec_rank"] = k
+    return recs
 
 
 def _ts_str(ts):
@@ -194,12 +245,45 @@ def _default_dt(d, targets):
     return out, ref
 
 
+def _default_regime(d):
+    import regime
+    return regime.state(d)
+
+
 def dt_split(rows, groups=("B", "rec")):
     """B 組、建議的各自依「隔日沖大買（dt_pct ≥ DT_BIG）」分兩半的統計；沒有隔日沖欄位的紀錄不算。"""
     out = {}
     for g in groups:
         rs = [r for r in rows if in_group(r, g) and side_of(r) == "short" and r.get("dt_pct") is not None]
         out[g] = {"big": stats([r for r in rs if r["dt_pct"] >= DT_BIG]), "small": stats([r for r in rs if r["dt_pct"] < DT_BIG])}
+    return out
+
+
+SUBS = (("只A", lambda r: set(r.get("tags") or ["A"]) == {"A"}), ("A且B", lambda r: {"A", "B"} <= set(r.get("tags") or [])),
+        ("只B", lambda r: set(r.get("tags") or []) == {"B"}), ("前10%", lambda r: bool(r.get("top10"))), ("建議的", lambda r: bool(r.get("rec"))))
+
+
+def regime_split(rows):
+    """分盤勢（大趨勢·短線，開盤那天用的）× 只A / A且B / 只B / 前10% / 建議的 的統計（只看放空）。
+    12/07 前的紀錄沒有 regime 欄位 → 用加權指數收盤補算（regime.for_dates）；補不到的不算。"""
+    rows = [r for r in rows if side_of(r) == "short" and r.get("net_pct") is not None]
+    miss = sorted({r["date"] for r in rows if not r.get("regime_big")})
+    lab = {}
+    if miss:
+        try:
+            import regime
+            lab = regime.for_dates(miss)
+        except Exception:
+            lab = {}
+    cells = {}
+    for r in rows:
+        k = (r.get("regime_big"), r.get("regime_short")) if r.get("regime_big") else lab.get(r["date"])
+        if k:
+            cells.setdefault(f"{k[0]}·短線{k[1]}", []).append(r)
+    out = []
+    for name in sorted(cells, key=lambda x: (x[:3] != "大空頭", x[:3] != "轉折", x)):
+        rs = cells[name]
+        out.append({"regime": name, "days": len({r["date"] for r in rs}), **{g: stats([r for r in rs if f(r)]) for g, f in SUBS}})
     return out
 
 
@@ -234,7 +318,7 @@ class GapFade:
     """
 
     def __init__(self, api_fn, log_dir=None, cache_dir=None, cost=COST_PCT, is_trading=None, now_fn=None, lock=None, log=print, daily_fn=None,
-                 notify=None, dt_fn=None):
+                 notify=None, dt_fn=None, regime_fn=None):
         self.api_fn = api_fn
         self.log_dir = log_dir or LOG_DIR
         self.cache_dir = cache_dir or CACHE_DIR
@@ -246,6 +330,10 @@ class GapFade:
         self.daily_fn = daily_fn or _default_daily
         self.notify = notify                 # notify(kind, title, msg)：建議的單要通知（monitor 傳 notify.notify）；測試不傳
         self.dt_fn = dt_fn or _default_dt    # dt_fn(date, [(code, 昨量張)]) → ({code: 隔日沖欄位 或 None}, 前一個交易日)；測試可以換
+        self.regime_fn = regime_fn or _default_regime   # regime_fn(date) → 大盤盤勢 dict 或 None（regime.state）；測試可以換
+        self._regime_day = None              # 哪一天算過盤勢
+        self._regime = None
+        self._regime_try = 0.0
         self.st = None
         self.cum = group_stats([])
         self.cum_dt = dt_split([])
@@ -362,11 +450,20 @@ class GapFade:
         # 09:05 掃完之後補抓 B 組（和建議的）昨天的隔日沖分點：要連線，也在鎖外面做；只記錄、不擋
         if self._dt_due(d, hms):
             self._fill_dt(d)
+        # 今天的大盤盤勢（前一天加權指數收盤算的，要連線）：一天一次，失敗隔 5 分鐘再試；09:05 掃描用它決定建議
+        if self.is_trading(d) and (self._regime_day != d or (self._regime is None and now.timestamp() - self._regime_try > 300)):
+            self._regime_day, self._regime_try = d, now.timestamp()
+            try:
+                self._regime = self.regime_fn(d)
+            except Exception:
+                self._regime = None
         with self._mx:
             if self.st is None or self.st.get("date") != d.isoformat():
                 self.st = self._load(d) or {"date": d.isoformat(), "status": "waiting", "cands": []}
                 self._refresh_cum()
             st = self.st
+            if st.get("regime") is None and self._regime and not st.get("scanned"):
+                st["regime"] = self._regime          # 掃描後就固定用掃描那時的盤勢（盤中重開讀回來的也不換）
             if not self.is_trading(d):
                 st.update(status="off", note="今天休市")
                 return 3600
@@ -480,21 +577,18 @@ class GapFade:
         for c in cands:
             c["vix_prev"] = vix_prev
             c["valid"] = not (extreme and ("B" in c["tags"] or "C" in c["tags"]))
-            # 建議的候選：A 不看恐慌程度；B 要前一天 VIX <40；C（做多）不建議
-            c["active"] = c["side"] == "short" and ("A" in c["tags"] or ("B" in c["tags"] and not extreme))
-        # 國安基金護盤期、大盤開高（全市場開盤跳空中位數 ≥ +0.3%）：開盤策略不建議放空（support.py）
+        # 國安基金護盤期、大盤開高（全市場開盤跳空中位數 ≥ +0.3%）：只A 不建議（support.py；12/07 前是全部不建議）
         try:
             import support
             sup_blk = support.open_block(now.date(), mkt_gap)
         except Exception:
             sup_blk = None
         st["support_block"] = sup_blk
-        if sup_blk:
-            for c in cands:
-                c["active"] = False
-        recs = sorted((c for c in cands if c["active"]), key=lambda c: -(c.get("val") or 0))[:REC_N]
-        for k, c in enumerate(recs, 1):
-            c["rec"] = True; c["rec_rank"] = k
+        # 大盤盤勢（regime.py，前一個交易日收盤算的；step() 先算好放進 st）：算不出來就用原本的規則（只A 照樣建議、只看成交值排）
+        rg = st.get("regime") or {}
+        recs = pick(cands, extreme, rg.get("big"), sup_blk)
+        for c in cands:
+            c["regime_big"], c["regime_short"] = rg.get("big"), rg.get("short")
         cands.sort(key=lambda x: (x["side"] == "long", not x["top10"], -abs(x["gap"])))
         na = sum(1 for c in cands if "A" in c["tags"]); nb = sum(1 for c in cands if "B" in c["tags"]); nt = sum(1 for c in cands if c["top10"])
         nc = sum(1 for c in cands if "C" in c["tags"])
@@ -508,16 +602,25 @@ class GapFade:
                         + ("（恐慌開低：C 組做多成立）" if panic else "（沒有恐慌開低，C 組做多不成立）") if cands
                         else f"09:05 掃 {len(rows)} 檔，今天沒有符合的；{mg}"))
         st["rec_n"] = len(recs)
+        rtxt = f"盤勢 {rg['big']}·短線{rg['short']}" if rg.get("big") else "盤勢算不出來，照原本規則"
+        sk = {}
+        for c in cands:
+            if c.get("skip"):
+                sk[c["skip"]] = sk.get(c["skip"], 0) + 1
+        sktxt = "；".join(f"{k} {v} 檔" for k, v in sk.items())
+        st["skip_counts"] = sk
         if recs:
-            txt = "、".join(f"{c['code']} {c['name']} @{c['entry']}（開高 {c['gap']:+.1f}%，{'/'.join(t for t in c['tags'] if t in ('A', 'B'))}）" for c in recs)
-            st["rec_note"] = f"09:05 建議放空 {len(recs)} 檔：{txt}；13:25 前回補，不設停損（接近漲停會提醒）"
-            self._notify("entry", f"開盤策略：建議放空 {len(recs)} 檔", "、".join(f"{c['code']} {c['name']} @{c['entry']}" for c in recs))
-        elif sup_blk:
-            st["rec_note"] = sup_blk
+            txt = "、".join(f"{c['code']} {c['name']} @{c['entry']}（開高 {c['gap']:+.1f}%，{_grp(c)}）" for c in recs)
+            st["rec_note"] = (f"09:05 建議放空 {len(recs)} 檔{'（成立的只有這幾檔）' if len(recs) < REC_N else ''}：{txt}；13:25 前回補，不設停損（接近漲停會提醒）"
+                              f"｜{rtxt}{'；' + sktxt if sktxt else ''}")
+            self._notify("entry", f"開盤策略：建議放空 {len(recs)} 檔（{rtxt}）", "、".join(f"{c['code']} {c['name']} @{c['entry']}" for c in recs))
         else:
-            st["rec_note"] = "09:05 沒有成立的開盤策略（A 開高 2～7%、B 隔日沖倒貨" + ("；前一天 VIX ≥40，B 不成立" if extreme else "") + "）：今天不做"
+            why = [x for x in (sktxt, "前一天 VIX ≥40，只B 不成立" if extreme and not sk.get("只B：前一天 VIX ≥40 不成立") else None) if x]
+            st["rec_note"] = (f"09:05 沒有成立的開盤策略（{rtxt}" + ("；" + "；".join(why) if why else "") + "）：今天不做")
         self.log(f"[開高放空] {st['note']}" + (("：" + "、".join(f"{c['code']} {c['name']} {c['gap']:+.1f}%{'★' if c['top10'] else ''}{'（做多）' if c['side'] == 'long' else ''}" for c in cands[:8])
                                                 + ("…" if len(cands) > 8 else "")) if cands else ""))
+        self.log(f"[開盤策略] " + (f"盤勢 {rg['text']}" if rg.get("text") else rtxt) + (f"；{sktxt}" if sktxt else "")
+                 + (f"；建議 {'、'.join(c['code'] + ' ' + _grp(c) for c in recs)}" if recs else "；今天不做"))
 
     # ---------------------------------------------------------------- 隔日沖分點（昨天的分點表；只記錄）
     def _dt_targets(self):
@@ -674,6 +777,7 @@ class GapFade:
             recs.append({"date": st["date"], "code": c["code"], "name": c["name"], "ex": c.get("ex"), "tags": c["tags"], "top10": c["top10"],
                          "side": side_of(c), "mkt_gap": st.get("mkt_gap"), "vix_prev": c.get("vix_prev"), "valid": c.get("valid", True),
                          "active": c.get("active"), "rec": bool(c.get("rec")), "rec_rank": c.get("rec_rank"), "near_flag": c.get("near_flag"),
+                         "regime_big": c.get("regime_big"), "regime_short": c.get("regime_short"), "skip": c.get("skip"),
                          "gap": c["gap"], "prev_close": c["prev_close"], "open": c["open"], "ret1": c.get("ret1"), "ret5": c.get("ret5"),
                          "room": c.get("room"), "lim_prev": c.get("lim_prev"), "val": c.get("val"),
                          "entry": c["entry"], "entry_ts": c["entry_ts"], "exit": c["exit"], "exit_ts": c.get("exit_ts"), "exit_kind": c.get("exit_kind"),
@@ -700,7 +804,7 @@ class GapFade:
                 x = {k: c.get(k) for k in ("code", "name", "tags", "top10", "gap", "room", "ret1", "ret5", "lim_prev", "val", "prev_close", "open",
                                            "entry", "entry_ts", "last", "last_ts", "status", "hit_up", "close_up", "exit", "exit_ts", "exit_kind",
                                            "net_pct", "pnl", "net_open_pct", "pnl_open", "limit_up", "hit_dn", "close_dn", "valid", "vix_prev",
-                                           "active", "rec", "rec_rank", "near_flag", "yvol") + DT_KEYS}
+                                           "active", "rec", "rec_rank", "near_flag", "yvol", "skip", "regime_big", "regime_short") + DT_KEYS}
                 x["side"] = side_of(c)
                 e = c.get("entry")
                 if e:
@@ -713,6 +817,7 @@ class GapFade:
             return {"date": st.get("date"), "status": st.get("status"), "note": st.get("note"), "daily_note": st.get("daily_note", self._daily_note),
                     "mkt_gap": st.get("mkt_gap"), "panic": st.get("panic"), "vix_prev": st.get("vix_prev"), "vix_extreme": st.get("vix_extreme"),
                     "rec_n": st.get("rec_n"), "rec_note": st.get("rec_note"), "cover_reminded": st.get("cover_reminded"), "support_block": st.get("support_block"),
+                    "regime": st.get("regime"), "skip_counts": st.get("skip_counts"),
                     "scan_time": st.get("scan_time"), "last_poll": st.get("last_poll"), "universe": st.get("universe"), "quoted": st.get("quoted"),
                     "cut": st.get("cut"), "counts": st.get("counts"), "cands": cands, "cum": self.cum, "cost": self.cost, "basis": BASIS,
                     "groups": [list(g) for g in GROUPS], "rule": rule(),
@@ -748,7 +853,7 @@ def _mfe(c):
 def rule():
     return {"px_max": PX_MAX, "top": TURNOVER_TOP, "gap_min": GAP_MIN, "gap_max": GAP_MAX, "b_ret1": B_RET1, "b_gap": list(B_GAP),
             "b_room": B_ROOM, "top_gap": TOP_GAP, "top_room": TOP_ROOM, "c_mkt_gap": C_MKT_GAP, "c_gap": C_GAP,
-            "rec_n": REC_N, "near_limit": NEAR_LIMIT_PCT, "cover_remind": COVER_REMIND}
+            "rec_n": REC_N, "near_limit": NEAR_LIMIT_PCT, "cover_remind": COVER_REMIND, "by_regime": True}
 
 
 if __name__ == "__main__":
@@ -774,6 +879,10 @@ if __name__ == "__main__":
                 s = sp[g][k]
                 print(f"    {name} {lab}：" + (f"{s['n']} 筆 {s['days']} 天 勝率 {s['win_rate']}% 每筆 {s['avg']:+.3f}% 1 張合計 {s['pnl_sum'] or 0:+,} 元 收漲停 {s['close_up']}"
                                                 if s["n"] else "還沒有紀錄"))
+        print("  分盤勢（開盤那天用的盤勢；12/07 前的用加權指數收盤補算）：每筆平均 %（筆數）")
+        for x in regime_split(rows):
+            print(f"    {x['regime']:<12} {x['days']:>2} 天  " + "  ".join(
+                f"{g} {x[g]['avg']:+.2f}%（{x[g]['n']}）" if x[g]["n"] else f"{g} —" for g, _ in SUBS))
         for r in rows[-20:]:
             print(f"  {r['date']} {r['code']} {r['name']:<6} [{'/'.join(r.get('tags') or ['A'])}{'★' if r.get('top10') else ''}]{'做多' if side_of(r) == 'long' else '放空'} 開盤 {r['gap']:+.1f}%"
                   f" 昨漲 {r['ret1'] if r.get('ret1') is not None else '-'}%  {r['entry']}→{r['exit']}  {r['net_pct']:+.2f}%  {r['pnl']:+,} 元"

@@ -206,6 +206,20 @@ def gapfade_watch(use_shioaji):
     g.run(_SITE_STOP, put)
 
 
+def sox_watch():
+    """
+    背景執行緒：費城半導體指數盤中推算（src_sox.py）。美股 23 小時交易，但 SOX 官方值只在美東正規時段發布；
+    台灣交易日 08:30–13:40 每 30 秒用 Nasdaq 的成分股即時報價 × 官方權重推算，結果放 WEB.sox。不用永豐，只顯示、不進訊號。
+    """
+    import src_sox
+
+    def put(view):
+        with WEB.lock:
+            WEB.sox = view
+
+    src_sox.run(_SITE_STOP, put, is_trading=_is_trading)
+
+
 def fear_watch(use_shioaji):
     """
     背景執行緒：恐慌指數（fear.py，臺指選擇權波動率指數）。盤中（08:30–13:31）每 60 秒用永豐 snapshots 抓即時值——
@@ -282,6 +296,7 @@ class WebState:
         self.winding = {}                 # 盤中移除、還在收尾的標的：code -> {name, since, open}（Monitor.remove_code）
         self.site = None                  # 網站的夜盤三大法人沒更新時的提醒（site_watch）：{date, site_date, url, checked}；沒事 = None
         self.gap = None                   # 開高放空觀察（gapfade_watch，全市場、只記錄不建議下單）：GapFade.view()
+        self.sox = None                   # 費城半導體指數盤中推算（sox_watch → src_sox.view()）
         self.fear = None                  # 恐慌指數（fear_watch）：fear.state()
         self.support = None               # 國安基金護盤期與盤中拉抬偵測（fear_watch）：support.status() + pull
         self._hol = None                  # 國際休市參考（world_holidays.status，純計算、不連網）：holidays() 一天算一次
@@ -3522,6 +3537,7 @@ class Monitor:
                 "fast_every": 3 if self.flow_src else 10, "mis_t": dt.datetime.fromtimestamp(self._last_mis_t).strftime("%H:%M:%S"),
                 "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "k15_idx": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
                 "mis_fail": self._mis_fail, "nq": (self.flow_src.us_fut_view("UNF") if self.flow_src else None),
+                "sox": WEB.sox,
                 "capture": {"mode": mode, "text": self._capture_text(mode)}}
         for k in ("t00", "o00"):
             q = quotes.get(k)
@@ -3957,6 +3973,7 @@ def main():
             threading.Thread(target=site_watch, daemon=True, name="site-watch").start()
             threading.Thread(target=gapfade_watch, args=(not a.no_shioaji,), daemon=True, name="gapfade").start()
             threading.Thread(target=fear_watch, args=(not a.no_shioaji,), daemon=True, name="fear").start()
+            threading.Thread(target=sox_watch, daemon=True, name="sox").start()
         if not a.no_open:
             try:
                 webbrowser.open(f"http://127.0.0.1:{a.web}/")  # macOS / Windows / Linux 都用系統預設瀏覽器

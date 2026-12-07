@@ -823,9 +823,32 @@ def index_series(key):
 # 成交很少（2026-12-04 到 11:55 才 125 口，最後一筆停了 8 分鐘），但造市商的買賣報價每秒更新 1～2 次、一次動 1 點，跟著 NQ 走，
 # 所以線用「買一、賣一的中間價」畫。造市商換報價的空檔只剩零星掛單，價差會從約 30 點跳到 99 點：價差超過 US_FUT_MAX_SPREAD 的那一筆不算。
 # 只留日盤（08:45–13:45）的分 K；夜盤的報價只更新最新價。
-US_FUT_MAX_SPREAD = 0.0015      # 買賣價差 ÷ 中價 超過 0.15% 不採用（正常約 0.11%）
+US_FUT_MAX_SPREAD = 0.0015      # 買賣價差 ÷ 中價 超過 0.15% 不採用（UNF 正常約 0.11%）
 US_FUT_DAY = ("08:45", "13:45")
 _us_fut = {}    # "UNF" -> {code, name, ref, ref_day, day, bars{"HH:MM": [o,h,l,c,0,0]}, mid, bid, ask, quote_t, trade, trade_t, vol, snap_try}
+_fop_cb = {}    # 期貨合約代碼 -> (on_bidask, on_tick)：on_bidask_fop_v1 / on_tick_fop_v1 整個 api 只能掛一個，多個商品由 _fop_hook 分派
+_fop_api = None # 分派器掛在哪個 api 上（重新登入就要重掛）
+
+
+def _fop_hook(api):
+    """（在 _api_lock 裡呼叫）期貨報價、成交的 callback 掛一次，依合約代碼分派到 _fop_cb。"""
+    global _fop_api
+    if _fop_api is api:
+        return
+
+    def _ba(exchange, ba):
+        h = _fop_cb.get(getattr(ba, "code", None))
+        if h:
+            h[0](exchange, ba)
+
+    def _tk(exchange, t):
+        h = _fop_cb.get(getattr(t, "code", None))
+        if h:
+            h[1](exchange, t)
+
+    api.on_bidask_fop_v1()(_ba)
+    api.on_tick_fop_v1()(_tk)
+    _fop_api = api
 
 
 def _us_fut_contract(api, cat="UNF", today=None):
@@ -840,7 +863,7 @@ def _us_fut_contract(api, cat="UNF", today=None):
 
 
 def start_us_fut_stream(cat="UNF"):
-    """訂閱 UNF 近月的買賣報價與成交（on_bidask_fop_v1 / on_tick_fop_v1），用一次 kbars 回補今天日盤的分 K（成交價）。回合約代碼或 None。"""
+    """訂閱期交所美國指數期貨近月（UNF 那斯達克100）的買賣報價與成交，用一次 kbars 回補今天日盤的分 K（成交價）。回合約代碼或 None。"""
     api = login()
     if api is None:
         return None
@@ -901,11 +924,11 @@ def start_us_fut_stream(cat="UNF"):
             pass
 
     with _api_lock:
-        api.on_bidask_fop_v1()(_on_ba)
-        api.on_tick_fop_v1()(_on_tk)
+        _fop_cb[code] = (_on_ba, _on_tk)
+        _fop_hook(api)
     try:                              # 開盤後才啟動：用成交價的 1 分 K 補前面那段（成交少，有些分鐘是空的）
         if dt.datetime.now().strftime("%H:%M") > US_FUT_DAY[0]:
-            k = fetch_kbars(api, c, today.isoformat(), f"美國那斯達克100期貨 {code}")
+            k = fetch_kbars(api, c, today.isoformat(), f"{c.name} {code}")
             cur = dt.datetime.now().strftime("%H:%M")
             with _lock:
                 vol = 0

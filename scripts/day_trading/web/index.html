@@ -372,6 +372,7 @@ main>.card.lay-hide{display:none!important}
     <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><div class="ov" id="ov-stk" title="疊在個股江波圖 / K 線上（15 分 K 不疊）；勾選存在這個瀏覽器"><label title="昨天的 1 分 K 收盤，畫在今天的價位上（昨天 13:30 收盤 = 今天的昨收）：看昨天的高低點和走勢在今天的哪裡"><input type="checkbox" id="ov-prev" onchange="ovSet()"><i class="sw" style="border-top-style:dashed;border-color:#8b93a3"></i><span id="ov-prev-l">昨天走勢</span></label><label title="同市場的大盤（上市對加權、上櫃對櫃買）今天的走勢，換算成跟個股同一個 % 刻度（個股昨收 ×（指數 ÷ 指數昨收）），線在個股上面 = 個股比大盤弱"><input type="checkbox" id="ov-idx" onchange="ovSet()"><i class="sw" style="border-color:#b37feb"></i><span id="ov-idx-l">大盤</span></label><label title="同市場大盤（上市看加權、上櫃看櫃買）的 KD，畫在個股 KD 圖下面，週期跟個股 KD 一樣（點 KD 圖依序切 3 / 5 / 1 分 K），時間軸對齊：一眼看個股和大盤的 KD 是不是同步（例如一起高檔、一起死亡交叉）"><input type="checkbox" id="ov-kdidx" onchange="ovSet()"><i class="sw" style="border-color:#4c8dff"></i><span id="ov-kdidx-l">大盤 KD</span></label></div><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas><canvas id="kd-stk-idx" class="kd kd-sub" onclick="kdToggle()" title="同市場大盤（加權 / 櫃買）的 KD，週期跟上面的個股 KD 一樣、時間軸對齊。點一下依序切換 3 分 K → 5 分 K → 1 分 K（三張 KD 圖一起切）；上面勾「大盤 KD」可以收起來"></canvas></div>
     <div class="card chart" id="c-nq"><h3 id="t-nq">那指期</h3><canvas id="jb-nq" class="fill" title="期交所「美國那斯達克100期貨」近月（UNF），跟 CME 的 NQ1! 同一個指數、同月到期，價位幾乎一樣；永豐 API 沒有 CME 的商品。UNF 成交很少，所以線用造市商買一、賣一的中間價畫（每秒更新 1～2 次，即時）；價差太大的那幾筆（造市商換報價的空檔）略過。紅 / 綠 = 比昨天結算高 / 低。只顯示、不進訊號"></canvas></div>
+    <div class="card chart" id="c-sox"><h3 id="t-sox">費半</h3><canvas id="jb-sox" class="fill" title="費城半導體指數（SOX）盤中推算：美股 2026-12-07 起 23 小時交易，但 SOX 官方值只在美東 09:30–17:16 發布，台股盤中看不到。這裡用 30 檔成分股在夜盤（台灣 10:00 起；09:00–10:00 是美股維護時段，停在盤後最後價）的即時成交價 × Nasdaq 官方權重算：推算值 = 最近一次官方收盤 × 成分股加權漲跌。用 11/03–12/04 的收盤驗證，跟官方 SOX 每日漲跌最大差 0.001%。夜盤成交少的成分股會停在最後一筆，標題寫有幾檔 15 分鐘內有成交。資料：Nasdaq（api.nasdaq.com），每 30 秒更新。紅 / 綠 = 比官方收盤高 / 低。只顯示、不進訊號"></canvas></div>
   <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div></section>
   <section class="card" id="c-verdict"><h3>多空強度 <span class="small muted" id="eval-t"></span></h3><div id="signal" class="signal hidden"></div><div id="pos" class="pos hidden"></div><div id="verdict"></div></section>
   <section class="card" id="c-alerts"><h3>警示 <span class="small muted" id="alerts-n"></span></h3><div class="alerts fill" id="alerts"></div></section>
@@ -969,12 +970,26 @@ function drawKD(c,o){if(!c)return;
       g.fillStyle=!a?(ps?'#9ecbff':'#8b93a3'):nob?'#f0b429':(a==='low'?'#ff4d4f':'#2ecc71');g.fillText(t,x1-g.measureText(t).width,F(11));}}
 }
 // 那指期（monitor：src_shioaji.us_fut_view，期交所美國那斯達克100期貨近月的造市報價中間價，即時）
-function drawNQ(){const cv=$('jb-nq'),el=$('t-nq');if(!cv||!el)return;const d=LIVE&&LIVE.nq;
-  if(!d){el.innerHTML=`那指期 <span class="small muted">${LIVE&&!LIVE.shioaji?'要永豐串流才有（期交所美國那斯達克100期貨）':'還沒訂到'}</span>`;cv.getContext('2d').clearRect(0,0,cv.width,cv.height);return;}
+const USF={nq:{name:'那指期',full:'期交所美國那斯達克100期貨',dp:0}};
+function drawNQ(){drawUSF('nq');drawSOX();}
+// 費半（monitor：src_sox.view，30 檔成分股夜盤即時價 × Nasdaq 官方權重推算；官方 SOX 只在美東正規時段發布）
+function drawSOX(){const cv=$('jb-sox'),el=$('t-sox');if(!cv||!el)return;const d=LIVE&&LIVE.sox;
+  if(!d||d.value==null){el.innerHTML=`費半 <span class="small muted">${esc((d&&d.note)||'還沒推算（monitor 用 --web 開、台灣交易日 08:30 起）')}</span>`;cv.getContext('2d').clearRect(0,0,cv.width,cv.height);return;}
+  const so=d.base?(d.value/d.base-1)*100:null,md=d.ref_date?d.ref_date.slice(5).replace('-','/'):'';
+  const mv=(d.movers||[]).map(m=>`${m.sym} ${m.pct>0?'+':''}${f(m.pct,2)}%（${m.pts>0?'+':''}${f(m.pts,1)} 點，${m.t||'-'}）`).join('\n');
+  const low=d.cover_w!=null&&d.cover_w<50;
+  el.innerHTML=`費半 <span class="small muted" title="美東正規時段以外沒有官方值，用成分股即時價推算">推算</span> <b class="num ${cls(d.value-d.ref)}">${f(d.value,1)} ${chgTxt(d.value,d.ref,1)}</b>`
+    +(so!=null?` <span class="small">09:00 後 <b class="num ${cls(so)}">${so>0?'+':''}${f(so,2)}%</b></span>`:'')
+    +` <span class="small ${low?'':'muted'}" style="${low?'color:#f0b429':''}" title="影響最大的成分股（漲跌、貢獻點數、最後成交時間）：\n${esc(mv)}">${d.cover_n}/${d.n} 檔 15 分內有成交（權重 ${f(d.cover_w,0)}%）· ${esc(d.t||'')}</span>`
+    +(d.check_warn?` <span class="small" style="color:#f0b429" title="開盤前用最近一天收盤驗證：推算 vs 官方 SOX 的日漲跌差 ${d.check_err}%（權重表 ${esc(d.asof||'')}）。季度調整後權重表還沒更新時會這樣">⚠ 權重可能過期</span>`:'')
+    +(d.note?` <span class="small" style="color:#f0b429">${esc(d.note)}</span>`:'');
+  drawJB(cv,{series:d.series||[],y:d.ref,last:d.value,stock:false,refLabel:`${md} 收`});}
+function drawUSF(k){const U=USF[k],cv=$('jb-'+k),el=$('t-'+k);if(!cv||!el)return;const d=LIVE&&LIVE[k];
+  if(!d){el.innerHTML=`${U.name} <span class="small muted">${LIVE&&!LIVE.shioaji?`要永豐串流才有（${U.full}）`:'還沒訂到'}</span>`;cv.getContext('2d').clearRect(0,0,cv.width,cv.height);return;}
   const px=d.mid??d.trade,secs=t=>{if(!t)return null;const [h,m,x]=t.split(':').map(Number);return h*3600+m*60+x;};
   const n=new Date(),now=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),qa=secs(d.quote_t),stale=qa!=null&&now-qa>60;
   const so=d.base&&px?(px/d.base-1)*100:null;
-  el.innerHTML=`那指期 <span class="small muted">${esc(d.code)}</span> <b class="num ${cls(px&&d.ref?px-d.ref:0)}">${px?f(px,0):'-'} ${px&&d.ref?chgTxt(px,d.ref,0):''}</b>`
+  el.innerHTML=`${U.name} <span class="small muted">${esc(d.code)}</span> <b class="num ${cls(px&&d.ref?px-d.ref:0)}">${px?f(px,U.dp):'-'} ${px&&d.ref?chgTxt(px,d.ref,U.dp):''}</b>`
     +(so!=null?` <span class="small">09:00 後 <b class="num ${cls(so)}">${so>0?'+':''}${f(so,2)}%</b></span>`:'')
     +(d.quote_t?` <span class="small ${stale?'':'muted'}" style="${stale?'color:#f0b429':''}" title="造市商報價：買 ${d.bid??'-'}／賣 ${d.ask??'-'}；最後成交 ${d.trade??'-'}（${d.trade_t||'-'}），今天 ${d.vol||0} 口">${stale?'報價停在 ':'報價 '}${d.quote_t}</span>`:' <span class="small muted">還沒收到報價（日盤 08:45 開始）</span>');
   drawJB(cv,{series:d.series||[],y:d.ref,last:px,stock:false,refLabel:'昨結'});}
@@ -1643,7 +1658,7 @@ function layOrder(box){const v=layName(box),def=LAY_ORDER[v]||[],saved=(LAY[v]&&
   ids.forEach(id=>{const c=$(id);if(c&&c.parentElement===box)box.appendChild(c);});}
 // 區塊顯示 / 隱藏（2026-12-07）：頂端「👁 區塊」選單，勾掉的區塊不顯示、其他區塊自動補位。盤中、復盤各存一份（LAY[v].hide），
 // 跟版面一樣存在這個瀏覽器；鎖定版面時也能用（隱藏不會是誤拖）。只是不顯示：內容照常更新，警示聲音、通知照常。
-const LAY_LABEL={'c-tse':'加權','c-otc':'櫃買','c-stk':'個股（江波圖 / K 線 / KD）','c-nq':'那指期','c-plan':'模組 A 進出場計畫','c-factors':'因子','c-gap':'開盤策略','c-flow':'大戶 / 散戶'};
+const LAY_LABEL={'c-tse':'加權','c-otc':'櫃買','c-stk':'個股（江波圖 / K 線 / KD）','c-nq':'那指期','c-sox':'費半（推算）','c-plan':'模組 A 進出場計畫','c-factors':'因子','c-gap':'開盤策略','c-flow':'大戶 / 散戶'};
 const LAY_NAMES={};   // 其餘用標題列的固定文字（layInit 時抓，拿掉括號說明）
 const layLabel=card=>LAY_LABEL[card.id]||LAY_NAMES[card.id]||card.id;
 const layHidden=v=>(LAY[v]&&LAY[v].hide)||[];

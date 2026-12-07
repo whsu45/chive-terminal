@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-07",
+  "composite": -2.74,
+  "sox": -3.74,
+  "top3Up": [
+   {
+    "key": "internet",
+    "title": "網路平台",
+    "pct": 1.61
+   },
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": 1.45
+   },
+   {
+    "key": "software",
+    "title": "軟體／雲端",
+    "pct": 0.15
+   }
+  ],
+  "top3Down": [
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": -7.17
+   },
+   {
+    "key": "ev",
+    "title": "電動車／自駕",
+    "pct": -6.9
+   },
+   {
+    "key": "aiserver",
+    "title": "AI 伺服器／資料中心硬體",
+    "pct": -4.09
+   }
+  ],
+  "taiexNext": null
+ },
+ {
   "date": "2026-12-04",
   "composite": -3.1,
   "sox": -6.4,
@@ -741,13 +781,13 @@
     "pct": 0.99
    },
    {
-    "key": "cyber",
-    "title": "資安",
+    "key": "semicap",
+    "title": "半導體設備",
     "pct": 0.07
    },
    {
-    "key": "semicap",
-    "title": "半導體設備",
+    "key": "cyber",
+    "title": "資安",
     "pct": 0.07
    }
   ],
@@ -2564,8 +2604,8 @@
     "pct": -1.18
    },
    {
-    "key": "software",
-    "title": "軟體／雲端",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 0.45
    }
   ],
@@ -4868,8 +4908,8 @@
     "pct": 7.66
    },
    {
-    "key": "cyber",
-    "title": "資安",
+    "key": "networking",
+    "title": "網通／光通訊",
     "pct": 1.09
    }
   ],

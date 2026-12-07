@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-07": 369
  },
- "members_fetched": "2026-12-07",
+ "members_fetched": "2026-12-08",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -1131,8 +1131,7 @@
      "close": 103.0,
      "change": -3.0,
      "pct": -2.83,
-     "volume": 1,
-     "no_trade": true
+     "volume": 1
     },
     {
      "code": "2634",
@@ -2452,6 +2451,77 @@
    "flat": 0
   },
   {
+   "slug": "drone",
+   "title": "無人機概念股",
+   "desc": "無人機概念股指營收與無人機產業直接相關的台股，環節涵蓋軍用商規與 FPV 整機、光學鏡頭、AI 視覺影像模組，以及無人載具控制器與地面控制站。",
+   "members": [
+    {
+     "code": "6928",
+     "name": "攸泰科技",
+     "market": "上市",
+     "open": 42.45,
+     "high": 42.45,
+     "low": 40.45,
+     "close": 41.1,
+     "change": -1.35,
+     "pct": -3.18,
+     "volume": 68
+    },
+    {
+     "code": "3059",
+     "name": "華晶科",
+     "market": "上市",
+     "open": 34.75,
+     "high": 34.75,
+     "low": 33.1,
+     "close": 33.95,
+     "change": -1.15,
+     "pct": -3.28,
+     "volume": 1012
+    },
+    {
+     "code": "2374",
+     "name": "佳能",
+     "market": "上市",
+     "open": 45.5,
+     "high": 46.15,
+     "low": 43.45,
+     "close": 44.6,
+     "change": -2.45,
+     "pct": -5.21,
+     "volume": 1512
+    },
+    {
+     "code": "3019",
+     "name": "亞光",
+     "market": "上市",
+     "open": 119.0,
+     "high": 119.0,
+     "low": 111.0,
+     "close": 113.0,
+     "change": -8.0,
+     "pct": -6.61,
+     "volume": 2586
+    },
+    {
+     "code": "8033",
+     "name": "雷虎",
+     "market": "上市",
+     "open": 113.0,
+     "high": 113.0,
+     "low": 105.5,
+     "close": 106.5,
+     "change": -9.0,
+     "pct": -7.79,
+     "volume": 1458
+    }
+   ],
+   "avg_pct": -5.21,
+   "up": 0,
+   "down": 5,
+   "flat": 0
+  },
+  {
    "slug": "broadcom-supply-chain",
    "title": "博通概念股",
    "desc": "博通概念股指 Broadcom（博通）官方新聞稿具名的台灣合作夥伴：替博通客製 AI 晶片做晶圓代工與封裝的公司、用博通 Tomahawk 交換晶片做資料中心交換器的網通與伺服器廠，以及供應 CPO 共同封裝光學零組件的公司。",
@@ -2568,77 +2638,6 @@
    "avg_pct": -5.21,
    "up": 0,
    "down": 9,
-   "flat": 0
-  },
-  {
-   "slug": "drone",
-   "title": "無人機概念股",
-   "desc": "無人機概念股指營收與無人機產業直接相關的台股，環節涵蓋軍用商規與 FPV 整機、光學鏡頭、AI 視覺影像模組，以及無人載具控制器與地面控制站。",
-   "members": [
-    {
-     "code": "6928",
-     "name": "攸泰科技",
-     "market": "上市",
-     "open": 42.45,
-     "high": 42.45,
-     "low": 40.45,
-     "close": 41.1,
-     "change": -1.35,
-     "pct": -3.18,
-     "volume": 68
-    },
-    {
-     "code": "3059",
-     "name": "華晶科",
-     "market": "上市",
-     "open": 34.75,
-     "high": 34.75,
-     "low": 33.1,
-     "close": 33.95,
-     "change": -1.15,
-     "pct": -3.28,
-     "volume": 1012
-    },
-    {
-     "code": "2374",
-     "name": "佳能",
-     "market": "上市",
-     "open": 45.5,
-     "high": 46.15,
-     "low": 43.45,
-     "close": 44.6,
-     "change": -2.45,
-     "pct": -5.21,
-     "volume": 1512
-    },
-    {
-     "code": "3019",
-     "name": "亞光",
-     "market": "上市",
-     "open": 119.0,
-     "high": 119.0,
-     "low": 111.0,
-     "close": 113.0,
-     "change": -8.0,
-     "pct": -6.61,
-     "volume": 2586
-    },
-    {
-     "code": "8033",
-     "name": "雷虎",
-     "market": "上市",
-     "open": 113.0,
-     "high": 113.0,
-     "low": 105.5,
-     "close": 106.5,
-     "change": -9.0,
-     "pct": -7.79,
-     "volume": 1458
-    }
-   ],
-   "avg_pct": -5.21,
-   "up": 0,
-   "down": 5,
    "flat": 0
   },
   {
@@ -4411,18 +4410,6 @@
      "volume": 738
     },
     {
-     "code": "6640",
-     "name": "均華",
-     "market": "上櫃",
-     "open": 778.0,
-     "high": 778.0,
-     "low": 705.0,
-     "close": 705.0,
-     "change": -78.0,
-     "pct": -9.96,
-     "volume": 87
-    },
-    {
      "code": "3583",
      "name": "辛耘",
      "market": "上市",
@@ -4433,6 +4420,18 @@
      "change": -46.5,
      "pct": -9.96,
      "volume": 567
+    },
+    {
+     "code": "6640",
+     "name": "均華",
+     "market": "上櫃",
+     "open": 778.0,
+     "high": 778.0,
+     "low": 705.0,
+     "close": 705.0,
+     "change": -78.0,
+     "pct": -9.96,
+     "volume": 87
     }
    ],
    "avg_pct": -7.0,
@@ -4994,18 +4993,6 @@
      "volume": 13169
     },
     {
-     "code": "6640",
-     "name": "均華",
-     "market": "上櫃",
-     "open": 778.0,
-     "high": 778.0,
-     "low": 705.0,
-     "close": 705.0,
-     "change": -78.0,
-     "pct": -9.96,
-     "volume": 87
-    },
-    {
      "code": "3583",
      "name": "辛耘",
      "market": "上市",
@@ -5016,6 +5003,18 @@
      "change": -46.5,
      "pct": -9.96,
      "volume": 567
+    },
+    {
+     "code": "6640",
+     "name": "均華",
+     "market": "上櫃",
+     "open": 778.0,
+     "high": 778.0,
+     "low": 705.0,
+     "close": 705.0,
+     "change": -78.0,
+     "pct": -9.96,
+     "volume": 87
     }
    ],
    "avg_pct": -8.12,
@@ -5280,7 +5279,7 @@
      "volume": 629
     }
    ],
-   "avg_pct": -8.16,
+   "avg_pct": -8.17,
    "up": 0,
    "down": 6,
    "flat": 0
@@ -5447,18 +5446,6 @@
      "volume": 4686
     },
     {
-     "code": "6449",
-     "name": "鈺邦",
-     "market": "上市",
-     "open": 131.5,
-     "high": 133.0,
-     "low": 126.0,
-     "close": 126.0,
-     "change": -14.0,
-     "pct": -10.0,
-     "volume": 663
-    },
-    {
      "code": "8042",
      "name": "金山電",
      "market": "上櫃",
@@ -5469,6 +5456,18 @@
      "change": -9.1,
      "pct": -10.0,
      "volume": 1895
+    },
+    {
+     "code": "6449",
+     "name": "鈺邦",
+     "market": "上市",
+     "open": 131.5,
+     "high": 133.0,
+     "low": 126.0,
+     "close": 126.0,
+     "change": -14.0,
+     "pct": -10.0,
+     "volume": 663
     }
    ],
    "avg_pct": -8.42,
@@ -5721,18 +5720,6 @@
      "volume": 738
     },
     {
-     "code": "6640",
-     "name": "均華",
-     "market": "上櫃",
-     "open": 778.0,
-     "high": 778.0,
-     "low": 705.0,
-     "close": 705.0,
-     "change": -78.0,
-     "pct": -9.96,
-     "volume": 87
-    },
-    {
      "code": "3583",
      "name": "辛耘",
      "market": "上市",
@@ -5743,6 +5730,18 @@
      "change": -46.5,
      "pct": -9.96,
      "volume": 567
+    },
+    {
+     "code": "6640",
+     "name": "均華",
+     "market": "上櫃",
+     "open": 778.0,
+     "high": 778.0,
+     "low": 705.0,
+     "close": 705.0,
+     "change": -78.0,
+     "pct": -9.96,
+     "volume": 87
     }
    ],
    "avg_pct": -8.62,
@@ -6018,18 +6017,6 @@
      "volume": 7216
     },
     {
-     "code": "6213",
-     "name": "聯茂",
-     "market": "上市",
-     "open": 558.0,
-     "high": 566.0,
-     "low": 528.0,
-     "close": 528.0,
-     "change": -58.0,
-     "pct": -9.9,
-     "volume": 41280
-    },
-    {
      "code": "3037",
      "name": "欣興",
      "market": "上市",
@@ -6052,6 +6039,18 @@
      "change": -82.0,
      "pct": -9.9,
      "volume": 3772
+    },
+    {
+     "code": "6213",
+     "name": "聯茂",
+     "market": "上市",
+     "open": 558.0,
+     "high": 566.0,
+     "low": 528.0,
+     "close": 528.0,
+     "change": -58.0,
+     "pct": -9.9,
+     "volume": 41280
     },
     {
      "code": "2368",
@@ -6625,18 +6624,6 @@
      "volume": 1711
     },
     {
-     "code": "6515",
-     "name": "穎崴",
-     "market": "上市",
-     "open": 3750.0,
-     "high": 3805.0,
-     "low": 3515.0,
-     "close": 3515.0,
-     "change": -390.0,
-     "pct": -9.99,
-     "volume": 322
-    },
-    {
      "code": "6223",
      "name": "旺矽",
      "market": "上櫃",
@@ -6647,6 +6634,18 @@
      "change": -495.0,
      "pct": -9.99,
      "volume": 428
+    },
+    {
+     "code": "6515",
+     "name": "穎崴",
+     "market": "上市",
+     "open": 3750.0,
+     "high": 3805.0,
+     "low": 3515.0,
+     "close": 3515.0,
+     "change": -390.0,
+     "pct": -9.99,
+     "volume": 322
     }
    ],
    "avg_pct": -9.68,
@@ -6696,16 +6695,16 @@
      "volume": 48297
     },
     {
-     "code": "4722",
-     "name": "國精化",
-     "market": "上市",
-     "open": 99.5,
-     "high": 99.5,
-     "low": 91.8,
-     "close": 91.9,
-     "change": -10.1,
+     "code": "6274",
+     "name": "台燿",
+     "market": "上櫃",
+     "open": 760.0,
+     "high": 777.0,
+     "low": 746.0,
+     "close": 746.0,
+     "change": -82.0,
      "pct": -9.9,
-     "volume": 565
+     "volume": 3772
     },
     {
      "code": "6213",
@@ -6720,16 +6719,16 @@
      "volume": 41280
     },
     {
-     "code": "6274",
-     "name": "台燿",
-     "market": "上櫃",
-     "open": 760.0,
-     "high": 777.0,
-     "low": 746.0,
-     "close": 746.0,
-     "change": -82.0,
+     "code": "4722",
+     "name": "國精化",
+     "market": "上市",
+     "open": 99.5,
+     "high": 99.5,
+     "low": 91.8,
+     "close": 91.9,
+     "change": -10.1,
      "pct": -9.9,
-     "volume": 3772
+     "volume": 565
     },
     {
      "code": "6672",
@@ -6744,18 +6743,6 @@
      "volume": 3346
     },
     {
-     "code": "1815",
-     "name": "富喬",
-     "market": "上櫃",
-     "open": 120.5,
-     "high": 122.5,
-     "low": 113.0,
-     "close": 113.0,
-     "change": -12.5,
-     "pct": -9.96,
-     "volume": 54857
-    },
-    {
      "code": "2383",
      "name": "台光電",
      "market": "上市",
@@ -6768,16 +6755,16 @@
      "volume": 4871
     },
     {
-     "code": "5475",
-     "name": "德宏",
+     "code": "1815",
+     "name": "富喬",
      "market": "上櫃",
-     "open": 165.0,
-     "high": 165.0,
-     "low": 153.5,
-     "close": 153.5,
-     "change": -17.0,
-     "pct": -9.97,
-     "volume": 2619
+     "open": 120.5,
+     "high": 122.5,
+     "low": 113.0,
+     "close": 113.0,
+     "change": -12.5,
+     "pct": -9.96,
+     "volume": 54857
     },
     {
      "code": "1802",
@@ -6790,6 +6777,18 @@
      "change": -6.6,
      "pct": -9.97,
      "volume": 93986
+    },
+    {
+     "code": "5475",
+     "name": "德宏",
+     "market": "上櫃",
+     "open": 165.0,
+     "high": 165.0,
+     "low": 153.5,
+     "close": 153.5,
+     "change": -17.0,
+     "pct": -9.97,
+     "volume": 2619
     },
     {
      "code": "8358",

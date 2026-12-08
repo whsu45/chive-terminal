@@ -78,8 +78,8 @@
    }
   ],
   "taiexNext": {
-   "date": "2026-12-07",
-   "pct": -5.07
+   "date": "2026-12-08",
+   "pct": -5.55
   }
  },
  {
@@ -781,13 +781,13 @@
     "pct": 0.99
    },
    {
-    "key": "semicap",
-    "title": "半導體設備",
+    "key": "cyber",
+    "title": "資安",
     "pct": 0.07
    },
    {
-    "key": "cyber",
-    "title": "資安",
+    "key": "semicap",
+    "title": "半導體設備",
     "pct": 0.07
    }
   ],
@@ -2604,8 +2604,8 @@
     "pct": -1.18
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "software",
+    "title": "軟體／雲端",
     "pct": 0.45
    }
   ],
@@ -4908,8 +4908,8 @@
     "pct": 7.66
    },
    {
-    "key": "networking",
-    "title": "網通／光通訊",
+    "key": "cyber",
+    "title": "資安",
     "pct": 1.09
    }
   ],

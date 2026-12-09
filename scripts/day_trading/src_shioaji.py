@@ -584,6 +584,9 @@ def usage():
         return None
 
 
+_cb_api = None      # start_stream 把個股的成交 / 五檔回呼掛在哪個 api 上（watch_quotes 要用；重新登入就要重掛）
+
+
 def start_stream(codes, big_lot=None):
     """訂閱逐筆成交 + 五檔，並回補今日已成交逐筆。回傳成功訂閱的代碼清單。"""
     api = login()
@@ -620,11 +623,16 @@ def start_stream(codes, big_lot=None):
                 return
             bids = [[float(p), int(v)] for p, v in zip(ba.bid_price, ba.bid_volume) if p]
             asks = [[float(p), int(v)] for p, v in zip(ba.ask_price, ba.ask_volume) if p]
+            # 價格 0 的那一檔 = 市價單（逐筆交易時市價單排在所有限價單前面；鎖漲停時證交所揭示「市價 N 張」）。
+            # 五檔清單照舊不含它（其他地方都當限價價位用），另外存張數給漲跌停追蹤（limitwatch）算排隊
+            mb = sum(int(v) for p, v in zip(ba.bid_price, ba.bid_volume) if not p and v)
+            ma = sum(int(v) for p, v in zip(ba.ask_price, ba.ask_volume) if not p and v)
             with _lock:
                 if ba.code in _muted:
                     return
                 acc = _state.setdefault(ba.code, _new_acc())
                 acc["bids"], acc["asks"], acc["book_t"] = bids, asks, getattr(ba, "datetime", None)
+                acc["mkt_bid"], acc["mkt_ask"] = mb, ma
                 acc["book_recv_t"] = time.time()
                 t = acc["book_t"]
                 ev = acc.setdefault("book_ev", collections.deque(maxlen=20000))
@@ -632,9 +640,11 @@ def start_stream(codes, big_lot=None):
         except Exception:
             pass
 
+    global _cb_api
     with _api_lock:          # 等於 @api.on_tick_stk_v1() 裝飾；包在鎖裡，背景執行緒在用 api 時不會撞上
         api.on_tick_stk_v1()(_on_tick)
         api.on_bidask_stk_v1()(_on_bidask)
+    _cb_api = api
 
     def _has_cache(code):
         cached, _ = _load_ticks_cache(code)
@@ -660,6 +670,35 @@ def start_stream(codes, big_lot=None):
             ok.append(code)
         except Exception as e:
             print(f"[shioaji] {code} 訂閱失敗：{e}")
+    return ok
+
+
+def watch_quotes(codes):
+    """
+    只訂閱即時成交 + 五檔、不回補今天的逐筆（不花 ticks 查詢額度）：給開盤策略建議的、沒在監控的股票做漲跌停追蹤（limitwatch，2026-12-08）。
+    回呼是 start_stream 掛的那一組（整個 api 共用、依代碼分）；這個 api 還沒掛過就先掛（start_stream([])）。
+    回成功訂閱的代碼。之後要不要取消訂閱由呼叫的人決定（stop_stream）。
+    """
+    api = login()
+    if api is None:
+        return []
+    import shioaji as sj
+    if _cb_api is not api:
+        start_stream([])
+    ok = []
+    for code in codes:
+        try:
+            contract = get_contract(api, code)
+            if contract is None:
+                continue
+            with _lock:
+                _muted.discard(code)
+            with _api_lock:
+                api.quote.subscribe(contract, quote_type=sj.constant.QuoteType.Tick, version=sj.constant.QuoteVersion.v1)
+                api.quote.subscribe(contract, quote_type=sj.constant.QuoteType.BidAsk, version=sj.constant.QuoteVersion.v1)
+            ok.append(code)
+        except Exception as e:
+            print(f"[shioaji] {code} 即時報價訂閱失敗：{str(e)[:80]}")
     return ok
 
 
@@ -1093,7 +1132,8 @@ def quote_snapshot(code):
         return {"last": acc["last"], "open": acc["open"], "high": acc["high"], "low": acc["low"],
                 "total_volume": acc["total_volume"] or sum(b[4] for b in acc["bars"].values()),
                 "t": lt.timestamp() if isinstance(lt, dt.datetime) else None, "recv": acc.get("recv_t"),
-                "bids": list(acc["bids"]), "asks": list(acc["asks"]), "book_recv": acc.get("book_recv_t")}
+                "bids": list(acc["bids"]), "asks": list(acc["asks"]), "book_recv": acc.get("book_recv_t"),
+                "mkt_bid": acc.get("mkt_bid", 0), "mkt_ask": acc.get("mkt_ask", 0)}
 
 
 # 籌碼K線（CMoney）盤中大戶散戶的口徑：單筆金額 ≥ 門檻算大戶、其餘算散戶，只分兩級，門檻依個股歷史動態調整、沒有公布。

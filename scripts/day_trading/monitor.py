@@ -43,6 +43,7 @@ import tw_calendar as cal
 # 一起載入 → 整個程序都是同一版，改版要重開才生效。（src_shioaji 沒裝永豐也要能跑，照樣用到才載入）
 import eod
 import gapfade
+import limitwatch
 import theme_screener
 import src_taifex
 import re
@@ -1005,6 +1006,9 @@ class Monitor:
         self._pos_last_act = {}
         self.user_trades = {}                        # (code, 訊號時間) -> 使用者這筆的結果，訊號結案時附上
         self.pos_alerts = {}                         # code -> 持倉提醒（只顯示，不寫 log）
+        self.limw = limitwatch.LimitWatch()          # 漲跌停追蹤 / 尬空風險（2026-12-08；只提醒）
+        self.limit_alarms = []                         # 尬空強制警報（今天的；儀表板分頁標題閃）
+        self._limw_sub = set()                       # 為了漲跌停追蹤另外訂閱的（開盤策略建議、沒在監控的）
         self.pos_lock = threading.Lock()
         self.winding = {}                            # 盤中移除、但還有訊號 / 警示在追蹤結果的標的：code -> {ts, since, open}（remove_code、_wind_down）
         self.code_lock = threading.Lock()            # 改 self.codes / self.winding 時拿（加入、移除、收尾在不同執行緒）；不要跟 WEB.lock 巢狀拿
@@ -3244,6 +3248,159 @@ class Monitor:
         L.append([now.strftime("%H:%M:%S"), text])
         del L[:-30]
 
+    def _limit_targets(self):
+        """漲跌停要追蹤的股票：監控中的全部，加上開盤策略建議、還在追蹤的（多半沒在監控）。
+        who = 被卡住會叫的單：你在持倉面板標「持倉中」的、開盤策略建議的（空單）。"""
+        tg = {}
+        for c in list(self.codes):
+            d = self.daily.get(c) or {}
+            t = tg[c] = {"name": d.get("name", ""), "up": d.get("limit_up"), "dn": d.get("limit_down"), "ex": d.get("market"), "who": [], "watch": True}
+            p = self.positions.get(c)
+            if p and p.get("state") == "holding" and p.get("side") in ("long", "short"):
+                t["who"].append({"side": p["side"], "label": "你的" + ("空單" if p["side"] == "short" else "多單")})
+        g = WEB.gap or {}
+        for x in g.get("cands") or []:
+            if not (x.get("rec") and x.get("status") == "tracking"):
+                continue
+            c, side = x["code"], x.get("side") or "short"
+            t = tg.setdefault(c, {"name": x.get("name", ""), "up": x.get("limit_up"), "dn": x.get("limit_down"),
+                                  "ex": (x.get("ex") or "").lower() or None, "who": [], "watch": False})
+            t["who"].append({"side": side, "label": f"開盤策略的{'空單' if side == 'short' else '多單'}（{x.get('entry')}）"})
+            t["rec"] = {"entry": x.get("entry"), "rank": x.get("rec_rank"), "sq": x.get("sq")}
+        return tg
+
+    def _limit_step(self, now):
+        """
+        漲跌停追蹤（limitwatch，2026-12-08）：每 3 秒（快迴圈）看每檔離漲停 / 跌停多遠、鎖住沒、封單多少、照鎖住後的成交速度排隊要多久。
+        成交價、五檔、量用永豐串流（即時）；市價單張數用證交所 MIS 五檔（會揭示「市價」那一檔，10 秒一次），兩邊取大的。
+        開盤策略建議、沒在監控的：另外訂閱即時報價（不回補逐筆、不花查詢額度）並加進 MIS 查詢。
+        通知（2026-12-08 使用者：「要強制通知使用者被尬空的危險」）：
+          強制警報（notify.alarm：專用警報聲，--no-sound 也照響；Mac 通知橫幅；儀表板分頁標題閃 🚨；不跳視窗——2026-12-09 使用者「不要有彈跳視窗」）：
+            - 急拉到 +7.5%（limitwatch 的 surge）：所有在看的股票都叫——monitor 不知道你在券商下的單，監控中的都當作可能有空單；
+            - 你的空單（持倉面板標「持倉中」）或開盤策略的空單：逼近漲停 1.5%、鎖漲停、又鎖、13:20 還鎖著。
+          叮咚＋橫幅：有單的其他事件（打開、封單掉一半、出現委賣、跌停那一側的多單）；監控中、沒有單的鎖漲停 / 又鎖。
+          寫進警示列表：監控中、沒有單的鎖住 / 打開。只提醒、不擋單。
+        """
+        tg = self._limit_targets()
+        need = {f"{t['ex'] or 'tse'}_{c}.tw" for c, t in tg.items() if not t["watch"]}
+        if need - self.ex_codes:                      # 移除監控時 _rebuild_ex 會重算，這裡每次補回去
+            self.ex_codes = self.ex_codes | need
+        new = [c for c, t in tg.items() if not t["watch"] and c not in self._limw_sub]
+        if new:
+            self._limw_sub |= set(new)
+            if self.flow_src:
+                fs = self.flow_src
+                threading.Thread(target=lambda: print(f"[漲跌停] 開盤策略建議的 {', '.join(new)}：即時報價訂閱 {fs.watch_quotes(new) or '失敗'}"),
+                                 daemon=True).start()
+        raw = self._last_quotes or {}
+        mis_ok = time.time() - self._last_mis_t <= 30
+        out = {}
+        for c, t in tg.items():
+            mq = raw.get(c) or {}
+            up, dn = t["up"] or mq.get("u"), t["dn"] or mq.get("w")
+            if not (up or dn):
+                continue
+            mb = sum(v or 0 for p, v in (mq.get("bids") or []) if not p) if mis_ok else 0
+            ma = sum(v or 0 for p, v in (mq.get("asks") or []) if not p) if mis_ok else 0
+            sn = self.flow_src.quote_snapshot(c) if self.flow_src else None
+            if sn and sn.get("last"):
+                last, bids, asks, vol, live_book = sn["last"], sn["bids"], sn["asks"], sn.get("total_volume"), True
+                mb, ma = max(mb, sn.get("mkt_bid") or 0), max(ma, sn.get("mkt_ask") or 0)
+            elif mq.get("ref"):
+                last, bids, asks, vol, live_book = mq["ref"], [b for b in (mq.get("bids") or []) if b[0]], [a for a in (mq.get("asks") or []) if a[0]], mq.get("v"), False
+            else:
+                continue
+            known = bool(mq and mis_ok) or bool(sn and (sn.get("mkt_bid") or sn.get("mkt_ask")))
+            evs = self.limw.update(c, now, last, up, dn, bids, asks, vol, mkt_bid=mb, mkt_ask=ma, live_book=live_book, mkt_known=known,
+                                   ref=mq.get("y") or None)
+            v = self.limw.view(c, now)
+            who = t["who"]
+            row = {"code": c, "name": t["name"], "who": [h["label"] for h in who], "rec": t.get("rec"), "watch": t["watch"], "last": last,
+                   "up": up, "dn": dn, "room_up": round((up / last - 1) * 100, 2) if up else None,
+                   "room_dn": round((1 - dn / last) * 100, 2) if dn else None}
+            if v:
+                lim = up if v["side"] == "up" else dn
+                stuck = next((h for h in who if (h["side"] == "short") == (v["side"] == "up")), None)
+                head, tips = limitwatch.advice(v, lim, stuck and stuck["side"], stuck and stuck["label"], now)
+                row.update(v, lim=lim, head=head, tips=tips, stuck=bool(stuck))
+            if v or who:
+                out[c] = row
+            for e in evs:
+                ve = self.limw.view(c, now) or {}
+                lim = up if e["side"] == "up" else dn
+                hit = [h for h in who if (h["side"] == "short") == (e["side"] == "up")]
+                if not ve:
+                    continue
+                squeeze = e["side"] == "up"
+                if e["kind"] == "surge":
+                    title, body = limitwatch.event_text(e, ve, lim, "、".join(h["label"] for h in hit) or "如果你有空單")
+                    self._limit_alarm(c, t, now, e, title, body)
+                elif hit:
+                    title, body = limitwatch.event_text(e, ve, lim, "、".join(h["label"] for h in hit))
+                    if squeeze and e["kind"] in self.LIMIT_FORCE:
+                        self._limit_alarm(c, t, now, e, title, body)
+                    else:
+                        notify.notify("exit", f"{c} {t['name']}｜{title}", body)
+                elif t["watch"] and e["kind"] in ("lock", "relock", "open"):
+                    title, body = limitwatch.event_text(e, ve, lim, "如果你有空單")
+                    self._add_alert(c, now, title)
+                    print(f"[漲跌停] {c} {t['name']} {title}")
+                    if squeeze and e["kind"] in ("lock", "relock"):
+                        notify.notify("exit", f"{c} {t['name']}｜{title}", body)
+        self.limit_view = out
+        return out
+
+    LIMIT_FORCE = ("near", "lock", "relock", "last_call")     # 有空單時，漲停這一側哪些事件強制警報（急拉 surge 一律強制）
+
+    def _limit_alarm(self, c, t, now, e, title, body):
+        """尬空強制警報：終端機＋專用警報聲＋Mac 橫幅（notify.alarm），儀表板分頁標題閃（live.limit_alarms），寫進警示列表。"""
+        d = now.strftime("%Y-%m-%d")
+        self.limit_alarms = [a for a in self.limit_alarms if a["d"] == d][-40:]
+        self.limit_alarms.append({"id": f"{d}-{c}-{e['kind']}-{e['at']}", "d": d, "at": e["at"], "code": c, "name": t["name"],
+                                  "kind": e["kind"], "title": title, "body": body, "who": [h["label"] for h in t["who"]]})
+        self._add_alert(c, now, title)
+        notify.alarm(f"{c} {t['name']}｜{title}", body)
+
+    def _idx_amt(self, k, now):
+        """
+        大盤（t00 加權 / o00 櫃買）每分鐘成交金額（億元，永豐指數串流的累計金額差），給儀表板分時圖下面的量柱（2026-12-08 加；只顯示）。
+        13:30 之後才出來的收盤集合競價併進 13:30 那根。另外給今天累計、和前一個交易日到同一個時間的累計
+        （前一天只有 15 分 K，所以走到一半的那根照時間比例算；13:15 那根含收盤集合競價，13:15–13:30 之間會把昨天估多一點）。
+        回 {"rows": [[HH:MM, 億, 收≥開 1/0]], "cum", "prev_cum", "prev_total", "prev_d"}；沒資料回 None。
+        """
+        acc = {}
+        for r in self.flow_src.index_k(k):
+            t = min(r[0], "13:30")
+            x = acc.get(t)
+            if x is None:
+                acc[t] = [r[5] or 0.0, r[1], r[4]]
+            else:
+                x[0] += r[5] or 0.0
+                x[2] = r[4]
+        if not acc:
+            return None
+        rows = [[t, round(a, 2), 1 if c >= o else 0] for t, (a, o, c) in sorted(acc.items())]
+        out = {"rows": rows, "cum": round(sum(a for a, _, _ in acc.values()), 1), "prev_cum": None, "prev_total": None, "prev_d": None}
+        prior = self.k15_prior_idx.get(k) or []
+        if prior:
+            d = prior[-1]["d"]
+            now_m = min(270.0, (now.hour - 9) * 60 + now.minute + now.second / 60)
+            pc = tot = 0.0
+            for b in prior:
+                if b["d"] != d:
+                    continue
+                v = float(b.get("v") or 0)
+                m0 = (int(b["t"][:2]) - 9) * 60 + int(b["t"][3:5])
+                m1 = min(270, m0 + 15)
+                tot += v
+                if now_m >= m1:
+                    pc += v
+                elif now_m > m0:
+                    pc += v * (now_m - m0) / (m1 - m0)
+            if tot > 0:
+                out.update(prev_cum=round(pc, 1) if pc > 0 else None, prev_total=round(tot, 1), prev_d=d)
+        return out
+
     def _idx_k15(self, k, q, ref, now):
         """
         大盤（t00 加權 / o00 櫃買）的 15 分 K 狀態（multitf.state，量用成交金額億元）。只顯示在儀表板的大盤圖，不進訊號。
@@ -3535,7 +3692,7 @@ class Monitor:
                 "quotes": {}, "series": {}, "flow": {}, "warrants": {}, "alerts": {},
                 "shioaji": bool(self.flow_src), "index_stream": self.index_stream, "interval": self.interval,
                 "fast_every": 3 if self.flow_src else 10, "mis_t": dt.datetime.fromtimestamp(self._last_mis_t).strftime("%H:%M:%S"),
-                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "k15_idx": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
+                "signal": {}, "sig_block": {}, "position": {}, "flow_series": {}, "walls": {}, "k15": {}, "k15_idx": {}, "index_amt": {}, "limit": {}, "orderflow": {}, "kd_dual": {}, "liquidity": {}, "runs": {}, "signs": {}, "ticks_used": (self.flow_src.ticks_usage() if self.flow_src else None), "ticks_limit": (self.flow_src.ticks_budget() if self.flow_src else None),
                 "mis_fail": self._mis_fail, "nq": (self.flow_src.us_fut_view("UNF") if self.flow_src else None),
                 "sox": WEB.sox,
                 "capture": {"mode": mode, "text": self._capture_text(mode)}}
@@ -3550,6 +3707,12 @@ class Monitor:
                     self.idx_chg_now[k] = (live["index"][k]["chg"], now.timestamp())     # KD 共振的弱勢判斷用（個股 vs 大盤）
                     if self.index_stream:
                         live["index_series"][k] = self.flow_src.index_series(k)
+                        try:    # 分時圖下面的量柱（成交金額）；只顯示
+                            live["index_amt"][k] = self._idx_amt(k, now)
+                        except Exception as e:
+                            if not getattr(self, "_idx_amt_err", None):
+                                self._idx_amt_err = True
+                                print(f"[大盤量] 計算失敗（之後同樣的錯不再印）：{e.__class__.__name__}: {str(e)[:120]}")
                     else:
                         self._mis_bar(self.idx_bars[k], now, ref, 0)
                         live["index_series"][k] = [[kk, v[3]] for kk, v in sorted(self.idx_bars[k].items()) if kk != "_v"]
@@ -3698,6 +3861,14 @@ class Monitor:
             except Exception as e:
                 print(f"[fast] 警示追蹤失敗：{str(e)[:100]}")
             live["alerts"][c] = sorted(list(self.live_alerts.get(c, []))[-12:] + list(self.pos_alerts.get(c, []))[-6:], key=lambda a: a[0])
+        if mode == "live" and self._trading_today():
+            try:
+                live["limit"] = self._limit_step(now)
+                live["limit_alarms"] = [a for a in self.limit_alarms if a["d"] == now.strftime("%Y-%m-%d")][-20:]
+            except Exception as e:
+                if not getattr(self, "_limw_err", None):
+                    self._limw_err = True
+                    print(f"[漲跌停] 追蹤失敗（之後同樣的錯不再印）：{e.__class__.__name__}: {str(e)[:120]}")
         if self.winding and self._trading_today():
             self._wind_down(quotes, now)
         if do_wq:
@@ -3943,7 +4114,7 @@ def main():
     ap.add_argument("--verbose", action="store_true", help="印出每個因子的說明")
     ap.add_argument("--brief", action="store_true", help="精簡輸出")
     ap.add_argument("--no-shioaji", action="store_true", help="不使用永豐 API")
-    ap.add_argument("--no-sound", action="store_true", help="出現建議進出場點時不要發聲、不跳系統通知（也可設 DAYTRADE_SOUND=0）")
+    ap.add_argument("--no-sound", action="store_true", help="出現建議進出場點時不要發聲、不跳系統通知（也可設 DAYTRADE_SOUND=0）；尬空強制警報照響、照跳橫幅，要關另設 DAYTRADE_DANGER=0")
     ap.add_argument("--big-lot", type=int, default=0, help="固定大單門檻（張）；預設 0 = 依金額與當日分布自動推算")
     ap.add_argument("--big-amount", type=float, default=None, help="大單金額門檻（元），預設 .env 的 BIG_LOT_AMOUNT 或 500 萬")
     ap.add_argument("--refresh", action="store_true", help="重抓盤前資料（忽略今日快取）")

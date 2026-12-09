@@ -15,6 +15,11 @@
 音效檔第一次用到時用純 Python 產生在 .cache/sounds/（不進 git）。
 關掉：環境變數 DAYTRADE_SOUND=0（聲音）、DAYTRADE_BANNER=0（Mac 橫幅），或 monitor.py --no-sound。
 
+尬空強制警報（alarm，2026-12-08 使用者：「要強制通知使用者被尬空的危險」）：急拉到 +7.5%、空單逼近 / 鎖漲停時 monitor 叫這個。
+  專用警報聲（高音「嗶嗶嗶」兩組，跟叮 / 叮咚分得出來；不受 MIN_GAP 限制），--no-sound / DAYTRADE_SOUND=0 也照響；
+  Mac 系統通知橫幅照跳（不看 DAYTRADE_BANNER）。不跳要按掉的視窗（2026-12-09 使用者：「不要有彈跳視窗，要有即時通知就好」）。
+  注意：勿擾 / 專注模式會擋掉橫幅，警報聲照響。真的要關：DAYTRADE_DANGER=0（改回一般叮咚＋橫幅）。
+
     python3 notify.py           # 試聽：先「叮」（進場），再「叮咚」（出場），Mac 會跳一則測試橫幅
 """
 import math
@@ -30,9 +35,10 @@ from config import CACHE_DIR
 
 SOUND_DIR = os.path.join(CACHE_DIR, "sounds")
 SR = 44100
-KINDS = {"entry": "進場「叮」", "exit": "出場「叮咚」", "kd": "KD 共振「叮叮」"}
+KINDS = {"entry": "進場「叮」", "exit": "出場「叮咚」", "kd": "KD 共振「叮叮」", "danger": "尬空警報「嗶嗶嗶」"}
 ENABLED = os.environ.get("DAYTRADE_SOUND", "1") != "0"
 BANNER = os.environ.get("DAYTRADE_BANNER", "1") != "0"
+DANGER = os.environ.get("DAYTRADE_DANGER", "1") != "0"              # 尬空強制警報（--no-sound 也照響）
 SOUND_VER = 2            # 改音色就加 1（快取的音效檔名帶版本）
 MIN_GAP = 1.5            # 兩聲之間至少隔幾秒（同時好幾檔出訊號時不要疊在一起變成噪音）
 _lock = threading.Lock()
@@ -62,6 +68,16 @@ def render(kind):
     進場：A6（1760 Hz）一聲，清脆。出場：G5（784 Hz）接 C5（523 Hz）的叮咚，低沉、泛音少、餘音長一點（2026-11-19 使用者要出場低沉一點）。"""
     if kind == "entry":
         s = _bell(1760.0, 0.9)
+    elif kind == "danger":
+        # 尬空警報：A6 短促三聲 ×2 組（每聲 0.12 秒、間隔 0.14 秒，兩組之間停 0.2 秒），明顯比叮 / 叮咚急
+        beep = _bell(1760.0, 0.12, parts=[(1.0, 1.0), (2.0, 0.25)], tau=0.08)
+        step, gap = int(SR * 0.14), int(SR * 0.2)
+        starts = [0, step, 2 * step]
+        starts += [3 * step + gap + x for x in starts]
+        s = [0.0] * (starts[-1] + len(beep))
+        for st in starts:
+            for i, x in enumerate(beep):
+                s[st + i] += x
     elif kind == "kd":
         # KD 共振（2026-11-26 加）：E6 → G6 兩聲短促的「叮叮」，跟進場的單聲「叮」分得出來；只是提醒，不是進場點
         a = _bell(1318.5, 0.35, tau=0.12)
@@ -132,6 +148,23 @@ def banner(title, msg):
         print(f"[通知] 橫幅失敗：{str(e)[:80]}")
 
 
+def alarm(title, msg=""):
+    """尬空強制警報：終端機、專用警報聲（不看 ENABLED / MIN_GAP）、Mac 橫幅（不看 BANNER）；不跳視窗。DAYTRADE_DANGER=0 改回一般叮咚。"""
+    global _last_play
+    if not DANGER:
+        return notify("exit", title, msg)
+    print(f"[警報] 🚨 {title}" + (f"｜{msg}" if msg else ""))
+    with _lock:
+        _last_play = time.time()
+    play("danger")
+    if sys.platform == "darwin":
+        try:
+            subprocess.Popen(["osascript", "-e", f"display notification {_as(msg[:200])} with title {_as(title[:80])}"],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as e:
+            print(f"[通知] 橫幅失敗：{str(e)[:80]}")
+
+
 def notify(kind, title, msg=""):
     """kind = entry / exit / kd。聲音太密時（MIN_GAP 內）只跳橫幅、不重複發聲；終端機一律印一行。"""
     global _last_play
@@ -147,6 +180,11 @@ def notify(kind, title, msg=""):
     banner(title, msg)
 
 
+if __name__ == "__main__" and sys.argv[1:] == ["alarm"]:
+    alarm("6140 訊達｜🚨 急拉到 +7.5%（測試）", "這是警報測試，不是真的訊號")
+    time.sleep(1.5)
+    sys.exit(0)
+
 if __name__ == "__main__":
     print("試聽：進場「叮」")
     play("entry")
@@ -156,7 +194,10 @@ if __name__ == "__main__":
     time.sleep(2.0)
     print("試聽：KD 共振「叮叮」")
     play("kd")
-    time.sleep(0.4)
+    time.sleep(1.2)
+    print("試聽：尬空警報「嗶嗶嗶」（整套警報含橫幅：python3 notify.py alarm）")
+    play("danger")
+    time.sleep(1.6)
     banner("▶ 建議做空 1815 富喬 @122.5（測試）", "停損 124.0，目標 119.0｜這是通知測試，不是真的訊號")
     time.sleep(1.5)
     print(f"音效檔：{sound_path('entry')}、{sound_path('exit')}、{sound_path('kd')}")

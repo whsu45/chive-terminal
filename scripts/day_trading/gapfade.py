@@ -60,6 +60,7 @@ import threading
 
 from config import LOG_DIR, CACHE_DIR, dev_path, read_jsonl_devices, one_device
 import indicators as I
+import limitwatch
 
 SCAN_AT, SCAN_LATE = "09:05:00", "09:07:00"      # 09:05 掃描；09:07 之後才第一次跑、又沒有當天紀錄 → 今天不記
 EXIT_AT, EXIT_END = "13:24:50", "13:30:00"       # 13:24:50 後第一次查詢的成交價當出場價；13:30 後才查到的是收盤集合競價的價，另外標
@@ -164,6 +165,21 @@ def _hit_up(r):
     return bool(r.get("hit_up", r.get("hit_limit_up")))
 
 
+def net_touch(r, cost=COST_PCT):
+    """
+    「一碰漲停就照漲停價回補」的損益（2026-12-08 加，跟現行「不停損、13:25 前回補」對照）：放空、盤中碰過漲停 → 用漲停價出場；沒碰 → 跟 net_pct 一樣。
+    為什麼記：鎖漲停時空單可能整天買不回（12/08 訊達），net_pct 假設 13:25 照漲停價補得到，太樂觀。
+    全市場日 K 回測（2026-03～12，A∪B 18,012 筆）：不停損 +0.27%/筆（收漲停照漲停價補得到）、補不到隔天開盤補 −0.03%、一碰就補 +0.09%。
+    舊紀錄沒有 limit_up：用 prev_close 算（indicators.limits）。做多（C 組）不適用，回 net_pct。
+    """
+    if r.get("net_pct") is None or side_of(r) == "long" or not _hit_up(r):
+        return r.get("net_pct")
+    up = r.get("limit_up") or (I.limits(r["prev_close"])[0] if r.get("prev_close") else None)
+    if not (up and r.get("entry")):
+        return r.get("net_pct")
+    return round(-(up / r["entry"] - 1) * 100 - (r.get("cost") or cost), 3)
+
+
 def stats(rows):
     """結案紀錄的勝率、賠率、每筆平均、1 張合計（贏 = 扣成本後真的賺）。rows 已經去重。"""
     rows = [r for r in rows if r.get("net_pct") is not None]
@@ -183,6 +199,7 @@ def stats(rows):
             "avg_open": round(sum(opens) / len(opens), 3) if opens else None,
             "win_rate_open": round(sum(1 for x in opens if x > 0) / len(opens) * 100, 1) if opens else None,
             "hit_up": sum(1 for r in rows if _hit_up(r)), "close_up": sum(1 for r in rows if r.get("close_up")),
+            "avg_touch": round(sum(net_touch(r) for r in rows) / len(rows), 3),
             "first": min(r.get("date") for r in rows), "last": max(r.get("date") for r in rows)}
 
 
@@ -577,6 +594,8 @@ class GapFade:
         for c in cands:
             c["vix_prev"] = vix_prev
             c["valid"] = not (extreme and ("B" in c["tags"] or "C" in c["tags"]))
+            if c["side"] == "short":      # 尬空風險（開盤離漲停 × 前 5 日漲幅的歷史碰 / 收漲停機率；只標示、不擋，limitwatch.prior）
+                c["sq"] = limitwatch.prior(c.get("room"), c.get("ret5"))
         # 國安基金護盤期、大盤開高（全市場開盤跳空中位數 ≥ +0.3%）：只A 不建議（support.py；12/07 前是全部不建議）
         try:
             import support
@@ -726,8 +745,10 @@ class GapFade:
                 c["hit_dn"] = True
             if c.get("rec") and not final and not c.get("near_flag") and c.get("limit_up") and px >= c["limit_up"] * (1 - NEAR_LIMIT_PCT / 100) - 1e-9:
                 c["near_flag"] = hms
-                self._notify("exit", f"開盤策略：{c['code']} {c['name']} 接近漲停 {c['limit_up']}（現價 {px}）",
-                             f"放空 {c['entry']}，考慮先回補——漲停鎖死會買不回來（回測不設停損最好，這只是提醒）")
+                # monitor 的漲跌停追蹤有即時五檔時（每 3 秒看、3% / 1.5% / 鎖住都會叫，2026-12-08），這裡不再叫一次
+                if not limitwatch.covered(c["code"]):
+                    self._notify("exit", f"開盤策略：{c['code']} {c['name']} 接近漲停 {c['limit_up']}（現價 {px}）",
+                                 f"放空 {c['entry']}，考慮先回補——漲停鎖死會買不回來（回測不設停損最好，這只是提醒）")
             if final:
                 sg = 1 if side_of(c) == "long" else -1
                 c["exit"], c["exit_ts"] = px, c["last_ts"]
@@ -735,6 +756,7 @@ class GapFade:
                 c["close_up"] = bool(c.get("limit_up") and px >= c["limit_up"] - 1e-9)
                 c["close_dn"] = bool(c.get("limit_down") and px <= c["limit_down"] + 1e-9)
                 c["net_pct"] = round(sg * (px / c["entry"] - 1) * 100 - self.cost, 3)
+                c["net_touch_pct"] = net_touch(c, self.cost)
                 c["pnl"] = round(c["net_pct"] / 100 * c["entry"] * 1000)
                 c["net_open_pct"] = round(sg * (px / c["open"] - 1) * 100 - self.cost, 3)    # 用開盤價進場（研究裡 09:00 進場）
                 c["pnl_open"] = round(c["net_open_pct"] / 100 * c["open"] * 1000)
@@ -785,6 +807,7 @@ class GapFade:
                          "mae_pct": _mae(c), "mfe_pct": _mfe(c),
                          "hit_up": c["hit_up"], "close_up": c.get("close_up"), "hit_dn": c.get("hit_dn"), "close_dn": c.get("close_dn"),
                          "net_pct": c["net_pct"], "pnl": c["pnl"], "net_open_pct": c.get("net_open_pct"), "pnl_open": c.get("pnl_open"),
+                         "net_touch_pct": c.get("net_touch_pct"), "sq_close": (c.get("sq") or {}).get("close"),
                          "samples": c.get("samples"), "cost": self.cost, "daily_ok": st.get("daily_note") is None, "src": "shioaji",
                          "yvol": c.get("yvol"),
                          **({"dt_ref": st.get("dt_ref"), **{k: c.get(k) for k in DT_KEYS}} if "dt_buy" in c else {})})
@@ -804,7 +827,8 @@ class GapFade:
                 x = {k: c.get(k) for k in ("code", "name", "tags", "top10", "gap", "room", "ret1", "ret5", "lim_prev", "val", "prev_close", "open",
                                            "entry", "entry_ts", "last", "last_ts", "status", "hit_up", "close_up", "exit", "exit_ts", "exit_kind",
                                            "net_pct", "pnl", "net_open_pct", "pnl_open", "limit_up", "hit_dn", "close_dn", "valid", "vix_prev",
-                                           "active", "rec", "rec_rank", "near_flag", "yvol", "skip", "regime_big", "regime_short") + DT_KEYS}
+                                           "active", "rec", "rec_rank", "near_flag", "yvol", "skip", "regime_big", "regime_short",
+                                           "ex", "limit_down", "sq", "net_touch_pct") + DT_KEYS}
                 x["side"] = side_of(c)
                 e = c.get("entry")
                 if e:

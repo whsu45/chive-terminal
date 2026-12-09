@@ -139,6 +139,12 @@ footer{padding:8px 16px;color:var(--muted);font-size:12px;text-align:center}
 .fear{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;cursor:help}
 .fear.sup{color:#ffd166;border-color:#6b5520}.fear.pull{color:#fff;background:#7a5b00;border-color:#ffd166;animation:pulse 1.2s infinite}
 .fear.hol{color:#9ecbff;border-color:#2b4a6b}.fear.hol0{color:var(--muted)}
+.fear.lim3{color:#fff;background:#8b1e2b;border-color:#ff5c5c;animation:pulse 1.2s infinite;cursor:pointer}.fear.lim2{color:#ffb020;border-color:#6b5520;cursor:pointer}.fear.lim1{color:var(--muted);cursor:pointer}
+.limtag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid #ff5c5c;color:#ff5c5c;white-space:nowrap;cursor:help}.limtag.dn{border-color:#2ecc71;color:#2ecc71}.limtag.warn{border-color:#6b5520;color:#ffb020}
+.sq{font-size:11px;padding:0 5px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;cursor:help}.sq.高{color:#ff5c5c;border-color:#ff5c5c}.sq.中{color:#ffb020;border-color:#6b5520}.sq.低{color:var(--muted)}
+.lim-adv{margin:6px 0;padding:6px 8px;border-left:3px solid #ff5c5c;background:rgba(255,92,92,.06);font-size:13px}.lim-adv.dn{border-color:#2ecc71;background:rgba(46,204,113,.06)}.lim-adv.calm{border-color:var(--line);background:none}
+.lim-adv ul{margin:4px 0 0 0;padding-left:18px}.lim-adv li{margin:2px 0}
+details.lim-rules{font-size:12px;color:var(--muted);margin-top:6px}details.lim-rules li{margin:2px 0}
 .fear.l0{color:#7fd18b}.fear.l1{color:var(--muted)}.fear.l2{color:#f0b429;border-color:#6b5520}.fear.l3{color:#fff;background:#8b1e2b;border-color:#c0392b}
 .sitebar.hidden{display:none}.sitebar a{color:#ffd166;font-weight:700;margin:0 4px}.sitebar .muted{color:var(--muted);font-size:12px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 12px 1px currentColor}}
@@ -316,6 +322,7 @@ main>.card.lay-hide{display:none!important}
     <span id="idx"></span>
     <span id="fear" class="fear"></span>
     <span id="support" class="fear"></span>
+    <span id="limit-chip" class="fear" onclick="limGo()"></span>
     <span id="hol" class="fear"></span>
     <span id="notes-chip" class="fear"></span>
     <span id="shioaji"></span>
@@ -368,8 +375,8 @@ main>.card.lay-hide{display:none!important}
     <div id="rv-notes"><span class="muted">讀取中…</span></div></section>
 </main>
 <main id="main">
-    <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低、月線）" style="cursor:pointer"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
-    <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart" id="c-tse"><h3 id="t-tse">加權</h3><canvas id="jb-tse" class="fill" onclick="idxToggle()" title="分時下面是每分鐘成交金額（億元；開盤、收盤集合競價那根不照比例），右下是今天累計、跟昨天同一時間比。點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低、月線）" style="cursor:pointer"></canvas><canvas id="kd-tse" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
+    <div class="card chart" id="c-otc"><h3 id="t-otc">櫃買</h3><canvas id="jb-otc" class="fill" onclick="idxToggle()" title="分時下面是每分鐘成交金額（億元；開盤、收盤集合競價那根不照比例），右下是今天累計、跟昨天同一時間比。點一下切換 分時 ↔ 15 分 K（多日：5/10/20 MA、布林、成交金額與均量、昨收昨高昨低）" style="cursor:pointer"></canvas><canvas id="kd-otc" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas></div>
     <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><div class="ov" id="ov-stk" title="疊在個股江波圖 / K 線上（15 分 K 不疊）；勾選存在這個瀏覽器"><label title="昨天的 1 分 K 收盤，畫在今天的價位上（昨天 13:30 收盤 = 今天的昨收）：看昨天的高低點和走勢在今天的哪裡"><input type="checkbox" id="ov-prev" onchange="ovSet()"><i class="sw" style="border-top-style:dashed;border-color:#8b93a3"></i><span id="ov-prev-l">昨天走勢</span></label><label title="同市場的大盤（上市對加權、上櫃對櫃買）今天的走勢，換算成跟個股同一個 % 刻度（個股昨收 ×（指數 ÷ 指數昨收）），線在個股上面 = 個股比大盤弱"><input type="checkbox" id="ov-idx" onchange="ovSet()"><i class="sw" style="border-color:#b37feb"></i><span id="ov-idx-l">大盤</span></label><label title="同市場大盤（上市看加權、上櫃看櫃買）的 KD，畫在個股 KD 圖下面，週期跟個股 KD 一樣（點 KD 圖依序切 3 / 5 / 1 分 K），時間軸對齊：一眼看個股和大盤的 KD 是不是同步（例如一起高檔、一起死亡交叉）"><input type="checkbox" id="ov-kdidx" onchange="ovSet()"><i class="sw" style="border-color:#4c8dff"></i><span id="ov-kdidx-l">大盤 KD</span></label></div><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas><canvas id="kd-stk-idx" class="kd kd-sub" onclick="kdToggle()" title="同市場大盤（加權 / 櫃買）的 KD，週期跟上面的個股 KD 一樣、時間軸對齊。點一下依序切換 3 分 K → 5 分 K → 1 分 K（三張 KD 圖一起切）；上面勾「大盤 KD」可以收起來"></canvas></div>
     <div class="card chart" id="c-nq"><h3 id="t-nq">那指期</h3><canvas id="jb-nq" class="fill" title="期交所「美國那斯達克100期貨」近月（UNF），跟 CME 的 NQ1! 同一個指數、同月到期，價位幾乎一樣；永豐 API 沒有 CME 的商品。UNF 成交很少，所以線用造市商買一、賣一的中間價畫（每秒更新 1～2 次，即時）；價差太大的那幾筆（造市商換報價的空檔）略過。紅 / 綠 = 比昨天結算高 / 低。只顯示、不進訊號"></canvas></div>
     <div class="card chart" id="c-sox"><h3 id="t-sox">費半</h3><canvas id="jb-sox" class="fill" title="費城半導體指數（SOX）盤中推算：美股 2026-12-07 起 23 小時交易，但 SOX 官方值只在美東 09:30–17:16 發布，台股盤中看不到。這裡用 30 檔成分股在夜盤（台灣 10:00 起；09:00–10:00 是美股維護時段，停在盤後最後價）的即時成交價 × Nasdaq 官方權重算：推算值 = 最近一次官方收盤 × 成分股加權漲跌。用 11/03–12/04 的收盤驗證，跟官方 SOX 每日漲跌最大差 0.001%。夜盤成交少的成分股會停在最後一筆，標題寫有幾檔 15 分鐘內有成交。資料：Nasdaq（api.nasdaq.com），每 30 秒更新。紅 / 綠 = 比官方收盤高 / 低。只顯示、不進訊號"></canvas></div>
@@ -388,6 +395,7 @@ main>.card.lay-hide{display:none!important}
   <section class="card" id="c-hist"><h3>交戰紀錄 <span class="small muted">（做熟悉的股票）</span></h3><div id="hist"></div></section>
   <section class="card" id="c-warr"><h3>權證</h3><div id="warr"></div></section>
   <section class="card span2" id="c-gap"><h3>🔔 開盤策略：建議放空成交值前 5 檔（A 開高 2～7%、B 隔日沖倒貨）＋觀察 <span class="small muted" id="gap-t"></span></h3><div id="gap"></div></section>
+  <section class="card span2" id="c-limit"><h3>🔒 漲跌停 / 尬空風險 <span class="small muted" id="limit-t"></span></h3><div id="limit"></div></section>
   <section class="card span2" id="c-chart"><h3>多空強度曲線（每次估算）</h3><canvas id="chart" class="fill"></canvas></section>
   <section class="card" id="c-pre"><h3>盤前摘要</h3><pre id="pre" class="small" style="white-space:pre-wrap;margin:0;color:var(--muted)"></pre></section>
 </main>
@@ -471,6 +479,9 @@ function renderSite(){const el=$('sitebar');if(!el)return;const s=STATE&&STATE.s
 const GAP_ST={tracking:'追蹤中',closed:'13:25 結案',nodata:'沒查到報價'};
 let GAP_G='rec';
 const GAP_GROUPS=[['rec','建議的 5 檔'],['all','全部'],['A','A 開高 2～7%'],['B','B 隔日沖倒貨'],['top10','前 10%'],['C','C 恐慌開低做多']];
+// 「今天 N 檔：…」那行後面列出是哪幾檔（2026-12-08 加；超過 10 檔就不列，看下面的表）：建議的照建議順序，其他照損益
+const gapList=(arr,key,amtKey)=>!arr.length||arr.length>10?'':'｜'+arr.slice().sort((a,b)=>(a.rec_rank||99)-(b.rec_rank||99)||(a[key]??0)-(b[key]??0))
+  .map(x=>`${esc(x.code)} ${esc(x.name||'')} ${rvPct(x[key],1)}${x[amtKey]!=null?` <span class="small muted">(${rvAmt(x[amtKey])})</span>`:''}${x.close_up?' <span class="rv-tag lim">收漲停</span>':x.hit_up||x.hit_limit_up?' <span class="rv-tag lim">碰漲停</span>':''}`).join('、');
 const gapIn=(x,g)=>g==='all'||(g==='rec'?!!x.rec:g==='top10'?!!x.top10:(x.tags||['A']).includes(g));
 function gapPick(g){GAP_G=g;renderGap();if(RV&&VIEW==='review')renderGapReview();}
 function gapTabs(counts){return `<div class="gap-tabs">${GAP_GROUPS.map(([k,n])=>`<span class="gap-tab ${k===GAP_G?'on':''}" onclick="gapPick('${k}')">${n}${counts&&counts[k]!=null?` <b>${counts[k]}</b>`:''}</span>`).join('')}</div>`;}
@@ -486,7 +497,7 @@ function gapRule(r){r=r||{};
     +`「開盤進」是同一筆改用開盤價進場的損益（研究裡 09:00 進場）。`;}
 function gapCum(c,label,oneDay){if(!c||!c.n)return `<div class="gap-cum muted">${label}：還沒有紀錄（每天 09:05 有開 monitor 才會記）</div>`;
   return `<div class="gap-cum">${label}${oneDay?'':` ${c.days} 天`} ${c.n} 筆：勝率 <b>${f(c.win_rate,0)}%</b>（${c.win} 賺 ${c.loss} 賠）、均賺 ${rvPct(c.avg_win)} 均賠 ${rvPct(c.avg_loss)}、賠率 <b>${c.payoff!=null?f(c.payoff,2):'-'}</b>、每筆 ${rvPct(c.avg,3)}`
-    +`${c.avg_open!=null?`（開盤進 ${rvPct(c.avg_open,3)}）`:''}、1 張合計 ${rvAmt(c.pnl_sum)}${c.hit_up?`、碰漲停 ${c.hit_up}`:''}${c.close_up?`、收漲停 ${c.close_up}`:''}</div>`;}
+    +`${c.avg_open!=null?`（開盤進 ${rvPct(c.avg_open,3)}）`:''}、1 張合計 ${rvAmt(c.pnl_sum)}${c.hit_up?`、碰漲停 ${c.hit_up}`:''}${c.close_up?`、收漲停 ${c.close_up}`:''}${c.hit_up&&c.avg_touch!=null?`<span title="同一批單，改成「盤中一碰漲停就照漲停價回補」（不會被鎖在裡面買不回）。現行的每筆假設 13:25 照漲停價補得到，鎖死時其實補不到，偏樂觀。全市場日 K 回測：現行 +0.27%、一碰就補 +0.09%、收漲停補不到隔天開盤補 −0.03%">；一碰漲停就補的話每筆 ${rvPct(c.avg_touch,3)}</span>`:''}</div>`;}
 function gapDt(cd,big){if(!cd||!['B','rec','all','top10'].includes(GAP_G))return '';big=big||5;
   const one=(c,lab)=>c&&c.n?`${lab} ${c.n} 筆 勝率 <b>${f(c.win_rate,0)}%</b>、每筆 ${rvPct(c.avg,3)}、1 張合計 ${rvAmt(c.pnl_sum)}`:`${lab} 還沒有`;
   const line=(k,n)=>{const s=cd[k]||{};const a=s.big||{},b=s.small||{};if(!a.n&&!b.n)return '';
@@ -500,16 +511,16 @@ function gapGroupTable(gs,title){if(!gs)return '';const rows=GAP_GROUPS.filter((
   return `<table class="rv" style="margin-top:6px"><tr><th>${title}</th><th class="n">筆數</th><th class="n">勝率</th><th class="n">賠率</th><th class="n">每筆</th><th class="n" title="同一筆改用開盤價放空">開盤進</th><th class="n">1 張合計</th><th class="n">收漲停</th></tr>`
     +rows.map(([k,n])=>{const c=gs[k];return `<tr class="${k===GAP_G?'sum':''}"><td>${n}</td><td class="n">${c.n}</td><td class="n">${f(c.win_rate,0)}%</td><td class="n">${c.payoff!=null?f(c.payoff,2):'-'}</td><td class="n">${rvPct(c.avg,3)}</td><td class="n">${rvPct(c.avg_open,3)}</td><td class="n">${rvAmt(c.pnl_sum)}</td><td class="n">${c.close_up||0}</td></tr>`;}).join('')+'</table>';}
 function gapTable(rows,live){rows=(rows||[]).filter(x=>gapIn(x,GAP_G));if(!rows.length)return '<div class="small muted" style="margin:6px 0">這一組沒有股票</div>';const W=(STATE&&STATE.codes)||[];
-  return `<table class="rv"><tr><th>代碼</th><th>組</th><th class="n">開高</th><th class="n" title="昨天的漲跌 %">昨漲</th><th class="n" title="開盤價離漲停幾 %">離漲停</th><th class="n">09:05 價</th><th class="n">${live?'現價':'13:25 價'}</th><th class="n">假設損益</th><th class="n" title="1 張、扣成本後幾元">1 張</th><th class="n" title="同一筆改用開盤價放空的損益">開盤進</th><th class="n" title="進場後往不利方向最多走多遠（放空看最高、做多看最低）；每分鐘取樣，分鐘內的尖點可能漏掉">最大逆向</th><th>狀態</th></tr>`
+  return `<table class="rv"><tr><th>代碼</th><th>組</th><th class="n">開高</th><th class="n" title="昨天的漲跌 %">昨漲</th><th class="n" title="開盤價離漲停幾 %">離漲停</th><th class="n" title="尬空風險（開盤前就知道的）：開盤離漲停多遠 × 前 5 日漲幅，歷史上收在漲停的比例（全市場日 K 2026-03～12，開盤策略範圍 18,012 筆；平均 10%）。收漲停時空單可能買不回。只標示、不擋">尬空</th><th class="n">09:05 價</th><th class="n">${live?'現價':'13:25 價'}</th><th class="n">假設損益</th><th class="n" title="1 張、扣成本後幾元">1 張</th><th class="n" title="同一筆改用開盤價放空的損益">開盤進</th><th class="n" title="進場後往不利方向最多走多遠（放空看最高、做多看最低）；每分鐘取樣，分鐘內的尖點可能漏掉">最大逆向</th><th>狀態</th></tr>`
     +rows.map(x=>{const done=x.net_pct!=null;const net=done?x.net_pct:x.net_now,amt=done?x.pnl:x.pnl_now;const w=W.includes(x.code);
       const st=x.status?(GAP_ST[x.status]||x.status):'13:25 結案';const late=x.exit_kind==='1330';const hit=x.hit_up||x.hit_limit_up;
       return `<tr class="${w?'watch':''}"><td>${esc(x.code)} ${esc(x.name||'')}${w?' <span class="rv-tag watch">監控中</span>':''}</td>`
         +`<td>${(x.tags||['A']).map(t=>`<span class="rv-tag">${t}</span>`).join(' ')}${x.top10?' <span class="rv-tag top">前 10%</span>':''}${x.side==='long'?' <span class="rv-tag watch">做多</span>':''}${x.valid===false&&!x.active?' <span class="rv-tag lim" title="極度恐慌（前一天臺指 VIX ≥40）時這組不成立，只記錄">不成立</span>':''}${x.rec?` <span class="rv-tag top" title="開盤策略建議放空（依盤勢排序的前 5 檔）">建議 #${x.rec_rank||''}</span>`:''}${x.skip&&!(x.valid===false&&x.skip.startsWith('只B'))?` <span class="rv-tag lim" title="開盤策略不建議這檔，照樣記錄">${esc(x.skip)}</span>`:''}${x.near_flag?` <span class="rv-tag lim" title="${esc(x.near_flag)} 離漲停 1.5% 內，已提醒考慮先回補">近漲停</span>`:''}</td>`
-        +`<td class="n">${pct(x.gap,1)}</td><td class="n">${x.ret1!=null?pct(x.ret1,1):'-'}${x.lim_prev?' <span class="rv-tag lim" title="昨天收漲停">停</span>':''}${gapDtTag(x)}</td><td class="n">${x.room!=null?f(x.room,1)+'%':'-'}</td>`
+        +`<td class="n">${pct(x.gap,1)}</td><td class="n">${x.ret1!=null?pct(x.ret1,1):'-'}${x.lim_prev?' <span class="rv-tag lim" title="昨天收漲停">停</span>':''}${gapDtTag(x)}</td><td class="n">${x.room!=null?f(x.room,1)+'%':'-'}</td><td class="n">${x.sq?`<span class="sq ${x.sq.level}" title="${esc(x.sq.text)}">${x.sq.close}%</span>`:'-'}</td>`
         +`<td class="n">${fp(x.entry,x.code)}${x.entry_ts?` <span class="small muted">${esc(x.entry_ts.slice(0,5))}</span>`:''}</td>`
         +`<td class="n">${fp(done?x.exit:x.last,x.code)}</td><td class="n">${rvPct(net)}${!done&&net!=null?' <span class="small muted">目前</span>':''}</td><td class="n">${rvAmt(amt)}</td>`
         +`<td class="n">${x.net_open_pct!=null?rvPct(x.net_open_pct):'-'}</td><td class="n">${x.mae_pct!=null?pct(x.mae_pct,1):'-'}</td>`
-        +`<td>${esc(late?'13:30 收盤價結算':st)}${hit?' <span class="rv-tag lim">碰漲停</span>':''}${x.close_up?' <span class="rv-tag lim">收漲停</span>':''}</td></tr>`;}).join('')+'</table>';}
+        +`<td>${esc(late?'13:30 收盤價結算':st)}${!done&&LIVE&&LIVE.limit&&LIVE.limit[x.code]&&LIVE.limit[x.code].phase&&LIVE.limit[x.code].phase!=='normal'?' '+limTag(LIVE.limit[x.code]):''}${hit?' <span class="rv-tag lim">碰漲停</span>':''}${x.close_up?' <span class="rv-tag lim">收漲停</span>':''}</td></tr>`;}).join('')+'</table>';}
 function gapBasis(b){return (b&&b.length)?`<div class="rv-note">依據：${b.map(esc).join('；')}。損益已扣來回成本 ${STATE&&STATE.gap?STATE.gap.cost:0.235}%；最大逆向、碰漲停是每分鐘取樣，出場價是 13:25 前最後一筆（不是 13:30 收盤價）。</div>`:'';}
 function gapRegime(g){const r=g.regime;if(!r&&!g.scan_time)return '';
   if(!r)return `<div class="small muted" style="margin-bottom:6px">大盤盤勢算不出來（加權指數收盤沒抓到）：照原本規則，只A 也建議、只看昨日成交值排</div>`;
@@ -536,8 +547,8 @@ function renderGap(){const el=$('gap');if(!el)return;const g=STATE&&STATE.gap;
     +gapRegime(g)
     +(g.vix_extreme?`<div class="small" style="color:#ff6b6b;margin-bottom:6px">⚠ 前一天臺指 VIX ${f(g.vix_prev,1)} ≥40（極度恐慌）：只B（隔日沖倒貨、不是 A）、C 恐慌開低做多今天不成立，只記錄；A且B 照樣建議${g.regime&&g.regime.big==='大空頭'?'':'，只A 也照樣建議（大反彈日會大賠）'}</div>`:'')
     +(cands.length?gapTabs(counts):'')
-    +(dn?`<div class="gap-cum">今天 ${GAP_G==='all'?'':gname+' '}${dn} 檔：${dw} 賺 ${dn-dw} 賠，1 張合計 ${rvAmt(dsum)}</div>`:'')
-    +(live&&nowL.length?`<div class="gap-cum">追蹤中 ${nowL.length} 檔，現在平倉的話 1 張合計 ${rvAmt(nowSum)}</div>`:'')
+    +(dn?`<div class="gap-cum">今天 ${GAP_G==='all'?'':gname+' '}${dn} 檔：${dw} 賺 ${dn-dw} 賠，1 張合計 ${rvAmt(dsum)}${gapList(day,'net_pct','pnl')}</div>`:'')
+    +(live&&nowL.length?`<div class="gap-cum">追蹤中 ${nowL.length} 檔，現在平倉的話 1 張合計 ${rvAmt(nowSum)}${gapList(nowL,'net_now','pnl_now')}</div>`:'')
     +(g.dt_note?`<div class="small muted" style="margin-bottom:4px">${esc(g.dt_note)}</div>`:'')
     +(cands.length?gapTable(cands,live):'')+gapCum((g.cum||{})[GAP_G],`實盤累計（${gname}）`)+gapDt(g.cum_dt,g.dt_big)+gapGroupTable(g.cum,'實盤累計')
     +`<div class="rv-note">${gapRule(g.rule)}</div>`+gapBasis(g.basis);}
@@ -592,7 +603,7 @@ async function removeCode(c){const el=$('add-msg');const nm=(STATE.daily[c]||{})
     el.className='msg ok';el.textContent=j.status==='winding'?`${c} ${j.name||''} 已移除；還有 ${j.open} 筆訊號 / 警示在追蹤結果，結案後才停它的報價`:`${c} ${j.name||''} 已移除，報價${STATE.shioaji?'與永豐訂閱':''}已停`;
     if(CUR===c)CUR=null;setTimeout(loadState,300);}
   catch(e){el.className='msg err';el.textContent='送不出去：'+e;}}
-async function loadLive(){try{const r=await fetch('/api/live?_='+Date.now());const j=await r.json();LIVE=(j&&j.quotes)?j:null;applyFast();if(STATE){renderLive();renderSigBadges();}}catch(e){}}
+async function loadLive(){try{const r=await fetch('/api/live?_='+Date.now());const j=await r.json();LIVE=(j&&j.quotes)?j:null;applyFast();if(STATE){renderLive();renderSigBadges();}renderLimit();renderLimAlarm();}catch(e){}}
 // 個股卡片上的 Buy / Sell（2026-11-24）：這檔現在有建議的進場點（monitor 的 ▶ 建議做多 / 做空，LIVE.signal）就在卡片上標出來，
 // 不用切到那一檔也看得到。現價成交 = 實心閃爍「Buy / Sell」；掛單等回 = 虛線「Buy 掛 / Sell 掛」；
 // 結案（到目標 / 逆向 3 tick / 到時 / 未成交）和被過濾擋掉的（⏸）不標。每 3 秒跟著即時資料更新。
@@ -752,8 +763,10 @@ function drawJB(c,o){
   const F=px=>px*dpr;g.font=`${F(11)}px ${getComputedStyle(document.body).fontFamily}`;
   const ref=o.y;const pts=(o.series||[]).map(b=>o.stock?{t:b[0],o:b[1],h:b[2],l:b[3],c:b[4],v:b[5],a:b[6]}:{t:b[0],c:b[1],v:0,a:0}).filter(p=>p.c!=null);
   if(!ref||!pts.length){g.fillStyle='#8b93a3';g.fillText(ref?'等待分時資料…':'等待報價…',F(10),F(20));return;}
-  const padL=F(6),padR=F(o.stock?96:84),padT=F(8),padB=F(16),volH=o.stock?Math.round(H*0.17):0;
-  const x0=padL,x1=W-padR,y0=padT,y1=H-padB-volH-(o.stock?F(4):0);
+  // 大盤量柱（o.vol = live.index_amt[k]：每分鐘成交金額億元；2026-12-08 加）
+  const iv=!o.stock&&o.vol&&o.vol.rows&&o.vol.rows.length?o.vol:null;
+  const padL=F(6),padR=F(o.stock?96:84),padT=F(8),padB=F(16),volH=(o.stock||iv)?Math.round(H*0.17):0;
+  const x0=padL,x1=W-padR,y0=padT,y1=H-padB-volH-((o.stock||iv)?F(4):0);
   const mins=t=>{const [h,m]=t.split(':').map(Number);return Math.min(270,Math.max(0,(h-9)*60+m));};
   const X=m=>x0+(x1-x0)*m/270;
   // 範圍：上下各自依實際走勢（非對稱），昨收永遠在圖內；大跌日不會把線擠在下半部
@@ -777,12 +790,24 @@ function drawJB(c,o){
   g.fillStyle='#8b93a3';g.fillText((o.refLabel||'昨收')+' '+(o.stock?fp(ref):f(ref,0)),x1+F(4),Y(ref)+F(4));
   // 時段分隔與時間軸
   const ticks=[['09:00',0],['10:00',60],['10:30',90],['11:00',120],['12:00',180],['13:00',240],['13:30',270]];
+  const t1330=X(270)-g.measureText('13:30').width;   // 圖窄時 13:00 跟 13:30 會疊在一起：疊到就不寫 13:00
   ticks.forEach(([lab,m])=>{const strong=(m===90||m===180);g.strokeStyle=strong?'#3a4150':'#232833';g.setLineDash(strong?[F(2),F(3)]:[]);g.beginPath();g.moveTo(X(m),y0);g.lineTo(X(m),H-padB);g.stroke();g.setLineDash([]);
-    if(m%60===0||m===270){g.fillStyle='#8b93a3';g.fillText(lab,X(m)-F(m===270?30:14),H-F(4));}});
+    if(m===240&&X(m)-F(14)+g.measureText(lab).width+F(4)>t1330)return;
+    if(m%60===0||m===270){g.fillStyle='#8b93a3';g.fillText(lab,m===270?t1330:X(m)-F(14),H-F(4));}});
   // 現在時間
   const n=new Date();const nm=(n.getHours()-9)*60+n.getMinutes();if(nm>0&&nm<270){g.strokeStyle='#4c8dff';g.globalAlpha=.5;g.beginPath();g.moveTo(X(nm),y0);g.lineTo(X(nm),y1);g.stroke();g.globalAlpha=1;}
   // 成交量
   if(o.stock&&volH){const mv=Math.max(1,...pts.map(p=>p.v||0));const bw=Math.max(F(1),(x1-x0)/270*0.8);pts.forEach(p=>{const hgt=(p.v||0)/mv*volH;g.fillStyle=p.c>=p.o?'rgba(255,77,79,.55)':'rgba(46,204,113,.55)';g.fillRect(X(mins(p.t))-bw/2,H-padB-hgt,bw,hgt);});}
+  // 大盤成交金額：開盤（09:00）和收盤（13:30）集合競價那根一分鐘就是平常的十幾倍，不拿來定刻度，超過的頂到格子上緣、旁邊寫金額
+  if(iv){const rs=iv.rows,auc=t=>t==='09:00'||t>='13:30',vy0=H-padB-volH,body=rs.filter(r=>!auc(r[0])).map(r=>r[1]);
+    const mv=Math.max(1e-6,...(body.length?body:rs.map(r=>r[1])));const bw=Math.max(F(1),(x1-x0)/270*0.8);
+    rs.forEach(r=>{const x=X(mins(r[0])),over=r[1]>mv*1.001,hgt=Math.min(1,r[1]/mv)*volH;
+      g.fillStyle=r[2]?'rgba(255,77,79,.55)':'rgba(46,204,113,.55)';g.fillRect(x-bw/2,H-padB-hgt,bw,hgt);
+      if(over){g.fillStyle='#0f1115';g.fillRect(x-bw/2-F(1),vy0+F(5),bw+F(2),F(2));   // 斷開一截 = 這根沒照比例
+        const lab=`${r[0]==='09:00'?'開':'收'} ${Math.round(r[1])} 億`,tw=g.measureText(lab).width,lx=mins(r[0])<135?x+bw/2+F(3):x-bw/2-tw-F(3);
+        g.fillStyle='rgba(15,17,21,.85)';g.fillRect(lx-F(2),vy0+F(1),tw+F(4),F(13));g.fillStyle='#8b93a3';g.fillText(lab,lx,vy0+F(11));}});
+    const fmt=v=>Math.round(v).toLocaleString('en-US');g.fillStyle='#8b93a3';g.fillText(`量 ${fmt(iv.cum)} 億`,x1+F(4),vy0+F(11));
+    if(iv.prev_cum&&volH>=F(28)){const pc=(iv.cum/iv.prev_cum-1)*100;g.fillStyle='#6b7385';g.fillText(`昨同時 ${pc>0?'+':''}${pc.toFixed(0)}%`,x1+F(4),vy0+F(25));}}
   // 疊圖（畫在價格線底下）：昨天 = 灰色虛線、名稱標在線頭；大盤 = 紫線、名稱和漲跌標在線尾
   const ovLine=(arr,col,dash,lab,atStart)=>{if(arr.length<2)return;g.save();g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=F(1.3);g.globalAlpha=.85;g.beginPath();
     arr.forEach((p,i)=>{const x=X(mins(p.t)),y=Y(p.c);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();g.restore();
@@ -1010,10 +1035,11 @@ function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.
     const k15=LIVE.k15_idx&&LIVE.k15_idx[k];
     $(tid).innerHTML=`${nm} <b class="num ${cls(ix?.chg)}">${ix?f(ix.ref,0):'-'} ${ix?chgTxt(ix.ref,ix.y,0):''}</b>${LIVE.index_stream?'':' <span class="small muted">(MIS 取樣)</span>'}`
       +(k15?` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();idxToggle('k15');">${(K15_DIR[k15.dir]||K15_DIR.na)[0]}${k15.bb&&k15.bb.state!=='inside'?'・'+esc({squeeze:'布林壓縮',break_up:'突破上軌',break_dn:'跌破下軌',over_up:'衝出上軌',over_dn:'跌出下軌'}[k15.bb.state]||''):''}</span>`:'');
-    if(IDX_MODE==='k15')drawK15($(id),{k15,last:ix?.ref,y:ix?.y,index:true});else drawJB($(id),{series:s,y:ix?.y,last:ix?.ref,stock:false});drawKD($(id.replace('jb-','kd-')),{series:s,stock:false,day:k==='t00'?ev?.info?.kd?.idx_day:null});}
+    if(IDX_MODE==='k15')drawK15($(id),{k15,last:ix?.ref,y:ix?.y,index:true});else drawJB($(id),{series:s,y:ix?.y,last:ix?.ref,stock:false,vol:(LIVE.index_amt||{})[k]});drawKD($(id.replace('jb-','kd-')),{series:s,stock:false,day:k==='t00'?ev?.info?.kd?.idx_day:null});}
   const q=LIVE.quotes[CUR];const s=LIVE.series[CUR]||[];
   $('t-stk').innerHTML=`${CUR} ${esc(q?.name||ev?.name||'')} <b class="num ${cls(q?.chg_pct)}${q?limCls(CUR,q.ref):''}">${q?fp(q.ref):'-'} ${q?chgTxt(q.ref,q.y,dec(q.ref)):''}</b> <span class="small muted">— 價 · <span style="color:var(--vwap)">VWAP</span> · ${LIVE.shioaji?'逐筆分K':'MIS 取樣'} · 線：<span style="color:#9aa4b2">壓/撐</span>＝要先測試的價位、<span class="dn">空進</span>/<span class="up">多進</span>＝測試失敗後才掛的進場價、<span style="color:var(--warn)">損</span>、T1/T2</span>`;
   const k15=LIVE.k15&&LIVE.k15[CUR];
+  const lmr=LIVE.limit&&LIVE.limit[CUR];if(lmr&&lmr.phase&&lmr.phase!=='normal')$('t-stk').insertAdjacentHTML('beforeend',' '+limTag(lmr));
   if(k15){const [dl]=K15_DIR[k15.dir]||K15_DIR.na;$('t-stk').insertAdjacentHTML('beforeend',` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();JB_MODE='k15';try{localStorage.setItem('jb_mode','k15');}catch(e){}drawAll();">${dl}${k15.allow?'・'+esc(k15.allow.replace(/（.*）/,'')):''}</span>`);}
   const mk=(STATE&&(STATE.daily[CUR]||{}).market)==='otc'?'o00':'t00',ixn=mk==='o00'?'櫃買':'加權',pv=prevGet(CUR),ixs=(LIVE.index_series||{})[mk]||[],ixy=(LIVE.index||{})[mk]?.y;
   $('ov-prev-l').textContent=pv.rows.length?`昨天走勢（${(pv.d||'').slice(5).replace('-','/')}）`:pv.loading?'昨天走勢（讀取中）':'昨天走勢（沒有資料）';
@@ -1203,7 +1229,7 @@ function drawFlowSeries(fl){const fs=(LIVE&&LIVE.flow_series&&LIVE.flow_series[C
 // 建議做空/做多橫幅：快迴圈確認進場條件成立才出現，會一直閃到到目標/過停損/逾時；只當參考的（sg.ref_only，2026-11-27 起預設）點線框、不閃
 let SIG_KEY=null;
 function renderSignal(){const sg=LIVE&&LIVE.signal&&LIVE.signal[CUR];const el=$('signal');
-  if(!sg){if(SIG_KEY){SIG_KEY=null;document.title=document.title.replace(/^▶[^ ]* /,'');}
+  if(!sg){if(SIG_KEY){SIG_KEY=null;document.title=document.title.split('🚨尬空 ').join('').replace(/^▶[^ ]* /,'');}
     const t=LIVE.time||'';if(t>='13:05'&&t<'13:30'){el.className='signal ended';el.style.animation='none';el.innerHTML='<span class="d">尾盤 13:05 後不發新進場訊號：當沖平倉主導，只處理出場或順回補方向小部位</span>';}
     else{const b=LIVE&&LIVE.sig_block&&LIVE.sig_block[CUR];
       if(b){el.className=`signal ${b.side} ended`;el.style.animation='none';
@@ -1218,7 +1244,7 @@ function renderSignal(){const sg=LIVE&&LIVE.signal&&LIVE.signal[CUR];const el=$(
   const waiting=sg.filled===false&&!ended;if(waiting)el.className+=' wait';
   const zs=sg.zone?`${fp(sg.zone[0])}–${fp(sg.zone[1])}`:'';
   // 只當參考的不放進分頁標題（標題閃字是要你注意進場，參考訊號不需要）
-  const key=sg.side+sg.price+sg.since+(waiting?'w':'');if(key!==SIG_KEY){SIG_KEY=key;const bare=document.title.replace(/^▶[^ ]* /,'');document.title=ref?bare:`▶${sg.side==='short'?'空':'多'}${waiting?'掛':''}${fp(sg.price)} `+bare;}
+  const key=sg.side+sg.price+sg.since+(waiting?'w':'');if(key!==SIG_KEY){SIG_KEY=key;const bare=document.title.split('🚨尬空 ').join('').replace(/^▶[^ ]* /,'');document.title=ref?bare:`▶${sg.side==='short'?'空':'多'}${waiting?'掛':''}${fp(sg.price)} `+bare;}
   const rr=waiting?`報酬風險比 現價 <b>${f(sg.rr_now,1)}</b> → 掛價 <b>${f(sg.rr_zone,1)}</b>`:(sg.zone?`進場區 <b>${zs}</b>${sg.rr_zone!=null?` · 掛價報酬風險比 <b>${f(sg.rr_zone,1)}</b>`:''}`:'');
   // 空間參考：前方第一個支撐 / 壓力很近（報酬風險比不到 1.5）。以前會擋掉這種訊號（空間過濾），驗證沒效後改成只提醒
   const sp=(sg.space?`<span class="d space" title="以前的「空間過濾」：實盤和 69.9 萬個回測訊號都顯示擋掉的並沒有比較差，所以只提醒、不擋">📏 空間參考：${esc(sg.space.text)}（只提醒，不擋訊號）</span>`:'')
@@ -1624,6 +1650,68 @@ function renderPkNotes(force){const el=$('pk-notes');if(!el||!PICK)return;const 
   const by={};ns.forEach(n=>{(by[n.code||'']=by[n.code||'']||[]).push(n);});
   document.querySelectorAll('#picker .pk-pin').forEach(x=>{const L=by[x.dataset.code]||[];x.textContent=L.map(n=>'📌 '+(n.tag?'［'+n.tag+'］':'')+(n.t_text?'⏱'+n.t_text+' ':'')+n.text).join('\n');x.style.display=L.length?'':'none';});}
 // 頂端 📌 數字：盤中是今天的提醒、收盤後是下一個交易日的；點一下到復盤第 8 塊
+// ---------------------------------------------------------------- 漲跌停 / 尬空風險（limitwatch.py，2026-12-08）
+// LIVE.limit = {代碼: 狀態}：監控中的、和開盤策略建議還在追蹤的。phase：warn 離停板 ≤3% / near ≤1.5% / at 在停板價成交還有對手單 / locked 鎖住 / opened 打開
+const LIM_PH={warn:'注意',near:'逼近',at:'在停板',locked:'鎖',opened:'打開'};
+const limMin=m=>m==null?'-':m>=1e8?'排不完':m<1?'<1 分':m<90?`${Math.round(m)} 分`:`${(m/60).toFixed(1)} 時`;
+function limLabel(r){const up=r.side==='up',nm=up?'漲停':'跌停';
+  if(r.phase==='locked')return `🔒 鎖${nm} 封單 ${Number(r.q_total||0).toLocaleString('en-US')}`;
+  if(r.phase==='at')return `${nm}價成交中（沒鎖死）`;if(r.phase==='opened')return `${nm}打開${r.opens?' '+r.opens+' 次':''}`;
+  if(up&&r.surge&&(r.phase==='warn'||r.phase==='near'))return `⚡ 急拉 ${f(r.surge.pct,1)}%｜離漲停 ${f(r.room,1)}%`;
+  return `離${nm} ${f(r.room,1)}%`;}
+function limTip(r){return [r.head||'',...(r.tips||[])].filter(Boolean).join('\n');}
+function limTag(r){const cl=r.side==='dn'?'dn':(r.phase==='warn'||r.phase==='near')?'warn':'';return `<span class="limtag ${cl}" title="${esc(limTip(r))}">${esc(limLabel(r))}</span>`;}
+// 尬空強制警報（2026-12-08；12/09 使用者「不要有彈跳視窗，要有即時通知就好」→ 拿掉全頁視窗和網頁嗶聲）：
+// 即時通知靠 monitor 的警報聲＋Mac 橫幅；這裡只在分頁不在前面時讓標題閃 🚨，切回這個分頁就停。看過的 id 記在 localStorage
+const LIM_SEEN_K='limSeen',LIM_TP='🚨尬空 ';let LIM_FLASH=null;
+function limSeen(){try{return JSON.parse(localStorage.getItem(LIM_SEEN_K)||'{}')||{};}catch(e){return {};}}
+function renderLimAlarm(){const A=(LIVE&&LIVE.limit_alarms)||[];const seen=limSeen();const pend=A.filter(a=>!seen[a.id]);
+  if(pend.length&&document.visibilityState==='visible'&&document.hasFocus()){pend.forEach(a=>seen[a.id]=1);const d=pend[0].d;
+    Object.keys(seen).forEach(k=>{if(!k.startsWith(d))delete seen[k];});try{localStorage.setItem(LIM_SEEN_K,JSON.stringify(seen));}catch(e){}pend.length=0;}
+  if(!pend.length){if(LIM_FLASH){clearInterval(LIM_FLASH);LIM_FLASH=null;}if(document.title.includes(LIM_TP))document.title=document.title.split(LIM_TP).join('');return;}
+  if(!LIM_FLASH){let on=true;LIM_FLASH=setInterval(()=>{const bare=document.title.split(LIM_TP).join('');document.title=on?LIM_TP+bare:bare;on=!on;},1000);}}
+window.addEventListener('focus',renderLimAlarm);document.addEventListener('visibilitychange',renderLimAlarm);
+function limGo(){const el=$('c-limit');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderLimitChip(rows){const el=$('limit-chip');if(!el)return;
+  const rank=r=>(r.stuck?10:0)+({locked:5,at:4,opened:3,near:2,warn:1}[r.phase]||0);
+  const top=rows.filter(r=>r.phase&&r.phase!=='normal'&&(r.stuck||r.phase==='locked'||r.phase==='at'||(r.surge&&r.side==='up'))).sort((a,b)=>rank(b)-rank(a))[0];
+  if(!top){el.textContent='';el.className='fear';el.title='';return;}
+  el.className='fear '+(top.stuck&&['locked','at','near'].includes(top.phase)?'lim3':top.stuck?'lim2':'lim1');
+  el.innerHTML=`${top.stuck?'⚠ ':''}${esc(top.code)} ${esc(top.name||'')} ${esc(limLabel(top))}${top.stuck&&top.who&&top.who.length?'｜'+esc(top.who.join('、')):''}`;
+  el.title=limTip(top)+'\n（點一下看「漲跌停 / 尬空風險」區塊）';}
+function renderLimit(){const el=$('limit');if(!el||!LIVE)return;const L=LIVE.limit||{};const rows=Object.values(L);
+  renderLimitChip(rows);
+  $('limit-t').textContent=LIVE.time?`${LIVE.time} 更新`:'';
+  const act=rows.filter(r=>r.phase&&r.phase!=='normal'),calm=rows.filter(r=>!r.phase||r.phase==='normal');
+  const rk=r=>(r.stuck?10:0)+({locked:5,at:4,opened:3,near:2,warn:1}[r.phase]||0);act.sort((a,b)=>rk(b)-rk(a));
+  const tbl=act.length?`<table class="rv"><tr><th>代碼</th><th>狀態</th><th class="n" title="停板價">停板</th><th class="n" title="停板價那一側排隊的單：限價張數 + 市價張數（市價排最前面）">封單（市價）</th><th class="n" title="封單 ÷ 今天成交量">封單/量</th><th class="n" title="鎖住後（最近 10 分鐘）每分鐘在停板價成交幾張">每分成交</th><th class="n" title="現在掛市價單，照鎖住後的成交速度要多久輪到（13:25 起市價單刪除）">市價單排到</th><th class="n" title="現在掛停板價限價單，排在全部封單後面，要多久輪到">限價單排到</th><th class="n">打開</th><th>誰的單</th></tr>`
+    +act.map(r=>{const up=r.side==='up';const tot=r.q_total||0;
+      return `<tr class="${r.stuck?'watch':''}"><td>${esc(r.code)} ${esc(r.name||'')}${r.watch?'':' <span class="rv-tag" title="開盤策略建議的、沒在監控：只為了漲跌停另外訂閱即時報價">開盤策略</span>'}</td>`
+        +`<td>${limTag(r)}${r.lock_t?` <span class="small muted">${esc(r.lock_t.slice(0,5))} 起</span>`:''}</td><td class="n num ${up?'up':'dn'}">${r.lim??'-'}</td>`
+        +`<td class="n">${r.phase==='locked'||tot?`${Number(r.q||0).toLocaleString('en-US')}${r.qm?`（${Number(r.qm).toLocaleString('en-US')}）`:r.mkt_known===false?'（?）':''}`:'-'}</td>`
+        +`<td class="n">${r.q_ratio!=null?f(r.q_ratio,2):'-'}</td><td class="n">${r.rate!=null?f(r.rate,0):'-'}</td>`
+        +`<td class="n">${r.phase==='locked'?(r.mkt_known===false?'看不到':limMin(r.drain_mkt)):'-'}</td><td class="n">${r.phase==='locked'?limMin(r.drain_lim):'-'}</td>`
+        +`<td class="n">${r.opens||0}</td><td>${(r.who||[]).length?esc(r.who.join('、')):'<span class="muted">—</span>'}</td></tr>`;}).join('')+'</table>':'';
+  const adv=act.filter(r=>r.stuck||r.code===CUR).map(r=>`<div class="lim-adv ${r.side==='dn'?'dn':''} ${r.stuck?'':'calm'}"><b>${esc(r.code)} ${esc(r.name||'')}</b>${r.stuck?` <span class="rv-tag lim">${esc((r.who||[]).join('、'))}</span>`:''}：${esc(r.head||'')}`
+    +`${(r.tips||[]).length?`<ul>${r.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div>`).join('');
+  const watchRec=calm.filter(r=>(r.who||[]).length).map(r=>`${esc(r.code)} ${esc(r.name||'')} 離漲停 ${r.room_up!=null?f(r.room_up,1)+'%':'-'}${r.rec&&r.rec.sq?` <span class="sq ${r.rec.sq.level}" title="${esc(r.rec.sq.text)}">尬空 ${r.rec.sq.close}%</span>`:''}`).join('、');
+  el.innerHTML=(act.length?'':`<div class="small muted" style="margin-bottom:6px">目前監控的股票都離漲跌停 3% 以上${watchRec?'':'，也沒有開盤策略的單在追蹤'}。</div>`)
+    +(watchRec?`<div class="small" style="margin-bottom:6px">追蹤中的單：${watchRec}</div>`:'')+tbl+adv
+    +`<details class="lim-rules"><summary>規則和回測（點開）</summary><ul>
+<li>每 3 秒看一次（永豐即時成交 / 五檔；市價單張數用證交所 MIS 五檔，10 秒一次）。離停板 ≤3% 注意、≤1.5% 逼近、鎖住、出現對手單、封單 5 分鐘內掉一半、打開、13:20 還鎖著。只提醒、不擋單。</li>
+<li><b>強制警報</b>（monitor 專用警報聲「嗶嗶嗶」＋Mac 通知橫幅，--no-sound 也照響；不跳視窗。儀表板分頁不在前面時標題閃 🚨，切回來就停；勿擾 / 專注模式會擋橫幅，聲音照響）：① <b>急拉到 +7.5%</b>——所有在看的股票都叫（monitor 不知道你在券商下的單）；② 你持倉中的空單或開盤策略的空單：逼近漲停 1.5%、鎖漲停、又鎖、13:20 還鎖著。其他：有單的叮咚、監控中沒單的鎖漲停叮咚、鎖住 / 打開寫進警示。</li>
+<li>急拉的定義：漲幅到 +7.5%，而且最近 10 分鐘從最低點拉了 ≥4 個百分點（平均每分鐘 ≥0.4%；個股江波圖上約 65～75 度，圖越窄越陡。字面上的 80～90 度約每分鐘 1%，那時多半快鎖了，所以放寬到這裡）。12/08 訊達 09:08:33 會叫（8 分鐘從 +2.0% 拉到 +7.5%），比 09:12:01 鎖漲停早 3.5 分鐘。
+回測（5 分 K，昨成交值 ≥3 億、第一次盤中碰 +7.5%）：急拉的 42% 碰漲停、30% 收漲停（2,242 次），慢慢漲的 32% / 21%；09:30 前不管急不急都危險（45% / 33%）。「爆量」沒有多帶來區分力（量 ≥ 昨天每根平均 5 倍的跟全部一樣），所以只看斜率。
+在 +7.5% 那刻空單抱著對馬上買回：平均抱著好一點（收漲停隔天開盤補也還 +0.30%），但 22% 會再多賠 3% 以上、收漲停隔天平均開 +2.65%——是風險警報、不是回補訊號。</li>
+<li>撮合：價格優先、同價時間優先，但<b>市價單排在所有限價單前面</b>（含漲停價的限價買單）。鎖漲停要買回：13:25 前掛市價買，排在既有市價買單後面、所有漲停價限價單前面；掛漲停價限價就排到全部封單後面。越早越前面。</li>
+<li>13:25–13:30 收盤集合競價只收限價，盤中沒成交的市價單 13:25 自動刪除；之後只剩 14:00–14:30 盤後定價（收盤價撮合一次）。</li>
+<li>現股當沖先賣沒買回 = 券差：T+1 標借（費率上限每天收盤價 7%）/ 議借（10%）＋強制買回，T+2 起每天強制買回到補齊，費用自付；沒繳清是違約（2026 新制列管 5 年）。</li>
+<li>12/08 訊達：09:05 空 39.7，09:12:01 鎖漲停 41.5 整天沒開。鎖住頭 3 分鐘在漲停價成交 3,182 張，之後 4 小時約 1,500 張；11:27 揭示市價買 6,660 張＋漲停限價買 2,715 張。開盤策略原本每 60 秒查一次，09:12:05 才提醒；這裡 3% 的提醒會在 09:08 叫。</li>
+<li>回測（tw_stocker 5 分 K 2024-02～2026-04，997 檔）：碰漲停後 69% 收漲停（09:30 前碰 72%、12:00 後 63%）；碰跌停只有 51% 收跌停。09:05 空單第一次逼近漲停 1.5% 內，之後 35% 碰漲停、23% 收漲停。漲停打開回落 1% 的一半會再碰漲停。</li>
+<li>開盤前的尬空風險（開盤策略表的「尬空」欄）：開盤離漲停 × 前 5 日漲幅 → 歷史收漲停比例（全市場日 K 2026-03～12，18,012 筆，平均 10%）。危險的那幾格平均反而賺最多，所以只標示、不擋。</li>
+<li>收漲停那天補得到 / 補不到差很多：開盤策略範圍不停損每筆 +0.27%（假設 13:25 照漲停價補得到）、補不到隔天開盤補 −0.03%、一碰漲停就照漲停價補 +0.09%。收漲停的隔天平均開 +2.85%、73% 開高、7% 開在漲停。</li>
+<li>打開後進場（只參考、不發訊號）：漲停打開回落 2% 放空到收盤，09:30 前打開 +0.9%、勝率 55%（203 筆），12:00 後 −0.5%；跌停打開反彈 2% 買進，09:30–10:30 打開 +1.0%、勝率 57%（102 筆）。</li>
+</ul></details>`;}
 function renderNotesChip(){const el=$('notes-chip');if(!el)return;const ns=(STATE&&STATE.notes)||[];
   if(!ns.length){el.textContent='';el.className='fear';el.title='';el.onclick=null;return;}
   el.className='fear note';el.textContent='📌 '+ns.length;
@@ -1658,7 +1746,7 @@ function layOrder(box){const v=layName(box),def=LAY_ORDER[v]||[],saved=(LAY[v]&&
   ids.forEach(id=>{const c=$(id);if(c&&c.parentElement===box)box.appendChild(c);});}
 // 區塊顯示 / 隱藏（2026-12-07）：頂端「👁 區塊」選單，勾掉的區塊不顯示、其他區塊自動補位。盤中、復盤各存一份（LAY[v].hide），
 // 跟版面一樣存在這個瀏覽器；鎖定版面時也能用（隱藏不會是誤拖）。只是不顯示：內容照常更新，警示聲音、通知照常。
-const LAY_LABEL={'c-tse':'加權','c-otc':'櫃買','c-stk':'個股（江波圖 / K 線 / KD）','c-nq':'那指期','c-sox':'費半（推算）','c-plan':'模組 A 進出場計畫','c-factors':'因子','c-gap':'開盤策略','c-flow':'大戶 / 散戶'};
+const LAY_LABEL={'c-limit':'漲跌停 / 尬空','c-tse':'加權','c-otc':'櫃買','c-stk':'個股（江波圖 / K 線 / KD）','c-nq':'那指期','c-sox':'費半（推算）','c-plan':'模組 A 進出場計畫','c-factors':'因子','c-gap':'開盤策略','c-flow':'大戶 / 散戶'};
 const LAY_NAMES={};   // 其餘用標題列的固定文字（layInit 時抓，拿掉括號說明）
 const layLabel=card=>LAY_LABEL[card.id]||LAY_NAMES[card.id]||card.id;
 const layHidden=v=>(LAY[v]&&LAY[v].hide)||[];

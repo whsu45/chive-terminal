@@ -54,7 +54,7 @@
     "dt": {
      "buy": 1648,
      "buy_pct": 4.0,
-     "expect_sell": 941,
+     "expect_sell": 939,
      "list": [
       {
        "broker": "富邦證券",
@@ -62,9 +62,9 @@
        "buy": 1598,
        "sell": 466,
        "pct": 2.75,
-       "n": 296,
-       "rate": 0.557,
-       "mean_f": 0.543
+       "n": 297,
+       "rate": 0.556,
+       "mean_f": 0.541
       },
       {
        "broker": "群益金鼎-內湖",
@@ -135,14 +135,6 @@
     "heavy": false,
     "amp5": 6.82,
     "amp_x_cost": 27.3,
-    "warrants": {
-     "call_vol": 6879,
-     "put_vol": 226,
-     "n_call": 179,
-     "n_put": 18,
-     "n_call_active": 57,
-     "n_put_active": 4
-    },
     "top5": [
      15.7,
      2.6
@@ -150,7 +142,7 @@
     "dt": {
      "buy": 2009,
      "buy_pct": 2.53,
-     "expect_sell": 1174,
+     "expect_sell": 1176,
      "list": [
       {
        "broker": "凱基-台北",
@@ -158,9 +150,9 @@
        "buy": 6550,
        "sell": 5040,
        "pct": 1.9,
-       "n": 352,
-       "rate": 0.574,
-       "mean_f": 0.561
+       "n": 353,
+       "rate": 0.575,
+       "mean_f": 0.562
       },
       {
        "broker": "永豐金-敦北",
@@ -183,10 +175,6 @@
      [
       "info",
       "股本 799 億（偏大）"
-     ],
-     [
-      "ok",
-      "權證 197 檔，昨天有成交的 61 檔、認購 6,879 張"
      ],
      [
       "info",
@@ -228,14 +216,6 @@
     "heavy": false,
     "amp5": 10.52,
     "amp_x_cost": 42.1,
-    "warrants": {
-     "call_vol": 17850,
-     "put_vol": 0,
-     "n_call": 90,
-     "n_put": 0,
-     "n_call_active": 52,
-     "n_put_active": 0
-    },
     "top5": [
      5.2,
      6.6
@@ -261,9 +241,9 @@
        "buy": 185,
        "sell": 35,
        "pct": 0.6,
-       "n": 296,
-       "rate": 0.557,
-       "mean_f": 0.543
+       "n": 297,
+       "rate": 0.556,
+       "mean_f": 0.541
       }
      ],
      "source": "dynamic"
@@ -276,10 +256,6 @@
      [
       "ok",
       "股本 12 億"
-     ],
-     [
-      "ok",
-      "權證 90 檔，昨天有成交的 52 檔、認購 17,850 張"
      ],
      [
       "info",
@@ -324,14 +300,6 @@
     "heavy": false,
     "amp5": 6.57,
     "amp_x_cost": 26.3,
-    "warrants": {
-     "call_vol": 9874,
-     "put_vol": 626,
-     "n_call": 379,
-     "n_put": 30,
-     "n_call_active": 110,
-     "n_put_active": 10
-    },
     "top5": [
      13.8,
      3.7
@@ -339,7 +307,7 @@
     "dt": {
      "buy": 1329,
      "buy_pct": 3.04,
-     "expect_sell": 786,
+     "expect_sell": 787,
      "list": [
       {
        "broker": "凱基-台北",
@@ -347,9 +315,9 @@
        "buy": 2935,
        "sell": 2092,
        "pct": 1.93,
-       "n": 352,
-       "rate": 0.574,
-       "mean_f": 0.561
+       "n": 353,
+       "rate": 0.575,
+       "mean_f": 0.562
       },
       {
        "broker": "元大-台北",
@@ -372,10 +340,6 @@
      [
       "info",
       "股本 472 億（偏大）"
-     ],
-     [
-      "ok",
-      "權證 409 檔，昨天有成交的 120 檔、認購 9,874 張"
      ],
      [
       "info",
@@ -523,9 +487,9 @@
        "buy": 807,
        "sell": 200,
        "pct": 7.65,
-       "n": 352,
-       "rate": 0.574,
-       "mean_f": 0.561
+       "n": 353,
+       "rate": 0.575,
+       "mean_f": 0.562
       }
      ],
      "source": "dynamic"
@@ -585,14 +549,6 @@
     "heavy": false,
     "amp5": 10.1,
     "amp_x_cost": 40.4,
-    "warrants": {
-     "call_vol": 0,
-     "put_vol": 0,
-     "n_call": 0,
-     "n_put": 0,
-     "n_call_active": 0,
-     "n_put_active": 0
-    },
     "top5": [
      2.5,
      5.6
@@ -623,10 +579,6 @@
      [
       "ok",
       "股本 13 億"
-     ],
-     [
-      "no",
-      "沒有權證"
      ],
      [
       "info",
@@ -668,14 +620,6 @@
     "heavy": false,
     "amp5": 10.33,
     "amp_x_cost": 41.3,
-    "warrants": {
-     "call_vol": 926,
-     "put_vol": 0,
-     "n_call": 11,
-     "n_put": 0,
-     "n_call_active": 10,
-     "n_put_active": 0
-    },
     "top5": [
      35.8,
      13.9
@@ -716,10 +660,6 @@
      [
       "info",
       "股本 8 億（偏小）"
-     ],
-     [
-      "ok",
-      "權證 11 檔，昨天有成交的 10 檔、認購 926 張"
      ],
      [
       "ok",
@@ -958,9 +898,9 @@
        "buy": 1158,
        "sell": 1137,
        "pct": 0.22,
-       "n": 352,
-       "rate": 0.574,
-       "mean_f": 0.561
+       "n": 353,
+       "rate": 0.575,
+       "mean_f": 0.562
       }
      ],
      "source": "dynamic"
@@ -1021,14 +961,6 @@
     "heavy": false,
     "amp5": 9.93,
     "amp_x_cost": 39.7,
-    "warrants": {
-     "call_vol": 0,
-     "put_vol": 0,
-     "n_call": 0,
-     "n_put": 0,
-     "n_call_active": 0,
-     "n_put_active": 0
-    },
     "top5": [
      2.9,
      8.4
@@ -1061,10 +993,6 @@
       "股本 5 億（偏小）"
      ],
      [
-      "no",
-      "沒有權證"
-     ],
-     [
       "info",
       "前五大買超佔 3% 量、賣超佔 8%（分散）"
      ],
@@ -1081,12 +1009,6 @@
   }
  ],
  "punished": [
-  "2313",
-  "2485",
-  "3653",
-  "6213",
-  "6272",
-  "8996",
   "3529",
   "4577",
   "6690",
@@ -1123,14 +1045,6 @@
     "heavy": false,
     "amp5": 5.23,
     "amp_x_cost": 20.9,
-    "warrants": {
-     "call_vol": 16912,
-     "put_vol": 39,
-     "n_call": 131,
-     "n_put": 2,
-     "n_call_active": 68,
-     "n_put_active": 2
-    },
     "top5": [
      39.0,
      20.0
@@ -1150,10 +1064,6 @@
      [
       "info",
       "股本 52 億（偏大）"
-     ],
-     [
-      "ok",
-      "權證 133 檔，昨天有成交的 70 檔、認購 16,912 張"
      ],
      [
       "ok",
@@ -1221,7 +1131,7 @@
     "dt": {
      "buy": 896,
      "buy_pct": 8.46,
-     "expect_sell": 503,
+     "expect_sell": 504,
      "list": [
       {
        "broker": "凱基-台北",
@@ -1229,9 +1139,9 @@
        "buy": 1329,
        "sell": 433,
        "pct": 8.46,
-       "n": 352,
-       "rate": 0.574,
-       "mean_f": 0.561
+       "n": 353,
+       "rate": 0.575,
+       "mean_f": 0.562
       }
      ],
      "source": "dynamic"
@@ -1557,6 +1467,6 @@
   }
  ],
  "schema": 2,
- "generated_at": "2026-12-09 07:41",
+ "generated_at": "2026-12-09 15:08",
  "generated_by": "GitHub Actions"
 }

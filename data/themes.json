@@ -212,113 +212,6 @@
    "flat": 0
   },
   {
-   "slug": "probe-card",
-   "title": "探針卡概念股",
-   "desc": "探針卡概念股指供應半導體測試介面的台股：晶圓測試用探針卡、成品測試用測試座（Test Socket）與測試板，以及精密探針與探針卡製程設備。",
-   "members": [
-    {
-     "code": "3581",
-     "name": "博磊",
-     "market": "上櫃",
-     "open": 77.2,
-     "high": 77.2,
-     "low": 77.2,
-     "close": 77.2,
-     "change": 7.0,
-     "pct": 9.97,
-     "volume": 212
-    },
-    {
-     "code": "6223",
-     "name": "旺矽",
-     "market": "上櫃",
-     "open": 4275.0,
-     "high": 4420.0,
-     "low": 4250.0,
-     "close": 4420.0,
-     "change": 400.0,
-     "pct": 9.95,
-     "volume": 976
-    },
-    {
-     "code": "6683",
-     "name": "雍智科技",
-     "market": "上櫃",
-     "open": 788.0,
-     "high": 811.0,
-     "low": 762.0,
-     "close": 800.0,
-     "change": 51.0,
-     "pct": 6.81,
-     "volume": 451
-    },
-    {
-     "code": "7828",
-     "name": "創新服務",
-     "market": "上櫃",
-     "open": 1305.0,
-     "high": 1370.0,
-     "low": 1280.0,
-     "close": 1335.0,
-     "change": 55.0,
-     "pct": 4.3,
-     "volume": 175
-    },
-    {
-     "code": "6510",
-     "name": "精測",
-     "market": "上櫃",
-     "open": 2425.0,
-     "high": 2465.0,
-     "low": 2330.0,
-     "close": 2365.0,
-     "change": 85.0,
-     "pct": 3.73,
-     "volume": 659
-    },
-    {
-     "code": "6515",
-     "name": "穎崴",
-     "market": "上市",
-     "open": 3575.0,
-     "high": 3660.0,
-     "low": 3435.0,
-     "close": 3525.0,
-     "change": 110.0,
-     "pct": 3.22,
-     "volume": 558
-    },
-    {
-     "code": "6217",
-     "name": "中探針",
-     "market": "上櫃",
-     "open": 98.7,
-     "high": 100.5,
-     "low": 96.2,
-     "close": 96.7,
-     "change": 1.9,
-     "pct": 2.0,
-     "volume": 2610
-    },
-    {
-     "code": "8155",
-     "name": "博智",
-     "market": "上櫃",
-     "open": 180.0,
-     "high": 181.5,
-     "low": 170.0,
-     "close": 173.5,
-     "change": -3.0,
-     "pct": -1.7,
-     "volume": 1452
-    }
-   ],
-   "avg_pct": 4.79,
-   "up": 7,
-   "down": 1,
-   "flat": 0
-  },
-  {
    "slug": "machine-tools",
    "title": "工具機概念股",
    "desc": "工具機概念股指製造金屬加工母機與其關鍵零組件的台股：整機有 CNC 車床、立式與臥式加工中心機、龍門機、磨床與沖床，零組件有控制器與主軸。",
@@ -483,6 +376,113 @@
    "avg_pct": 4.79,
    "up": 13,
    "down": 0,
+   "flat": 0
+  },
+  {
+   "slug": "probe-card",
+   "title": "探針卡概念股",
+   "desc": "探針卡概念股指供應半導體測試介面的台股：晶圓測試用探針卡、成品測試用測試座（Test Socket）與測試板，以及精密探針與探針卡製程設備。",
+   "members": [
+    {
+     "code": "3581",
+     "name": "博磊",
+     "market": "上櫃",
+     "open": 77.2,
+     "high": 77.2,
+     "low": 77.2,
+     "close": 77.2,
+     "change": 7.0,
+     "pct": 9.97,
+     "volume": 212
+    },
+    {
+     "code": "6223",
+     "name": "旺矽",
+     "market": "上櫃",
+     "open": 4275.0,
+     "high": 4420.0,
+     "low": 4250.0,
+     "close": 4420.0,
+     "change": 400.0,
+     "pct": 9.95,
+     "volume": 976
+    },
+    {
+     "code": "6683",
+     "name": "雍智科技",
+     "market": "上櫃",
+     "open": 788.0,
+     "high": 811.0,
+     "low": 762.0,
+     "close": 800.0,
+     "change": 51.0,
+     "pct": 6.81,
+     "volume": 451
+    },
+    {
+     "code": "7828",
+     "name": "創新服務",
+     "market": "上櫃",
+     "open": 1305.0,
+     "high": 1370.0,
+     "low": 1280.0,
+     "close": 1335.0,
+     "change": 55.0,
+     "pct": 4.3,
+     "volume": 175
+    },
+    {
+     "code": "6510",
+     "name": "精測",
+     "market": "上櫃",
+     "open": 2425.0,
+     "high": 2465.0,
+     "low": 2330.0,
+     "close": 2365.0,
+     "change": 85.0,
+     "pct": 3.73,
+     "volume": 659
+    },
+    {
+     "code": "6515",
+     "name": "穎崴",
+     "market": "上市",
+     "open": 3575.0,
+     "high": 3660.0,
+     "low": 3435.0,
+     "close": 3525.0,
+     "change": 110.0,
+     "pct": 3.22,
+     "volume": 558
+    },
+    {
+     "code": "6217",
+     "name": "中探針",
+     "market": "上櫃",
+     "open": 98.7,
+     "high": 100.5,
+     "low": 96.2,
+     "close": 96.7,
+     "change": 1.9,
+     "pct": 2.0,
+     "volume": 2610
+    },
+    {
+     "code": "8155",
+     "name": "博智",
+     "market": "上櫃",
+     "open": 180.0,
+     "high": 181.5,
+     "low": 170.0,
+     "close": 173.5,
+     "change": -3.0,
+     "pct": -1.7,
+     "volume": 1452
+    }
+   ],
+   "avg_pct": 4.78,
+   "up": 7,
+   "down": 1,
    "flat": 0
   },
   {
@@ -3687,7 +3687,7 @@
      "volume": 277
     }
    ],
-   "avg_pct": 2.18,
+   "avg_pct": 2.17,
    "up": 13,
    "down": 1,
    "flat": 0

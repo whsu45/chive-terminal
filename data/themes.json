@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-10": 408
  },
- "members_fetched": "2026-12-10",
+ "members_fetched": "2026-12-11",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -212,6 +212,113 @@
    "flat": 0
   },
   {
+   "slug": "probe-card",
+   "title": "探針卡概念股",
+   "desc": "探針卡概念股指供應半導體測試介面的台股：晶圓測試用探針卡、成品測試用測試座（Test Socket）與測試板，以及精密探針與探針卡製程設備。",
+   "members": [
+    {
+     "code": "3581",
+     "name": "博磊",
+     "market": "上櫃",
+     "open": 77.2,
+     "high": 77.2,
+     "low": 77.2,
+     "close": 77.2,
+     "change": 7.0,
+     "pct": 9.97,
+     "volume": 212
+    },
+    {
+     "code": "6223",
+     "name": "旺矽",
+     "market": "上櫃",
+     "open": 4275.0,
+     "high": 4420.0,
+     "low": 4250.0,
+     "close": 4420.0,
+     "change": 400.0,
+     "pct": 9.95,
+     "volume": 976
+    },
+    {
+     "code": "6683",
+     "name": "雍智科技",
+     "market": "上櫃",
+     "open": 788.0,
+     "high": 811.0,
+     "low": 762.0,
+     "close": 800.0,
+     "change": 51.0,
+     "pct": 6.81,
+     "volume": 451
+    },
+    {
+     "code": "7828",
+     "name": "創新服務",
+     "market": "上櫃",
+     "open": 1305.0,
+     "high": 1370.0,
+     "low": 1280.0,
+     "close": 1335.0,
+     "change": 55.0,
+     "pct": 4.3,
+     "volume": 175
+    },
+    {
+     "code": "6510",
+     "name": "精測",
+     "market": "上櫃",
+     "open": 2425.0,
+     "high": 2465.0,
+     "low": 2330.0,
+     "close": 2365.0,
+     "change": 85.0,
+     "pct": 3.73,
+     "volume": 659
+    },
+    {
+     "code": "6515",
+     "name": "穎崴",
+     "market": "上市",
+     "open": 3575.0,
+     "high": 3660.0,
+     "low": 3435.0,
+     "close": 3525.0,
+     "change": 110.0,
+     "pct": 3.22,
+     "volume": 558
+    },
+    {
+     "code": "6217",
+     "name": "中探針",
+     "market": "上櫃",
+     "open": 98.7,
+     "high": 100.5,
+     "low": 96.2,
+     "close": 96.7,
+     "change": 1.9,
+     "pct": 2.0,
+     "volume": 2610
+    },
+    {
+     "code": "8155",
+     "name": "博智",
+     "market": "上櫃",
+     "open": 180.0,
+     "high": 181.5,
+     "low": 170.0,
+     "close": 173.5,
+     "change": -3.0,
+     "pct": -1.7,
+     "volume": 1452
+    }
+   ],
+   "avg_pct": 4.79,
+   "up": 7,
+   "down": 1,
+   "flat": 0
+  },
+  {
    "slug": "machine-tools",
    "title": "工具機概念股",
    "desc": "工具機概念股指製造金屬加工母機與其關鍵零組件的台股：整機有 CNC 車床、立式與臥式加工中心機、龍門機、磨床與沖床，零組件有控制器與主軸。",
@@ -376,113 +483,6 @@
    "avg_pct": 4.79,
    "up": 13,
    "down": 0,
-   "flat": 0
-  },
-  {
-   "slug": "probe-card",
-   "title": "探針卡概念股",
-   "desc": "探針卡概念股指供應半導體測試介面的台股：晶圓測試用探針卡、成品測試用測試座（Test Socket）與測試板，以及精密探針與探針卡製程設備。",
-   "members": [
-    {
-     "code": "3581",
-     "name": "博磊",
-     "market": "上櫃",
-     "open": 77.2,
-     "high": 77.2,
-     "low": 77.2,
-     "close": 77.2,
-     "change": 7.0,
-     "pct": 9.97,
-     "volume": 212
-    },
-    {
-     "code": "6223",
-     "name": "旺矽",
-     "market": "上櫃",
-     "open": 4275.0,
-     "high": 4420.0,
-     "low": 4250.0,
-     "close": 4420.0,
-     "change": 400.0,
-     "pct": 9.95,
-     "volume": 976
-    },
-    {
-     "code": "6683",
-     "name": "雍智科技",
-     "market": "上櫃",
-     "open": 788.0,
-     "high": 811.0,
-     "low": 762.0,
-     "close": 800.0,
-     "change": 51.0,
-     "pct": 6.81,
-     "volume": 451
-    },
-    {
-     "code": "7828",
-     "name": "創新服務",
-     "market": "上櫃",
-     "open": 1305.0,
-     "high": 1370.0,
-     "low": 1280.0,
-     "close": 1335.0,
-     "change": 55.0,
-     "pct": 4.3,
-     "volume": 175
-    },
-    {
-     "code": "6510",
-     "name": "精測",
-     "market": "上櫃",
-     "open": 2425.0,
-     "high": 2465.0,
-     "low": 2330.0,
-     "close": 2365.0,
-     "change": 85.0,
-     "pct": 3.73,
-     "volume": 659
-    },
-    {
-     "code": "6515",
-     "name": "穎崴",
-     "market": "上市",
-     "open": 3575.0,
-     "high": 3660.0,
-     "low": 3435.0,
-     "close": 3525.0,
-     "change": 110.0,
-     "pct": 3.22,
-     "volume": 558
-    },
-    {
-     "code": "6217",
-     "name": "中探針",
-     "market": "上櫃",
-     "open": 98.7,
-     "high": 100.5,
-     "low": 96.2,
-     "close": 96.7,
-     "change": 1.9,
-     "pct": 2.0,
-     "volume": 2610
-    },
-    {
-     "code": "8155",
-     "name": "博智",
-     "market": "上櫃",
-     "open": 180.0,
-     "high": 181.5,
-     "low": 170.0,
-     "close": 173.5,
-     "change": -3.0,
-     "pct": -1.7,
-     "volume": 1452
-    }
-   ],
-   "avg_pct": 4.78,
-   "up": 7,
-   "down": 1,
    "flat": 0
   },
   {
@@ -691,8 +691,7 @@
      "close": 105.0,
      "change": 0.5,
      "pct": 0.48,
-     "volume": 9,
-     "no_trade": true
+     "volume": 9
     }
    ],
    "avg_pct": 4.64,
@@ -2196,18 +2195,6 @@
      "volume": 4104
     },
     {
-     "code": "6127",
-     "name": "九豪",
-     "market": "上櫃",
-     "open": 38.0,
-     "high": 38.5,
-     "low": 37.15,
-     "close": 37.9,
-     "change": 1.55,
-     "pct": 4.26,
-     "volume": 963
-    },
-    {
      "code": "6155",
      "name": "鈞寶",
      "market": "上市",
@@ -2218,6 +2205,18 @@
      "change": 1.75,
      "pct": 4.26,
      "volume": 402
+    },
+    {
+     "code": "6127",
+     "name": "九豪",
+     "market": "上櫃",
+     "open": 38.0,
+     "high": 38.5,
+     "low": 37.15,
+     "close": 37.9,
+     "change": 1.55,
+     "pct": 4.26,
+     "volume": 963
     },
     {
      "code": "2478",
@@ -3688,7 +3687,7 @@
      "volume": 277
     }
    ],
-   "avg_pct": 2.17,
+   "avg_pct": 2.18,
    "up": 13,
    "down": 1,
    "flat": 0
@@ -4743,6 +4742,101 @@
    "flat": 0
   },
   {
+   "slug": "gaas",
+   "title": "砷化鎵概念股",
+   "desc": "砷化鎵概念股指以三五族化合物半導體為主業的台股：上游在砷化鎵（GaAs）或磷化銦（InP）基板上長磊晶片，中游做晶圓代工，下游做射頻功率放大器與微波元件。",
+   "members": [
+    {
+     "code": "5222",
+     "name": "全訊",
+     "market": "上市",
+     "open": 70.4,
+     "high": 73.6,
+     "low": 70.4,
+     "close": 73.6,
+     "change": 3.2,
+     "pct": 4.55,
+     "volume": 89
+    },
+    {
+     "code": "4991",
+     "name": "環宇-KY",
+     "market": "上櫃",
+     "open": 274.0,
+     "high": 280.0,
+     "low": 265.0,
+     "close": 271.0,
+     "change": 7.5,
+     "pct": 2.85,
+     "volume": 2715
+    },
+    {
+     "code": "2455",
+     "name": "全新",
+     "market": "上市",
+     "open": 341.0,
+     "high": 345.0,
+     "low": 326.0,
+     "close": 332.0,
+     "change": 8.0,
+     "pct": 2.47,
+     "volume": 4452
+    },
+    {
+     "code": "8086",
+     "name": "宏捷科",
+     "market": "上櫃",
+     "open": 87.7,
+     "high": 89.1,
+     "low": 86.0,
+     "close": 86.3,
+     "change": 0.8,
+     "pct": 0.94,
+     "volume": 1312
+    },
+    {
+     "code": "4971",
+     "name": "IET-KY",
+     "market": "上櫃",
+     "open": 324.0,
+     "high": 327.5,
+     "low": 307.5,
+     "close": 310.5,
+     "change": 2.5,
+     "pct": 0.81,
+     "volume": 705
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "market": "上櫃",
+     "open": 600.0,
+     "high": 602.0,
+     "low": 555.0,
+     "close": 565.0,
+     "change": 4.0,
+     "pct": 0.71,
+     "volume": 39119
+    },
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "market": "上櫃",
+     "open": 1800.0,
+     "high": 1820.0,
+     "low": 1690.0,
+     "close": 1690.0,
+     "change": -5.0,
+     "pct": -0.29,
+     "volume": 4143
+    }
+   ],
+   "avg_pct": 1.72,
+   "up": 6,
+   "down": 1,
+   "flat": 0
+  },
+  {
    "slug": "cpu",
    "title": "CPU 概念股",
    "desc": "CPU 概念股指供應中央處理器（CPU）本身或其關鍵零組件的台股：處理器設計與處理器矽智財、晶圓代工、承載晶片的 ABF 載板、封裝上方的均熱片、主機板上的 CPU 插槽，以及量產測試用的測試座。",
@@ -4871,101 +4965,6 @@
    "avg_pct": 1.72,
    "up": 7,
    "down": 3,
-   "flat": 0
-  },
-  {
-   "slug": "gaas",
-   "title": "砷化鎵概念股",
-   "desc": "砷化鎵概念股指以三五族化合物半導體為主業的台股：上游在砷化鎵（GaAs）或磷化銦（InP）基板上長磊晶片，中游做晶圓代工，下游做射頻功率放大器與微波元件。",
-   "members": [
-    {
-     "code": "5222",
-     "name": "全訊",
-     "market": "上市",
-     "open": 70.4,
-     "high": 73.6,
-     "low": 70.4,
-     "close": 73.6,
-     "change": 3.2,
-     "pct": 4.55,
-     "volume": 89
-    },
-    {
-     "code": "4991",
-     "name": "環宇-KY",
-     "market": "上櫃",
-     "open": 274.0,
-     "high": 280.0,
-     "low": 265.0,
-     "close": 271.0,
-     "change": 7.5,
-     "pct": 2.85,
-     "volume": 2715
-    },
-    {
-     "code": "2455",
-     "name": "全新",
-     "market": "上市",
-     "open": 341.0,
-     "high": 345.0,
-     "low": 326.0,
-     "close": 332.0,
-     "change": 8.0,
-     "pct": 2.47,
-     "volume": 4452
-    },
-    {
-     "code": "8086",
-     "name": "宏捷科",
-     "market": "上櫃",
-     "open": 87.7,
-     "high": 89.1,
-     "low": 86.0,
-     "close": 86.3,
-     "change": 0.8,
-     "pct": 0.94,
-     "volume": 1312
-    },
-    {
-     "code": "4971",
-     "name": "IET-KY",
-     "market": "上櫃",
-     "open": 324.0,
-     "high": 327.5,
-     "low": 307.5,
-     "close": 310.5,
-     "change": 2.5,
-     "pct": 0.81,
-     "volume": 705
-    },
-    {
-     "code": "3105",
-     "name": "穩懋",
-     "market": "上櫃",
-     "open": 600.0,
-     "high": 602.0,
-     "low": 555.0,
-     "close": 565.0,
-     "change": 4.0,
-     "pct": 0.71,
-     "volume": 39119
-    },
-    {
-     "code": "3081",
-     "name": "聯亞",
-     "market": "上櫃",
-     "open": 1800.0,
-     "high": 1820.0,
-     "low": 1690.0,
-     "close": 1690.0,
-     "change": -5.0,
-     "pct": -0.29,
-     "volume": 4143
-    }
-   ],
-   "avg_pct": 1.72,
-   "up": 6,
-   "down": 1,
    "flat": 0
   },
   {

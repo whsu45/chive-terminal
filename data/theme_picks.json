@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-09T22:24:49.053Z",
- "quote_date": "2026-12-09",
+ "generatedAt": "2026-12-10T02:57:53.731Z",
+ "quote_date": "2026-12-10",
  "method": {
   "strongPool": 10,
   "weakPool": 10,
@@ -16,142 +16,289 @@
  },
  "strong": [
   {
-   "code": "2345",
-   "name": "智邦",
+   "code": "3023",
+   "name": "信邦",
    "market": "上市",
-   "close": 1660,
-   "pct": 9.93,
-   "volume": 9397,
+   "close": 303,
+   "pct": 8.6,
+   "volume": 1504,
    "themes": [
-    "網通概念股",
-    "CPO 概念股",
-    "博通概念股"
+    "連接器概念股"
    ],
    "asOf": "2026-12-09",
-   "verdict": "強力買進",
-   "verdictKey": "STRONG_BUY",
-   "score": 4.35,
+   "verdict": "買進",
+   "verdictKey": "BUY",
+   "score": 2,
    "trend": "RECOVERY",
    "reasons": [
-    "今日 +9.93%，量 9,397 張；所屬族群：網通概念股（平均 +0.93%）、CPO 概念股（平均 +0.61%）、博通概念股（平均 0%）",
-    "策略綜合判斷「強力買進」（分數 +4.35）",
-    "今日觸發「葛蘭碧③ 回測上揚月線支撐」：月線上揚，盤中回測月線 1494.65 收紅K獲撐｜本股歷史 11 次，勝率 18%、平均每筆 +0.64%；跨 42 檔驗證 1136 次，勝率 31%、PF 1.14",
-    "2 日前觸發「葛蘭碧② 上揚月線假跌破」：月線持續上揚（5 日斜率 3.31%）｜本股歷史 9 次，勝率 67%、平均每筆 +8.22%；跨 42 檔驗證 685 次，勝率 29%、PF 0.99",
+    "今日 +8.60%，量 1,504 張；所屬族群：連接器概念股（平均 +2.36%）",
+    "策略綜合判斷「買進」（分數 +2.00）",
     "回升架構：月線上揚且股價站上月線（多頭，回檔不破月線可續抱）",
-    "主力(法人)買＋月線上揚：順勢攻擊（近 10 日 +1,323 張）",
-    "策略部位持有中（2026-12-08 依「葛蘭碧② 上揚月線假跌破」進場，停損 1577.00）"
+    "主力(法人)買＋月線上揚：順勢攻擊（近 10 日 +2,557 張）",
+    "股價沿布林上軌推升（山的左邊，空單禁入）"
    ],
-   "confidence": 2,
-   "confidenceLabel": "高"
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "6271",
+   "name": "同欣電",
+   "market": "上市",
+   "close": 220.5,
+   "pct": 8.35,
+   "volume": 3415,
+   "themes": [
+    "低軌衛星概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "買進",
+   "verdictKey": "BUY",
+   "score": 1.85,
+   "trend": "TRANSITION",
+   "reasons": [
+    "今日 +8.35%，量 3,415 張；所屬族群：低軌衛星概念股（平均 +3.47%）",
+    "策略綜合判斷「買進」（分數 +1.85）",
+    "2 日前觸發「葛蘭碧② 上揚月線假跌破」：月線持續上揚（5 日斜率 3.89%）｜本股歷史 9 次，勝率 33%、平均每筆 -1.75%；跨 42 檔驗證 685 次，勝率 29%、PF 0.99",
+    "轉折過渡：月線方向與股價位置不一致",
+    "主力(法人)買＋月線下彎：低檔抗跌（近 10 日 +3,233 張）",
+    "策略部位持有中（2026-12-08 依「葛蘭碧② 上揚月線假跌破」進場，停損 193.32）"
+   ],
+   "confidence": 0,
+   "confidenceLabel": "低"
   }
  ],
  "weak": [
   {
-   "code": "2465",
-   "name": "麗臺",
+   "code": "6672",
+   "name": "騰輝電子-KY",
    "market": "上市",
-   "close": 114,
-   "pct": -7.32,
-   "volume": 11299,
+   "close": 381.5,
+   "pct": -1.55,
+   "volume": 5922,
    "themes": [
-    "輝達概念股"
+    "CCL 概念股"
    ],
    "asOf": "2026-12-09",
-   "verdict": "強力賣出",
-   "verdictKey": "STRONG_SELL",
-   "score": -5.2,
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -3.9,
    "trend": "REBOUND",
    "reasons": [
-    "今日 -7.32%，量 11,299 張；所屬族群：輝達概念股（平均 -1.38%）",
-    "策略綜合判斷「強力賣出」（分數 -5.20）",
-    "今日觸發「扣抵高點月線即將下彎」：波段高點 173.50（2026-11-13）後第 18 天未再創高｜本股歷史 5 次，10 日後下跌機率 60%（基準 52%）；跨 42 檔 10 日後下跌機率 47%（基準 45%）",
-    "2 日前觸發「葛蘭碧⑤ 跌破下彎月線」：月線扣高轉下彎｜本股歷史 31 次，10 日後下跌機率 55%（基準 52%）；跨 42 檔 10 日後下跌機率 45%（基準 45%）",
+    "今日 -1.55%，量 5,922 張；所屬族群：CCL 概念股（平均 +2.67%）",
+    "策略綜合判斷「賣出」（分數 -3.90）",
+    "2 日前觸發「葛蘭碧⑤ 跌破下彎月線」：月線扣高轉下彎｜本股歷史 32 次，10 日後下跌機率 44%（基準 45%）；跨 42 檔 10 日後下跌機率 45%（基準 45%）",
+    "2 日前觸發「葛蘭碧⑥ 棒打出頭鳥」：月線明顯下彎（5 日斜率 -3.14%）｜本股歷史 8 次，10 日後下跌機率 25%（基準 45%）；跨 42 檔 10 日後下跌機率 47%（基準 45%）",
     "反彈架構：月線下彎且股價在月線下（空頭，反彈是逃命點）",
-    "主力(法人)賣＋月線下彎：多殺多（近 10 日 -3,880 張）"
+    "主力(法人)賣＋月線下彎：多殺多（近 10 日 -3,873 張）"
    ],
-   "confidence": 2,
-   "confidenceLabel": "高"
+   "confidence": 0,
+   "confidenceLabel": "低"
   },
   {
-   "code": "2484",
-   "name": "希華",
-   "market": "上市",
-   "close": 53.8,
-   "pct": -9.88,
-   "volume": 8435,
-   "themes": [
-    "石英元件概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "強力賣出",
-   "verdictKey": "STRONG_SELL",
-   "score": -4.5,
-   "trend": "REBOUND",
-   "reasons": [
-    "今日 -9.88%，量 8,435 張；所屬族群：石英元件概念股（平均 -6.38%）",
-    "策略綜合判斷「強力賣出」（分數 -4.50）",
-    "今日觸發「葛蘭碧⑤ 跌破下彎月線」：月線扣高轉下彎｜本股歷史 22 次，10 日後下跌機率 55%（基準 49%）；跨 42 檔 10 日後下跌機率 45%（基準 45%）",
-    "反彈架構：月線下彎且股價在月線下（空頭，反彈是逃命點）",
-    "主力(法人)賣＋月線下彎：多殺多（近 10 日 -1,551 張）"
-   ],
-   "confidence": 2,
-   "confidenceLabel": "高"
-  },
-  {
-   "code": "3088",
-   "name": "艾訊",
+   "code": "8155",
+   "name": "博智",
    "market": "上櫃",
-   "close": 101.5,
-   "pct": -8.14,
-   "volume": 1580,
+   "close": 173.5,
+   "pct": -1.7,
+   "volume": 1069,
    "themes": [
-    "工業電腦概念股"
+    "探針卡概念股"
    ],
    "asOf": "2026-12-09",
-   "verdict": "強力賣出",
-   "verdictKey": "STRONG_SELL",
-   "score": -4.15,
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -3.5,
    "trend": "REBOUND",
    "reasons": [
-    "今日 -8.14%，量 1,580 張；所屬族群：工業電腦概念股（平均 -1.77%）",
-    "策略綜合判斷「強力賣出」（分數 -4.15）",
-    "今日觸發「葛蘭碧⑤ 跌破下彎月線」：月線扣高轉下彎｜本股歷史 31 次，10 日後下跌機率 58%（基準 47%）；跨 42 檔 10 日後下跌機率 45%（基準 45%）",
-    "⚠ 同時有反向訊號：葛蘭碧③ 回測上揚月線支撐",
+    "今日 -1.70%，量 1,069 張；所屬族群：探針卡概念股（平均 +4.28%）",
+    "策略綜合判斷「賣出」（分數 -3.50）",
+    "今日觸發「葛蘭碧⑦ 反彈無力碰不到月線」：月線下彎｜本股歷史 34 次，10 日後下跌機率 47%（基準 47%）；跨 42 檔 10 日後下跌機率 45%（基準 45%）",
     "反彈架構：月線下彎且股價在月線下（空頭，反彈是逃命點）",
-    "主力(法人)賣＋月線下彎：多殺多（近 10 日 -220 張）"
+    "主力(法人)賣＋月線下彎：多殺多（近 10 日 -943 張）"
    ],
-   "confidence": 2,
-   "confidenceLabel": "高"
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "2376",
+   "name": "技嘉",
+   "market": "上市",
+   "close": 232,
+   "pct": -6.26,
+   "volume": 8968,
+   "themes": [
+    "輝達概念股",
+    "AI 伺服器概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -3.1,
+   "trend": "REBOUND",
+   "reasons": [
+    "今日 -6.26%，量 8,968 張；所屬族群：輝達概念股（平均 +0.64%）、AI 伺服器概念股（平均 -0.13%）",
+    "策略綜合判斷「賣出」（分數 -3.10）",
+    "1 日前觸發「葛蘭碧⑦ 反彈無力碰不到月線」：月線下彎｜本股歷史 37 次，10 日後下跌機率 51%（基準 50%）；跨 42 檔 10 日後下跌機率 45%（基準 45%）",
+    "反彈架構：月線下彎且股價在月線下（空頭，反彈是逃命點）",
+    "主力(法人)賣＋月線下彎：多殺多（近 10 日 -391 張）"
+   ],
+   "confidence": 1,
+   "confidenceLabel": "中"
   }
  ],
  "strongCandidates": [
   {
-   "code": "2345",
-   "name": "智邦",
-   "market": "上市",
-   "close": 1660,
-   "pct": 9.93,
-   "volume": 9397,
+   "code": "5536",
+   "name": "聖暉*",
+   "market": "上櫃",
+   "close": 729,
+   "pct": 9.95,
+   "volume": 1333,
    "themes": [
-    "網通概念股",
-    "CPO 概念股",
-    "博通概念股"
+    "廠務概念股"
    ],
    "asOf": "2026-12-09",
-   "verdict": "強力買進",
-   "verdictKey": "STRONG_BUY",
-   "score": 4.35,
-   "trend": "RECOVERY",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": -0.2,
+   "trend": "TRANSITION",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "3653",
+   "name": "健策",
+   "market": "上市",
+   "close": 5100,
+   "pct": 9.91,
+   "volume": 1315,
+   "themes": [
+    "CPU 概念股",
+    "散熱概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -3.2,
+   "trend": "REBOUND",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "6147",
+   "name": "頎邦",
+   "market": "上櫃",
+   "close": 140,
+   "pct": 9.8,
+   "volume": 13374,
+   "themes": [
+    "封測概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": -1.1,
+   "trend": "REBOUND",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "3605",
+   "name": "宏致",
+   "market": "上市",
+   "close": 118.5,
+   "pct": 9.72,
+   "volume": 2324,
+   "themes": [
+    "連接器概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -1.5,
+   "trend": "TRANSITION",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "5475",
+   "name": "德宏",
+   "market": "上櫃",
+   "close": 152.5,
+   "pct": 9.71,
+   "volume": 5187,
+   "themes": [
+    "CCL 概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -3.2,
+   "trend": "REBOUND",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "2359",
+   "name": "所羅門",
+   "market": "上市",
+   "close": 100,
+   "pct": 9.65,
+   "volume": 5988,
+   "themes": [
+    "機器人概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": 0.1,
+   "trend": "TRANSITION",
    "confidence": 2,
    "confidenceLabel": "高"
+  },
+  {
+   "code": "8374",
+   "name": "羅昇",
+   "market": "上市",
+   "close": 66.9,
+   "pct": 9.14,
+   "volume": 1385,
+   "themes": [
+    "機器人概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": 0.6,
+   "trend": "TRANSITION",
+   "confidence": 2,
+   "confidenceLabel": "高"
+  },
+  {
+   "code": "3023",
+   "name": "信邦",
+   "market": "上市",
+   "close": 303,
+   "pct": 8.6,
+   "volume": 1504,
+   "themes": [
+    "連接器概念股"
+   ],
+   "asOf": "2026-12-09",
+   "verdict": "買進",
+   "verdictKey": "BUY",
+   "score": 2,
+   "trend": "RECOVERY",
+   "confidence": 0,
+   "confidenceLabel": "低"
   },
   {
    "code": "2374",
    "name": "佳能",
    "market": "上市",
-   "close": 51.2,
-   "pct": 9.87,
-   "volume": 11273,
+   "close": 55.6,
+   "pct": 8.59,
+   "volume": 20952,
    "themes": [
     "無人機概念股"
    ],
@@ -164,152 +311,22 @@
    "confidenceLabel": "低"
   },
   {
-   "code": "6865",
-   "name": "偉康科技",
-   "market": "上櫃",
-   "close": 44.5,
-   "pct": 7.88,
-   "volume": 2347,
-   "themes": [
-    "資安概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": 0.4,
-   "trend": "RECOVERY",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "9958",
-   "name": "世紀鋼",
+   "code": "6271",
+   "name": "同欣電",
    "market": "上市",
-   "close": 59.3,
-   "pct": 7.62,
-   "volume": 3440,
+   "close": 220.5,
+   "pct": 8.35,
+   "volume": 3415,
    "themes": [
-    "風電概念股"
+    "低軌衛星概念股"
    ],
    "asOf": "2026-12-09",
-   "verdict": "強力賣出",
-   "verdictKey": "STRONG_SELL",
-   "score": -4.1,
+   "verdict": "買進",
+   "verdictKey": "BUY",
+   "score": 1.85,
    "trend": "TRANSITION",
    "confidence": 0,
    "confidenceLabel": "低"
-  },
-  {
-   "code": "4979",
-   "name": "華星光",
-   "market": "上櫃",
-   "close": 338.5,
-   "pct": 7.46,
-   "volume": 17867,
-   "themes": [
-    "矽光子概念股",
-    "CPO 概念股",
-    "光通訊概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "強力賣出",
-   "verdictKey": "STRONG_SELL",
-   "score": -4.1,
-   "trend": "TRANSITION",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "7765",
-   "name": "中華資安",
-   "market": "上市",
-   "close": 392.5,
-   "pct": 7.24,
-   "volume": 8576,
-   "themes": [
-    "資安概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "賣出",
-   "verdictKey": "SELL",
-   "score": -2.35,
-   "trend": "RECOVERY",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "3078",
-   "name": "僑威",
-   "market": "上櫃",
-   "close": 33.5,
-   "pct": 6.69,
-   "volume": 1784,
-   "themes": [
-    "電源供應器概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": -1.1,
-   "trend": "REBOUND",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "2467",
-   "name": "志聖",
-   "market": "上市",
-   "close": 272,
-   "pct": 6.67,
-   "volume": 1810,
-   "themes": [
-    "半導體設備概念股",
-    "玻璃基板概念股",
-    "FOPLP 概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "賣出",
-   "verdictKey": "SELL",
-   "score": -3.5,
-   "trend": "TRANSITION",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "4541",
-   "name": "晟田",
-   "market": "上櫃",
-   "close": 48.9,
-   "pct": 6.07,
-   "volume": 6995,
-   "themes": [
-    "軍工概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "賣出",
-   "verdictKey": "SELL",
-   "score": -1.5,
-   "trend": "TRANSITION",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "6690",
-   "name": "安碁資訊",
-   "market": "上櫃",
-   "close": 312,
-   "pct": 5.76,
-   "volume": 1249,
-   "themes": [
-    "資安概念股"
-   ],
-   "asOf": "2026-12-09",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": 0.65,
-   "trend": "RECOVERY",
-   "confidence": 2,
-   "confidenceLabel": "高"
   }
  ]
 }

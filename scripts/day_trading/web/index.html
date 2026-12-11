@@ -139,6 +139,7 @@ footer{padding:8px 16px;color:var(--muted);font-size:12px;text-align:center}
 .fear{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;cursor:help}
 .fear.sup{color:#ffd166;border-color:#6b5520}.fear.pull{color:#fff;background:#7a5b00;border-color:#ffd166;animation:pulse 1.2s infinite}
 .fear.hol{color:#9ecbff;border-color:#2b4a6b}.fear.hol0{color:var(--muted)}
+.fear.nf-ask{color:#fff;background:#1f4f8a;border-color:#4d8fd6;cursor:pointer}.fear.nf-off{color:#ff9b9b;border-color:#6b2b2b}
 .fear.lim3{color:#fff;background:#8b1e2b;border-color:#ff5c5c;animation:pulse 1.2s infinite;cursor:pointer}.fear.lim2{color:#ffb020;border-color:#6b5520;cursor:pointer}.fear.lim1{color:var(--muted);cursor:pointer}
 .limtag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid #ff5c5c;color:#ff5c5c;white-space:nowrap;cursor:help}.limtag.dn{border-color:#2ecc71;color:#2ecc71}.limtag.warn{border-color:#6b5520;color:#ffb020}
 .sq{font-size:11px;padding:0 5px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;cursor:help}.sq.高{color:#ff5c5c;border-color:#ff5c5c}.sq.中{color:#ffb020;border-color:#6b5520}.sq.低{color:var(--muted)}
@@ -325,6 +326,7 @@ main>.card.lay-hide{display:none!important}
     <span id="limit-chip" class="fear" onclick="limGo()"></span>
     <span id="hol" class="fear"></span>
     <span id="notes-chip" class="fear"></span>
+    <span id="nf-chip" class="fear"></span>
     <span id="shioaji"></span>
     <span class="phase" id="phase"></span>
     <button class="vbtn" id="view-btn" onclick="toggleView()" title="收盤後的回顧：成績單、每個訊號的結果、被擋掉的訊號、警示、明天的準備">復盤</button>
@@ -1662,7 +1664,7 @@ function limLabel(r){const up=r.side==='up',nm=up?'漲停':'跌停';
 function limTip(r){return [r.head||'',...(r.tips||[])].filter(Boolean).join('\n');}
 function limTag(r){const cl=r.side==='dn'?'dn':(r.phase==='warn'||r.phase==='near')?'warn':'';return `<span class="limtag ${cl}" title="${esc(limTip(r))}">${esc(limLabel(r))}</span>`;}
 // 尬空強制警報（2026-12-08；12/09 使用者「不要有彈跳視窗，要有即時通知就好」→ 拿掉全頁視窗和網頁嗶聲）：
-// 即時通知靠 monitor 的警報聲＋Mac 橫幅；這裡只在分頁不在前面時讓標題閃 🚨，切回這個分頁就停。看過的 id 記在 localStorage
+// 即時通知靠 monitor 的警報聲＋瀏覽器通知（下面 nf*；沒開儀表板才是 Mac 橫幅）；這裡只在分頁不在前面時讓標題閃 🚨，切回這個分頁就停。看過的 id 記在 localStorage
 const LIM_SEEN_K='limSeen',LIM_TP='🚨尬空 ';let LIM_FLASH=null;
 function limSeen(){try{return JSON.parse(localStorage.getItem(LIM_SEEN_K)||'{}')||{};}catch(e){return {};}}
 function renderLimAlarm(){const A=(LIVE&&LIVE.limit_alarms)||[];const seen=limSeen();const pend=A.filter(a=>!seen[a.id]);
@@ -1672,6 +1674,34 @@ function renderLimAlarm(){const A=(LIVE&&LIVE.limit_alarms)||[];const seen=limSe
   if(!LIM_FLASH){let on=true;LIM_FLASH=setInterval(()=>{const bare=document.title.split(LIM_TP).join('');document.title=on?LIM_TP+bare:bare;on=!on;},1000);}}
 window.addEventListener('focus',renderLimAlarm);document.addEventListener('visibilitychange',renderLimAlarm);
 function limGo(){const el=$('c-limit');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+// 儀表板通知（2026-12-10 使用者：「通知點下去會跑出資料夾」）：Mac 橫幅是 osascript 發的，掛在「工序指令編寫程式」名下，
+// 點了會開它的開檔視窗。改成這個頁面自己跳瀏覽器通知：monitor 用 /api/notify/stream 推過來（推的不是輪詢，分頁在背景也即時），
+// 點了切回儀表板、跳到那一檔（尬空警報再捲到漲跌停區）。同一檔只留最新一則（tag）；靜音，聲音照舊由 monitor 播。
+// 要先按一次「🔔 開啟通知」允許；這個頁面連著時 monitor 就不跳 Mac 橫幅，頁面關了或連線斷了自動改回 Mac 橫幅。
+let NF_ES=null;
+function nfPerm(){return ('Notification' in window)?Notification.permission:'unsupported';}
+function nfChip(){const el=$('nf-chip');if(!el)return;const p=nfPerm(),on=NF_ES&&NF_ES.readyState===1;
+  el.className='fear'+(p==='default'?' nf-ask':p==='denied'?' nf-off':'');el.onclick=null;
+  if(p==='granted'){el.textContent=on?'🔔':'🔔 連線中…';el.title=on?'通知：跳瀏覽器通知，點了切回儀表板、跳到那一檔（同一檔只留最新一則）。聲音照舊由 monitor 播':'通知：正在連 monitor；連不上的時候 monitor 會改跳 Mac 橫幅';}
+  else if(p==='default'){el.textContent='🔔 開啟通知';el.title='按一下允許瀏覽器通知：之後通知點了會切回儀表板、跳到那一檔（現在的 Mac 橫幅點了會開「工序指令編寫程式」的資料夾）';
+    el.onclick=async()=>{try{await Notification.requestPermission();}catch(e){}nfStart();nfChip();};}
+  else if(p==='denied'){el.textContent='🔕 通知被封鎖';el.title='瀏覽器封鎖了這個網頁的通知，現在還是跳 Mac 橫幅。要改：網址列左邊的圖示 → 通知 → 允許，再重新整理';}
+  else{el.textContent='';el.title='';}}
+function nfStart(){if(nfPerm()!=='granted'||NF_ES)return;
+  NF_ES=new EventSource('/api/notify/stream');
+  NF_ES.onmessage=e=>{try{nfShow(JSON.parse(e.data));}catch(_){return;}     // 跳出來才回報；沒回報 monitor 3 秒後補 Mac 橫幅
+    fetch('/api/notify/ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:e.lastEventId})}).catch(()=>{});};
+  NF_ES.onopen=nfChip;NF_ES.onerror=nfChip;nfChip();}
+function nfShow(r){const t=String(r.title||''),i=t.indexOf('｜'),alarm=r.kind==='danger';
+  const head=i>0?t.slice(0,i):'',rest=(i>0?t.slice(i+1):t).replace(/^🚨\s*/,'');
+  const title=(alarm?'🚨 ':'')+(head||(alarm?'尬空警報':'大盤'));            // 標題只放「代碼 名稱」，事件寫在內文（標題一行就被截斷）
+  const body=[rest,r.msg].filter(Boolean).join('\n');
+  const n=new Notification(title,{body,tag:(alarm?'alarm-':'nf-')+(r.code||'mkt'),renotify:true,silent:true});
+  n.onclick=()=>{window.focus();nfGo(r.code,alarm);n.close();};}
+function nfGo(c,alarm){if(VIEW!=='live'){VIEW='live';applyView();}
+  if(c&&STATE&&(STATE.codes||[]).includes(c)&&CUR!==c){CUR=c;render();if(LIVE)renderLive();}
+  if(alarm)setTimeout(limGo,200);else window.scrollTo({top:0,behavior:'smooth'});}
+nfStart();nfChip();
 function renderLimitChip(rows){const el=$('limit-chip');if(!el)return;
   const rank=r=>(r.stuck?10:0)+({locked:5,at:4,opened:3,near:2,warn:1}[r.phase]||0);
   const top=rows.filter(r=>r.phase&&r.phase!=='normal'&&(r.stuck||r.phase==='locked'||r.phase==='at'||(r.surge&&r.side==='up'))).sort((a,b)=>rank(b)-rank(a))[0];
@@ -1699,7 +1729,7 @@ function renderLimit(){const el=$('limit');if(!el||!LIVE)return;const L=LIVE.lim
     +(watchRec?`<div class="small" style="margin-bottom:6px">追蹤中的單：${watchRec}</div>`:'')+tbl+adv
     +`<details class="lim-rules"><summary>規則和回測（點開）</summary><ul>
 <li>每 3 秒看一次（永豐即時成交 / 五檔；市價單張數用證交所 MIS 五檔，10 秒一次）。離停板 ≤3% 注意、≤1.5% 逼近、鎖住、出現對手單、封單 5 分鐘內掉一半、打開、13:20 還鎖著。只提醒、不擋單。</li>
-<li><b>強制警報</b>（monitor 專用警報聲「嗶嗶嗶」＋Mac 通知橫幅，--no-sound 也照響；不跳視窗。儀表板分頁不在前面時標題閃 🚨，切回來就停；勿擾 / 專注模式會擋橫幅，聲音照響）：① <b>急拉到 +7.5%</b>——所有在看的股票都叫（monitor 不知道你在券商下的單）；② 你持倉中的空單或開盤策略的空單：逼近漲停 1.5%、鎖漲停、又鎖、13:20 還鎖著。其他：有單的叮咚、監控中沒單的鎖漲停叮咚、鎖住 / 打開寫進警示。</li>
+<li><b>強制警報</b>（monitor 專用警報聲「嗶嗶嗶」＋通知，--no-sound 也照響；不跳視窗。按過右上「🔔 開啟通知」是瀏覽器通知，點了跳到漲跌停區；沒開儀表板才是 Mac 橫幅。儀表板分頁不在前面時標題閃 🚨，切回來就停；勿擾 / 專注模式會擋通知，聲音照響）：① <b>急拉到 +7.5%</b>——所有在看的股票都叫（monitor 不知道你在券商下的單）；② 你持倉中的空單或開盤策略的空單：逼近漲停 1.5%、鎖漲停、又鎖、13:20 還鎖著。其他：有單的叮咚、監控中沒單的鎖漲停叮咚、鎖住 / 打開寫進警示。</li>
 <li>急拉的定義：漲幅到 +7.5%，而且最近 10 分鐘從最低點拉了 ≥4 個百分點（平均每分鐘 ≥0.4%；個股江波圖上約 65～75 度，圖越窄越陡。字面上的 80～90 度約每分鐘 1%，那時多半快鎖了，所以放寬到這裡）。12/08 訊達 09:08:33 會叫（8 分鐘從 +2.0% 拉到 +7.5%），比 09:12:01 鎖漲停早 3.5 分鐘。
 回測（5 分 K，昨成交值 ≥3 億、第一次盤中碰 +7.5%）：急拉的 42% 碰漲停、30% 收漲停（2,242 次），慢慢漲的 32% / 21%；09:30 前不管急不急都危險（45% / 33%）。「爆量」沒有多帶來區分力（量 ≥ 昨天每根平均 5 倍的跟全部一樣），所以只看斜率。
 在 +7.5% 那刻空單抱著對馬上買回：平均抱著好一點（收漲停隔天開盤補也還 +0.30%），但 22% 會再多賠 3% 以上、收漲停隔天平均開 +2.65%——是風險警報、不是回補訊號。</li>

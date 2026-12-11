@@ -20,10 +20,21 @@
   Mac 系統通知橫幅照跳（不看 DAYTRADE_BANNER）。不跳要按掉的視窗（2026-12-09 使用者：「不要有彈跳視窗，要有即時通知就好」）。
   注意：勿擾 / 專注模式會擋掉橫幅，警報聲照響。真的要關：DAYTRADE_DANGER=0（改回一般叮咚＋橫幅）。
 
+儀表板通知（2026-12-10 使用者：「通知點下去會跑出資料夾」→ 改成儀表板通知）：
+  osascript 發的橫幅掛在「工序指令編寫程式」名下，點下去會打開它的開檔視窗。現在每則通知先放進 feed，
+  儀表板（瀏覽器允許通知時）用 /api/notify/stream 收、自己跳瀏覽器通知：點了切回儀表板、跳到那一檔；同一檔只留最新一則。
+  有儀表板在收時就不跳 Mac 橫幅；送出 3 秒內沒有儀表板回報「跳出來了」（分頁剛關、連線斷了、跳通知失敗）才補 Mac 橫幅。
+  沒開儀表板就跟以前一樣。
+  聲音照舊由 monitor 播（瀏覽器通知是靜音的，不會響兩次）。DAYTRADE_BANNER=0 一般通知兩種都不跳；尬空警報照跳。
+
     python3 notify.py           # 試聽：先「叮」（進場），再「叮咚」（出場），Mac 會跳一則測試橫幅
 """
+import collections
+import json
 import math
 import os
+import re
+import secrets
 import struct
 import subprocess
 import sys
@@ -43,6 +54,16 @@ SOUND_VER = 2            # 改音色就加 1（快取的音效檔名帶版本）
 MIN_GAP = 1.5            # 兩聲之間至少隔幾秒（同時好幾檔出訊號時不要疊在一起變成噪音）
 _lock = threading.Lock()
 _last_play = 0.0
+
+# 儀表板通知的 feed（見檔頭）
+FALLBACK_SECS = 3.0      # 送出幾秒內沒有儀表板收到就補 Mac 橫幅
+REPLAY_SECS = 60         # 儀表板斷線重連時，補送幾秒內漏掉的
+_BOOT = secrets.token_hex(3)                         # 這次程序的代號：monitor 重開後舊的事件編號作廢
+_feed = collections.deque(maxlen=200)
+_seq = 0
+_cond = threading.Condition()
+_web_clients = 0
+_CODE_RE = re.compile(r"^(\d{4,6}[A-Z]?) ")
 
 
 BRIGHT = [(1.0, 1.0), (2.0, 0.32), (3.01, 0.12), (4.17, 0.05)]     # 清脆：泛音多
@@ -137,9 +158,8 @@ def _as(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def banner(title, msg):
-    """Mac 系統通知橫幅（不開網頁也看得到）；其他系統不做。"""
-    if not (BANNER and sys.platform == "darwin"):
+def _osascript(title, msg):
+    if sys.platform != "darwin":
         return
     try:
         subprocess.Popen(["osascript", "-e", f"display notification {_as(msg[:200])} with title {_as(title[:80])}"],
@@ -148,8 +168,99 @@ def banner(title, msg):
         print(f"[通知] 橫幅失敗：{str(e)[:80]}")
 
 
+def banner(title, msg):
+    """Mac 系統通知橫幅（不開網頁也看得到）；其他系統不做。"""
+    if BANNER:
+        _osascript(title, msg)
+
+
+# ------------------------------------------------------------ 儀表板通知（見檔頭）
+
+def web_attach():
+    """儀表板開始收通知（/api/notify/stream 連上，而且瀏覽器允許通知）。"""
+    global _web_clients
+    with _cond:
+        _web_clients += 1
+
+
+def web_detach():
+    global _web_clients
+    with _cond:
+        _web_clients = max(0, _web_clients - 1)
+
+
+def web_clients():
+    return _web_clients
+
+
+def _fallback(rec):
+    """送出 FALLBACK_SECS 秒後還沒有儀表板收到 → 補 Mac 橫幅。"""
+    if not rec.get("sent"):
+        _osascript(rec["title"], rec["msg"])
+
+
+def push(kind, title, msg=""):
+    """放進 feed 給儀表板。現在有儀表板在收：等它送，沒送到才補 Mac 橫幅；沒有：直接跳 Mac 橫幅。回傳這筆。"""
+    global _seq
+    m = _CODE_RE.match(str(title))
+    with _cond:
+        _seq += 1
+        rec = {"id": _seq, "ts": time.time(), "kind": kind, "title": str(title), "msg": str(msg or ""), "code": m.group(1) if m else None}
+        _feed.append(rec)
+        watched = _web_clients > 0
+        _cond.notify_all()
+    if watched:
+        t = threading.Timer(FALLBACK_SECS, _fallback, (rec,))
+        t.daemon = True
+        t.start()
+    else:
+        _osascript(rec["title"], rec["msg"])
+    return rec
+
+
+def event_id(rec):
+    return f"{_BOOT}-{rec['id']}"
+
+
+def resume_from(last_event_id):
+    """儀表板（重新）連上時從哪一筆之後送：同一次程序、REPLAY_SECS 內漏掉的補送；第一次連上或 monitor 重開過，只送之後的。"""
+    boot, _, n = str(last_event_id or "").partition("-")
+    with _cond:
+        if boot == _BOOT and n.isdigit():
+            cut = time.time() - REPLAY_SECS
+            older = [r["id"] for r in _feed if r["id"] <= int(n) or r["ts"] < cut]
+            return max(older) if older else 0
+        return _seq
+
+
+def wait_feed(after, timeout):
+    """等 after 之後的新通知（最多 timeout 秒）→ [rec…]（可能是空的）。"""
+    with _cond:
+        if not any(r["id"] > after for r in _feed):
+            _cond.wait(timeout)
+        return [r for r in _feed if r["id"] > after]
+
+
+def ack(eid):
+    """儀表板確認跳出瀏覽器通知了（POST /api/notify/ack）。寫進連線不算數：分頁剛關時寫得進去但沒人收，要頁面回報才算送到。"""
+    boot, _, n = str(eid or "").partition("-")
+    if boot != _BOOT or not n.isdigit():
+        return False
+    with _cond:
+        rec = next((r for r in _feed if r["id"] == int(n)), None)
+    if rec:
+        rec["sent"] = True
+    return bool(rec)
+
+
+def sse(rec):
+    """一筆通知 → Server-Sent Events 的一段。"""
+    data = {k: rec[k] for k in ("kind", "title", "msg", "code", "ts")}
+    return f"id: {event_id(rec)}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
 def alarm(title, msg=""):
-    """尬空強制警報：終端機、專用警報聲（不看 ENABLED / MIN_GAP）、Mac 橫幅（不看 BANNER）；不跳視窗。DAYTRADE_DANGER=0 改回一般叮咚。"""
+    """尬空強制警報：終端機、專用警報聲（不看 ENABLED / MIN_GAP）、通知（儀表板 / Mac 橫幅，不看 BANNER）；不跳視窗。DAYTRADE_DANGER=0 改回一般叮咚。"""
     global _last_play
     if not DANGER:
         return notify("exit", title, msg)
@@ -157,16 +268,11 @@ def alarm(title, msg=""):
     with _lock:
         _last_play = time.time()
     play("danger")
-    if sys.platform == "darwin":
-        try:
-            subprocess.Popen(["osascript", "-e", f"display notification {_as(msg[:200])} with title {_as(title[:80])}"],
-                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        except Exception as e:
-            print(f"[通知] 橫幅失敗：{str(e)[:80]}")
+    push("danger", title, msg)
 
 
 def notify(kind, title, msg=""):
-    """kind = entry / exit / kd。聲音太密時（MIN_GAP 內）只跳橫幅、不重複發聲；終端機一律印一行。"""
+    """kind = entry / exit / kd。聲音太密時（MIN_GAP 內）只跳通知、不重複發聲；終端機一律印一行。"""
     global _last_play
     print(f"[通知] {({'entry': '🔔', 'kd': '📶'}).get(kind, '🔕')} {title}" + (f"｜{msg}" if msg else ""))
     if ENABLED:
@@ -177,7 +283,8 @@ def notify(kind, title, msg=""):
                 _last_play = now
         if ok:
             play(kind)
-    banner(title, msg)
+    if BANNER:
+        push(kind, title, msg)
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["alarm"]:

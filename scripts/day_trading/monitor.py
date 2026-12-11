@@ -692,6 +692,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(WEB.snapshot())
         if path == "/api/live":
             return self._send(WEB.live_json())
+        if path == "/api/notify/stream":
+            return self._notify_stream()
         if path == "/api/quote":
             mon = getattr(WEB, "monitor", None)
             return self._send(mon.quote_json() if mon else '{"on": false}')
@@ -723,11 +725,44 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(tomorrow_json(codes))
         self._send('{"error":"not found"}', code=404)
 
+    def _notify_stream(self):
+        """
+        GET /api/notify/stream（2026-12-10）：儀表板通知的推送通道（Server-Sent Events）。瀏覽器允許通知的儀表板才連；
+        連著的時候 notify 不跳 Mac 橫幅，改由頁面跳瀏覽器通知（點了跳到那一檔）。用推的不用輪詢：分頁在背景時瀏覽器會把
+        計時器放慢到一分鐘一次，推送的事件不受影響。每 5 秒送一行註解保持連線，也順便發現分頁已經關了。
+        """
+        try:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(b"retry: 2000\n\n")
+            self.wfile.flush()
+        except ConnectionError:
+            self.close_connection = True
+            return
+        after = notify.resume_from(self.headers.get("Last-Event-ID"))
+        notify.web_attach()
+        try:
+            while True:
+                recs = notify.wait_feed(after, 5)
+                if not recs:
+                    self.wfile.write(b": ping\n\n")
+                for r in recs:
+                    self.wfile.write(notify.sse(r).encode("utf-8"))      # 送到要等頁面 POST /api/notify/ack 回報，沒回報 notify 會補 Mac 橫幅
+                    after = r["id"]
+                self.wfile.flush()
+        except (ConnectionError, OSError):
+            pass
+        finally:
+            notify.web_detach()
+            self.close_connection = True
+
     def do_POST(self):
-        """POST /api/position（持倉面板）、/api/select（選股模式選標的）、/api/notes（盤後筆記）。只綁 127.0.0.1；要求 JSON（跨站表單送不了）且 Origin 是本機。"""
+        """POST /api/position（持倉面板）、/api/select（選股模式選標的）、/api/notes（盤後筆記）、/api/notify/ack（儀表板通知跳出來了）。只綁 127.0.0.1；要求 JSON（跨站表單送不了）且 Origin 是本機。"""
         path = urllib.parse.urlparse(self.path).path
         mon = getattr(WEB, "monitor", None)
-        if not ((path in ("/api/position", "/api/add", "/api/remove") and mon) or path in ("/api/select", "/api/notes")):
+        if not ((path in ("/api/position", "/api/add", "/api/remove") and mon) or path in ("/api/select", "/api/notes", "/api/notify/ack")):
             return self._send('{"error":"not found"}', code=404)
         origin = self.headers.get("Origin") or ""
         host = (urllib.parse.urlparse(origin).hostname or "") if origin else "127.0.0.1"
@@ -741,7 +776,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except Exception:
             return self._send('{"error":"bad json"}', code=400)
         code = body.get("code") if isinstance(body, dict) else None
-        ok, res = (WEB.select(body) if path == "/api/select" else notes_post(body) if path == "/api/notes" else mon.add_code(code) if path == "/api/add"
+        ok, res = (WEB.select(body) if path == "/api/select" else (True, {"ok": notify.ack(body.get("id") if isinstance(body, dict) else None)}) if path == "/api/notify/ack" else notes_post(body) if path == "/api/notes" else mon.add_code(code) if path == "/api/add"
                    else mon.remove_code(code) if path == "/api/remove" else mon.position_action(body))
         self._send(json.dumps(res, ensure_ascii=False, default=str), code=200 if ok else 400)
 
@@ -3225,7 +3260,7 @@ class Monitor:
             return None
 
     def _notify(self, kind, c, title, msg=""):
-        """出現建議進出場點時發聲（進場「叮」、出場「叮咚」）＋ Mac 系統通知橫幅，不用開儀表板網頁（notify.py）。
+        """出現建議進出場點時發聲（進場「叮」、出場「叮咚」）＋ 通知（儀表板開著就跳瀏覽器通知、點了跳到那一檔，沒開才跳 Mac 橫幅；notify.py）。
         被過濾擋掉的、只記錄的觀察不叫。失敗只印一行，不影響盤中流程。"""
         try:
             name = (self.daily.get(c) or {}).get("name", "")
@@ -3275,7 +3310,7 @@ class Monitor:
         成交價、五檔、量用永豐串流（即時）；市價單張數用證交所 MIS 五檔（會揭示「市價」那一檔，10 秒一次），兩邊取大的。
         開盤策略建議、沒在監控的：另外訂閱即時報價（不回補逐筆、不花查詢額度）並加進 MIS 查詢。
         通知（2026-12-08 使用者：「要強制通知使用者被尬空的危險」）：
-          強制警報（notify.alarm：專用警報聲，--no-sound 也照響；Mac 通知橫幅；儀表板分頁標題閃 🚨；不跳視窗——2026-12-09 使用者「不要有彈跳視窗」）：
+          強制警報（notify.alarm：專用警報聲，--no-sound 也照響；儀表板瀏覽器通知（沒開儀表板才跳 Mac 橫幅）；儀表板分頁標題閃 🚨；不跳視窗——2026-12-09 使用者「不要有彈跳視窗」）：
             - 急拉到 +7.5%（limitwatch 的 surge）：所有在看的股票都叫——monitor 不知道你在券商下的單，監控中的都當作可能有空單；
             - 你的空單（持倉面板標「持倉中」）或開盤策略的空單：逼近漲停 1.5%、鎖漲停、又鎖、13:20 還鎖著。
           叮咚＋橫幅：有單的其他事件（打開、封單掉一半、出現委賣、跌停那一側的多單）；監控中、沒有單的鎖漲停 / 又鎖。
@@ -3353,7 +3388,7 @@ class Monitor:
     LIMIT_FORCE = ("near", "lock", "relock", "last_call")     # 有空單時，漲停這一側哪些事件強制警報（急拉 surge 一律強制）
 
     def _limit_alarm(self, c, t, now, e, title, body):
-        """尬空強制警報：終端機＋專用警報聲＋Mac 橫幅（notify.alarm），儀表板分頁標題閃（live.limit_alarms），寫進警示列表。"""
+        """尬空強制警報：終端機＋專用警報聲＋通知（notify.alarm：儀表板瀏覽器通知，沒開才跳 Mac 橫幅），儀表板分頁標題閃（live.limit_alarms），寫進警示列表。"""
         d = now.strftime("%Y-%m-%d")
         self.limit_alarms = [a for a in self.limit_alarms if a["d"] == d][-40:]
         self.limit_alarms.append({"id": f"{d}-{c}-{e['kind']}-{e['at']}", "d": d, "at": e["at"], "code": c, "name": t["name"],
@@ -4114,7 +4149,7 @@ def main():
     ap.add_argument("--verbose", action="store_true", help="印出每個因子的說明")
     ap.add_argument("--brief", action="store_true", help="精簡輸出")
     ap.add_argument("--no-shioaji", action="store_true", help="不使用永豐 API")
-    ap.add_argument("--no-sound", action="store_true", help="出現建議進出場點時不要發聲、不跳系統通知（也可設 DAYTRADE_SOUND=0）；尬空強制警報照響、照跳橫幅，要關另設 DAYTRADE_DANGER=0")
+    ap.add_argument("--no-sound", action="store_true", help="出現建議進出場點時不要發聲、不跳系統通知（也可設 DAYTRADE_SOUND=0）；尬空強制警報照響、照跳通知，要關另設 DAYTRADE_DANGER=0")
     ap.add_argument("--big-lot", type=int, default=0, help="固定大單門檻（張）；預設 0 = 依金額與當日分布自動推算")
     ap.add_argument("--big-amount", type=float, default=None, help="大單金額門檻（元），預設 .env 的 BIG_LOT_AMOUNT 或 500 萬")
     ap.add_argument("--refresh", action="store_true", help="重抓盤前資料（忽略今日快取）")
@@ -4125,7 +4160,7 @@ def main():
     if a.no_sound:
         notify.ENABLED = notify.BANNER = False
     elif a.web or not a.once:
-        print("[通知] 出現建議進出場點會發聲：進場「叮」、出場「叮咚」" + ("，並跳系統通知橫幅" if sys.platform == "darwin" else "") + "（--no-sound 關掉）")
+        print("[通知] 出現建議進出場點會發聲：進場「叮」、出場「叮咚」" + "，並跳通知（儀表板開著、按過「🔔 開啟通知」就跳瀏覽器通知，點了跳到那一檔" + ("；沒開儀表板改跳 Mac 橫幅）" if sys.platform == "darwin" else "）") + "（--no-sound 關掉）")
         print("[通知] 主訊號（支撐壓力做空 / 做多）" + ("照舊「▶ 建議」＋叮（DAYTRADE_MAIN_NOTIFY=1）" if Monitor.MAIN_NOTIFY
               else "只當參考：不叮、不寫建議（回測沒有優勢；DAYTRADE_MAIN_NOTIFY=1 恢復）"))
     import signal

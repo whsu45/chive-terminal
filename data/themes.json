@@ -1,7 +1,7 @@
 {
  "quote_date": "2026-12-10",
- "quote_time": "13:33:00",
- "quote_source": "mis",
+ "quote_time": null,
+ "quote_source": "close",
  "intraday": false,
  "date_counts": {
   "2026-12-10": 408
@@ -24,7 +24,7 @@
      "close": 67.4,
      "change": 6.1,
      "pct": 9.95,
-     "volume": 1621
+     "volume": 1634
     },
     {
      "code": "2359",
@@ -36,7 +36,7 @@
      "close": 100.0,
      "change": 8.8,
      "pct": 9.65,
-     "volume": 6128
+     "volume": 6206
     },
     {
      "code": "2464",
@@ -48,7 +48,7 @@
      "close": 184.5,
      "change": 13.0,
      "pct": 7.58,
-     "volume": 39618
+     "volume": 39994
     },
     {
      "code": "6215",
@@ -60,7 +60,7 @@
      "close": 75.1,
      "change": 4.7,
      "pct": 6.68,
-     "volume": 1007
+     "volume": 1016
     },
     {
      "code": "6188",
@@ -72,7 +72,7 @@
      "close": 51.2,
      "change": 2.3,
      "pct": 4.7,
-     "volume": 1826
+     "volume": 1854
     },
     {
      "code": "2049",
@@ -84,7 +84,7 @@
      "close": 319.0,
      "change": 11.5,
      "pct": 3.74,
-     "volume": 9575
+     "volume": 9760
     },
     {
      "code": "1590",
@@ -96,7 +96,7 @@
      "close": 981.0,
      "change": 14.0,
      "pct": 1.45,
-     "volume": 759
+     "volume": 772
     }
    ],
    "avg_pct": 6.25,
@@ -119,7 +119,7 @@
      "close": 64.6,
      "change": 5.8,
      "pct": 9.86,
-     "volume": 241563
+     "volume": 242421
     },
     {
      "code": "2467",
@@ -131,7 +131,7 @@
      "close": 290.5,
      "change": 18.5,
      "pct": 6.8,
-     "volume": 2638
+     "volume": 2682
     },
     {
      "code": "6187",
@@ -143,7 +143,7 @@
      "close": 787.0,
      "change": 47.0,
      "pct": 6.35,
-     "volume": 2288
+     "volume": 2361
     },
     {
      "code": "3583",
@@ -155,7 +155,7 @@
      "close": 418.0,
      "change": 17.0,
      "pct": 4.24,
-     "volume": 723
+     "volume": 744
     },
     {
      "code": "5443",
@@ -167,7 +167,7 @@
      "close": 77.5,
      "change": 2.9,
      "pct": 3.89,
-     "volume": 495
+     "volume": 502
     },
     {
      "code": "3455",
@@ -179,7 +179,7 @@
      "close": 143.5,
      "change": 5.0,
      "pct": 3.61,
-     "volume": 778
+     "volume": 790
     },
     {
      "code": "5234",
@@ -191,7 +191,7 @@
      "close": 222.0,
      "change": 6.5,
      "pct": 3.02,
-     "volume": 119
+     "volume": 124
     },
     {
      "code": "3481",
@@ -203,7 +203,7 @@
      "close": 33.75,
      "change": 0.85,
      "pct": 2.58,
-     "volume": 60191
+     "volume": 61868
     }
    ],
    "avg_pct": 5.04,
@@ -226,7 +226,7 @@
      "close": 43.15,
      "change": 3.9,
      "pct": 9.94,
-     "volume": 673
+     "volume": 680
     },
     {
      "code": "7750",
@@ -238,7 +238,7 @@
      "close": 1300.0,
      "change": 115.0,
      "pct": 9.7,
-     "volume": 670
+     "volume": 694
     },
     {
      "code": "4510",
@@ -250,7 +250,7 @@
      "close": 35.9,
      "change": 2.95,
      "pct": 8.95,
-     "volume": 1944
+     "volume": 1955
     },
     {
      "code": "4533",
@@ -262,7 +262,7 @@
      "close": 33.1,
      "change": 2.1,
      "pct": 6.77,
-     "volume": 13758
+     "volume": 13826
     },
     {
      "code": "6609",
@@ -274,7 +274,7 @@
      "close": 45.75,
      "change": 2.7,
      "pct": 6.27,
-     "volume": 1243
+     "volume": 1253
     },
     {
      "code": "4513",
@@ -286,7 +286,7 @@
      "close": 13.95,
      "change": 0.7,
      "pct": 5.28,
-     "volume": 146
+     "volume": 147
     },
     {
      "code": "4526",
@@ -298,7 +298,7 @@
      "close": 37.9,
      "change": 1.25,
      "pct": 3.41,
-     "volume": 9546
+     "volume": 9598
     },
     {
      "code": "1583",
@@ -322,7 +322,7 @@
      "close": 77.0,
      "change": 2.4,
      "pct": 3.22,
-     "volume": 153
+     "volume": 154
     },
     {
      "code": "1540",
@@ -334,7 +334,7 @@
      "close": 17.75,
      "change": 0.5,
      "pct": 2.9,
-     "volume": 114
+     "volume": 115
     },
     {
      "code": "1530",
@@ -346,7 +346,7 @@
      "close": 25.2,
      "change": 0.3,
      "pct": 1.2,
-     "volume": 9
+     "volume": 10
     },
     {
      "code": "4563",
@@ -358,7 +358,7 @@
      "close": 53.4,
      "change": 0.5,
      "pct": 0.95,
-     "volume": 140
+     "volume": 142
     },
     {
      "code": "6606",
@@ -370,7 +370,7 @@
      "close": 22.55,
      "change": 0.1,
      "pct": 0.45,
-     "volume": 59
+     "volume": 60
     }
    ],
    "avg_pct": 4.79,
@@ -393,7 +393,7 @@
      "close": 77.2,
      "change": 7.0,
      "pct": 9.97,
-     "volume": 212
+     "volume": 215
     },
     {
      "code": "6223",
@@ -405,7 +405,7 @@
      "close": 4420.0,
      "change": 400.0,
      "pct": 9.95,
-     "volume": 976
+     "volume": 1035
     },
     {
      "code": "6683",
@@ -417,7 +417,7 @@
      "close": 800.0,
      "change": 51.0,
      "pct": 6.81,
-     "volume": 451
+     "volume": 469
     },
     {
      "code": "7828",
@@ -429,7 +429,7 @@
      "close": 1335.0,
      "change": 55.0,
      "pct": 4.3,
-     "volume": 175
+     "volume": 187
     },
     {
      "code": "6510",
@@ -441,7 +441,7 @@
      "close": 2365.0,
      "change": 85.0,
      "pct": 3.73,
-     "volume": 659
+     "volume": 680
     },
     {
      "code": "6515",
@@ -453,7 +453,7 @@
      "close": 3525.0,
      "change": 110.0,
      "pct": 3.22,
-     "volume": 558
+     "volume": 578
     },
     {
      "code": "6217",
@@ -465,7 +465,7 @@
      "close": 96.7,
      "change": 1.9,
      "pct": 2.0,
-     "volume": 2610
+     "volume": 2639
     },
     {
      "code": "8155",
@@ -477,7 +477,7 @@
      "close": 173.5,
      "change": -3.0,
      "pct": -1.7,
-     "volume": 1452
+     "volume": 1494
     }
    ],
    "avg_pct": 4.78,
@@ -500,7 +500,7 @@
      "close": 56.3,
      "change": 5.1,
      "pct": 9.96,
-     "volume": 29067
+     "volume": 29269
     },
     {
      "code": "8033",
@@ -512,7 +512,7 @@
      "close": 118.5,
      "change": 6.0,
      "pct": 5.33,
-     "volume": 3542
+     "volume": 3581
     },
     {
      "code": "3019",
@@ -524,7 +524,7 @@
      "close": 119.0,
      "change": 4.5,
      "pct": 3.93,
-     "volume": 2596
+     "volume": 2636
     },
     {
      "code": "6928",
@@ -548,7 +548,7 @@
      "close": 34.55,
      "change": 0.55,
      "pct": 1.62,
-     "volume": 702
+     "volume": 717
     }
    ],
    "avg_pct": 4.71,
@@ -571,7 +571,7 @@
      "close": 117.0,
      "change": 10.5,
      "pct": 9.86,
-     "volume": 1315
+     "volume": 1339
     },
     {
      "code": "4541",
@@ -583,7 +583,7 @@
      "close": 52.7,
      "change": 3.8,
      "pct": 7.77,
-     "volume": 5705
+     "volume": 5737
     },
     {
      "code": "2630",
@@ -595,7 +595,7 @@
      "close": 30.95,
      "change": 1.75,
      "pct": 5.99,
-     "volume": 946
+     "volume": 955
     },
     {
      "code": "8222",
@@ -607,7 +607,7 @@
      "close": 31.7,
      "change": 1.7,
      "pct": 5.67,
-     "volume": 347
+     "volume": 349
     },
     {
      "code": "8033",
@@ -619,7 +619,7 @@
      "close": 118.5,
      "change": 6.0,
      "pct": 5.33,
-     "volume": 3542
+     "volume": 3581
     },
     {
      "code": "2634",
@@ -631,7 +631,7 @@
      "close": 52.7,
      "change": 2.3,
      "pct": 4.56,
-     "volume": 10597
+     "volume": 10697
     },
     {
      "code": "5222",
@@ -643,7 +643,7 @@
      "close": 73.6,
      "change": 3.2,
      "pct": 4.55,
-     "volume": 89
+     "volume": 95
     },
     {
      "code": "2208",
@@ -655,7 +655,7 @@
      "close": 16.0,
      "change": 0.5,
      "pct": 3.23,
-     "volume": 1464
+     "volume": 1476
     },
     {
      "code": "6829",
@@ -667,7 +667,7 @@
      "close": 165.5,
      "change": 4.0,
      "pct": 2.48,
-     "volume": 571
+     "volume": 588
     },
     {
      "code": "5009",
@@ -679,7 +679,7 @@
      "close": 28.1,
      "change": 0.3,
      "pct": 1.08,
-     "volume": 612
+     "volume": 618
     },
     {
      "code": "4572",
@@ -689,15 +689,15 @@
      "high": 106.5,
      "low": 105.0,
      "close": 105.0,
-     "change": 0.5,
-     "pct": 0.48,
+     "change": 0.0,
+     "pct": 0.0,
      "volume": 9
     }
    ],
-   "avg_pct": 4.64,
-   "up": 11,
+   "avg_pct": 4.59,
+   "up": 10,
    "down": 0,
-   "flat": 0
+   "flat": 1
   },
   {
    "slug": "networking",
@@ -714,7 +714,7 @@
      "close": 211.0,
      "change": 13.5,
      "pct": 6.84,
-     "volume": 13554
+     "volume": 13730
     },
     {
      "code": "3704",
@@ -726,7 +726,7 @@
      "close": 41.85,
      "change": 2.05,
      "pct": 5.15,
-     "volume": 17503
+     "volume": 17623
     },
     {
      "code": "3558",
@@ -738,7 +738,7 @@
      "close": 96.7,
      "change": 4.5,
      "pct": 4.88,
-     "volume": 79
+     "volume": 81
     },
     {
      "code": "4906",
@@ -750,7 +750,7 @@
      "close": 32.95,
      "change": 1.5,
      "pct": 4.77,
-     "volume": 4622
+     "volume": 4651
     },
     {
      "code": "3380",
@@ -762,7 +762,7 @@
      "close": 29.5,
      "change": 1.3,
      "pct": 4.61,
-     "volume": 4509
+     "volume": 4538
     },
     {
      "code": "3596",
@@ -774,7 +774,7 @@
      "close": 144.0,
      "change": 6.0,
      "pct": 4.35,
-     "volume": 1056
+     "volume": 1073
     },
     {
      "code": "5388",
@@ -786,7 +786,7 @@
      "close": 71.9,
      "change": 2.6,
      "pct": 3.75,
-     "volume": 2529
+     "volume": 2557
     },
     {
      "code": "2332",
@@ -798,7 +798,7 @@
      "close": 18.15,
      "change": 0.65,
      "pct": 3.71,
-     "volume": 8394
+     "volume": 8437
     },
     {
      "code": "2345",
@@ -810,7 +810,7 @@
      "close": 1685.0,
      "change": 25.0,
      "pct": 1.51,
-     "volume": 9735
+     "volume": 10050
     }
    ],
    "avg_pct": 4.4,
@@ -833,7 +833,7 @@
      "close": 431.5,
      "change": 39.0,
      "pct": 9.94,
-     "volume": 13722
+     "volume": 13852
     },
     {
      "code": "3664",
@@ -857,7 +857,7 @@
      "close": 108.5,
      "change": 7.0,
      "pct": 6.9,
-     "volume": 539
+     "volume": 555
     },
     {
      "code": "2453",
@@ -869,7 +869,7 @@
      "close": 65.1,
      "change": 2.9,
      "pct": 4.66,
-     "volume": 2620
+     "volume": 2654
     },
     {
      "code": "2468",
@@ -881,7 +881,7 @@
      "close": 73.5,
      "change": 3.2,
      "pct": 4.55,
-     "volume": 40367
+     "volume": 40540
     },
     {
      "code": "6690",
@@ -893,7 +893,7 @@
      "close": 325.0,
      "change": 13.0,
      "pct": 4.17,
-     "volume": 1119
+     "volume": 1172
     },
     {
      "code": "3029",
@@ -905,7 +905,7 @@
      "close": 150.0,
      "change": 5.0,
      "pct": 3.45,
-     "volume": 6764
+     "volume": 6857
     },
     {
      "code": "2480",
@@ -917,7 +917,7 @@
      "close": 193.0,
      "change": 6.0,
      "pct": 3.21,
-     "volume": 664
+     "volume": 690
     },
     {
      "code": "6245",
@@ -929,7 +929,7 @@
      "close": 118.5,
      "change": 3.5,
      "pct": 3.04,
-     "volume": 3670
+     "volume": 3778
     },
     {
      "code": "6865",
@@ -941,7 +941,7 @@
      "close": 45.4,
      "change": 0.9,
      "pct": 2.02,
-     "volume": 622
+     "volume": 630
     },
     {
      "code": "6112",
@@ -953,7 +953,7 @@
      "close": 48.15,
      "change": 0.8,
      "pct": 1.69,
-     "volume": 2979
+     "volume": 2999
     },
     {
      "code": "6148",
@@ -965,7 +965,7 @@
      "close": 49.0,
      "change": 0.6,
      "pct": 1.24,
-     "volume": 12654
+     "volume": 12742
     },
     {
      "code": "6214",
@@ -977,7 +977,7 @@
      "close": 181.0,
      "change": 2.0,
      "pct": 1.12,
-     "volume": 231
+     "volume": 237
     },
     {
      "code": "6689",
@@ -989,7 +989,7 @@
      "close": 62.6,
      "change": 0.6,
      "pct": 0.97,
-     "volume": 630
+     "volume": 634
     }
    ],
    "avg_pct": 4.06,
@@ -1012,7 +1012,7 @@
      "close": 99.8,
      "change": 9.0,
      "pct": 9.91,
-     "volume": 527
+     "volume": 538
     },
     {
      "code": "8996",
@@ -1024,7 +1024,7 @@
      "close": 1290.0,
      "change": 70.0,
      "pct": 5.74,
-     "volume": 478
+     "volume": 504
     },
     {
      "code": "6282",
@@ -1036,7 +1036,7 @@
      "close": 33.85,
      "change": 0.65,
      "pct": 1.96,
-     "volume": 4853
+     "volume": 4884
     },
     {
      "code": "1229",
@@ -1048,7 +1048,7 @@
      "close": 42.25,
      "change": 0.8,
      "pct": 1.93,
-     "volume": 3966
+     "volume": 4043
     },
     {
      "code": "1513",
@@ -1060,7 +1060,7 @@
      "close": 137.5,
      "change": 1.0,
      "pct": 0.73,
-     "volume": 703
+     "volume": 721
     }
    ],
    "avg_pct": 4.05,
@@ -1083,7 +1083,7 @@
      "close": 64.6,
      "change": 5.8,
      "pct": 9.86,
-     "volume": 241563
+     "volume": 242421
     },
     {
      "code": "5475",
@@ -1095,7 +1095,7 @@
      "close": 152.5,
      "change": 13.5,
      "pct": 9.71,
-     "volume": 5357
+     "volume": 5415
     },
     {
      "code": "4722",
@@ -1107,7 +1107,7 @@
      "close": 106.0,
      "change": 7.0,
      "pct": 7.07,
-     "volume": 816
+     "volume": 831
     },
     {
      "code": "5340",
@@ -1119,7 +1119,7 @@
      "close": 74.4,
      "change": 4.1,
      "pct": 5.83,
-     "volume": 3578
+     "volume": 3616
     },
     {
      "code": "6727",
@@ -1131,7 +1131,7 @@
      "close": 296.5,
      "change": 12.5,
      "pct": 4.4,
-     "volume": 774
+     "volume": 783
     },
     {
      "code": "3498",
@@ -1143,7 +1143,7 @@
      "close": 174.0,
      "change": 6.0,
      "pct": 3.57,
-     "volume": 3237
+     "volume": 3263
     },
     {
      "code": "1303",
@@ -1155,7 +1155,7 @@
      "close": 247.0,
      "change": 8.0,
      "pct": 3.35,
-     "volume": 76004
+     "volume": 77227
     },
     {
      "code": "8358",
@@ -1167,7 +1167,7 @@
      "close": 289.0,
      "change": 9.0,
      "pct": 3.21,
-     "volume": 11235
+     "volume": 11382
     },
     {
      "code": "1815",
@@ -1179,7 +1179,7 @@
      "close": 113.0,
      "change": 3.0,
      "pct": 2.73,
-     "volume": 77126
+     "volume": 77600
     },
     {
      "code": "3354",
@@ -1191,7 +1191,7 @@
      "close": 26.95,
      "change": 0.6,
      "pct": 2.28,
-     "volume": 297
+     "volume": 302
     },
     {
      "code": "4764",
@@ -1203,7 +1203,7 @@
      "close": 92.8,
      "change": 2.0,
      "pct": 2.2,
-     "volume": 327
+     "volume": 331
     },
     {
      "code": "6274",
@@ -1215,7 +1215,7 @@
      "close": 663.0,
      "change": 12.0,
      "pct": 1.84,
-     "volume": 17954
+     "volume": 18286
     },
     {
      "code": "8039",
@@ -1227,7 +1227,7 @@
      "close": 149.5,
      "change": 2.5,
      "pct": 1.7,
-     "volume": 5256
+     "volume": 5302
     },
     {
      "code": "2383",
@@ -1239,7 +1239,7 @@
      "close": 3970.0,
      "change": 55.0,
      "pct": 1.4,
-     "volume": 3965
+     "volume": 4152
     },
     {
      "code": "4989",
@@ -1251,7 +1251,7 @@
      "close": 44.65,
      "change": 0.05,
      "pct": 0.11,
-     "volume": 2242
+     "volume": 2272
     },
     {
      "code": "6213",
@@ -1263,7 +1263,7 @@
      "close": 514.0,
      "change": -10.0,
      "pct": -1.91,
-     "volume": 3499
+     "volume": 3630
     },
     {
      "code": "6672",
@@ -1275,7 +1275,7 @@
      "close": 376.5,
      "change": -11.0,
      "pct": -2.84,
-     "volume": 9106
+     "volume": 9274
     }
    ],
    "avg_pct": 3.21,
@@ -1298,7 +1298,7 @@
      "close": 211.0,
      "change": 13.5,
      "pct": 6.84,
-     "volume": 13554
+     "volume": 13730
     },
     {
      "code": "7717",
@@ -1310,7 +1310,7 @@
      "close": 726.0,
      "change": 46.0,
      "pct": 6.76,
-     "volume": 504
+     "volume": 544
     },
     {
      "code": "6271",
@@ -1322,7 +1322,7 @@
      "close": 216.5,
      "change": 13.0,
      "pct": 6.39,
-     "volume": 4539
+     "volume": 4621
     },
     {
      "code": "2313",
@@ -1334,7 +1334,7 @@
      "close": 226.0,
      "change": 11.5,
      "pct": 5.36,
-     "volume": 12369
+     "volume": 12799
     },
     {
      "code": "3138",
@@ -1346,7 +1346,7 @@
      "close": 77.8,
      "change": 3.0,
      "pct": 4.01,
-     "volume": 224
+     "volume": 226
     },
     {
      "code": "3062",
@@ -1358,7 +1358,7 @@
      "close": 17.15,
      "change": 0.65,
      "pct": 3.94,
-     "volume": 659
+     "volume": 666
     },
     {
      "code": "1582",
@@ -1370,7 +1370,7 @@
      "close": 60.1,
      "change": 2.0,
      "pct": 3.44,
-     "volume": 242
+     "volume": 246
     },
     {
      "code": "6792",
@@ -1406,7 +1406,7 @@
      "close": 39.85,
      "change": 0.7,
      "pct": 1.79,
-     "volume": 17783
+     "volume": 17854
     },
     {
      "code": "2457",
@@ -1418,7 +1418,7 @@
      "close": 15.55,
      "change": 0.25,
      "pct": 1.63,
-     "volume": 695
+     "volume": 700
     },
     {
      "code": "2301",
@@ -1430,7 +1430,7 @@
      "close": 211.0,
      "change": 3.0,
      "pct": 1.44,
-     "volume": 10459
+     "volume": 10569
     },
     {
      "code": "2355",
@@ -1442,7 +1442,7 @@
      "close": 66.3,
      "change": 0.8,
      "pct": 1.22,
-     "volume": 105592
+     "volume": 106028
     },
     {
      "code": "8086",
@@ -1454,7 +1454,7 @@
      "close": 86.3,
      "change": 0.8,
      "pct": 0.94,
-     "volume": 1312
+     "volume": 1325
     },
     {
      "code": "3105",
@@ -1466,7 +1466,7 @@
      "close": 565.0,
      "change": 4.0,
      "pct": 0.71,
-     "volume": 39119
+     "volume": 39408
     },
     {
      "code": "3491",
@@ -1478,166 +1478,11 @@
      "close": 1555.0,
      "change": 5.0,
      "pct": 0.32,
-     "volume": 2027
+     "volume": 2097
     }
    ],
    "avg_pct": 3.17,
    "up": 16,
-   "down": 0,
-   "flat": 0
-  },
-  {
-   "slug": "semiconductor-equipment",
-   "title": "半導體設備概念股",
-   "desc": "半導體設備概念股指供應晶圓製造與封測設備、設備關鍵模組、廠務工程與製程耗材的台股，客戶以台積電為首的晶圓廠與封測廠為主。",
-   "members": [
-    {
-     "code": "2467",
-     "name": "志聖",
-     "market": "上市",
-     "open": 279.5,
-     "high": 296.0,
-     "low": 279.0,
-     "close": 290.5,
-     "change": 18.5,
-     "pct": 6.8,
-     "volume": 2638
-    },
-    {
-     "code": "6187",
-     "name": "萬潤",
-     "market": "上櫃",
-     "open": 770.0,
-     "high": 814.0,
-     "low": 770.0,
-     "close": 787.0,
-     "change": 47.0,
-     "pct": 6.35,
-     "volume": 2288
-    },
-    {
-     "code": "3583",
-     "name": "辛耘",
-     "market": "上市",
-     "open": 419.0,
-     "high": 432.0,
-     "low": 418.0,
-     "close": 418.0,
-     "change": 17.0,
-     "pct": 4.24,
-     "volume": 723
-    },
-    {
-     "code": "3680",
-     "name": "家登",
-     "market": "上櫃",
-     "open": 394.5,
-     "high": 394.5,
-     "low": 375.0,
-     "close": 379.5,
-     "change": 14.5,
-     "pct": 3.97,
-     "volume": 500
-    },
-    {
-     "code": "5443",
-     "name": "均豪",
-     "market": "上櫃",
-     "open": 76.6,
-     "high": 78.7,
-     "low": 76.6,
-     "close": 77.5,
-     "change": 2.9,
-     "pct": 3.89,
-     "volume": 495
-    },
-    {
-     "code": "6640",
-     "name": "均華",
-     "market": "上櫃",
-     "open": 724.0,
-     "high": 728.0,
-     "low": 689.0,
-     "close": 703.0,
-     "change": 23.0,
-     "pct": 3.38,
-     "volume": 67
-    },
-    {
-     "code": "6438",
-     "name": "迅得",
-     "market": "上市",
-     "open": 134.0,
-     "high": 137.5,
-     "low": 134.0,
-     "close": 136.0,
-     "change": 3.5,
-     "pct": 2.64,
-     "volume": 164
-    },
-    {
-     "code": "6667",
-     "name": "信紘科",
-     "market": "上櫃",
-     "open": 262.0,
-     "high": 269.0,
-     "low": 262.0,
-     "close": 266.0,
-     "change": 6.0,
-     "pct": 2.31,
-     "volume": 386
-    },
-    {
-     "code": "3413",
-     "name": "京鼎",
-     "market": "上市",
-     "open": 243.0,
-     "high": 246.5,
-     "low": 242.0,
-     "close": 244.0,
-     "change": 4.5,
-     "pct": 1.88,
-     "volume": 213
-    },
-    {
-     "code": "3131",
-     "name": "弘塑",
-     "market": "上櫃",
-     "open": 1580.0,
-     "high": 1580.0,
-     "low": 1455.0,
-     "close": 1465.0,
-     "change": 20.0,
-     "pct": 1.38,
-     "volume": 173
-    },
-    {
-     "code": "1560",
-     "name": "中砂",
-     "market": "上市",
-     "open": 729.0,
-     "high": 748.0,
-     "low": 702.0,
-     "close": 702.0,
-     "change": 2.0,
-     "pct": 0.29,
-     "volume": 1224
-    },
-    {
-     "code": "6196",
-     "name": "帆宣",
-     "market": "上市",
-     "open": 356.5,
-     "high": 361.5,
-     "low": 345.0,
-     "close": 345.0,
-     "change": 0.5,
-     "pct": 0.15,
-     "volume": 858
-    }
-   ],
-   "avg_pct": 3.11,
-   "up": 12,
    "down": 0,
    "flat": 0
   },
@@ -1656,7 +1501,7 @@
      "close": 189.5,
      "change": 8.0,
      "pct": 4.41,
-     "volume": 2754
+     "volume": 2793
     },
     {
      "code": "6182",
@@ -1668,7 +1513,7 @@
      "close": 65.6,
      "change": 2.7,
      "pct": 4.29,
-     "volume": 12942
+     "volume": 13060
     },
     {
      "code": "6488",
@@ -1680,7 +1525,7 @@
      "close": 549.0,
      "change": 19.0,
      "pct": 3.58,
-     "volume": 4332
+     "volume": 4451
     },
     {
      "code": "3016",
@@ -1692,7 +1537,7 @@
      "close": 87.7,
      "change": 2.8,
      "pct": 3.3,
-     "volume": 1840
+     "volume": 1863
     },
     {
      "code": "5483",
@@ -1704,7 +1549,7 @@
      "close": 146.0,
      "change": 4.0,
      "pct": 2.82,
-     "volume": 2871
+     "volume": 2936
     },
     {
      "code": "8028",
@@ -1716,7 +1561,7 @@
      "close": 159.0,
      "change": 4.0,
      "pct": 2.58,
-     "volume": 1411
+     "volume": 1437
     },
     {
      "code": "1560",
@@ -1728,7 +1573,7 @@
      "close": 702.0,
      "change": 2.0,
      "pct": 0.29,
-     "volume": 1224
+     "volume": 1316
     }
    ],
    "avg_pct": 3.04,
@@ -1751,7 +1596,7 @@
      "close": 729.0,
      "change": 66.0,
      "pct": 9.95,
-     "volume": 1351
+     "volume": 1392
     },
     {
      "code": "6613",
@@ -1763,7 +1608,7 @@
      "close": 234.5,
      "change": 16.5,
      "pct": 7.57,
-     "volume": 459
+     "volume": 476
     },
     {
      "code": "8383",
@@ -1775,7 +1620,7 @@
      "close": 61.6,
      "change": 3.0,
      "pct": 5.12,
-     "volume": 2097
+     "volume": 2111
     },
     {
      "code": "2404",
@@ -1787,7 +1632,7 @@
      "close": 966.0,
      "change": 34.0,
      "pct": 3.65,
-     "volume": 1510
+     "volume": 1542
     },
     {
      "code": "6823",
@@ -1799,7 +1644,7 @@
      "close": 45.4,
      "change": 1.4,
      "pct": 3.18,
-     "volume": 44
+     "volume": 45
     },
     {
      "code": "6139",
@@ -1811,7 +1656,7 @@
      "close": 591.0,
      "change": 17.0,
      "pct": 2.96,
-     "volume": 974
+     "volume": 1010
     },
     {
      "code": "6667",
@@ -1823,7 +1668,7 @@
      "close": 266.0,
      "change": 6.0,
      "pct": 2.31,
-     "volume": 386
+     "volume": 404
     },
     {
      "code": "3402",
@@ -1835,7 +1680,7 @@
      "close": 111.0,
      "change": 2.5,
      "pct": 2.3,
-     "volume": 180
+     "volume": 185
     },
     {
      "code": "6196",
@@ -1847,7 +1692,7 @@
      "close": 345.0,
      "change": 0.5,
      "pct": 0.15,
-     "volume": 858
+     "volume": 881
     },
     {
      "code": "6903",
@@ -1859,7 +1704,7 @@
      "close": 226.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 126
+     "volume": 129
     },
     {
      "code": "6691",
@@ -1871,7 +1716,7 @@
      "close": 568.0,
      "change": -3.0,
      "pct": -0.53,
-     "volume": 456
+     "volume": 478
     },
     {
      "code": "7631",
@@ -1883,12 +1728,167 @@
      "close": 98.3,
      "change": -0.7,
      "pct": -0.71,
-     "volume": 25
+     "volume": 26
     }
    ],
    "avg_pct": 3.0,
    "up": 9,
    "down": 2,
+   "flat": 1
+  },
+  {
+   "slug": "semiconductor-equipment",
+   "title": "半導體設備概念股",
+   "desc": "半導體設備概念股指供應晶圓製造與封測設備、設備關鍵模組、廠務工程與製程耗材的台股，客戶以台積電為首的晶圓廠與封測廠為主。",
+   "members": [
+    {
+     "code": "2467",
+     "name": "志聖",
+     "market": "上市",
+     "open": 279.5,
+     "high": 296.0,
+     "low": 279.0,
+     "close": 290.5,
+     "change": 18.5,
+     "pct": 6.8,
+     "volume": 2682
+    },
+    {
+     "code": "6187",
+     "name": "萬潤",
+     "market": "上櫃",
+     "open": 770.0,
+     "high": 814.0,
+     "low": 770.0,
+     "close": 787.0,
+     "change": 47.0,
+     "pct": 6.35,
+     "volume": 2361
+    },
+    {
+     "code": "3583",
+     "name": "辛耘",
+     "market": "上市",
+     "open": 419.0,
+     "high": 432.0,
+     "low": 418.0,
+     "close": 418.0,
+     "change": 17.0,
+     "pct": 4.24,
+     "volume": 744
+    },
+    {
+     "code": "3680",
+     "name": "家登",
+     "market": "上櫃",
+     "open": 394.5,
+     "high": 394.5,
+     "low": 375.0,
+     "close": 379.5,
+     "change": 14.5,
+     "pct": 3.97,
+     "volume": 514
+    },
+    {
+     "code": "5443",
+     "name": "均豪",
+     "market": "上櫃",
+     "open": 76.6,
+     "high": 78.7,
+     "low": 76.6,
+     "close": 77.5,
+     "change": 2.9,
+     "pct": 3.89,
+     "volume": 502
+    },
+    {
+     "code": "6640",
+     "name": "均華",
+     "market": "上櫃",
+     "open": 724.0,
+     "high": 728.0,
+     "low": 689.0,
+     "close": 703.0,
+     "change": 23.0,
+     "pct": 3.38,
+     "volume": 69
+    },
+    {
+     "code": "6667",
+     "name": "信紘科",
+     "market": "上櫃",
+     "open": 262.0,
+     "high": 269.0,
+     "low": 262.0,
+     "close": 266.0,
+     "change": 6.0,
+     "pct": 2.31,
+     "volume": 404
+    },
+    {
+     "code": "3413",
+     "name": "京鼎",
+     "market": "上市",
+     "open": 243.0,
+     "high": 246.5,
+     "low": 242.0,
+     "close": 244.0,
+     "change": 4.5,
+     "pct": 1.88,
+     "volume": 220
+    },
+    {
+     "code": "3131",
+     "name": "弘塑",
+     "market": "上櫃",
+     "open": 1580.0,
+     "high": 1580.0,
+     "low": 1455.0,
+     "close": 1465.0,
+     "change": 20.0,
+     "pct": 1.38,
+     "volume": 181
+    },
+    {
+     "code": "1560",
+     "name": "中砂",
+     "market": "上市",
+     "open": 729.0,
+     "high": 748.0,
+     "low": 702.0,
+     "close": 702.0,
+     "change": 2.0,
+     "pct": 0.29,
+     "volume": 1316
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "market": "上市",
+     "open": 356.5,
+     "high": 361.5,
+     "low": 345.0,
+     "close": 345.0,
+     "change": 0.5,
+     "pct": 0.15,
+     "volume": 881
+    },
+    {
+     "code": "6438",
+     "name": "迅得",
+     "market": "上市",
+     "open": 134.0,
+     "high": 137.5,
+     "low": 134.0,
+     "close": 136.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 170
+    }
+   ],
+   "avg_pct": 2.89,
+   "up": 11,
+   "down": 0,
    "flat": 1
   },
   {
@@ -1906,7 +1906,7 @@
      "close": 140.0,
      "change": 12.5,
      "pct": 9.8,
-     "volume": 14654
+     "volume": 14824
     },
     {
      "code": "3264",
@@ -1918,7 +1918,7 @@
      "close": 161.0,
      "change": 8.0,
      "pct": 5.23,
-     "volume": 8943
+     "volume": 9054
     },
     {
      "code": "8110",
@@ -1930,7 +1930,7 @@
      "close": 31.8,
      "change": 1.1,
      "pct": 3.58,
-     "volume": 1321
+     "volume": 1332
     },
     {
      "code": "8131",
@@ -1942,7 +1942,7 @@
      "close": 46.75,
      "change": 1.5,
      "pct": 3.31,
-     "volume": 737
+     "volume": 744
     },
     {
      "code": "8150",
@@ -1954,7 +1954,7 @@
      "close": 70.1,
      "change": 2.1,
      "pct": 3.09,
-     "volume": 6122
+     "volume": 6189
     },
     {
      "code": "2441",
@@ -1966,7 +1966,7 @@
      "close": 96.5,
      "change": 2.5,
      "pct": 2.66,
-     "volume": 1167
+     "volume": 1187
     },
     {
      "code": "6257",
@@ -1978,7 +1978,7 @@
      "close": 151.5,
      "change": 3.5,
      "pct": 2.36,
-     "volume": 8083
+     "volume": 8136
     },
     {
      "code": "3265",
@@ -1990,7 +1990,7 @@
      "close": 122.0,
      "change": 2.5,
      "pct": 2.09,
-     "volume": 770
+     "volume": 775
     },
     {
      "code": "2449",
@@ -2002,7 +2002,7 @@
      "close": 180.0,
      "change": 3.5,
      "pct": 1.98,
-     "volume": 17890
+     "volume": 18096
     },
     {
      "code": "3711",
@@ -2014,7 +2014,7 @@
      "close": 536.0,
      "change": 9.0,
      "pct": 1.71,
-     "volume": 12283
+     "volume": 12501
     },
     {
      "code": "6525",
@@ -2026,7 +2026,7 @@
      "close": 97.3,
      "change": 1.6,
      "pct": 1.67,
-     "volume": 216
+     "volume": 220
     },
     {
      "code": "6239",
@@ -2038,7 +2038,7 @@
      "close": 205.0,
      "change": 3.0,
      "pct": 1.49,
-     "volume": 3585
+     "volume": 3651
     },
     {
      "code": "2329",
@@ -2050,7 +2050,7 @@
      "close": 31.3,
      "change": 0.45,
      "pct": 1.46,
-     "volume": 1166
+     "volume": 1175
     },
     {
      "code": "2369",
@@ -2062,7 +2062,7 @@
      "close": 22.25,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 1365
+     "volume": 1373
     }
    ],
    "avg_pct": 2.89,
@@ -2085,7 +2085,7 @@
      "close": 5100.0,
      "change": 460.0,
      "pct": 9.91,
-     "volume": 1362
+     "volume": 1417
     },
     {
      "code": "8996",
@@ -2097,7 +2097,7 @@
      "close": 1290.0,
      "change": 70.0,
      "pct": 5.74,
-     "volume": 478
+     "volume": 504
     },
     {
      "code": "3324",
@@ -2109,7 +2109,7 @@
      "close": 906.0,
      "change": 21.0,
      "pct": 2.37,
-     "volume": 5482
+     "volume": 5542
     },
     {
      "code": "2421",
@@ -2121,7 +2121,7 @@
      "close": 124.0,
      "change": 2.0,
      "pct": 1.64,
-     "volume": 620
+     "volume": 633
     },
     {
      "code": "3338",
@@ -2133,7 +2133,7 @@
      "close": 39.95,
      "change": 0.2,
      "pct": 0.5,
-     "volume": 235
+     "volume": 236
     },
     {
      "code": "6230",
@@ -2145,7 +2145,7 @@
      "close": 81.6,
      "change": 0.1,
      "pct": 0.12,
-     "volume": 1
+     "volume": 2
     },
     {
      "code": "3017",
@@ -2157,7 +2157,7 @@
      "close": 2535.0,
      "change": -10.0,
      "pct": -0.39,
-     "volume": 2604
+     "volume": 2705
     }
    ],
    "avg_pct": 2.84,
@@ -2180,7 +2180,7 @@
      "close": 227.5,
      "change": 15.5,
      "pct": 7.31,
-     "volume": 324
+     "volume": 331
     },
     {
      "code": "3624",
@@ -2192,7 +2192,7 @@
      "close": 97.7,
      "change": 4.5,
      "pct": 4.83,
-     "volume": 4104
+     "volume": 4141
     },
     {
      "code": "6155",
@@ -2204,7 +2204,7 @@
      "close": 42.8,
      "change": 1.75,
      "pct": 4.26,
-     "volume": 402
+     "volume": 405
     },
     {
      "code": "6127",
@@ -2216,7 +2216,7 @@
      "close": 37.9,
      "change": 1.55,
      "pct": 4.26,
-     "volume": 963
+     "volume": 970
     },
     {
      "code": "2478",
@@ -2228,7 +2228,7 @@
      "close": 87.5,
      "change": 3.3,
      "pct": 3.92,
-     "volume": 974
+     "volume": 987
     },
     {
      "code": "8043",
@@ -2240,7 +2240,7 @@
      "close": 76.9,
      "change": 2.9,
      "pct": 3.92,
-     "volume": 568
+     "volume": 577
     },
     {
      "code": "2492",
@@ -2252,7 +2252,7 @@
      "close": 236.5,
      "change": 8.0,
      "pct": 3.5,
-     "volume": 18409
+     "volume": 18569
     },
     {
      "code": "3357",
@@ -2264,7 +2264,7 @@
      "close": 163.0,
      "change": 5.5,
      "pct": 3.49,
-     "volume": 366
+     "volume": 376
     },
     {
      "code": "6834",
@@ -2276,7 +2276,7 @@
      "close": 101.5,
      "change": 3.2,
      "pct": 3.26,
-     "volume": 5139
+     "volume": 5178
     },
     {
      "code": "2327",
@@ -2288,7 +2288,7 @@
      "close": 367.5,
      "change": 11.5,
      "pct": 3.23,
-     "volume": 23340
+     "volume": 24187
     },
     {
      "code": "5328",
@@ -2300,7 +2300,7 @@
      "close": 35.3,
      "change": 0.95,
      "pct": 2.77,
-     "volume": 846
+     "volume": 855
     },
     {
      "code": "3090",
@@ -2312,7 +2312,7 @@
      "close": 117.5,
      "change": 3.0,
      "pct": 2.62,
-     "volume": 2575
+     "volume": 2603
     },
     {
      "code": "3236",
@@ -2324,7 +2324,7 @@
      "close": 36.15,
      "change": 0.85,
      "pct": 2.41,
-     "volume": 1526
+     "volume": 1538
     },
     {
      "code": "2375",
@@ -2336,7 +2336,7 @@
      "close": 85.8,
      "change": 2.0,
      "pct": 2.39,
-     "volume": 707
+     "volume": 723
     },
     {
      "code": "2428",
@@ -2348,7 +2348,7 @@
      "close": 159.0,
      "change": 3.5,
      "pct": 2.25,
-     "volume": 315
+     "volume": 319
     },
     {
      "code": "5228",
@@ -2360,7 +2360,7 @@
      "close": 34.3,
      "change": 0.75,
      "pct": 2.24,
-     "volume": 213
+     "volume": 214
     },
     {
      "code": "2472",
@@ -2372,7 +2372,7 @@
      "close": 142.5,
      "change": 3.0,
      "pct": 2.15,
-     "volume": 509
+     "volume": 518
     },
     {
      "code": "3026",
@@ -2384,7 +2384,7 @@
      "close": 392.0,
      "change": 8.0,
      "pct": 2.08,
-     "volume": 8485
+     "volume": 8570
     },
     {
      "code": "6862",
@@ -2396,7 +2396,7 @@
      "close": 104.5,
      "change": 2.0,
      "pct": 1.95,
-     "volume": 41
+     "volume": 42
     },
     {
      "code": "6175",
@@ -2408,7 +2408,7 @@
      "close": 46.65,
      "change": 0.85,
      "pct": 1.86,
-     "volume": 197
+     "volume": 198
     },
     {
      "code": "6449",
@@ -2420,7 +2420,7 @@
      "close": 122.5,
      "change": 2.0,
      "pct": 1.66,
-     "volume": 231
+     "volume": 238
     },
     {
      "code": "8042",
@@ -2432,7 +2432,7 @@
      "close": 82.2,
      "change": 1.3,
      "pct": 1.61,
-     "volume": 2209
+     "volume": 2240
     },
     {
      "code": "8163",
@@ -2444,7 +2444,7 @@
      "close": 22.65,
      "change": 0.2,
      "pct": 0.89,
-     "volume": 464
+     "volume": 470
     },
     {
      "code": "8121",
@@ -2456,7 +2456,7 @@
      "close": 20.05,
      "change": 0.15,
      "pct": 0.75,
-     "volume": 165
+     "volume": 167
     },
     {
      "code": "6173",
@@ -2468,7 +2468,7 @@
      "close": 160.0,
      "change": 1.0,
      "pct": 0.63,
-     "volume": 4556
+     "volume": 4610
     },
     {
      "code": "6284",
@@ -2480,7 +2480,7 @@
      "close": 59.3,
      "change": -0.4,
      "pct": -0.67,
-     "volume": 224
+     "volume": 229
     }
    ],
    "avg_pct": 2.68,
@@ -2503,7 +2503,7 @@
      "close": 290.5,
      "change": 18.5,
      "pct": 6.8,
-     "volume": 2638
+     "volume": 2682
     },
     {
      "code": "6187",
@@ -2515,7 +2515,7 @@
      "close": 787.0,
      "change": 47.0,
      "pct": 6.35,
-     "volume": 2288
+     "volume": 2361
     },
     {
      "code": "3580",
@@ -2527,7 +2527,7 @@
      "close": 81.9,
      "change": 4.6,
      "pct": 5.95,
-     "volume": 377
+     "volume": 381
     },
     {
      "code": "3583",
@@ -2539,7 +2539,7 @@
      "close": 418.0,
      "change": 17.0,
      "pct": 4.24,
-     "volume": 723
+     "volume": 744
     },
     {
      "code": "3455",
@@ -2551,7 +2551,7 @@
      "close": 143.5,
      "change": 5.0,
      "pct": 3.61,
-     "volume": 778
+     "volume": 790
     },
     {
      "code": "6640",
@@ -2563,7 +2563,7 @@
      "close": 703.0,
      "change": 23.0,
      "pct": 3.38,
-     "volume": 67
+     "volume": 69
     },
     {
      "code": "3481",
@@ -2575,7 +2575,7 @@
      "close": 33.75,
      "change": 0.85,
      "pct": 2.58,
-     "volume": 60191
+     "volume": 61868
     },
     {
      "code": "3663",
@@ -2587,7 +2587,7 @@
      "close": 42.7,
      "change": 1.0,
      "pct": 2.4,
-     "volume": 122
+     "volume": 123
     },
     {
      "code": "3711",
@@ -2599,7 +2599,7 @@
      "close": 536.0,
      "change": 9.0,
      "pct": 1.71,
-     "volume": 12283
+     "volume": 12501
     },
     {
      "code": "6239",
@@ -2611,7 +2611,7 @@
      "close": 205.0,
      "change": 3.0,
      "pct": 1.49,
-     "volume": 3585
+     "volume": 3651
     },
     {
      "code": "3149",
@@ -2623,7 +2623,7 @@
      "close": 57.0,
      "change": -0.5,
      "pct": -0.87,
-     "volume": 2751
+     "volume": 2772
     },
     {
      "code": "3535",
@@ -2635,7 +2635,7 @@
      "close": 50.7,
      "change": -3.4,
      "pct": -6.28,
-     "volume": 1619
+     "volume": 1641
     }
    ],
    "avg_pct": 2.61,
@@ -2658,7 +2658,7 @@
      "close": 787.0,
      "change": 47.0,
      "pct": 6.35,
-     "volume": 2288
+     "volume": 2361
     },
     {
      "code": "3680",
@@ -2670,7 +2670,7 @@
      "close": 379.5,
      "change": 14.5,
      "pct": 3.97,
-     "volume": 500
+     "volume": 514
     },
     {
      "code": "6640",
@@ -2682,7 +2682,7 @@
      "close": 703.0,
      "change": 23.0,
      "pct": 3.38,
-     "volume": 67
+     "volume": 69
     },
     {
      "code": "6515",
@@ -2694,7 +2694,7 @@
      "close": 3525.0,
      "change": 110.0,
      "pct": 3.22,
-     "volume": 558
+     "volume": 578
     },
     {
      "code": "3374",
@@ -2706,7 +2706,7 @@
      "close": 324.5,
      "change": 6.5,
      "pct": 2.04,
-     "volume": 7224
+     "volume": 7369
     },
     {
      "code": "2449",
@@ -2718,7 +2718,7 @@
      "close": 180.0,
      "change": 3.5,
      "pct": 1.98,
-     "volume": 17890
+     "volume": 18096
     },
     {
      "code": "3711",
@@ -2730,7 +2730,7 @@
      "close": 536.0,
      "change": 9.0,
      "pct": 1.71,
-     "volume": 12283
+     "volume": 12501
     },
     {
      "code": "6239",
@@ -2742,7 +2742,7 @@
      "close": 205.0,
      "change": 3.0,
      "pct": 1.49,
-     "volume": 3585
+     "volume": 3651
     },
     {
      "code": "3131",
@@ -2754,7 +2754,7 @@
      "close": 1465.0,
      "change": 20.0,
      "pct": 1.38,
-     "volume": 173
+     "volume": 181
     },
     {
      "code": "2330",
@@ -2764,15 +2764,15 @@
      "high": 2160.0,
      "low": 2110.0,
      "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     }
    ],
-   "avg_pct": 2.53,
+   "avg_pct": 2.55,
    "up": 9,
-   "down": 1,
-   "flat": 0
+   "down": 0,
+   "flat": 1
   },
   {
    "slug": "hbm",
@@ -2789,7 +2789,7 @@
      "close": 787.0,
      "change": 47.0,
      "pct": 6.35,
-     "volume": 2288
+     "volume": 2361
     },
     {
      "code": "3583",
@@ -2801,7 +2801,7 @@
      "close": 418.0,
      "change": 17.0,
      "pct": 4.24,
-     "volume": 723
+     "volume": 744
     },
     {
      "code": "6640",
@@ -2813,7 +2813,7 @@
      "close": 703.0,
      "change": 23.0,
      "pct": 3.38,
-     "volume": 67
+     "volume": 69
     },
     {
      "code": "2408",
@@ -2825,7 +2825,7 @@
      "close": 325.0,
      "change": 10.5,
      "pct": 3.34,
-     "volume": 28707
+     "volume": 29161
     },
     {
      "code": "2449",
@@ -2837,7 +2837,7 @@
      "close": 180.0,
      "change": 3.5,
      "pct": 1.98,
-     "volume": 17890
+     "volume": 18096
     },
     {
      "code": "6770",
@@ -2849,7 +2849,7 @@
      "close": 50.9,
      "change": 0.8,
      "pct": 1.6,
-     "volume": 44640
+     "volume": 44941
     },
     {
      "code": "3131",
@@ -2861,7 +2861,7 @@
      "close": 1465.0,
      "change": 20.0,
      "pct": 1.38,
-     "volume": 173
+     "volume": 181
     },
     {
      "code": "6531",
@@ -2873,7 +2873,7 @@
      "close": 486.5,
      "change": 1.0,
      "pct": 0.21,
-     "volume": 3602
+     "volume": 3648
     },
     {
      "code": "2344",
@@ -2885,7 +2885,7 @@
      "close": 109.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 79902
+     "volume": 81822
     }
    ],
    "avg_pct": 2.5,
@@ -2908,7 +2908,7 @@
      "close": 185.0,
      "change": 9.5,
      "pct": 5.41,
-     "volume": 6591
+     "volume": 6718
     },
     {
      "code": "2454",
@@ -2920,7 +2920,7 @@
      "close": 3795.0,
      "change": 190.0,
      "pct": 5.27,
-     "volume": 5897
+     "volume": 6573
     },
     {
      "code": "6695",
@@ -2932,7 +2932,7 @@
      "close": 47.6,
      "change": 2.0,
      "pct": 4.39,
-     "volume": 197
+     "volume": 200
     },
     {
      "code": "3661",
@@ -2944,7 +2944,7 @@
      "close": 4160.0,
      "change": 110.0,
      "pct": 2.72,
-     "volume": 3042
+     "volume": 3203
     },
     {
      "code": "6462",
@@ -2956,7 +2956,7 @@
      "close": 73.0,
      "change": 1.0,
      "pct": 1.39,
-     "volume": 268
+     "volume": 272
     },
     {
      "code": "8227",
@@ -2968,7 +2968,7 @@
      "close": 184.5,
      "change": 2.5,
      "pct": 1.37,
-     "volume": 1701
+     "volume": 1726
     },
     {
      "code": "8054",
@@ -2980,7 +2980,7 @@
      "close": 63.8,
      "change": 0.6,
      "pct": 0.95,
-     "volume": 1506
+     "volume": 1515
     },
     {
      "code": "3443",
@@ -2992,7 +2992,7 @@
      "close": 6570.0,
      "change": -125.0,
      "pct": -1.87,
-     "volume": 2528
+     "volume": 2665
     }
    ],
    "avg_pct": 2.45,
@@ -3015,7 +3015,7 @@
      "close": 109.0,
      "change": 8.5,
      "pct": 8.46,
-     "volume": 633
+     "volume": 649
     },
     {
      "code": "3122",
@@ -3039,7 +3039,7 @@
      "close": 42.8,
      "change": 1.3,
      "pct": 3.13,
-     "volume": 444
+     "volume": 447
     },
     {
      "code": "4952",
@@ -3051,7 +3051,7 @@
      "close": 39.2,
      "change": 0.95,
      "pct": 2.48,
-     "volume": 76
+     "volume": 77
     },
     {
      "code": "5471",
@@ -3063,7 +3063,7 @@
      "close": 39.15,
      "change": 0.45,
      "pct": 1.16,
-     "volume": 221
+     "volume": 223
     },
     {
      "code": "6716",
@@ -3075,7 +3075,7 @@
      "close": 65.4,
      "change": 0.4,
      "pct": 0.62,
-     "volume": 99
+     "volume": 100
     },
     {
      "code": "6494",
@@ -3087,7 +3087,7 @@
      "close": 35.7,
      "change": -0.15,
      "pct": -0.42,
-     "volume": 67
+     "volume": 68
     },
     {
      "code": "4919",
@@ -3099,7 +3099,7 @@
      "close": 100.0,
      "change": -1.0,
      "pct": -0.99,
-     "volume": 6568
+     "volume": 6613
     },
     {
      "code": "8024",
@@ -3134,7 +3134,7 @@
      "close": 16.0,
      "change": 0.5,
      "pct": 3.23,
-     "volume": 1464
+     "volume": 1476
     },
     {
      "code": "9958",
@@ -3146,7 +3146,7 @@
      "close": 61.2,
      "change": 1.9,
      "pct": 3.2,
-     "volume": 3200
+     "volume": 3227
     },
     {
      "code": "3708",
@@ -3158,7 +3158,7 @@
      "close": 88.6,
      "change": 2.1,
      "pct": 2.43,
-     "volume": 282
+     "volume": 284
     },
     {
      "code": "2031",
@@ -3170,7 +3170,7 @@
      "close": 43.25,
      "change": 1.0,
      "pct": 2.37,
-     "volume": 1063
+     "volume": 1069
     },
     {
      "code": "2013",
@@ -3182,7 +3182,7 @@
      "close": 39.2,
      "change": 0.2,
      "pct": 0.51,
-     "volume": 41
+     "volume": 42
     },
     {
      "code": "6806",
@@ -3217,7 +3217,7 @@
      "close": 33.55,
      "change": 3.05,
      "pct": 10.0,
-     "volume": 276
+     "volume": 284
     },
     {
      "code": "2451",
@@ -3229,7 +3229,7 @@
      "close": 231.5,
      "change": 9.5,
      "pct": 4.28,
-     "volume": 1130
+     "volume": 1149
     },
     {
      "code": "5351",
@@ -3241,7 +3241,7 @@
      "close": 92.6,
      "change": 3.6,
      "pct": 4.04,
-     "volume": 9187
+     "volume": 9222
     },
     {
      "code": "8110",
@@ -3253,7 +3253,7 @@
      "close": 31.8,
      "change": 1.1,
      "pct": 3.58,
-     "volume": 1321
+     "volume": 1332
     },
     {
      "code": "2408",
@@ -3265,7 +3265,7 @@
      "close": 325.0,
      "change": 10.5,
      "pct": 3.34,
-     "volume": 28707
+     "volume": 29161
     },
     {
      "code": "8131",
@@ -3277,7 +3277,7 @@
      "close": 46.75,
      "change": 1.5,
      "pct": 3.31,
-     "volume": 737
+     "volume": 744
     },
     {
      "code": "8150",
@@ -3289,7 +3289,7 @@
      "close": 70.1,
      "change": 2.1,
      "pct": 3.09,
-     "volume": 6122
+     "volume": 6189
     },
     {
      "code": "3135",
@@ -3301,7 +3301,7 @@
      "close": 105.0,
      "change": 3.0,
      "pct": 2.94,
-     "volume": 472
+     "volume": 477
     },
     {
      "code": "5386",
@@ -3313,7 +3313,7 @@
      "close": 130.0,
      "change": 3.5,
      "pct": 2.77,
-     "volume": 402
+     "volume": 412
     },
     {
      "code": "3260",
@@ -3325,7 +3325,7 @@
      "close": 276.0,
      "change": 7.0,
      "pct": 2.6,
-     "volume": 3127
+     "volume": 3167
     },
     {
      "code": "8271",
@@ -3337,7 +3337,7 @@
      "close": 146.0,
      "change": 3.5,
      "pct": 2.46,
-     "volume": 416
+     "volume": 425
     },
     {
      "code": "5289",
@@ -3349,7 +3349,7 @@
      "close": 798.0,
      "change": 17.0,
      "pct": 2.18,
-     "volume": 812
+     "volume": 856
     },
     {
      "code": "6770",
@@ -3361,7 +3361,7 @@
      "close": 50.9,
      "change": 0.8,
      "pct": 1.6,
-     "volume": 44640
+     "volume": 44941
     },
     {
      "code": "4973",
@@ -3373,7 +3373,7 @@
      "close": 100.5,
      "change": 1.5,
      "pct": 1.52,
-     "volume": 353
+     "volume": 359
     },
     {
      "code": "6239",
@@ -3385,7 +3385,7 @@
      "close": 205.0,
      "change": 3.0,
      "pct": 1.49,
-     "volume": 3585
+     "volume": 3651
     },
     {
      "code": "2329",
@@ -3397,7 +3397,7 @@
      "close": 31.3,
      "change": 0.45,
      "pct": 1.46,
-     "volume": 1166
+     "volume": 1175
     },
     {
      "code": "2337",
@@ -3409,7 +3409,7 @@
      "close": 66.4,
      "change": 0.9,
      "pct": 1.37,
-     "volume": 28114
+     "volume": 28293
     },
     {
      "code": "4967",
@@ -3421,7 +3421,7 @@
      "close": 224.5,
      "change": 3.0,
      "pct": 1.35,
-     "volume": 611
+     "volume": 632
     },
     {
      "code": "8299",
@@ -3433,7 +3433,7 @@
      "close": 1665.0,
      "change": 20.0,
      "pct": 1.22,
-     "volume": 1853
+     "volume": 1933
     },
     {
      "code": "8096",
@@ -3445,7 +3445,7 @@
      "close": 55.1,
      "change": 0.6,
      "pct": 1.1,
-     "volume": 718
+     "volume": 726
     },
     {
      "code": "8112",
@@ -3457,7 +3457,7 @@
      "close": 76.8,
      "change": 0.5,
      "pct": 0.66,
-     "volume": 2404
+     "volume": 2436
     },
     {
      "code": "6485",
@@ -3469,7 +3469,7 @@
      "close": 53.4,
      "change": 0.2,
      "pct": 0.38,
-     "volume": 143
+     "volume": 144
     },
     {
      "code": "6531",
@@ -3481,7 +3481,7 @@
      "close": 486.5,
      "change": 1.0,
      "pct": 0.21,
-     "volume": 3602
+     "volume": 3648
     },
     {
      "code": "2344",
@@ -3493,7 +3493,7 @@
      "close": 109.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 79902
+     "volume": 81822
     },
     {
      "code": "3006",
@@ -3505,7 +3505,7 @@
      "close": 197.5,
      "change": -0.5,
      "pct": -0.25,
-     "volume": 7348
+     "volume": 7410
     }
    ],
    "avg_pct": 2.27,
@@ -3528,7 +3528,7 @@
      "close": 30.5,
      "change": 1.25,
      "pct": 4.27,
-     "volume": 470
+     "volume": 474
     },
     {
      "code": "3317",
@@ -3540,7 +3540,7 @@
      "close": 41.85,
      "change": 1.55,
      "pct": 3.85,
-     "volume": 332
+     "volume": 337
     },
     {
      "code": "6719",
@@ -3552,7 +3552,7 @@
      "close": 170.0,
      "change": 5.0,
      "pct": 3.03,
-     "volume": 224
+     "volume": 234
     },
     {
      "code": "2481",
@@ -3564,7 +3564,7 @@
      "close": 94.5,
      "change": 2.5,
      "pct": 2.72,
-     "volume": 3582
+     "volume": 3627
     },
     {
      "code": "5425",
@@ -3576,7 +3576,7 @@
      "close": 68.1,
      "change": 1.7,
      "pct": 2.56,
-     "volume": 1256
+     "volume": 1274
     },
     {
      "code": "8261",
@@ -3588,7 +3588,7 @@
      "close": 103.5,
      "change": 2.5,
      "pct": 2.48,
-     "volume": 759
+     "volume": 771
     },
     {
      "code": "6435",
@@ -3600,7 +3600,7 @@
      "close": 172.5,
      "change": 4.0,
      "pct": 2.37,
-     "volume": 136
+     "volume": 140
     },
     {
      "code": "3707",
@@ -3612,7 +3612,7 @@
      "close": 48.15,
      "change": 1.1,
      "pct": 2.34,
-     "volume": 1313
+     "volume": 1333
     },
     {
      "code": "3675",
@@ -3624,7 +3624,7 @@
      "close": 201.0,
      "change": 4.0,
      "pct": 2.03,
-     "volume": 196
+     "volume": 199
     },
     {
      "code": "6525",
@@ -3636,7 +3636,7 @@
      "close": 97.3,
      "change": 1.6,
      "pct": 1.67,
-     "volume": 216
+     "volume": 220
     },
     {
      "code": "2434",
@@ -3648,7 +3648,7 @@
      "close": 34.2,
      "change": 0.55,
      "pct": 1.63,
-     "volume": 14
+     "volume": 15
     },
     {
      "code": "8255",
@@ -3660,7 +3660,7 @@
      "close": 107.0,
      "change": 1.5,
      "pct": 1.42,
-     "volume": 66
+     "volume": 68
     },
     {
      "code": "5299",
@@ -3684,7 +3684,7 @@
      "close": 38.9,
      "change": -0.3,
      "pct": -0.77,
-     "volume": 277
+     "volume": 279
     }
    ],
    "avg_pct": 2.17,
@@ -3707,7 +3707,7 @@
      "close": 106.0,
      "change": 7.0,
      "pct": 7.07,
-     "volume": 816
+     "volume": 831
     },
     {
      "code": "4768",
@@ -3719,7 +3719,7 @@
      "close": 243.0,
      "change": 9.0,
      "pct": 3.85,
-     "volume": 160
+     "volume": 165
     },
     {
      "code": "1711",
@@ -3731,7 +3731,7 @@
      "close": 33.5,
      "change": 1.0,
      "pct": 3.08,
-     "volume": 3258
+     "volume": 3288
     },
     {
      "code": "5234",
@@ -3743,7 +3743,7 @@
      "close": 222.0,
      "change": 6.5,
      "pct": 3.02,
-     "volume": 119
+     "volume": 124
     },
     {
      "code": "4772",
@@ -3755,7 +3755,7 @@
      "close": 183.0,
      "change": 5.0,
      "pct": 2.81,
-     "volume": 301
+     "volume": 310
     },
     {
      "code": "4764",
@@ -3767,7 +3767,7 @@
      "close": 92.8,
      "change": 2.0,
      "pct": 2.2,
-     "volume": 327
+     "volume": 331
     },
     {
      "code": "1717",
@@ -3779,7 +3779,7 @@
      "close": 52.3,
      "change": 1.1,
      "pct": 2.15,
-     "volume": 1494
+     "volume": 1520
     },
     {
      "code": "1727",
@@ -3791,7 +3791,7 @@
      "close": 68.3,
      "change": 1.1,
      "pct": 1.64,
-     "volume": 641
+     "volume": 649
     },
     {
      "code": "1773",
@@ -3803,7 +3803,7 @@
      "close": 139.0,
      "change": 1.5,
      "pct": 1.09,
-     "volume": 172
+     "volume": 177
     },
     {
      "code": "4755",
@@ -3815,7 +3815,7 @@
      "close": 112.5,
      "change": 0.5,
      "pct": 0.45,
-     "volume": 106
+     "volume": 109
     },
     {
      "code": "4749",
@@ -3827,7 +3827,7 @@
      "close": 630.0,
      "change": -5.0,
      "pct": -0.79,
-     "volume": 374
+     "volume": 392
     },
     {
      "code": "8438",
@@ -3862,7 +3862,7 @@
      "close": 65.6,
      "change": 2.7,
      "pct": 4.29,
-     "volume": 12942
+     "volume": 13060
     },
     {
      "code": "6488",
@@ -3874,7 +3874,7 @@
      "close": 549.0,
      "change": 19.0,
      "pct": 3.58,
-     "volume": 4332
+     "volume": 4451
     },
     {
      "code": "3016",
@@ -3886,7 +3886,7 @@
      "close": 87.7,
      "change": 2.8,
      "pct": 3.3,
-     "volume": 1840
+     "volume": 1863
     },
     {
      "code": "4991",
@@ -3898,7 +3898,7 @@
      "close": 271.0,
      "change": 7.5,
      "pct": 2.85,
-     "volume": 2715
+     "volume": 2744
     },
     {
      "code": "3707",
@@ -3910,7 +3910,7 @@
      "close": 48.15,
      "change": 1.1,
      "pct": 2.34,
-     "volume": 1313
+     "volume": 1333
     },
     {
      "code": "2340",
@@ -3922,7 +3922,7 @@
      "close": 30.9,
      "change": 0.4,
      "pct": 1.31,
-     "volume": 1714
+     "volume": 1726
     },
     {
      "code": "8121",
@@ -3934,7 +3934,7 @@
      "close": 20.05,
      "change": 0.15,
      "pct": 0.75,
-     "volume": 165
+     "volume": 167
     },
     {
      "code": "3105",
@@ -3946,7 +3946,7 @@
      "close": 565.0,
      "change": 4.0,
      "pct": 0.71,
-     "volume": 39119
+     "volume": 39408
     },
     {
      "code": "3518",
@@ -3958,7 +3958,7 @@
      "close": 30.45,
      "change": -0.05,
      "pct": -0.16,
-     "volume": 612
+     "volume": 614
     }
    ],
    "avg_pct": 2.11,
@@ -3981,7 +3981,7 @@
      "close": 224.5,
      "change": 15.0,
      "pct": 7.16,
-     "volume": 563
+     "volume": 584
     },
     {
      "code": "6570",
@@ -3993,7 +3993,7 @@
      "close": 44.85,
      "change": 2.65,
      "pct": 6.28,
-     "volume": 187
+     "volume": 188
     },
     {
      "code": "8234",
@@ -4005,7 +4005,7 @@
      "close": 66.0,
      "change": 3.0,
      "pct": 4.76,
-     "volume": 7008
+     "volume": 7065
     },
     {
      "code": "3088",
@@ -4017,7 +4017,7 @@
      "close": 104.0,
      "change": 2.5,
      "pct": 2.46,
-     "volume": 411
+     "volume": 416
     },
     {
      "code": "3479",
@@ -4029,7 +4029,7 @@
      "close": 106.5,
      "change": 2.5,
      "pct": 2.4,
-     "volume": 220
+     "volume": 223
     },
     {
      "code": "3594",
@@ -4041,7 +4041,7 @@
      "close": 40.5,
      "change": 0.8,
      "pct": 2.02,
-     "volume": 222
+     "volume": 224
     },
     {
      "code": "6414",
@@ -4053,7 +4053,7 @@
      "close": 315.5,
      "change": 6.0,
      "pct": 1.94,
-     "volume": 537
+     "volume": 545
     },
     {
      "code": "6166",
@@ -4065,7 +4065,7 @@
      "close": 101.0,
      "change": 1.9,
      "pct": 1.92,
-     "volume": 2068
+     "volume": 2085
     },
     {
      "code": "3022",
@@ -4077,7 +4077,7 @@
      "close": 78.7,
      "change": 1.0,
      "pct": 1.29,
-     "volume": 1690
+     "volume": 1726
     },
     {
      "code": "6579",
@@ -4089,7 +4089,7 @@
      "close": 147.0,
      "change": 1.0,
      "pct": 0.68,
-     "volume": 223
+     "volume": 229
     },
     {
      "code": "8114",
@@ -4101,7 +4101,7 @@
      "close": 154.5,
      "change": 0.5,
      "pct": 0.32,
-     "volume": 144
+     "volume": 149
     },
     {
      "code": "2397",
@@ -4113,7 +4113,7 @@
      "close": 61.1,
      "change": 0.1,
      "pct": 0.16,
-     "volume": 358
+     "volume": 361
     },
     {
      "code": "2395",
@@ -4125,7 +4125,7 @@
      "close": 674.0,
      "change": 1.0,
      "pct": 0.15,
-     "volume": 2312
+     "volume": 2378
     },
     {
      "code": "3416",
@@ -4137,7 +4137,7 @@
      "close": 140.0,
      "change": -1.0,
      "pct": -0.71,
-     "volume": 97
+     "volume": 102
     },
     {
      "code": "8050",
@@ -4149,7 +4149,7 @@
      "close": 54.5,
      "change": -0.7,
      "pct": -1.27,
-     "volume": 1551
+     "volume": 1577
     }
    ],
    "avg_pct": 1.97,
@@ -4172,7 +4172,7 @@
      "close": 119.0,
      "change": 4.5,
      "pct": 3.93,
-     "volume": 2596
+     "volume": 2636
     },
     {
      "code": "3630",
@@ -4184,7 +4184,7 @@
      "close": 20.35,
      "change": 0.75,
      "pct": 3.83,
-     "volume": 255
+     "volume": 256
     },
     {
      "code": "6517",
@@ -4196,7 +4196,7 @@
      "close": 50.8,
      "change": 1.7,
      "pct": 3.46,
-     "volume": 338
+     "volume": 342
     },
     {
      "code": "3504",
@@ -4208,7 +4208,7 @@
      "close": 45.0,
      "change": 0.75,
      "pct": 1.69,
-     "volume": 266
+     "volume": 267
     },
     {
      "code": "3362",
@@ -4220,7 +4220,7 @@
      "close": 91.3,
      "change": 1.5,
      "pct": 1.67,
-     "volume": 447
+     "volume": 459
     },
     {
      "code": "6668",
@@ -4232,7 +4232,7 @@
      "close": 36.85,
      "change": 0.55,
      "pct": 1.52,
-     "volume": 397
+     "volume": 399
     },
     {
      "code": "3406",
@@ -4244,7 +4244,7 @@
      "close": 696.0,
      "change": 10.0,
      "pct": 1.46,
-     "volume": 3024
+     "volume": 3067
     },
     {
      "code": "6498",
@@ -4256,7 +4256,7 @@
      "close": 43.2,
      "change": 0.5,
      "pct": 1.17,
-     "volume": 76
+     "volume": 77
     },
     {
      "code": "4976",
@@ -4268,7 +4268,7 @@
      "close": 27.8,
      "change": 0.3,
      "pct": 1.09,
-     "volume": 255
+     "volume": 257
     },
     {
      "code": "6209",
@@ -4280,7 +4280,7 @@
      "close": 52.7,
      "change": 0.5,
      "pct": 0.96,
-     "volume": 2083
+     "volume": 2104
     },
     {
      "code": "3008",
@@ -4292,7 +4292,7 @@
      "close": 4275.0,
      "change": -15.0,
      "pct": -0.35,
-     "volume": 1319
+     "volume": 1403
     }
    ],
    "avg_pct": 1.86,
@@ -4315,7 +4315,7 @@
      "close": 118.5,
      "change": 10.5,
      "pct": 9.72,
-     "volume": 3236
+     "volume": 3273
     },
     {
      "code": "3023",
@@ -4327,7 +4327,7 @@
      "close": 296.5,
      "change": 17.5,
      "pct": 6.27,
-     "volume": 2293
+     "volume": 2477
     },
     {
      "code": "8103",
@@ -4339,7 +4339,7 @@
      "close": 76.7,
      "change": 2.6,
      "pct": 3.51,
-     "volume": 578
+     "volume": 589
     },
     {
      "code": "3217",
@@ -4351,7 +4351,7 @@
      "close": 100.5,
      "change": 2.7,
      "pct": 2.76,
-     "volume": 96
+     "volume": 100
     },
     {
      "code": "3533",
@@ -4363,7 +4363,7 @@
      "close": 1555.0,
      "change": 40.0,
      "pct": 2.64,
-     "volume": 393
+     "volume": 408
     },
     {
      "code": "8147",
@@ -4375,7 +4375,7 @@
      "close": 87.0,
      "change": 2.0,
      "pct": 2.35,
-     "volume": 71
+     "volume": 72
     },
     {
      "code": "3526",
@@ -4387,7 +4387,7 @@
      "close": 209.5,
      "change": 4.5,
      "pct": 2.2,
-     "volume": 150
+     "volume": 157
     },
     {
      "code": "2392",
@@ -4399,7 +4399,7 @@
      "close": 29.1,
      "change": 0.45,
      "pct": 1.57,
-     "volume": 597
+     "volume": 601
     },
     {
      "code": "3003",
@@ -4411,7 +4411,7 @@
      "close": 46.95,
      "change": 0.35,
      "pct": 0.75,
-     "volume": 145
+     "volume": 147
     },
     {
      "code": "6158",
@@ -4435,7 +4435,7 @@
      "close": 95.5,
      "change": 0.5,
      "pct": 0.53,
-     "volume": 172
+     "volume": 175
     },
     {
      "code": "6205",
@@ -4447,7 +4447,7 @@
      "close": 53.1,
      "change": 0.2,
      "pct": 0.38,
-     "volume": 107
+     "volume": 109
     },
     {
      "code": "6126",
@@ -4459,7 +4459,7 @@
      "close": 23.6,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 79
+     "volume": 81
     },
     {
      "code": "3665",
@@ -4471,7 +4471,7 @@
      "close": 1435.0,
      "change": -10.0,
      "pct": -0.69,
-     "volume": 2114
+     "volume": 2180
     },
     {
      "code": "6272",
@@ -4483,7 +4483,7 @@
      "close": 24.7,
      "change": -1.3,
      "pct": -5.0,
-     "volume": 305
+     "volume": 311
     }
    ],
    "avg_pct": 1.84,
@@ -4506,7 +4506,7 @@
      "close": 170.0,
      "change": 5.0,
      "pct": 3.03,
-     "volume": 224
+     "volume": 234
     },
     {
      "code": "6415",
@@ -4518,7 +4518,7 @@
      "close": 315.5,
      "change": 9.0,
      "pct": 2.94,
-     "volume": 3313
+     "volume": 3335
     },
     {
      "code": "3438",
@@ -4530,7 +4530,7 @@
      "close": 46.8,
      "change": 1.3,
      "pct": 2.86,
-     "volume": 6
+     "volume": 7
     },
     {
      "code": "4961",
@@ -4542,7 +4542,7 @@
      "close": 183.5,
      "change": 4.5,
      "pct": 2.51,
-     "volume": 1077
+     "volume": 1103
     },
     {
      "code": "6138",
@@ -4554,7 +4554,7 @@
      "close": 191.5,
      "change": 4.5,
      "pct": 2.41,
-     "volume": 200
+     "volume": 204
     },
     {
      "code": "3257",
@@ -4566,7 +4566,7 @@
      "close": 35.5,
      "change": 0.8,
      "pct": 2.31,
-     "volume": 51
+     "volume": 52
     },
     {
      "code": "3588",
@@ -4578,7 +4578,7 @@
      "close": 41.95,
      "change": 0.9,
      "pct": 2.19,
-     "volume": 91
+     "volume": 92
     },
     {
      "code": "6799",
@@ -4590,7 +4590,7 @@
      "close": 60.5,
      "change": 1.0,
      "pct": 1.68,
-     "volume": 56
+     "volume": 58
     },
     {
      "code": "2436",
@@ -4602,7 +4602,7 @@
      "close": 47.0,
      "change": 0.75,
      "pct": 1.62,
-     "volume": 893
+     "volume": 909
     },
     {
      "code": "6291",
@@ -4614,7 +4614,7 @@
      "close": 236.5,
      "change": 3.0,
      "pct": 1.28,
-     "volume": 119
+     "volume": 123
     },
     {
      "code": "5299",
@@ -4638,7 +4638,7 @@
      "close": 210.0,
      "change": -3.5,
      "pct": -1.64,
-     "volume": 364
+     "volume": 377
     }
    ],
    "avg_pct": 1.84,
@@ -4661,7 +4661,7 @@
      "close": 185.0,
      "change": 9.5,
      "pct": 5.41,
-     "volume": 6591
+     "volume": 6718
     },
     {
      "code": "3529",
@@ -4673,7 +4673,7 @@
      "close": 3220.0,
      "change": 105.0,
      "pct": 3.37,
-     "volume": 914
+     "volume": 1035
     },
     {
      "code": "3661",
@@ -4685,7 +4685,7 @@
      "close": 4160.0,
      "change": 110.0,
      "pct": 2.72,
-     "volume": 3042
+     "volume": 3203
     },
     {
      "code": "6533",
@@ -4697,7 +4697,7 @@
      "close": 229.0,
      "change": 6.0,
      "pct": 2.69,
-     "volume": 2292
+     "volume": 2319
     },
     {
      "code": "6531",
@@ -4709,7 +4709,7 @@
      "close": 486.5,
      "change": 1.0,
      "pct": 0.21,
-     "volume": 3602
+     "volume": 3648
     },
     {
      "code": "6643",
@@ -4721,7 +4721,7 @@
      "close": 313.5,
      "change": 0.5,
      "pct": 0.16,
-     "volume": 459
+     "volume": 473
     },
     {
      "code": "3443",
@@ -4733,105 +4733,10 @@
      "close": 6570.0,
      "change": -125.0,
      "pct": -1.87,
-     "volume": 2528
+     "volume": 2665
     }
    ],
    "avg_pct": 1.81,
-   "up": 6,
-   "down": 1,
-   "flat": 0
-  },
-  {
-   "slug": "gaas",
-   "title": "砷化鎵概念股",
-   "desc": "砷化鎵概念股指以三五族化合物半導體為主業的台股：上游在砷化鎵（GaAs）或磷化銦（InP）基板上長磊晶片，中游做晶圓代工，下游做射頻功率放大器與微波元件。",
-   "members": [
-    {
-     "code": "5222",
-     "name": "全訊",
-     "market": "上市",
-     "open": 70.4,
-     "high": 73.6,
-     "low": 70.4,
-     "close": 73.6,
-     "change": 3.2,
-     "pct": 4.55,
-     "volume": 89
-    },
-    {
-     "code": "4991",
-     "name": "環宇-KY",
-     "market": "上櫃",
-     "open": 274.0,
-     "high": 280.0,
-     "low": 265.0,
-     "close": 271.0,
-     "change": 7.5,
-     "pct": 2.85,
-     "volume": 2715
-    },
-    {
-     "code": "2455",
-     "name": "全新",
-     "market": "上市",
-     "open": 341.0,
-     "high": 345.0,
-     "low": 326.0,
-     "close": 332.0,
-     "change": 8.0,
-     "pct": 2.47,
-     "volume": 4452
-    },
-    {
-     "code": "8086",
-     "name": "宏捷科",
-     "market": "上櫃",
-     "open": 87.7,
-     "high": 89.1,
-     "low": 86.0,
-     "close": 86.3,
-     "change": 0.8,
-     "pct": 0.94,
-     "volume": 1312
-    },
-    {
-     "code": "4971",
-     "name": "IET-KY",
-     "market": "上櫃",
-     "open": 324.0,
-     "high": 327.5,
-     "low": 307.5,
-     "close": 310.5,
-     "change": 2.5,
-     "pct": 0.81,
-     "volume": 705
-    },
-    {
-     "code": "3105",
-     "name": "穩懋",
-     "market": "上櫃",
-     "open": 600.0,
-     "high": 602.0,
-     "low": 555.0,
-     "close": 565.0,
-     "change": 4.0,
-     "pct": 0.71,
-     "volume": 39119
-    },
-    {
-     "code": "3081",
-     "name": "聯亞",
-     "market": "上櫃",
-     "open": 1800.0,
-     "high": 1820.0,
-     "low": 1690.0,
-     "close": 1690.0,
-     "change": -5.0,
-     "pct": -0.29,
-     "volume": 4143
-    }
-   ],
-   "avg_pct": 1.72,
    "up": 6,
    "down": 1,
    "flat": 0
@@ -4851,7 +4756,7 @@
      "close": 5100.0,
      "change": 460.0,
      "pct": 9.91,
-     "volume": 1362
+     "volume": 1417
     },
     {
      "code": "2454",
@@ -4863,7 +4768,7 @@
      "close": 3795.0,
      "change": 190.0,
      "pct": 5.27,
-     "volume": 5897
+     "volume": 6573
     },
     {
      "code": "6515",
@@ -4875,7 +4780,7 @@
      "close": 3525.0,
      "change": 110.0,
      "pct": 3.22,
-     "volume": 558
+     "volume": 578
     },
     {
      "code": "6533",
@@ -4887,7 +4792,7 @@
      "close": 229.0,
      "change": 6.0,
      "pct": 2.69,
-     "volume": 2292
+     "volume": 2319
     },
     {
      "code": "3533",
@@ -4899,7 +4804,7 @@
      "close": 1555.0,
      "change": 40.0,
      "pct": 2.64,
-     "volume": 393
+     "volume": 408
     },
     {
      "code": "2388",
@@ -4911,7 +4816,7 @@
      "close": 49.85,
      "change": 0.3,
      "pct": 0.61,
-     "volume": 768
+     "volume": 777
     },
     {
      "code": "3037",
@@ -4923,7 +4828,7 @@
      "close": 671.0,
      "change": 1.0,
      "pct": 0.15,
-     "volume": 27141
+     "volume": 27636
     },
     {
      "code": "2330",
@@ -4933,9 +4838,9 @@
      "high": 2160.0,
      "low": 2110.0,
      "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     },
     {
      "code": "3189",
@@ -4947,7 +4852,7 @@
      "close": 475.0,
      "change": -8.0,
      "pct": -1.66,
-     "volume": 19146
+     "volume": 19474
     },
     {
      "code": "8046",
@@ -4959,12 +4864,107 @@
      "close": 614.0,
      "change": -35.0,
      "pct": -5.39,
-     "volume": 19352
+     "volume": 19779
+    }
+   ],
+   "avg_pct": 1.74,
+   "up": 7,
+   "down": 2,
+   "flat": 1
+  },
+  {
+   "slug": "gaas",
+   "title": "砷化鎵概念股",
+   "desc": "砷化鎵概念股指以三五族化合物半導體為主業的台股：上游在砷化鎵（GaAs）或磷化銦（InP）基板上長磊晶片，中游做晶圓代工，下游做射頻功率放大器與微波元件。",
+   "members": [
+    {
+     "code": "5222",
+     "name": "全訊",
+     "market": "上市",
+     "open": 70.4,
+     "high": 73.6,
+     "low": 70.4,
+     "close": 73.6,
+     "change": 3.2,
+     "pct": 4.55,
+     "volume": 95
+    },
+    {
+     "code": "4991",
+     "name": "環宇-KY",
+     "market": "上櫃",
+     "open": 274.0,
+     "high": 280.0,
+     "low": 265.0,
+     "close": 271.0,
+     "change": 7.5,
+     "pct": 2.85,
+     "volume": 2744
+    },
+    {
+     "code": "2455",
+     "name": "全新",
+     "market": "上市",
+     "open": 341.0,
+     "high": 345.0,
+     "low": 326.0,
+     "close": 332.0,
+     "change": 8.0,
+     "pct": 2.47,
+     "volume": 4514
+    },
+    {
+     "code": "8086",
+     "name": "宏捷科",
+     "market": "上櫃",
+     "open": 87.7,
+     "high": 89.1,
+     "low": 86.0,
+     "close": 86.3,
+     "change": 0.8,
+     "pct": 0.94,
+     "volume": 1325
+    },
+    {
+     "code": "4971",
+     "name": "IET-KY",
+     "market": "上櫃",
+     "open": 324.0,
+     "high": 327.5,
+     "low": 307.5,
+     "close": 310.5,
+     "change": 2.5,
+     "pct": 0.81,
+     "volume": 720
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "market": "上櫃",
+     "open": 600.0,
+     "high": 602.0,
+     "low": 555.0,
+     "close": 565.0,
+     "change": 4.0,
+     "pct": 0.71,
+     "volume": 39408
+    },
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "market": "上櫃",
+     "open": 1800.0,
+     "high": 1820.0,
+     "low": 1690.0,
+     "close": 1690.0,
+     "change": -5.0,
+     "pct": -0.29,
+     "volume": 4258
     }
    ],
    "avg_pct": 1.72,
-   "up": 7,
-   "down": 3,
+   "up": 6,
+   "down": 1,
    "flat": 0
   },
   {
@@ -4982,7 +4982,7 @@
      "close": 25.3,
      "change": 1.65,
      "pct": 6.98,
-     "volume": 734
+     "volume": 739
     },
     {
      "code": "6869",
@@ -4994,7 +4994,7 @@
      "close": 53.0,
      "change": 3.2,
      "pct": 6.43,
-     "volume": 332
+     "volume": 337
     },
     {
      "code": "6244",
@@ -5006,7 +5006,7 @@
      "close": 17.75,
      "change": 0.55,
      "pct": 3.2,
-     "volume": 1874
+     "volume": 1884
     },
     {
      "code": "5483",
@@ -5018,7 +5018,7 @@
      "close": 146.0,
      "change": 4.0,
      "pct": 2.82,
-     "volume": 2871
+     "volume": 2936
     },
     {
      "code": "2406",
@@ -5030,7 +5030,7 @@
      "close": 24.4,
      "change": 0.3,
      "pct": 1.24,
-     "volume": 1246
+     "volume": 1254
     },
     {
      "code": "3576",
@@ -5042,7 +5042,7 @@
      "close": 14.4,
      "change": 0.05,
      "pct": 0.35,
-     "volume": 3769
+     "volume": 3825
     },
     {
      "code": "6443",
@@ -5054,7 +5054,7 @@
      "close": 24.45,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 5376
+     "volume": 5424
     },
     {
      "code": "3691",
@@ -5066,7 +5066,7 @@
      "close": 119.0,
      "change": -9.5,
      "pct": -7.39,
-     "volume": 3335
+     "volume": 3379
     },
     {
      "code": "6806",
@@ -5101,7 +5101,7 @@
      "close": 185.0,
      "change": 5.0,
      "pct": 2.78,
-     "volume": 1306
+     "volume": 1329
     },
     {
      "code": "4931",
@@ -5113,7 +5113,7 @@
      "close": 149.5,
      "change": 4.0,
      "pct": 2.75,
-     "volume": 1716
+     "volume": 1746
     },
     {
      "code": "3323",
@@ -5125,7 +5125,7 @@
      "close": 22.5,
      "change": 0.45,
      "pct": 2.04,
-     "volume": 101
+     "volume": 102
     },
     {
      "code": "6558",
@@ -5149,7 +5149,7 @@
      "close": 211.0,
      "change": 3.0,
      "pct": 1.44,
-     "volume": 10459
+     "volume": 10569
     },
     {
      "code": "6781",
@@ -5161,7 +5161,7 @@
      "close": 650.0,
      "change": 4.0,
      "pct": 0.62,
-     "volume": 392
+     "volume": 408
     },
     {
      "code": "2308",
@@ -5173,275 +5173,12 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
     }
    ],
    "avg_pct": 1.66,
    "up": 7,
    "down": 0,
-   "flat": 0
-  },
-  {
-   "slug": "cpo",
-   "title": "CPO 概念股",
-   "desc": "CPO 概念股指切入共同封裝光學（Co-Packaged Optics）供應鏈的台股：把光引擎與交換晶片封裝在一起，取代傳統可插拔光模組，是 AI 資料中心頻寬升級的關鍵技術路線。",
-   "members": [
-    {
-     "code": "6223",
-     "name": "旺矽",
-     "market": "上櫃",
-     "open": 4275.0,
-     "high": 4420.0,
-     "low": 4250.0,
-     "close": 4420.0,
-     "change": 400.0,
-     "pct": 9.95,
-     "volume": 976
-    },
-    {
-     "code": "6187",
-     "name": "萬潤",
-     "market": "上櫃",
-     "open": 770.0,
-     "high": 814.0,
-     "low": 770.0,
-     "close": 787.0,
-     "change": 47.0,
-     "pct": 6.35,
-     "volume": 2288
-    },
-    {
-     "code": "4977",
-     "name": "眾達-KY",
-     "market": "上市",
-     "open": 133.5,
-     "high": 138.0,
-     "low": 132.0,
-     "close": 133.0,
-     "change": 6.5,
-     "pct": 5.14,
-     "volume": 3766
-    },
-    {
-     "code": "6515",
-     "name": "穎崴",
-     "market": "上市",
-     "open": 3575.0,
-     "high": 3660.0,
-     "low": 3435.0,
-     "close": 3525.0,
-     "change": 110.0,
-     "pct": 3.22,
-     "volume": 558
-    },
-    {
-     "code": "6451",
-     "name": "訊芯-KY",
-     "market": "上市",
-     "open": 233.0,
-     "high": 234.0,
-     "low": 222.5,
-     "close": 227.0,
-     "change": 6.5,
-     "pct": 2.95,
-     "volume": 1663
-    },
-    {
-     "code": "6706",
-     "name": "惠特",
-     "market": "上市",
-     "open": 102.5,
-     "high": 104.0,
-     "low": 100.0,
-     "close": 101.0,
-     "change": 2.3,
-     "pct": 2.33,
-     "volume": 753
-    },
-    {
-     "code": "7734",
-     "name": "印能科技",
-     "market": "上櫃",
-     "open": 1625.0,
-     "high": 1690.0,
-     "low": 1595.0,
-     "close": 1630.0,
-     "change": 30.0,
-     "pct": 1.88,
-     "volume": 146
-    },
-    {
-     "code": "3711",
-     "name": "日月光投控",
-     "market": "上市",
-     "open": 549.0,
-     "high": 555.0,
-     "low": 533.0,
-     "close": 536.0,
-     "change": 9.0,
-     "pct": 1.71,
-     "volume": 12283
-    },
-    {
-     "code": "2345",
-     "name": "智邦",
-     "market": "上市",
-     "open": 1700.0,
-     "high": 1770.0,
-     "low": 1685.0,
-     "close": 1685.0,
-     "change": 25.0,
-     "pct": 1.51,
-     "volume": 9735
-    },
-    {
-     "code": "6830",
-     "name": "汎銓",
-     "market": "上市",
-     "open": 374.0,
-     "high": 383.0,
-     "low": 362.5,
-     "close": 369.5,
-     "change": 5.5,
-     "pct": 1.51,
-     "volume": 813
-    },
-    {
-     "code": "3450",
-     "name": "聯鈞",
-     "market": "上市",
-     "open": 301.0,
-     "high": 303.0,
-     "low": 288.5,
-     "close": 291.0,
-     "change": 3.0,
-     "pct": 1.04,
-     "volume": 3106
-    },
-    {
-     "code": "4971",
-     "name": "IET-KY",
-     "market": "上櫃",
-     "open": 324.0,
-     "high": 327.5,
-     "low": 307.5,
-     "close": 310.5,
-     "change": 2.5,
-     "pct": 0.81,
-     "volume": 705
-    },
-    {
-     "code": "6789",
-     "name": "采鈺",
-     "market": "上市",
-     "open": 332.0,
-     "high": 339.0,
-     "low": 327.5,
-     "close": 328.5,
-     "change": 2.5,
-     "pct": 0.77,
-     "volume": 408
-    },
-    {
-     "code": "3163",
-     "name": "波若威",
-     "market": "上櫃",
-     "open": 436.0,
-     "high": 439.0,
-     "low": 404.0,
-     "close": 421.5,
-     "change": 3.0,
-     "pct": 0.72,
-     "volume": 8070
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "上市",
-     "open": 2160.0,
-     "high": 2160.0,
-     "low": 2110.0,
-     "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
-    },
-    {
-     "code": "3081",
-     "name": "聯亞",
-     "market": "上櫃",
-     "open": 1800.0,
-     "high": 1820.0,
-     "low": 1690.0,
-     "close": 1690.0,
-     "change": -5.0,
-     "pct": -0.29,
-     "volume": 4143
-    },
-    {
-     "code": "6442",
-     "name": "光聖",
-     "market": "上市",
-     "open": 1045.0,
-     "high": 1070.0,
-     "low": 995.0,
-     "close": 997.0,
-     "change": -3.0,
-     "pct": -0.3,
-     "volume": 2464
-    },
-    {
-     "code": "3008",
-     "name": "大立光",
-     "market": "上市",
-     "open": 4415.0,
-     "high": 4495.0,
-     "low": 4155.0,
-     "close": 4275.0,
-     "change": -15.0,
-     "pct": -0.35,
-     "volume": 1319
-    },
-    {
-     "code": "2360",
-     "name": "致茂",
-     "market": "上市",
-     "open": 1170.0,
-     "high": 1195.0,
-     "low": 1100.0,
-     "close": 1120.0,
-     "change": -5.0,
-     "pct": -0.44,
-     "volume": 3934
-    },
-    {
-     "code": "3363",
-     "name": "上詮",
-     "market": "上櫃",
-     "open": 287.0,
-     "high": 288.5,
-     "low": 268.0,
-     "close": 270.5,
-     "change": -4.0,
-     "pct": -1.46,
-     "volume": 2269
-    },
-    {
-     "code": "4979",
-     "name": "華星光",
-     "market": "上櫃",
-     "open": 352.5,
-     "high": 358.0,
-     "low": 320.0,
-     "close": 329.5,
-     "change": -9.0,
-     "pct": -2.66,
-     "volume": 18077
-    }
-   ],
-   "avg_pct": 1.63,
-   "up": 14,
-   "down": 7,
    "flat": 0
   },
   {
@@ -5459,7 +5196,7 @@
      "close": 211.0,
      "change": 13.5,
      "pct": 6.84,
-     "volume": 13554
+     "volume": 13730
     },
     {
      "code": "3380",
@@ -5471,7 +5208,7 @@
      "close": 29.5,
      "change": 1.3,
      "pct": 4.61,
-     "volume": 4509
+     "volume": 4538
     },
     {
      "code": "2356",
@@ -5483,7 +5220,7 @@
      "close": 41.2,
      "change": 0.85,
      "pct": 2.11,
-     "volume": 6469
+     "volume": 7563
     },
     {
      "code": "2345",
@@ -5495,7 +5232,7 @@
      "close": 1685.0,
      "change": 25.0,
      "pct": 1.51,
-     "volume": 9735
+     "volume": 10050
     },
     {
      "code": "3231",
@@ -5507,7 +5244,7 @@
      "close": 156.5,
      "change": 1.0,
      "pct": 0.64,
-     "volume": 16768
+     "volume": 17143
     },
     {
      "code": "2308",
@@ -5519,7 +5256,19 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "上市",
+     "open": 2160.0,
+     "high": 2160.0,
+     "low": 2110.0,
+     "close": 2110.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     },
     {
      "code": "2382",
@@ -5531,19 +5280,7 @@
      "close": 268.0,
      "change": -0.5,
      "pct": -0.19,
-     "volume": 5891
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "上市",
-     "open": 2160.0,
-     "high": 2160.0,
-     "low": 2110.0,
-     "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "volume": 5958
     },
     {
      "code": "2317",
@@ -5555,13 +5292,276 @@
      "close": 213.0,
      "change": -2.5,
      "pct": -1.16,
-     "volume": 24839
+     "volume": 25476
     }
    ],
-   "avg_pct": 1.62,
+   "avg_pct": 1.65,
    "up": 6,
-   "down": 3,
-   "flat": 0
+   "down": 2,
+   "flat": 1
+  },
+  {
+   "slug": "cpo",
+   "title": "CPO 概念股",
+   "desc": "CPO 概念股指切入共同封裝光學（Co-Packaged Optics）供應鏈的台股：把光引擎與交換晶片封裝在一起，取代傳統可插拔光模組，是 AI 資料中心頻寬升級的關鍵技術路線。",
+   "members": [
+    {
+     "code": "6223",
+     "name": "旺矽",
+     "market": "上櫃",
+     "open": 4275.0,
+     "high": 4420.0,
+     "low": 4250.0,
+     "close": 4420.0,
+     "change": 400.0,
+     "pct": 9.95,
+     "volume": 1035
+    },
+    {
+     "code": "6187",
+     "name": "萬潤",
+     "market": "上櫃",
+     "open": 770.0,
+     "high": 814.0,
+     "low": 770.0,
+     "close": 787.0,
+     "change": 47.0,
+     "pct": 6.35,
+     "volume": 2361
+    },
+    {
+     "code": "4977",
+     "name": "眾達-KY",
+     "market": "上市",
+     "open": 133.5,
+     "high": 138.0,
+     "low": 132.0,
+     "close": 133.0,
+     "change": 6.5,
+     "pct": 5.14,
+     "volume": 3810
+    },
+    {
+     "code": "6515",
+     "name": "穎崴",
+     "market": "上市",
+     "open": 3575.0,
+     "high": 3660.0,
+     "low": 3435.0,
+     "close": 3525.0,
+     "change": 110.0,
+     "pct": 3.22,
+     "volume": 578
+    },
+    {
+     "code": "6451",
+     "name": "訊芯-KY",
+     "market": "上市",
+     "open": 233.0,
+     "high": 234.0,
+     "low": 222.5,
+     "close": 227.0,
+     "change": 6.5,
+     "pct": 2.95,
+     "volume": 1679
+    },
+    {
+     "code": "6706",
+     "name": "惠特",
+     "market": "上市",
+     "open": 102.5,
+     "high": 104.0,
+     "low": 100.0,
+     "close": 101.0,
+     "change": 2.3,
+     "pct": 2.33,
+     "volume": 761
+    },
+    {
+     "code": "7734",
+     "name": "印能科技",
+     "market": "上櫃",
+     "open": 1625.0,
+     "high": 1690.0,
+     "low": 1595.0,
+     "close": 1630.0,
+     "change": 30.0,
+     "pct": 1.88,
+     "volume": 155
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "market": "上市",
+     "open": 549.0,
+     "high": 555.0,
+     "low": 533.0,
+     "close": 536.0,
+     "change": 9.0,
+     "pct": 1.71,
+     "volume": 12501
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "market": "上市",
+     "open": 1700.0,
+     "high": 1770.0,
+     "low": 1685.0,
+     "close": 1685.0,
+     "change": 25.0,
+     "pct": 1.51,
+     "volume": 10050
+    },
+    {
+     "code": "6830",
+     "name": "汎銓",
+     "market": "上市",
+     "open": 374.0,
+     "high": 383.0,
+     "low": 362.5,
+     "close": 369.5,
+     "change": 5.5,
+     "pct": 1.51,
+     "volume": 830
+    },
+    {
+     "code": "3450",
+     "name": "聯鈞",
+     "market": "上市",
+     "open": 301.0,
+     "high": 303.0,
+     "low": 288.5,
+     "close": 291.0,
+     "change": 3.0,
+     "pct": 1.04,
+     "volume": 3149
+    },
+    {
+     "code": "4971",
+     "name": "IET-KY",
+     "market": "上櫃",
+     "open": 324.0,
+     "high": 327.5,
+     "low": 307.5,
+     "close": 310.5,
+     "change": 2.5,
+     "pct": 0.81,
+     "volume": 720
+    },
+    {
+     "code": "6789",
+     "name": "采鈺",
+     "market": "上市",
+     "open": 332.0,
+     "high": 339.0,
+     "low": 327.5,
+     "close": 328.5,
+     "change": 2.5,
+     "pct": 0.77,
+     "volume": 420
+    },
+    {
+     "code": "3163",
+     "name": "波若威",
+     "market": "上櫃",
+     "open": 436.0,
+     "high": 439.0,
+     "low": 404.0,
+     "close": 421.5,
+     "change": 3.0,
+     "pct": 0.72,
+     "volume": 8168
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "上市",
+     "open": 2160.0,
+     "high": 2160.0,
+     "low": 2110.0,
+     "close": 2110.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
+    },
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "market": "上櫃",
+     "open": 1800.0,
+     "high": 1820.0,
+     "low": 1690.0,
+     "close": 1690.0,
+     "change": -5.0,
+     "pct": -0.29,
+     "volume": 4258
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "market": "上市",
+     "open": 1045.0,
+     "high": 1070.0,
+     "low": 995.0,
+     "close": 997.0,
+     "change": -3.0,
+     "pct": -0.3,
+     "volume": 2511
+    },
+    {
+     "code": "3008",
+     "name": "大立光",
+     "market": "上市",
+     "open": 4415.0,
+     "high": 4495.0,
+     "low": 4155.0,
+     "close": 4275.0,
+     "change": -15.0,
+     "pct": -0.35,
+     "volume": 1403
+    },
+    {
+     "code": "2360",
+     "name": "致茂",
+     "market": "上市",
+     "open": 1170.0,
+     "high": 1195.0,
+     "low": 1100.0,
+     "close": 1120.0,
+     "change": -5.0,
+     "pct": -0.44,
+     "volume": 3984
+    },
+    {
+     "code": "3363",
+     "name": "上詮",
+     "market": "上櫃",
+     "open": 287.0,
+     "high": 288.5,
+     "low": 268.0,
+     "close": 270.5,
+     "change": -4.0,
+     "pct": -1.46,
+     "volume": 2307
+    },
+    {
+     "code": "4979",
+     "name": "華星光",
+     "market": "上櫃",
+     "open": 352.5,
+     "high": 358.0,
+     "low": 320.0,
+     "close": 329.5,
+     "change": -9.0,
+     "pct": -2.66,
+     "volume": 18242
+    }
+   ],
+   "avg_pct": 1.64,
+   "up": 14,
+   "down": 6,
+   "flat": 1
   },
   {
    "slug": "energy-storage",
@@ -5578,7 +5578,7 @@
      "close": 48.2,
      "change": 2.0,
      "pct": 4.33,
-     "volume": 2501
+     "volume": 2520
     },
     {
      "code": "3027",
@@ -5590,7 +5590,7 @@
      "close": 12.65,
      "change": 0.35,
      "pct": 2.85,
-     "volume": 65
+     "volume": 66
     },
     {
      "code": "3211",
@@ -5602,7 +5602,7 @@
      "close": 185.0,
      "change": 5.0,
      "pct": 2.78,
-     "volume": 1306
+     "volume": 1329
     },
     {
      "code": "4931",
@@ -5614,7 +5614,7 @@
      "close": 149.5,
      "change": 4.0,
      "pct": 2.75,
-     "volume": 1716
+     "volume": 1746
     },
     {
      "code": "1101",
@@ -5626,7 +5626,7 @@
      "close": 24.4,
      "change": 0.2,
      "pct": 0.83,
-     "volume": 8382
+     "volume": 8437
     },
     {
      "code": "1513",
@@ -5638,7 +5638,7 @@
      "close": 137.5,
      "change": 1.0,
      "pct": 0.73,
-     "volume": 703
+     "volume": 721
     },
     {
      "code": "2308",
@@ -5650,7 +5650,7 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
     },
     {
      "code": "6121",
@@ -5662,7 +5662,7 @@
      "close": 280.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 413
+     "volume": 426
     },
     {
      "code": "5227",
@@ -5674,7 +5674,7 @@
      "close": 23.7,
      "change": -0.1,
      "pct": -0.42,
-     "volume": 103
+     "volume": 197
     }
    ],
    "avg_pct": 1.59,
@@ -5697,7 +5697,7 @@
      "close": 36.5,
      "change": 2.5,
      "pct": 7.35,
-     "volume": 1280
+     "volume": 1295
     },
     {
      "code": "4551",
@@ -5709,7 +5709,7 @@
      "close": 132.0,
      "change": 4.5,
      "pct": 3.53,
-     "volume": 408
+     "volume": 411
     },
     {
      "code": "4721",
@@ -5721,7 +5721,7 @@
      "close": 57.8,
      "change": 0.8,
      "pct": 1.4,
-     "volume": 160
+     "volume": 162
     },
     {
      "code": "4739",
@@ -5733,7 +5733,7 @@
      "close": 65.7,
      "change": 0.8,
      "pct": 1.23,
-     "volume": 253
+     "volume": 259
     },
     {
      "code": "3003",
@@ -5745,7 +5745,7 @@
      "close": 46.95,
      "change": 0.35,
      "pct": 0.75,
-     "volume": 145
+     "volume": 147
     },
     {
      "code": "6279",
@@ -5757,7 +5757,7 @@
      "close": 95.5,
      "change": 0.5,
      "pct": 0.53,
-     "volume": 172
+     "volume": 175
     },
     {
      "code": "2308",
@@ -5769,7 +5769,7 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
     },
     {
      "code": "3665",
@@ -5781,7 +5781,7 @@
      "close": 1435.0,
      "change": -10.0,
      "pct": -0.69,
-     "volume": 2114
+     "volume": 2180
     },
     {
      "code": "1533",
@@ -5793,7 +5793,7 @@
      "close": 23.1,
      "change": -0.2,
      "pct": -0.86,
-     "volume": 150
+     "volume": 152
     }
    ],
    "avg_pct": 1.52,
@@ -5816,7 +5816,7 @@
      "close": 29.0,
      "change": 1.0,
      "pct": 3.57,
-     "volume": 370
+     "volume": 373
     },
     {
      "code": "8210",
@@ -5828,7 +5828,7 @@
      "close": 453.5,
      "change": 14.0,
      "pct": 3.19,
-     "volume": 731
+     "volume": 750
     },
     {
      "code": "3013",
@@ -5840,7 +5840,7 @@
      "close": 65.6,
      "change": 1.6,
      "pct": 2.5,
-     "volume": 1051
+     "volume": 1070
     },
     {
      "code": "3032",
@@ -5852,7 +5852,7 @@
      "close": 58.2,
      "change": 1.4,
      "pct": 2.46,
-     "volume": 162
+     "volume": 163
     },
     {
      "code": "2059",
@@ -5864,7 +5864,7 @@
      "close": 6525.0,
      "change": 135.0,
      "pct": 2.11,
-     "volume": 360
+     "volume": 379
     },
     {
      "code": "3693",
@@ -5876,7 +5876,7 @@
      "close": 487.0,
      "change": 9.0,
      "pct": 1.88,
-     "volume": 667
+     "volume": 687
     },
     {
      "code": "6584",
@@ -5888,7 +5888,7 @@
      "close": 280.5,
      "change": 1.5,
      "pct": 0.54,
-     "volume": 162
+     "volume": 168
     },
     {
      "code": "6805",
@@ -5900,7 +5900,7 @@
      "close": 1560.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 1233
+     "volume": 1260
     },
     {
      "code": "5426",
@@ -5912,7 +5912,7 @@
      "close": 22.25,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 494
+     "volume": 498
     },
     {
      "code": "6117",
@@ -5924,7 +5924,7 @@
      "close": 61.5,
      "change": -1.5,
      "pct": -2.38,
-     "volume": 362
+     "volume": 365
     }
    ],
    "avg_pct": 1.39,
@@ -5947,7 +5947,7 @@
      "close": 726.0,
      "change": 46.0,
      "pct": 6.76,
-     "volume": 504
+     "volume": 544
     },
     {
      "code": "4977",
@@ -5959,7 +5959,7 @@
      "close": 133.0,
      "change": 6.5,
      "pct": 5.14,
-     "volume": 3766
+     "volume": 3810
     },
     {
      "code": "8011",
@@ -5971,7 +5971,7 @@
      "close": 13.75,
      "change": 0.6,
      "pct": 4.56,
-     "volume": 316
+     "volume": 321
     },
     {
      "code": "6451",
@@ -5983,7 +5983,7 @@
      "close": 227.0,
      "change": 6.5,
      "pct": 2.95,
-     "volume": 1663
+     "volume": 1679
     },
     {
      "code": "4908",
@@ -5995,7 +5995,7 @@
      "close": 143.5,
      "change": 4.0,
      "pct": 2.87,
-     "volume": 796
+     "volume": 813
     },
     {
      "code": "4991",
@@ -6007,7 +6007,7 @@
      "close": 271.0,
      "change": 7.5,
      "pct": 2.85,
-     "volume": 2715
+     "volume": 2744
     },
     {
      "code": "2455",
@@ -6019,7 +6019,7 @@
      "close": 332.0,
      "change": 8.0,
      "pct": 2.47,
-     "volume": 4452
+     "volume": 4514
     },
     {
      "code": "6530",
@@ -6031,7 +6031,7 @@
      "close": 64.0,
      "change": 0.7,
      "pct": 1.11,
-     "volume": 282
+     "volume": 284
     },
     {
      "code": "3450",
@@ -6043,7 +6043,7 @@
      "close": 291.0,
      "change": 3.0,
      "pct": 1.04,
-     "volume": 3106
+     "volume": 3149
     },
     {
      "code": "4971",
@@ -6055,7 +6055,7 @@
      "close": 310.5,
      "change": 2.5,
      "pct": 0.81,
-     "volume": 705
+     "volume": 720
     },
     {
      "code": "3163",
@@ -6067,7 +6067,7 @@
      "close": 421.5,
      "change": 3.0,
      "pct": 0.72,
-     "volume": 8070
+     "volume": 8168
     },
     {
      "code": "3105",
@@ -6079,7 +6079,7 @@
      "close": 565.0,
      "change": 4.0,
      "pct": 0.71,
-     "volume": 39119
+     "volume": 39408
     },
     {
      "code": "6526",
@@ -6091,7 +6091,7 @@
      "close": 730.0,
      "change": 3.0,
      "pct": 0.41,
-     "volume": 1653
+     "volume": 1686
     },
     {
      "code": "6588",
@@ -6103,7 +6103,7 @@
      "close": 79.7,
      "change": 0.2,
      "pct": 0.25,
-     "volume": 1676
+     "volume": 1688
     },
     {
      "code": "3234",
@@ -6115,7 +6115,7 @@
      "close": 128.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 2884
+     "volume": 2904
     },
     {
      "code": "3081",
@@ -6127,7 +6127,7 @@
      "close": 1690.0,
      "change": -5.0,
      "pct": -0.29,
-     "volume": 4143
+     "volume": 4258
     },
     {
      "code": "6442",
@@ -6139,7 +6139,7 @@
      "close": 997.0,
      "change": -3.0,
      "pct": -0.3,
-     "volume": 2464
+     "volume": 2511
     },
     {
      "code": "6426",
@@ -6151,7 +6151,7 @@
      "close": 271.0,
      "change": -1.0,
      "pct": -0.37,
-     "volume": 1840
+     "volume": 1872
     },
     {
      "code": "3363",
@@ -6163,7 +6163,7 @@
      "close": 270.5,
      "change": -4.0,
      "pct": -1.46,
-     "volume": 2269
+     "volume": 2307
     },
     {
      "code": "4979",
@@ -6175,7 +6175,7 @@
      "close": 329.5,
      "change": -9.0,
      "pct": -2.66,
-     "volume": 18077
+     "volume": 18242
     }
    ],
    "avg_pct": 1.38,
@@ -6198,7 +6198,7 @@
      "close": 74.8,
      "change": 1.8,
      "pct": 2.47,
-     "volume": 570
+     "volume": 579
     },
     {
      "code": "1504",
@@ -6210,7 +6210,7 @@
      "close": 58.9,
      "change": 0.9,
      "pct": 1.55,
-     "volume": 4615
+     "volume": 4647
     },
     {
      "code": "1618",
@@ -6222,7 +6222,7 @@
      "close": 30.45,
      "change": 0.45,
      "pct": 1.5,
-     "volume": 203
+     "volume": 204
     },
     {
      "code": "1503",
@@ -6234,7 +6234,7 @@
      "close": 162.0,
      "change": 2.0,
      "pct": 1.25,
-     "volume": 287
+     "volume": 294
     },
     {
      "code": "1609",
@@ -6246,7 +6246,7 @@
      "close": 26.8,
      "change": 0.3,
      "pct": 1.13,
-     "volume": 919
+     "volume": 928
     },
     {
      "code": "1513",
@@ -6258,7 +6258,7 @@
      "close": 137.5,
      "change": 1.0,
      "pct": 0.73,
-     "volume": 703
+     "volume": 721
     },
     {
      "code": "1519",
@@ -6270,7 +6270,7 @@
      "close": 494.5,
      "change": 2.0,
      "pct": 0.41,
-     "volume": 626
+     "volume": 660
     }
    ],
    "avg_pct": 1.29,
@@ -6293,7 +6293,7 @@
      "close": 3795.0,
      "change": 190.0,
      "pct": 5.27,
-     "volume": 5897
+     "volume": 6573
     },
     {
      "code": "5274",
@@ -6305,7 +6305,7 @@
      "close": 11915.0,
      "change": 480.0,
      "pct": 4.2,
-     "volume": 474
+     "volume": 507
     },
     {
      "code": "6202",
@@ -6317,7 +6317,7 @@
      "close": 42.8,
      "change": 1.3,
      "pct": 3.13,
-     "volume": 444
+     "volume": 447
     },
     {
      "code": "6415",
@@ -6329,7 +6329,7 @@
      "close": 315.5,
      "change": 9.0,
      "pct": 2.94,
-     "volume": 3313
+     "volume": 3335
     },
     {
      "code": "6138",
@@ -6341,7 +6341,7 @@
      "close": 191.5,
      "change": 4.5,
      "pct": 2.41,
-     "volume": 200
+     "volume": 204
     },
     {
      "code": "5269",
@@ -6353,7 +6353,7 @@
      "close": 1120.0,
      "change": 20.0,
      "pct": 1.82,
-     "volume": 309
+     "volume": 317
     },
     {
      "code": "6462",
@@ -6365,7 +6365,7 @@
      "close": 73.0,
      "change": 1.0,
      "pct": 1.39,
-     "volume": 268
+     "volume": 272
     },
     {
      "code": "4966",
@@ -6377,7 +6377,7 @@
      "close": 378.5,
      "change": 5.0,
      "pct": 1.34,
-     "volume": 195
+     "volume": 203
     },
     {
      "code": "3034",
@@ -6389,7 +6389,7 @@
      "close": 444.0,
      "change": 5.0,
      "pct": 1.14,
-     "volume": 1150
+     "volume": 1169
     },
     {
      "code": "2401",
@@ -6401,7 +6401,7 @@
      "close": 20.5,
      "change": 0.2,
      "pct": 0.99,
-     "volume": 1144
+     "volume": 1149
     },
     {
      "code": "3227",
@@ -6413,7 +6413,7 @@
      "close": 191.5,
      "change": 1.0,
      "pct": 0.52,
-     "volume": 1041
+     "volume": 1065
     },
     {
      "code": "4919",
@@ -6425,7 +6425,7 @@
      "close": 100.0,
      "change": -1.0,
      "pct": -0.99,
-     "volume": 6568
+     "volume": 6613
     },
     {
      "code": "2458",
@@ -6437,7 +6437,7 @@
      "close": 103.5,
      "change": -1.5,
      "pct": -1.43,
-     "volume": 1310
+     "volume": 1321
     },
     {
      "code": "8081",
@@ -6449,7 +6449,7 @@
      "close": 210.0,
      "change": -3.5,
      "pct": -1.64,
-     "volume": 364
+     "volume": 377
     },
     {
      "code": "2379",
@@ -6461,7 +6461,7 @@
      "close": 694.0,
      "change": -17.0,
      "pct": -2.39,
-     "volume": 2490
+     "volume": 2537
     }
    ],
    "avg_pct": 1.25,
@@ -6484,7 +6484,7 @@
      "close": 39.15,
      "change": 1.2,
      "pct": 3.16,
-     "volume": 136
+     "volume": 137
     },
     {
      "code": "3032",
@@ -6496,7 +6496,7 @@
      "close": 58.2,
      "change": 1.4,
      "pct": 2.46,
-     "volume": 162
+     "volume": 163
     },
     {
      "code": "6282",
@@ -6508,7 +6508,7 @@
      "close": 33.85,
      "change": 0.65,
      "pct": 1.96,
-     "volume": 4853
+     "volume": 4884
     },
     {
      "code": "3078",
@@ -6520,7 +6520,7 @@
      "close": 34.05,
      "change": 0.55,
      "pct": 1.64,
-     "volume": 456
+     "volume": 460
     },
     {
      "code": "2457",
@@ -6532,7 +6532,7 @@
      "close": 15.55,
      "change": 0.25,
      "pct": 1.63,
-     "volume": 695
+     "volume": 700
     },
     {
      "code": "2301",
@@ -6544,7 +6544,7 @@
      "close": 211.0,
      "change": 3.0,
      "pct": 1.44,
-     "volume": 10459
+     "volume": 10569
     },
     {
      "code": "6409",
@@ -6556,7 +6556,7 @@
      "close": 765.0,
      "change": 6.0,
      "pct": 0.79,
-     "volume": 137
+     "volume": 143
     },
     {
      "code": "6412",
@@ -6568,7 +6568,7 @@
      "close": 51.8,
      "change": 0.3,
      "pct": 0.58,
-     "volume": 787
+     "volume": 795
     },
     {
      "code": "2413",
@@ -6580,7 +6580,7 @@
      "close": 57.3,
      "change": 0.3,
      "pct": 0.53,
-     "volume": 13968
+     "volume": 14033
     },
     {
      "code": "2308",
@@ -6592,7 +6592,7 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
     },
     {
      "code": "3015",
@@ -6604,7 +6604,7 @@
      "close": 40.35,
      "change": 0.05,
      "pct": 0.12,
-     "volume": 79
+     "volume": 80
     },
     {
      "code": "8109",
@@ -6616,7 +6616,7 @@
      "close": 125.5,
      "change": -1.0,
      "pct": -0.79,
-     "volume": 45
+     "volume": 47
     }
    ],
    "avg_pct": 1.17,
@@ -6639,7 +6639,7 @@
      "close": 78.6,
      "change": 2.1,
      "pct": 2.75,
-     "volume": 112
+     "volume": 114
     },
     {
      "code": "3552",
@@ -6651,7 +6651,7 @@
      "close": 28.55,
      "change": 0.65,
      "pct": 2.33,
-     "volume": 75
+     "volume": 76
     },
     {
      "code": "8255",
@@ -6663,7 +6663,7 @@
      "close": 107.0,
      "change": 1.5,
      "pct": 1.42,
-     "volume": 66
+     "volume": 68
     },
     {
      "code": "6279",
@@ -6675,7 +6675,7 @@
      "close": 95.5,
      "change": 0.5,
      "pct": 0.53,
-     "volume": 172
+     "volume": 175
     },
     {
      "code": "2497",
@@ -6687,7 +6687,7 @@
      "close": 33.65,
      "change": 0.15,
      "pct": 0.45,
-     "volume": 486
+     "volume": 491
     },
     {
      "code": "1533",
@@ -6699,7 +6699,7 @@
      "close": 23.1,
      "change": -0.2,
      "pct": -0.86,
-     "volume": 150
+     "volume": 152
     }
    ],
    "avg_pct": 1.1,
@@ -6722,7 +6722,7 @@
      "close": 29.1,
      "change": 0.45,
      "pct": 1.57,
-     "volume": 597
+     "volume": 601
     },
     {
      "code": "3406",
@@ -6734,7 +6734,7 @@
      "close": 696.0,
      "change": 10.0,
      "pct": 1.46,
-     "volume": 3024
+     "volume": 3067
     },
     {
      "code": "2439",
@@ -6746,7 +6746,7 @@
      "close": 56.7,
      "change": 0.8,
      "pct": 1.43,
-     "volume": 1719
+     "volume": 1725
     },
     {
      "code": "6176",
@@ -6758,7 +6758,7 @@
      "close": 75.2,
      "change": 1.0,
      "pct": 1.35,
-     "volume": 994
+     "volume": 1014
     },
     {
      "code": "4938",
@@ -6770,7 +6770,7 @@
      "close": 83.1,
      "change": 0.2,
      "pct": 0.24,
-     "volume": 4064
+     "volume": 4092
     },
     {
      "code": "2330",
@@ -6780,9 +6780,9 @@
      "high": 2160.0,
      "low": 2110.0,
      "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     },
     {
      "code": "3008",
@@ -6794,7 +6794,7 @@
      "close": 4275.0,
      "change": -15.0,
      "pct": -0.35,
-     "volume": 1319
+     "volume": 1403
     },
     {
      "code": "2317",
@@ -6806,7 +6806,7 @@
      "close": 213.0,
      "change": -2.5,
      "pct": -1.16,
-     "volume": 24839
+     "volume": 25476
     },
     {
      "code": "4958",
@@ -6818,13 +6818,13 @@
      "close": 344.0,
      "change": -10.5,
      "pct": -2.96,
-     "volume": 19587
+     "volume": 20117
     }
    ],
-   "avg_pct": 0.15,
+   "avg_pct": 0.18,
    "up": 5,
-   "down": 4,
-   "flat": 0
+   "down": 3,
+   "flat": 1
   },
   {
    "slug": "quartz-components",
@@ -6841,7 +6841,7 @@
      "close": 124.0,
      "change": 1.0,
      "pct": 0.81,
-     "volume": 2201
+     "volume": 2229
     },
     {
      "code": "2484",
@@ -6853,7 +6853,7 @@
      "close": 53.9,
      "change": 0.1,
      "pct": 0.19,
-     "volume": 3801
+     "volume": 3842
     },
     {
      "code": "8182",
@@ -6865,7 +6865,7 @@
      "close": 27.9,
      "change": 0.05,
      "pct": 0.18,
-     "volume": 253
+     "volume": 254
     },
     {
      "code": "3221",
@@ -6877,7 +6877,7 @@
      "close": 39.0,
      "change": 0.0,
      "pct": 0.0,
-     "volume": 1055
+     "volume": 1062
     },
     {
      "code": "6174",
@@ -6889,7 +6889,7 @@
      "close": 34.9,
      "change": -0.05,
      "pct": -0.14,
-     "volume": 238
+     "volume": 239
     },
     {
      "code": "8289",
@@ -6901,7 +6901,7 @@
      "close": 40.1,
      "change": -0.25,
      "pct": -0.62,
-     "volume": 617
+     "volume": 621
     }
    ],
    "avg_pct": 0.07,
@@ -6924,7 +6924,7 @@
      "close": 41.2,
      "change": 0.85,
      "pct": 2.11,
-     "volume": 6469
+     "volume": 7563
     },
     {
      "code": "3693",
@@ -6936,7 +6936,7 @@
      "close": 487.0,
      "change": 9.0,
      "pct": 1.88,
-     "volume": 667
+     "volume": 687
     },
     {
      "code": "3711",
@@ -6948,7 +6948,7 @@
      "close": 536.0,
      "change": 9.0,
      "pct": 1.71,
-     "volume": 12283
+     "volume": 12501
     },
     {
      "code": "6239",
@@ -6960,7 +6960,7 @@
      "close": 205.0,
      "change": 3.0,
      "pct": 1.49,
-     "volume": 3585
+     "volume": 3651
     },
     {
      "code": "3231",
@@ -6972,7 +6972,7 @@
      "close": 156.5,
      "change": 1.0,
      "pct": 0.64,
-     "volume": 16768
+     "volume": 17143
     },
     {
      "code": "3037",
@@ -6984,7 +6984,19 @@
      "close": 671.0,
      "change": 1.0,
      "pct": 0.15,
-     "volume": 27141
+     "volume": 27636
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "上市",
+     "open": 2160.0,
+     "high": 2160.0,
+     "low": 2110.0,
+     "close": 2110.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     },
     {
      "code": "2382",
@@ -6996,19 +7008,7 @@
      "close": 268.0,
      "change": -0.5,
      "pct": -0.19,
-     "volume": 5891
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "上市",
-     "open": 2160.0,
-     "high": 2160.0,
-     "low": 2110.0,
-     "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "volume": 5958
     },
     {
      "code": "6669",
@@ -7020,7 +7020,7 @@
      "close": 1480.0,
      "change": -5.0,
      "pct": -0.34,
-     "volume": 2544
+     "volume": 2686
     },
     {
      "code": "2317",
@@ -7032,7 +7032,7 @@
      "close": 213.0,
      "change": -2.5,
      "pct": -1.16,
-     "volume": 24839
+     "volume": 25476
     },
     {
      "code": "3189",
@@ -7044,7 +7044,7 @@
      "close": 475.0,
      "change": -8.0,
      "pct": -1.66,
-     "volume": 19146
+     "volume": 19474
     },
     {
      "code": "8046",
@@ -7056,13 +7056,13 @@
      "close": 614.0,
      "change": -35.0,
      "pct": -5.39,
-     "volume": 19352
+     "volume": 19779
     }
    ],
-   "avg_pct": -0.08,
+   "avg_pct": -0.06,
    "up": 6,
-   "down": 6,
-   "flat": 0
+   "down": 5,
+   "flat": 1
   },
   {
    "slug": "nvidia-supply-chain",
@@ -7079,7 +7079,7 @@
      "close": 208.5,
      "change": 7.0,
      "pct": 3.47,
-     "volume": 612
+     "volume": 632
     },
     {
      "code": "8210",
@@ -7091,7 +7091,7 @@
      "close": 453.5,
      "change": 14.0,
      "pct": 3.19,
-     "volume": 731
+     "volume": 750
     },
     {
      "code": "3533",
@@ -7103,7 +7103,7 @@
      "close": 1555.0,
      "change": 40.0,
      "pct": 2.64,
-     "volume": 393
+     "volume": 408
     },
     {
      "code": "3324",
@@ -7115,7 +7115,7 @@
      "close": 906.0,
      "change": 21.0,
      "pct": 2.37,
-     "volume": 5482
+     "volume": 5542
     },
     {
      "code": "2301",
@@ -7127,7 +7127,7 @@
      "close": 211.0,
      "change": 3.0,
      "pct": 1.44,
-     "volume": 10459
+     "volume": 10569
     },
     {
      "code": "6584",
@@ -7139,7 +7139,7 @@
      "close": 280.5,
      "change": 1.5,
      "pct": 0.54,
-     "volume": 162
+     "volume": 168
     },
     {
      "code": "2308",
@@ -7151,7 +7151,19 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "market": "上市",
+     "open": 2160.0,
+     "high": 2160.0,
+     "low": 2110.0,
+     "close": 2110.0,
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     },
     {
      "code": "2382",
@@ -7163,19 +7175,7 @@
      "close": 268.0,
      "change": -0.5,
      "pct": -0.19,
-     "volume": 5891
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "上市",
-     "open": 2160.0,
-     "high": 2160.0,
-     "low": 2110.0,
-     "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "volume": 5958
     },
     {
      "code": "3017",
@@ -7187,7 +7187,7 @@
      "close": 2535.0,
      "change": -10.0,
      "pct": -0.39,
-     "volume": 2604
+     "volume": 2705
     },
     {
      "code": "2317",
@@ -7199,7 +7199,7 @@
      "close": 213.0,
      "change": -2.5,
      "pct": -1.16,
-     "volume": 24839
+     "volume": 25476
     },
     {
      "code": "2377",
@@ -7211,7 +7211,7 @@
      "close": 124.5,
      "change": -2.5,
      "pct": -1.97,
-     "volume": 3593
+     "volume": 3651
     },
     {
      "code": "2376",
@@ -7223,7 +7223,7 @@
      "close": 234.0,
      "change": -13.5,
      "pct": -5.45,
-     "volume": 15928
+     "volume": 16253
     },
     {
      "code": "2465",
@@ -7235,13 +7235,13 @@
      "close": 106.0,
      "change": -8.0,
      "pct": -7.02,
-     "volume": 10733
+     "volume": 10853
     }
    ],
-   "avg_pct": -0.16,
+   "avg_pct": -0.15,
    "up": 7,
-   "down": 7,
-   "flat": 0
+   "down": 6,
+   "flat": 1
   },
   {
    "slug": "silicon-photonics",
@@ -7258,7 +7258,7 @@
      "close": 86.3,
      "change": 0.8,
      "pct": 0.94,
-     "volume": 1312
+     "volume": 1325
     },
     {
      "code": "3163",
@@ -7270,7 +7270,7 @@
      "close": 421.5,
      "change": 3.0,
      "pct": 0.72,
-     "volume": 8070
+     "volume": 8168
     },
     {
      "code": "3105",
@@ -7282,7 +7282,7 @@
      "close": 565.0,
      "change": 4.0,
      "pct": 0.71,
-     "volume": 39119
+     "volume": 39408
     },
     {
      "code": "2330",
@@ -7292,9 +7292,9 @@
      "high": 2160.0,
      "low": 2110.0,
      "close": 2110.0,
-     "change": -5.0,
-     "pct": -0.24,
-     "volume": 23789
+     "change": 0.0,
+     "pct": 0.0,
+     "volume": 28217
     },
     {
      "code": "3081",
@@ -7306,7 +7306,7 @@
      "close": 1690.0,
      "change": -5.0,
      "pct": -0.29,
-     "volume": 4143
+     "volume": 4258
     },
     {
      "code": "6442",
@@ -7318,7 +7318,7 @@
      "close": 997.0,
      "change": -3.0,
      "pct": -0.3,
-     "volume": 2464
+     "volume": 2511
     },
     {
      "code": "3363",
@@ -7330,7 +7330,7 @@
      "close": 270.5,
      "change": -4.0,
      "pct": -1.46,
-     "volume": 2269
+     "volume": 2307
     },
     {
      "code": "4979",
@@ -7342,13 +7342,13 @@
      "close": 329.5,
      "change": -9.0,
      "pct": -2.66,
-     "volume": 18077
+     "volume": 18242
     }
    ],
-   "avg_pct": -0.32,
+   "avg_pct": -0.29,
    "up": 3,
-   "down": 5,
-   "flat": 0
+   "down": 4,
+   "flat": 1
   },
   {
    "slug": "ai-server",
@@ -7365,7 +7365,7 @@
      "close": 211.0,
      "change": 3.0,
      "pct": 1.44,
-     "volume": 10459
+     "volume": 10569
     },
     {
      "code": "3231",
@@ -7377,7 +7377,7 @@
      "close": 156.5,
      "change": 1.0,
      "pct": 0.64,
-     "volume": 16768
+     "volume": 17143
     },
     {
      "code": "2308",
@@ -7389,7 +7389,7 @@
      "close": 1045.0,
      "change": 5.0,
      "pct": 0.48,
-     "volume": 10698
+     "volume": 11016
     },
     {
      "code": "2357",
@@ -7401,7 +7401,7 @@
      "close": 768.0,
      "change": 3.0,
      "pct": 0.39,
-     "volume": 1574
+     "volume": 1607
     },
     {
      "code": "2382",
@@ -7413,7 +7413,7 @@
      "close": 268.0,
      "change": -0.5,
      "pct": -0.19,
-     "volume": 5891
+     "volume": 5958
     },
     {
      "code": "6669",
@@ -7425,7 +7425,7 @@
      "close": 1480.0,
      "change": -5.0,
      "pct": -0.34,
-     "volume": 2544
+     "volume": 2686
     },
     {
      "code": "2317",
@@ -7437,7 +7437,7 @@
      "close": 213.0,
      "change": -2.5,
      "pct": -1.16,
-     "volume": 24839
+     "volume": 25476
     },
     {
      "code": "2376",
@@ -7449,7 +7449,7 @@
      "close": 234.0,
      "change": -13.5,
      "pct": -5.45,
-     "volume": 15928
+     "volume": 16253
     }
    ],
    "avg_pct": -0.52,
@@ -7472,7 +7472,7 @@
      "close": 226.0,
      "change": 11.5,
      "pct": 5.36,
-     "volume": 12369
+     "volume": 12799
     },
     {
      "code": "6274",
@@ -7484,7 +7484,7 @@
      "close": 663.0,
      "change": 12.0,
      "pct": 1.84,
-     "volume": 17954
+     "volume": 18286
     },
     {
      "code": "2383",
@@ -7496,7 +7496,7 @@
      "close": 3970.0,
      "change": 55.0,
      "pct": 1.4,
-     "volume": 3965
+     "volume": 4152
     },
     {
      "code": "3037",
@@ -7508,7 +7508,7 @@
      "close": 671.0,
      "change": 1.0,
      "pct": 0.15,
-     "volume": 27141
+     "volume": 27636
     },
     {
      "code": "3189",
@@ -7520,7 +7520,7 @@
      "close": 475.0,
      "change": -8.0,
      "pct": -1.66,
-     "volume": 19146
+     "volume": 19474
     },
     {
      "code": "6213",
@@ -7532,7 +7532,7 @@
      "close": 514.0,
      "change": -10.0,
      "pct": -1.91,
-     "volume": 3499
+     "volume": 3630
     },
     {
      "code": "4958",
@@ -7544,7 +7544,7 @@
      "close": 344.0,
      "change": -10.5,
      "pct": -2.96,
-     "volume": 19587
+     "volume": 20117
     },
     {
      "code": "2368",
@@ -7556,7 +7556,7 @@
      "close": 719.0,
      "change": -25.0,
      "pct": -3.36,
-     "volume": 15591
+     "volume": 16062
     },
     {
      "code": "8046",
@@ -7568,7 +7568,7 @@
      "close": 614.0,
      "change": -35.0,
      "pct": -5.39,
-     "volume": 19352
+     "volume": 19779
     }
    ],
    "avg_pct": -0.73,

@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-10",
-  "composite": -3.81,
+  "composite": -3.8,
   "sox": -4.69,
   "top3Up": [
    {
@@ -37,7 +37,10 @@
     "pct": -6.14
    }
   ],
-  "taiexNext": null
+  "taiexNext": {
+   "date": "2026-12-11",
+   "pct": -5.06
+  }
  },
  {
   "date": "2026-12-09",

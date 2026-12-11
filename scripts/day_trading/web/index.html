@@ -691,7 +691,9 @@ function renderPicker(){
   $('pk-status').innerHTML=p.status==='running'?`<span class="spin"></span>執行選股中（${esc(p.started||'')} 開始；第一次要補抓全市場資料會久一點）…`
     :p.status==='error'?`<span class="pk-err">選股失敗：${esc(p.error)}；仍可在下方手動輸入代碼</span>`
     :res?`資料日 ${esc(res.date)}（${res.generated_at?esc(res.generated_by||'')+' 於 '+esc(res.generated_at)+' 預先算好':esc(p.finished||'')+' 完成'}）`:'';
-  if(sent){$('pk-status').innerHTML=`<span class="spin"></span>已選定 ${esc(p.selected.join('、'))}，正在抓盤前資料、啟動監控（每檔約 10～30 秒）…`;}
+  if(sent){$('pk-status').innerHTML=p.resumed
+    ?`<span class="spin"></span>今天 ${esc(String(p.resumed).slice(11,16))} 已經選過（monitor 重開）：直接接著監控 ${esc(p.selected.join('、'))}，正在抓盤前資料、啟動監控…<span class="small muted">（要重新選股：monitor.py --web --repick）</span>`
+    :`<span class="spin"></span>已選定 ${esc(p.selected.join('、'))}，正在抓盤前資料、啟動監控（每檔約 10～30 秒）…`;}
   if(res){const m=res.market;
     const th=(res.themes||[]);
     $('pk-mkt').innerHTML=`大盤：加權 <b>${f(m.idx,0)}</b>，20 日線 <b>${f(m.ma20,0)}</b>，10 日 <b class="${cls(m.r10)}">${pct(m.r10,1)}</b> → `
@@ -737,19 +739,18 @@ function renderPicker(){
   pkCount();renderPkNotes(true);}
 function pkCodes(){const s=[...document.querySelectorAll('#picker input[type=checkbox]:checked')].map(x=>x.value);
   const m=$('pk-manual').value.split(/[\s,，、]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);return [...new Set([...s,...m])];}
-// 最多選幾檔（monitor 的 MAX_PICK）。做空/做多前幾名預設就勾好，再勾觀察名單很容易超過，所以一直顯示「已選 n / 最多 6」，超過就擋住開始鍵並說要取消幾檔
-const pkMax=()=>(PICK&&PICK.max_pick)||6;
+// 選幾檔都可以（2026-12-11 使用者拿掉原本最多 6 檔的限制）。一直顯示「已選 n 檔」；達到 max_codes（盤中再加入的總數上限）
+// 只提醒會變慢，不擋：每檔一份盤前資料（啟動時間跟著拉長）、一條永豐串流、每分鐘一次權證查詢
 function pkCount(el){
   // 同一檔可能同時出現在兩區（例如做空和觀察名單），勾/取消一個時另一個跟著變，數字才不會「取消了卻還算在裡面」
   if(el)document.querySelectorAll('#picker input[type=checkbox]').forEach(x=>{if(x!==el&&x.value===el.value)x.checked=el.checked;});
   document.querySelectorAll('#picker .pk-card').forEach(c=>c.classList.toggle('on',c.querySelector('input').checked));pkPrevBtn();
-  const cs=pkCodes(),n=cs.length,mx=pkMax(),over=n>mx,sent=!!(PICK&&PICK.selected);
-  $('pk-count').innerHTML=n?`已選 <b class="${over?'up':''}">${n}</b> / 最多 ${mx} 檔：${esc(cs.join('、'))}`:`尚未選擇（最多 ${mx} 檔）`;
-  if(!sent){$('pk-err').textContent=over?`多選了 ${n-mx} 檔，請取消 ${n-mx} 檔再開始監控`:'';$('pk-go').disabled=over||PICK_SENT;}}
+  const cs=pkCodes(),n=cs.length,mc=(PICK&&PICK.max_codes)||12,heavy=n>=mc,sent=!!(PICK&&PICK.selected);
+  $('pk-count').innerHTML=n?`已選 <b>${n}</b> 檔：${esc(cs.join('、'))}`+(heavy&&!sent?`<span class="muted small">（${mc} 檔以上：啟動抓盤前資料會比較久、畫面更新會變慢，盤中也不能再加）</span>`:''):'尚未選擇';
+  if(!sent){$('pk-err').textContent='';$('pk-go').disabled=PICK_SENT;}}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pk-manual')pkCount();});
 async function pickGo(){const codes=pkCodes();$('pk-err').textContent='';
   if(!codes.length){$('pk-err').textContent='請至少選一檔';return;}
-  if(codes.length>pkMax()){$('pk-err').textContent=`最多選 ${pkMax()} 檔，現在選了 ${codes.length} 檔，請取消 ${codes.length-pkMax()} 檔`;return;}
   PICK_SENT=true;$('pk-go').disabled=true;
   try{const r=await fetch('/api/select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codes})});
     const j=await r.json();if(!r.ok){PICK_SENT=false;$('pk-go').disabled=false;$('pk-err').textContent=j.error||'選擇失敗';return;}

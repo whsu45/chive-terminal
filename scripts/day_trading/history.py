@@ -150,6 +150,76 @@ def all_summary():
     return out
 
 
+# ------------------------------------------------------------ 有成交的個股（2026-12-11 使用者：「當天收盤就要把今天操作過的個股自動 commit 上去，供隔日選股用」）
+# logs/trades.jsonl（持倉面板的實際交易）只留這台、不進 git。收盤後 sync_logs 先叫 export_traded() 產生公開版
+# logs/traded_<裝置ID>.json：只有「哪天、哪幾檔有成交」，不帶價格、張數、方向、損益；跟其他資料一起 commit + push，
+# 另一台 pull 下來，選股頁「昨天監控過」也標得出有成交的。
+TRADED_STEM = "traded"
+TRADED_KEEP_DAYS = 120
+
+
+def traded_local():
+    """這台持倉面板有成交的日子 → {日期: [代碼…]}。照 trades.jsonl 的順序重放，按「復原」撤掉的成交不算。"""
+    stacks = {}
+    try:
+        with open(os.path.join(LOG_DIR, "trades.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if not isinstance(e, dict):
+                    continue
+                d, c, a = e.get("date"), str(e.get("code") or ""), e.get("action")
+                if not (d and c and a):
+                    continue
+                st = stacks.setdefault((d, c), [])
+                if a == "undo":
+                    if st:
+                        st.pop()
+                else:
+                    st.append(a)
+    except OSError:
+        pass
+    out = {}
+    for (d, c), st in stacks.items():
+        if "fill" in st:
+            out.setdefault(d, []).append(c)
+    return {d: sorted(v) for d, v in sorted(out.items())}
+
+
+def export_traded(today=None):
+    """產生這台的公開版 logs/traded_<裝置ID>.json（只有日期和代碼，留最近 TRADED_KEEP_DAYS 天）；內容沒變就不寫。回 (路徑或 None, 天數)。"""
+    days = traded_local()
+    if not days:
+        return None, 0
+    cut = ((today or dt.date.today()) - dt.timedelta(days=TRADED_KEEP_DAYS)).isoformat()
+    days = {d: v for d, v in days.items() if d >= cut}
+    path = dev_path(LOG_DIR, TRADED_STEM, ".json")
+    new = json.dumps({"days": days}, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == new:
+                return path, len(days)
+    except OSError:
+        pass
+    os.makedirs(LOG_DIR, exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(new)
+    os.replace(tmp, path)
+    return path, len(days)
+
+
+def traded_on(day):
+    """那天有成交的代碼：這台的 trades.jsonl ∪ 各台推上來的 traded_<裝置>.json。"""
+    iso = day if isinstance(day, str) else day.isoformat()
+    s = set(traded_local().get(iso, []))
+    for _, p in dev_files(LOG_DIR, TRADED_STEM, ".json"):
+        s |= {str(c) for c in ((_read(p).get("days") or {}).get(iso) or [])}
+    return s
+
+
 # monitor_YYYYMMDD_<裝置>.jsonl 每列開頭固定是 time、code、name、price（json.dumps 的順序），用 regex 掃，不整列解析（一天的檔可到 20 MB）
 _ROW_RE = re.compile(r'\{"time": "(\d\d:\d\d)(?::\d\d)?", "code": "([0-9A-Z]{4,6})", "name": "((?:[^"\\]|\\.)*)", "price": (-?[0-9.]+|null)')
 _CHG_RE = re.compile(r'"chg_pct": (-?[0-9.]+(?:[eE]-?\d+)?)')
@@ -161,7 +231,8 @@ def watched(day):
     - 名單：交戰紀錄裡那天有監控日的 + 那天 monitor 紀錄裡出現過的（兩邊聯集，各台合併）
     - last：那天 monitor 紀錄的最後一筆（時間、價、漲跌 %），沒有紀錄就 None
     - sig：那天的訊號數與勝敗（交戰紀錄）
-    - traded：那天在持倉面板有成交（logs/trades.jsonl，只有這台電腦、不進 git；只給 True/False，不帶價格張數）
+    - traded：那天在持倉面板有成交（traded_on：這台的 logs/trades.jsonl ＋ 各台收盤後推上來的 logs/traded_<裝置>.json；
+      只給 True/False，不帶價格張數）
     排序：有成交的在前，再依訊號數、監控天數。
     """
     iso = day if isinstance(day, str) else day.isoformat()
@@ -184,18 +255,10 @@ def watched(day):
                     last[c] = {"time": t, "price": float(px), "chg": round(float(ch.group(1)), 2) if ch else None, "name": name}
         except OSError:
             continue
-    traded = set()
-    try:
-        with open(os.path.join(LOG_DIR, "trades.jsonl"), encoding="utf-8") as f:
-            for line in f:
-                try:
-                    e = json.loads(line)
-                except ValueError:
-                    continue
-                if e.get("date") == iso and e.get("action") == "fill" and e.get("code"):
-                    traded.add(str(e["code"]))
-    except OSError:
-        pass
+    traded = traded_on(iso)
+    for c in sorted(traded):          # 有成交、但那天的 monitor 紀錄還沒同步過來的，也放進名單
+        if c not in codes:
+            codes.append(c)
     out = []
     for c in codes:
         e = db.get(c) or _EMPTY()

@@ -3,6 +3,8 @@
 把每天本機拿到的資料 commit 回 GitHub：
   logs/*.jsonl、logs/*.json（monitor 估算紀錄、警示/訊號結果、交戰紀錄；每台電腦一個裝置 ID 後綴，兩台不會撞檔）、.cache/daily_*.json（盤前資料）、.cache/calibration_*.json
   logs/notes_*.jsonl（盤後筆記的公開版：個資和自己的交易金額已換成〔略〕，見 notes.py；.env 設 NOTES_SYNC=0 就不推）
+  logs/traded_*.json（哪天哪幾檔在持倉面板有成交，只有日期和代碼，不帶價格、張數、方向、損益；每次同步前從 trades.jsonl 重新產生，
+  給隔天選股頁「昨天監控過」標出有成交的，另一台 pull 下來也看得到；2026-12-11 加）
 不碰 .env、.cache/http/（原始 HTTP 快取 450MB）、.cache/ticks/、logs/trades.jsonl（你的實際交易，個人資料）、
 logs/notes-local_*.jsonl（盤後筆記的原文，只留這台）。
     python3 sync_logs.py            # add + commit + push
@@ -60,6 +62,13 @@ def main(push=True, notes_only=False):
             _notes.export_public()
         except Exception as e:
             print(f"盤後筆記公開版沒更新：{str(e)[:120]}")
+    if not notes_only:
+        try:        # 有成交的代碼公開版（history.export_traded：只有日期和代碼）
+            sys.path.insert(0, HERE)
+            import history as _history
+            _history.export_traded()
+        except Exception as e:
+            print(f"有成交的代碼沒更新：{str(e)[:120]}")
     paths = []
     pats = ("logs/notes_*.jsonl",) if notes_only else ("logs/*.jsonl", "logs/*.json", ".cache/daily_*.json", ".cache/calibration_*.json", "model_params.json")
     for pat in pats:

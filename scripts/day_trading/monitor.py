@@ -359,7 +359,7 @@ class WebState:
 
     def picker_json(self):
         with self.lock:
-            p = {**self.picker, "selected": self.selected, "max_pick": MAX_PICK}
+            p = {**self.picker, "selected": self.selected, "max_codes": MAX_CODES}
         # 盤後筆記：選股名單是給「資料日的下一個交易日」用的，提醒也看那一天
         res = p.get("result") or {}
         day = cal.next_trading_day(dt.date.fromisoformat(res["date"])) if res.get("date") else None
@@ -367,7 +367,7 @@ class WebState:
         return json.dumps(p, ensure_ascii=False, default=str)
 
     def select(self, body):
-        """POST /api/select {codes: [...]}：選股模式下選定監控標的（只能選一次；要換標的請重開 monitor）。"""
+        """POST /api/select {codes: [...]}：選股模式下選定監控標的（只能選一次；存進 .cache/session_<日期>.json，當天收盤前重開直接接著監控；要重選用 --repick）。"""
         codes = body.get("codes") if isinstance(body, dict) else None
         if not isinstance(codes, list):
             return False, {"error": "codes 要是代碼陣列"}
@@ -377,17 +377,16 @@ class WebState:
             return False, {"error": f"代碼格式不對：{'、'.join(bad)}"}
         if not codes:
             return False, {"error": "請至少選一檔"}
-        if len(codes) > MAX_PICK:
-            return False, {"error": f"最多選 {MAX_PICK} 檔，現在選了 {len(codes)} 檔（{'、'.join(codes)}），請取消 {len(codes) - MAX_PICK} 檔"}
         with self.lock:
             if self.selected is not None:
-                return False, {"error": "已經選過了；要換標的請重開 monitor"}
+                return False, {"error": "已經選過了；要換標的請在儀表板上方加入 / 移除，或用 monitor.py --web --repick 重開重選"}
             self.selected = codes
             res = self.picker.get("result") or {}
             for side in ("short", "long"):
                 for r in res.get(side) or []:
                     if r["code"] in codes:
                         self.picks[r["code"]] = {**r, "side": side, "active": res.get(f"{side}_active")}
+        save_session(codes)              # 先存再放行：monitor 啟動途中就被關掉，重開也接得上
         self.select_event.set()
         return True, {"selected": codes}
 
@@ -612,10 +611,51 @@ def notes_scan_now(force=False):
     return notes_scan_bg(day, mon + [c for c in cand if c not in mon], monitored=mon, why="手動" if force else "", force=force)
 
 
-MAX_PICK = 6   # 選股模式最多同時監控幾檔（每檔一條永豐串流與一次盤前資料）
+# 選股模式選幾檔都可以（2026-12-11 使用者：「拿掉在選股時只能選六檔個股的限制」；原本 MAX_PICK = 6）。
+# 每多一檔：多一條永豐串流、多一份盤前資料（啟動時間跟著拉長）、快迴圈每分鐘多一次權證查詢。
 MAX_CODES = 12 # 盤中再加入標的時，總共最多幾檔（MIS 一次查詢的檔數、畫面分頁、快迴圈的負擔都有限）
 STARTUP_WAIT = 1800  # monitor 啟動中按「加入監控」的，最多排隊等幾秒（啟動 5 檔約 9 分鐘；超過就請使用者稍後再加）
 WEB = WebState()
+
+# 今天監控的個股（2026-12-11 使用者：「當天操作的個股也要先 cache 起來，monitor 有重開時可以直接監控，不要再選股一次」）：
+# 選定、盤中加入、移除都存到 .cache/session_<日期>.json（只留這台、不進 git），連同選股結果（選股頁、盤前摘要的選股理由）。
+# 選股模式（--web 不給代碼）當天收盤前重開就直接接著監控；收盤後（13:35 起）重開照舊到選股畫面（選下一個交易日的），
+# 隔天日期不同也是重新選。要當天重選：monitor.py --web --repick。
+SESSION_UNTIL = "13:35"
+
+
+def _session_path(d=None):
+    return os.path.join(CACHE_DIR, f"session_{(d or dt.date.today()).isoformat()}.json")
+
+
+def save_session(codes):
+    try:
+        with WEB.lock:
+            data = {"date": dt.date.today().isoformat(), "saved": dt.datetime.now().isoformat(timespec="seconds"), "codes": list(codes),
+                    "picks": WEB.picks, "picker": {k: WEB.picker.get(k) for k in ("result", "finished", "prev") if WEB.picker.get(k) is not None}}
+            s = json.dumps(data, ensure_ascii=False, default=str)
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        p = _session_path()
+        with open(p + ".tmp", "w", encoding="utf-8") as f:
+            f.write(s)
+        os.replace(p + ".tmp", p)
+    except Exception as e:
+        print(f"[選股] 今天的監控清單沒存到（重開要再選一次）：{str(e)[:100]}")
+
+
+def load_session(now=None):
+    """今天收盤前存的監控清單 → dict 或 None（不是今天的、收盤後、沒有代碼都回 None）。"""
+    now = now or dt.datetime.now()
+    if now.strftime("%H:%M") >= SESSION_UNTIL:
+        return None
+    try:
+        with open(_session_path(now.date()), encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict) or d.get("date") != now.date().isoformat() or not d.get("codes"):
+        return None
+    return d
 
 
 def prev_watch():
@@ -1191,6 +1231,8 @@ class Monitor:
             with WEB.lock:
                 WEB.codes = list(self.codes)
                 WEB.adding[code] = {"status": "done", "name": self.daily[code].get("name"), "secs": round(time.time() - t0), "note": note.lstrip("；")}
+            if self.web:
+                save_session(self.codes)                         # 重開時接著監控（含盤中加的）
             print(f"[加入] {code} {self.daily[code].get('name')} 開始監控（{time.time() - t0:.0f} 秒）{note}")
         except BaseException as e:          # prep.build 查不到代碼時丟的是 SystemExit，不接住的話這條執行緒會無聲結束、畫面一直顯示「加入中」
             with WEB.lock:
@@ -1224,6 +1266,8 @@ class Monitor:
             n = self._open_tracking(code)
             if n:
                 self.winding[code] = {"ts": now.timestamp(), "since": now.strftime("%H:%M:%S"), "open": n}
+        if self.web:
+            save_session(self.codes)                                 # 重開時不要再把移掉的加回來（放鎖外：save_session 要拿 WEB.lock）
         name = (self.daily.get(code) or {}).get("name") or ""
         with WEB.lock:
             WEB.codes = list(self.codes)
@@ -2335,6 +2379,8 @@ class Monitor:
             except Exception as e:
                 print(f"[持倉] 寫入失敗：{str(e)[:80]}")
             self._pos_last_act[c] = now.timestamp()
+            if act in ("fill", "undo") and now.strftime("%H:%M") >= "13:35" and getattr(self, "_synced", None) == now.date().isoformat():
+                self._synced = None      # 收盤同步之後才記的成交：主迴圈下一輪（5 分鐘內）再同步一次，有成交的代碼（logs/traded_*.json）才推得上去
             return True, {"position": self._pos_view(c, (WEB.live.get("quotes") or {}).get(c, {}).get("ref") if WEB.live else None, now)}
 
     def _pos_view(self, c, p, now):
@@ -4156,6 +4202,7 @@ def main():
     ap.add_argument("--web", nargs="?", const=WEB_PORT, type=int, default=None, metavar="PORT",
                     help=f"啟動本機網頁儀表板（預設 port {WEB_PORT}，只綁 127.0.0.1）")
     ap.add_argument("--no-open", action="store_true", help="--web 時不要自動開瀏覽器")
+    ap.add_argument("--repick", action="store_true", help="選股模式當天重開時重新選股（預設收盤前重開直接接著監控今天選的）")
     a = ap.parse_args()
     if a.no_sound:
         notify.ENABLED = notify.BANNER = False
@@ -4186,6 +4233,16 @@ def main():
             except Exception:
                 pass
     codes = a.codes
+    sess = None if (codes or a.repick or not a.web) else load_session()
+    if sess:
+        # 今天收盤前已經選過（monitor 重開）：直接接著監控，不再跑選股
+        with WEB.lock:
+            WEB.picks = sess.get("picks") or {}
+            WEB.picker = {"status": "done", **(sess.get("picker") or {}), "resumed": sess.get("saved")}
+            WEB.selected = list(sess["codes"])
+        WEB.select_event.set()
+        codes = list(sess["codes"])
+        print(f"[選股] 今天 {str(sess.get('saved'))[11:16]} 已經選過，直接接著監控 {','.join(codes)}（要重新選股：加 --repick）")
     if not codes:
         # 選股模式：網頁先列 theme_screener 的多空候選，選定後才建 Monitor（抓盤前資料、開永豐串流）
         threading.Thread(target=run_screener, daemon=True).start()

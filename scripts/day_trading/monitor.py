@@ -1027,6 +1027,10 @@ class Monitor:
         self.samples = {c: [] for c in codes}
         self.w_prev = {}
         self.flow_hist = {}   # code -> [[epoch, big_net, small_net, price], ...]，給 model._flow_dynamics 看主力淨額的變化
+        self._burst_buf = {}   # code -> [(epoch, 價, 累積大單主動買, 累積大單主動賣, 累積量, VWAP), ...]：回補潮 / 倒貨潮偵測（_burst_step）
+        self._burst_last = {}  # (code, side) -> 上次偵測到的 epoch（15 分鐘內同一邊只算一次）
+        self._burst_now = {}   # code -> 最近一次偵測到的潮水（訊號框參考提示用）
+        self._burst_open = []  # 還沒結算後續結果的潮水
         self._flow_now = {}   # code -> 這一輪快迴圈的最新分流（訊號判斷的環境組合要用「現在」的主力淨額）
         self.flow_src = None
         self.index_stream = False
@@ -3286,6 +3290,164 @@ class Monitor:
             del hh[:-120]
         flow["hist"] = list(hh)
 
+    # ------------------------------------------------------------ 空單回補潮 / 多單倒貨潮（2026-12-14 加，只當參考）
+    # 使用者：「dashboard 發出建議做空價位，但我還沒進場，剛好遇到做空回補或做多賣出，應該要重算價位（動態調整），而不是傻傻的還建議固定價位」。
+    # 偵測（做空這邊；做多完全對稱）：3 分鐘內大單主動買 ≥ max(50 張, 當天累積量 0.8%)、大單主動賣 ≤ 買的 15%、價格漲 ≥2 檔、
+    #   漲之前在 VWAP 之下（空方在賺）；09:30–13:15；同一檔同一邊 15 分鐘內只算一次。
+    # 實盤紀錄回測（11/09–12/14 監控過的股票、19 天，每分鐘價、扣成本 0.235%，評分規則同訊號）：
+    #   空單回補潮 62 次：30 分鐘內 68% 退回潮水前的價；潮水前照原價進的 85% 被打到停損（−0.82%）；
+    #   潮水中用當下價空 每筆 +0.12%、勝率 47%（量 ≥1.2% 的 40 次 +0.42%）；等潮水停、退 1 檔再空 −0.20%（每組門檻都是負的）；
+    #   對照：同樣在 VWAP 下反彈 ≥2 檔但不是大單買上來的 443 次，當下空 −0.07%。
+    #   多單倒貨潮 29 次：當下接 −0.27%、等停再接 −0.29% → 參考「先不做」。
+    # 限制：只有每分鐘價（紀錄沒有分 K 高低），停損實際上更常被碰到；樣本小、信賴區間含 0 → 只當參考，不改訊號、不改評分、不叮。
+    # 每次偵測和 60 分鐘後（最晚 13:25）用 1 分 K 高低點算的結果寫進 logs/burst_<裝置>.jsonl，累積實盤證據。
+    BURST_WINDOW_S = 180
+    BURST_MIN_LOTS = 50
+    BURST_VOL_PCT = 0.8
+    BURST_OPP = 0.15
+    BURST_TICKS = 2
+    BURST_GAP_S = 900
+    BURST_HINT_S = 900
+    BURST_FROM, BURST_TO = "09:30", "13:15"
+
+    def _burst_step(self, c, q, flow, bars, now):
+        """快迴圈每 10 秒：記一筆大單累積買賣，跟 3 分鐘前比；成立就記錄、加一行即時警示（不叮）。回這次偵測到的潮水或 None。"""
+        self._burst_resolve(c, bars, now)
+        if not (flow and flow.get("volume") and q.get("ref")) or flow.get("big_buy") is None:
+            return None
+        ts, px = now.timestamp(), q["ref"]
+        buf = self._burst_buf.setdefault(c, [])
+        buf.append((ts, px, flow["big_buy"], flow["big_sell"], flow["volume"], flow.get("vwap")))
+        while buf and ts - buf[0][0] > 600:
+            buf.pop(0)
+        hhmm = now.strftime("%H:%M")
+        if not (self.BURST_FROM <= hhmm <= self.BURST_TO):
+            return None
+        old = None
+        for r in reversed(buf):
+            if ts - r[0] >= self.BURST_WINDOW_S:
+                old = r
+                break
+        if not old or ts - old[0] > self.BURST_WINDOW_S + 120 or not old[5]:
+            return None
+        _, p0, bb0, bs0, _, vw0 = old
+        tk = I.tick_size(p0)
+        dB, dS = flow["big_buy"] - bb0, flow["big_sell"] - bs0
+        thr = max(self.BURST_MIN_LOTS, flow["volume"] * self.BURST_VOL_PCT / 100)
+        for side, big, opp, move, ctx in (("short", dB, dS, px - p0, p0 < vw0), ("long", dS, dB, p0 - px, p0 > vw0)):
+            if not (big >= thr and opp <= self.BURST_OPP * big and move >= self.BURST_TICKS * tk - 1e-9 and ctx):
+                continue
+            if ts - self._burst_last.get((c, side), 0) < self.BURST_GAP_S:
+                continue
+            self._burst_last[(c, side)] = ts
+            name = (self.daily.get(c) or {}).get("name") or ""
+            sl = self.score_levels(side, px)
+            sig = self.signals.get(c)
+            rec = {"date": now.date().isoformat(), "time": now.strftime("%H:%M:%S"), "ts": ts, "code": c, "name": name, "side": side,
+                   "kind": "covering" if side == "short" else "liquidation", "p_before": p0, "p_det": px, "big": int(big), "opp": int(opp),
+                   "vol": int(flow["volume"]), "vwap": round(vw0, 2), "tick": tk, "thr": round(thr), "ref_stop": sl["stop"], "ref_tgt": sl["tgt"],
+                   "sig": ({k: sig.get(k) for k in ("side", "label", "price", "since")} if sig and not sig.get("status") else None)}
+            self._burst_now[c] = rec
+            self._burst_open.append(rec)
+            self._burst_log({k: v for k, v in rec.items() if k != "ts"})
+            if side == "short":
+                txt = (f"ⓘ 疑似空單回補潮：3 分鐘大單主動買 {int(big)} 張、大賣 {int(opp)} 張，{p0}→{px}（之前在 VWAP 之下，空方在賺）；"
+                       f"回補常會退回，要空用現在的價，不要用潮水前的舊價（只當參考）")
+            else:
+                txt = (f"ⓘ 疑似多單倒貨潮：3 分鐘大單主動賣 {int(big)} 張、大買 {int(opp)} 張，{p0}→{px}（之前在 VWAP 之上，多方在賺）；"
+                       f"倒貨中先不接多（只當參考）")
+            self._add_alert(c, now, txt)
+            return rec
+        return None
+
+    def _burst_hint(self, c, sig, now):
+        """訊號框的參考提示：訊號掛出之後才來的反向潮水、你還沒持有這檔 → 原價失效，給參考的新價位（做多碰到倒貨潮給「先不做」）。"""
+        sig.pop("burst", None)
+        b = self._burst_now.get(c)
+        if not b or sig.get("status") or b["side"] != sig.get("side"):
+            return
+        if now.timestamp() - b["ts"] > self.BURST_HINT_S or b["ts"] < (sig.get("since_ts") or 0):
+            return
+        pos = self.positions.get(c)
+        if pos and pos.get("state") == "holding":
+            return
+        h = {k: b[k] for k in ("time", "side", "p_before", "p_det", "big", "opp", "ref_stop", "ref_tgt")}
+        h["old_px"] = sig.get("price")
+        if b["side"] == "short":
+            h["text"] = (f"{b['time'][:5]} 起疑似空單回補潮（3 分鐘大單主動買 {b['big']} 張、大賣 {b['opp']} 張，{b['p_before']}→{b['p_det']}）："
+                         f"原本的 {sig.get('price')} 已經失效。還沒進場的參考：空在 {b['p_det']} 附近，停損 {b['ref_stop']}、目標 {b['ref_tgt']}；"
+                         f"不要等回補停了再空")
+            h["basis"] = ("實盤紀錄 11/09–12/14 共 62 次：30 分鐘內 68% 退回潮水前的價；潮水前照原價進的 85% 被打到停損；"
+                          "潮水中用當下價空 每筆 +0.12%、勝率 47%（量更大的 40 次 +0.42%）；等回補停、退 1 檔再空 −0.20%。"
+                          "用每分鐘價測的（實際更常碰到停損）、樣本小，只當參考")
+        else:
+            h["text"] = (f"{b['time'][:5]} 起疑似多單倒貨潮（3 分鐘大單主動賣 {b['big']} 張、大買 {b['opp']} 張，{b['p_before']}→{b['p_det']}）："
+                         f"原本的 {sig.get('price')} 已經失效。參考：這筆先不做")
+            h["basis"] = "實盤紀錄 11/09–12/14 共 29 次：倒貨中用當下價接 每筆 −0.27%、等倒貨停再接 −0.29%，兩種都虧。只當參考"
+        sig["burst"] = h
+
+    def _burst_resolve(self, c, bars, now):
+        """偵測後 60 分鐘（最晚 13:25）用 1 分 K 高低點結算：多久退回潮水前的價、30 分鐘內又往潮水方向多走幾檔、『潮水中用當下價做』的評分結果。"""
+        if not self._burst_open:
+            return
+        closed = now.strftime("%H:%M") >= "13:26"
+        bmap = {}
+        for b in bars or []:
+            try:
+                hh, mm = b[0].split(":")
+                bmap[int(hh) * 60 + int(mm)] = b
+            except Exception:
+                pass
+        keep = []
+        for r in self._burst_open:
+            if r["code"] != c:
+                keep.append(r)
+                continue
+            if r["date"] != now.date().isoformat():
+                continue
+            if not closed and now.timestamp() - r["ts"] < 3600:
+                keep.append(r)
+                continue
+            t0 = dt.datetime.fromtimestamp(r["ts"])
+            m0 = t0.hour * 60 + t0.minute
+            short = r["side"] == "short"
+            px, ps, tk = r["p_det"], r["p_before"], r["tick"]
+            fade_min = None
+            ext = 0.0
+            exit_kind = exit_px = last = None
+            for i in range(1, 61):          # 從偵測那分鐘的下一根 1 分 K 開始（跟訊號評分一樣）
+                m = m0 + i
+                if m > 13 * 60 + 25:
+                    break
+                b = bmap.get(m)
+                if not b:
+                    continue
+                hi, lo = b[2], b[3]
+                if i <= 30:
+                    ext = max(ext, (hi - px) if short else (px - lo))
+                    if fade_min is None and ((lo <= ps) if short else (hi >= ps)):
+                        fade_min = i
+                if exit_kind is None:
+                    if (hi >= r["ref_stop"]) if short else (lo <= r["ref_stop"]):        # 同一根都到算停損（保守）
+                        exit_kind, exit_px = "stop", r["ref_stop"]
+                    elif (lo <= r["ref_tgt"]) if short else (hi >= r["ref_tgt"]):
+                        exit_kind, exit_px = "target", r["ref_tgt"]
+                    last = b[4]
+            if exit_kind is None and last is not None:
+                exit_kind, exit_px = "time", last
+            net = round(((px - exit_px) if short else (exit_px - px)) / px * 100 - self.COST_PCT, 3) if exit_kind else None
+            self._burst_log({"date": r["date"], "time": r["time"], "code": r["code"], "side": r["side"], "outcome": {
+                "fade_min": fade_min, "adverse_ticks_30": round(ext / tk, 1), "exit": exit_kind, "exit_px": exit_px, "net_pct": net}})
+        self._burst_open = keep
+
+    def _burst_log(self, rec):
+        try:
+            os.makedirs(LOG_DIR, exist_ok=True)
+            with open(dev_path(LOG_DIR, "burst", ".jsonl"), "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
+
     def _warrant_snapshot(self, c, q, now, interval_min):
         d = self.daily[c]
         wl = (d.get("warrants") or {}).get("list") or []
@@ -3923,8 +4085,15 @@ class Monitor:
             except Exception as e:
                 print(f"[fast] 流動性統計失敗：{str(e)[:100]}")
             try:
+                self._burst_step(c, q, flow, live["series"].get(c) or [], now)
+            except Exception as e:
+                if not getattr(self, "_burst_err", None):
+                    self._burst_err = True
+                    print(f"[回補潮] 偵測失敗（之後同樣的錯不再印）：{e.__class__.__name__}: {str(e)[:120]}")
+            try:
                 sig = self._signal(c, WEB.latest.get(c), live["series"].get(c) or [], q, now)
                 if sig:
+                    self._burst_hint(c, sig, now)
                     live["signal"][c] = sig
                 blk = self.sig_block.get(c)
                 if blk and now.timestamp() - blk["since_ts"] < 300:

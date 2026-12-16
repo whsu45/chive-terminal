@@ -24,3 +24,7 @@
 {"date": "2026-12-16", "time": "11:52:24", "code": "2313", "name": "華通", "side": "long", "kind": "liquidation", "p_before": 176.0, "p_det": 174.0, "big": 652, "opp": 90, "vol": 53205, "vwap": 162.25, "tick": 0.5, "thr": 426, "ref_stop": 172.5, "ref_tgt": 177.0, "sig": null}
 {"date": "2026-12-16", "time": "10:57:10", "code": "1303", "side": "long", "outcome": {"fade_min": 1, "adverse_ticks_30": 2.0, "exit": "target", "exit_px": 185.0, "net_pct": 1.413}}
 {"date": "2026-12-16", "time": "11:18:45", "code": "1301", "side": "long", "outcome": {"fade_min": 17, "adverse_ticks_30": 6.0, "exit": "stop", "exit_px": 53.2, "net_pct": -0.981}}
+{"date": "2026-12-16", "time": "13:01:17", "code": "1301", "name": "台塑", "side": "long", "kind": "liquidation", "p_before": 53.9, "p_det": 53.7, "big": 324, "opp": 0, "vol": 28044, "vwap": 52.36, "tick": 0.1, "thr": 224, "ref_stop": 53.3, "ref_tgt": 54.5, "sig": null}
+{"date": "2026-12-16", "time": "13:14:54", "code": "3264", "name": "欣銓", "side": "long", "kind": "liquidation", "p_before": 150.5, "p_det": 149.0, "big": 64, "opp": -40, "vol": 6943, "vwap": 138.4, "tick": 0.5, "thr": 56, "ref_stop": 148.0, "ref_tgt": 151.0, "sig": null}
+{"date": "2026-12-16", "time": "13:14:54", "code": "3264", "side": "long", "outcome": {"fade_min": 3, "adverse_ticks_30": 0.0, "exit": "time", "exit_px": 149.0, "net_pct": -0.235}}
+{"date": "2026-12-16", "time": "13:01:17", "code": "1301", "side": "long", "outcome": {"fade_min": 10, "adverse_ticks_30": 1.0, "exit": "time", "exit_px": 54.4, "net_pct": 1.069}}

@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-16": 408
  },
- "members_fetched": "2026-12-16",
+ "members_fetched": "2026-12-17",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -217,18 +217,6 @@
    "desc": "記憶體概念股指營收主要來自記憶體產業鏈的台股，範圍涵蓋 DRAM 與 NOR/NAND Flash 製造、利基型記憶體 IC 設計、NAND 控制晶片、記憶體模組、封裝測試與通路。",
    "members": [
     {
-     "code": "8088",
-     "name": "品安",
-     "market": "上櫃",
-     "open": 31.95,
-     "high": 35.1,
-     "low": 31.75,
-     "close": 35.1,
-     "change": 3.15,
-     "pct": 9.86,
-     "volume": 2870
-    },
-    {
      "code": "8299",
      "name": "群聯",
      "market": "上櫃",
@@ -239,6 +227,18 @@
      "change": 140.0,
      "pct": 9.86,
      "volume": 4734
+    },
+    {
+     "code": "8088",
+     "name": "品安",
+     "market": "上櫃",
+     "open": 31.95,
+     "high": 35.1,
+     "low": 31.75,
+     "close": 35.1,
+     "change": 3.15,
+     "pct": 9.86,
+     "volume": 2870
     },
     {
      "code": "3260",
@@ -253,18 +253,6 @@
      "volume": 20416
     },
     {
-     "code": "2451",
-     "name": "創見",
-     "market": "上市",
-     "open": 219.0,
-     "high": 240.5,
-     "low": 219.0,
-     "close": 240.5,
-     "change": 21.5,
-     "pct": 9.82,
-     "volume": 6319
-    },
-    {
      "code": "3006",
      "name": "晶豪科",
      "market": "上市",
@@ -275,6 +263,18 @@
      "change": 16.5,
      "pct": 9.82,
      "volume": 11990
+    },
+    {
+     "code": "2451",
+     "name": "創見",
+     "market": "上市",
+     "open": 219.0,
+     "high": 240.5,
+     "low": 219.0,
+     "close": 240.5,
+     "change": 21.5,
+     "pct": 9.82,
+     "volume": 6319
     },
     {
      "code": "2344",
@@ -7225,18 +7225,6 @@
      "volume": 3141
     },
     {
-     "code": "5222",
-     "name": "全訊",
-     "market": "上市",
-     "open": 69.5,
-     "high": 71.0,
-     "low": 66.7,
-     "close": 70.0,
-     "change": 0.5,
-     "pct": 0.72,
-     "volume": 169
-    },
-    {
      "code": "5009",
      "name": "榮剛",
      "market": "上櫃",
@@ -7247,6 +7235,18 @@
      "change": 0.2,
      "pct": 0.72,
      "volume": 1271
+    },
+    {
+     "code": "5222",
+     "name": "全訊",
+     "market": "上市",
+     "open": 69.5,
+     "high": 71.0,
+     "low": 66.7,
+     "close": 70.0,
+     "change": 0.5,
+     "pct": 0.72,
+     "volume": 169
     },
     {
      "code": "2208",

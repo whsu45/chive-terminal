@@ -2681,10 +2681,12 @@ class Monitor:
                 # 回測（tw_stocker 2024–2026）：盤中 VIX 比昨收高 ≥10% 時做多訊號抱到收盤每筆 −0.38%（平常 −0.32%）；幅度小，只提醒不擋
                 sig.setdefault("refs", []).append({"kind": "恐慌升溫", "text": f"臺指 VIX {fz['now']:.1f} 比昨收高 {fz['chg_pct']:.0f}%："
                                                    "回測這時做多訊號抱到收盤每筆 −0.38%（平常 −0.32%）"})
-            pl = SUPPORT_DET.recent(now)
-            if pl:
-                sig["support_pull"] = {k: pl.get(k) for k in ("time", "r_hw", "r_tx", "r_otc")}
-                sig.setdefault("refs", []).append({"kind": "護盤拉抬", "text": (f"{pl['time'][:5]} 權值股突然被拉（加權 5 分鐘 {pl['r_tx']:+.1f}%）："
+            # 變數名不能用 pl：make() 裡只要有 pl = ...，上面 "p": ps if short else pl 的 pl 就變成區域變數，
+            # 做多時讀到還沒給值的 pl → UnboundLocalError，被快迴圈吃掉只印在終端機（11/23–12/16 做多訊號因此一筆都沒發，12/16 修）
+            spull = SUPPORT_DET.recent(now)
+            if spull:
+                sig["support_pull"] = {k: spull.get(k) for k in ("time", "r_hw", "r_tx", "r_otc")}
+                sig.setdefault("refs", []).append({"kind": "護盤拉抬", "text": (f"{spull['time'][:5]} 權值股突然被拉（加權 5 分鐘 {spull['r_tx']:+.1f}%）："
                     + ("護盤期這種拉抬 7 次裡 6 次收盤更低，追多小心" if side == "long" else "可能再被拉一段，停損放寬或等拉完再進；護盤期 7 次裡 6 次收盤更低"))})
             try:        # 15 分 K 週期濾網等（multitf，2026-11-30 加）：只當參考，記 sig["tf15"] 之後分組驗證
                 st15 = self.tf15.get(c)

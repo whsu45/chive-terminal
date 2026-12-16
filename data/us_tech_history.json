@@ -1,40 +1,40 @@
 [
  {
   "date": "2026-12-16",
-  "composite": 2.19,
-  "sox": 3.94,
+  "composite": 4.23,
+  "sox": 5.99,
   "top3Up": [
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": 6.77
+    "pct": 10.48
    },
    {
     "key": "semicap",
     "title": "半導體設備",
-    "pct": 5.31
+    "pct": 7.5
    },
    {
     "key": "aiserver",
     "title": "AI 伺服器／資料中心硬體",
-    "pct": 4.57
+    "pct": 7.12
    }
   ],
   "top3Down": [
    {
-    "key": "ev",
-    "title": "電動車／自駕",
-    "pct": -2.11
-   },
-   {
     "key": "software",
     "title": "軟體／雲端",
-    "pct": -0.81
+    "pct": 0.37
    },
    {
     "key": "devices",
     "title": "消費電子",
-    "pct": 0.29
+    "pct": 0.38
+   },
+   {
+    "key": "ev",
+    "title": "電動車／自駕",
+    "pct": 0.87
    }
   ],
   "taiexNext": null
@@ -2905,8 +2905,8 @@
     "pct": -1.18
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "software",
+    "title": "軟體／雲端",
     "pct": 0.45
    }
   ],

@@ -2642,6 +2642,7 @@ class Monitor:
             sig["env"] = [cb["id"] for cb in env]
             sig["env_conds"] = sorted(env_combos.conditions(side, env_ctx))
             sig["env_txt"] = [env_combos.label(cb) for cb in env]
+            sig["rs0"] = env_ctx.get("rs_vs_index")   # 訊號當時的相對大盤（個股 − 同市場大盤，百分點）：訊號框顯示用，不擋（2026-12-16）
             # 過濾（2026-11-24 收盤後復盤定案）：擋的只有「恐慌暫停、急漲、逆勢、環境組合」；重複 / 追價只寫參考、不擋。
             #   11/19–11/24 發出去的訊號（含被擋的假設結果）各種組合比過：
             #     環境組合 + 只擋逆勢 + VIX ≥48 暫停：10 筆 6 勝、每筆 +0.19%、1 張 +10,916 元（最好）

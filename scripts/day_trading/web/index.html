@@ -268,6 +268,8 @@ main#review.hidden{display:none}
 .nt-add:disabled{opacity:.5;cursor:default}
 .tf15{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--line);cursor:pointer;white-space:nowrap}
 .tf15.up{color:var(--up);border-color:#6b2a2c}.tf15.down{color:var(--dn);border-color:#1f5a3a}.tf15.flat,.tf15.na{color:var(--muted)}
+.rsv{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;cursor:help;font-family:var(--mono)}.rsv.up{color:var(--up);border-color:#6b2a2c}.rsv.dn{color:var(--dn);border-color:#1f5a3a}.rsv.flat{color:var(--muted)}
+.signal .rs{flex-basis:100%}.signal .rs.warn{color:#f0b429}
 .nt-pub{font-size:11px;color:var(--muted);margin-top:3px;white-space:pre-wrap}.nt-pub b{color:#ffd166;font-weight:600}
 .pk-pin{font-size:12px;color:#ffd166;background:#221d0c;border-radius:6px;padding:4px 8px;margin:2px 0 4px;white-space:pre-wrap}
 .fear.note{color:#ffd166;border-color:#6b5520;cursor:pointer}
@@ -1052,6 +1054,26 @@ function prevGet(c){const day=new Date().toDateString();let p=PREV[c];if(p&&p.da
   p=PREV[c]={rows:[],d:null,day,at:Date.now(),loading:true};
   fetch('/api/prev/'+encodeURIComponent(c)+'?_='+Date.now()).then(r=>r.json()).then(j=>{PREV[c]={rows:j.rows||[],d:j.d||null,day,at:Date.now(),loading:false};if(c===CUR)drawAll();})
     .catch(()=>{PREV[c]={rows:[],d:null,day,at:Date.now(),loading:false};});return p;}
+// 相對大盤（2026-12-16）：個股今天漲跌幅 − 同市場大盤（上市→加權、上櫃→櫃買），單位百分點。
+// 跟 model.rs_vs_index 同一個定義，這裡用即時報價算（不用等模型下一輪）。只顯示、不計分不擋
+function rsNow(c){const q=LIVE&&LIVE.quotes&&LIVE.quotes[c];const mk=(STATE&&(STATE.daily[c]||{}).market)==='otc'?'o00':'t00';const ix=LIVE&&LIVE.index&&LIVE.index[mk];
+  if(!q||q.chg_pct==null||!ix||ix.chg==null)return null;return {rs:q.chg_pct-ix.chg,stk:q.chg_pct,idx:ix.chg,name:mk==='o00'?'櫃買':'加權'};}
+function rsLab(x){const a=Math.abs(x);return a>1.5?(x>0?'強於大盤':'弱於大盤'):a>0.5?(x>0?'略強於大盤':'略弱於大盤'):'跟大盤差不多';}
+const rsNum=x=>(x>0?'+':'')+f(x,2);
+const RS_TIP='相對大盤 = 個股今天漲跌幅 − 同市場大盤（上市看加權、上櫃看櫃買），單位是百分點。紅 = 比大盤強、綠 = 比大盤弱。'
+  +'因子卡片：相差 0.5–1.5 是略強 / 略弱於大盤（±0.2 分），超過 1.5 是強 / 弱於大盤（±0.6 分）。'
+  +'只提醒、不擋：12/16 復盤看 25 天的做空，比大盤弱 2 個百分點以上才空勝率約 39%、其他約 29%，差距還不夠當過濾條件';
+function rsTag(c){const r=rsNow(c);if(!r)return '';
+  return ` <span class="rsv ${cls(Math.abs(r.rs)<0.005?0:r.rs)}" title="${esc(`個股 ${pct(r.stk)} vs ${r.name} ${pct(r.idx)}：${rsLab(r.rs)}。`+RS_TIP)}">相對${r.name} ${rsNum(r.rs)}</span>`;}
+// 訊號框的相對大盤：訊號當時（sig.rs0，monitor 記的）和現在；做空比大盤強（> +0.5）/ 做多比大盤弱（< −0.5）的加 ⚠，只提醒
+function rsLine(sg){const rn=rsNow(CUR),r0=sg.rs0;if(r0==null&&!rn)return '';
+  const nm=rn?rn.name:'大盤',v=x=>`<b class="num ${cls(x)}">${rsNum(x)}</b>`;
+  const vals=(r0!=null?`訊號當時 ${v(r0)}`:'')+(r0!=null&&rn?' · ':'')+(rn?`現在 ${v(rn.rs)}`:'');
+  const cur=rn?rn.rs:r0,against=x=>x!=null&&(sg.side==='short'?x>0.5:x<-0.5);
+  const tip=esc((rn?`現在：個股 ${pct(rn.stk)} vs ${nm} ${pct(rn.idx)}。`:'')+RS_TIP);
+  if(against(r0)||against(rn&&rn.rs))
+    return `<span class="d rs warn" title="${tip}">⚠ ${sg.side==='short'?'空的是比大盤強的股票':'做多的是比大盤弱的股票'}：相對${nm} ${vals}（${rsLab(cur)}）。${sg.side==='short'?'大盤跌它跌得少、大盤漲它漲得多，空單容易被軋':'大盤漲它漲得少、大盤跌它跌得多，多單不容易跑'}<span class="small muted">（只提醒、不擋）</span></span>`;
+  return `<span class="d rs" title="${tip}">相對${nm}：${vals}（${rsLab(cur)}）</span>`;}
 function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.latest[CUR];
   for(const [k,id,tid,nm] of [['t00','jb-tse','t-tse','加權'],['o00','jb-otc','t-otc','櫃買']]){const ix=LIVE.index[k];const s=LIVE.index_series[k]||[];
     const k15=LIVE.k15_idx&&LIVE.k15_idx[k];
@@ -1059,7 +1081,7 @@ function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.
       +(k15?` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();idxToggle('k15');">${(K15_DIR[k15.dir]||K15_DIR.na)[0]}${k15.bb&&k15.bb.state!=='inside'?'・'+esc({squeeze:'布林壓縮',break_up:'突破上軌',break_dn:'跌破下軌',over_up:'衝出上軌',over_dn:'跌出下軌'}[k15.bb.state]||''):''}</span>`:'');
     if(IDX_MODE==='k15')drawK15($(id),{k15,last:ix?.ref,y:ix?.y,index:true});else drawJB($(id),{series:s,y:ix?.y,last:ix?.ref,stock:false,vol:(LIVE.index_amt||{})[k]});drawKD($(id.replace('jb-','kd-')),{series:s,stock:false,day:k==='t00'?ev?.info?.kd?.idx_day:null});}
   const q=LIVE.quotes[CUR];const s=LIVE.series[CUR]||[];
-  $('t-stk').innerHTML=`${CUR} ${esc(q?.name||ev?.name||'')} <b class="num ${cls(q?.chg_pct)}${q?limCls(CUR,q.ref):''}">${q?fp(q.ref):'-'} ${q?chgTxt(q.ref,q.y,dec(q.ref)):''}</b> <span class="small muted">— 價 · <span style="color:var(--vwap)">VWAP</span> · ${LIVE.shioaji?'逐筆分K':'MIS 取樣'} · 線：<span style="color:#9aa4b2">壓/撐</span>＝要先測試的價位、<span class="dn">空進</span>/<span class="up">多進</span>＝測試失敗後才掛的進場價、<span style="color:var(--warn)">損</span>、T1/T2</span>`;
+  $('t-stk').innerHTML=`${CUR} ${esc(q?.name||ev?.name||'')} <b class="num ${cls(q?.chg_pct)}${q?limCls(CUR,q.ref):''}">${q?fp(q.ref):'-'} ${q?chgTxt(q.ref,q.y,dec(q.ref)):''}</b>${rsTag(CUR)} <span class="small muted">— 價 · <span style="color:var(--vwap)">VWAP</span> · ${LIVE.shioaji?'逐筆分K':'MIS 取樣'} · 線：<span style="color:#9aa4b2">壓/撐</span>＝要先測試的價位、<span class="dn">空進</span>/<span class="up">多進</span>＝測試失敗後才掛的進場價、<span style="color:var(--warn)">損</span>、T1/T2</span>`;
   const k15=LIVE.k15&&LIVE.k15[CUR];
   const lmr=LIVE.limit&&LIVE.limit[CUR];if(lmr&&lmr.phase&&lmr.phase!=='normal')$('t-stk').insertAdjacentHTML('beforeend',' '+limTag(lmr));
   if(k15){const [dl]=K15_DIR[k15.dir]||K15_DIR.na;$('t-stk').insertAdjacentHTML('beforeend',` <span class="tf15 ${k15.dir}" title="${esc(k15Tip(k15))}" onclick="event.stopPropagation();JB_MODE='k15';try{localStorage.setItem('jb_mode','k15');}catch(e){}drawAll();">${dl}${k15.allow?'・'+esc(k15.allow.replace(/（.*）/,'')):''}</span>`);}
@@ -1105,7 +1127,7 @@ function renderPrice(){if(!LIVE||!LIVE.quotes||!STATE)return;const q=LIVE.quotes
      ${cb.length?`<div class="runs">${cb.map(x=>`<div class="bonus" title="${esc(x.note)}"><b>👁 ${esc(x.name)}</b>：${esc(x.text)}</div>`).join('')}<div title="大盤、族群、個股相對強弱同時成立的組合。9 檔 × 41 天回測：這些組合出現後 30 分鐘並沒有比平常更常續漲 / 續跌，所以只提醒、不改多空強度；之後的走勢會記在復盤的警示回顧">組合提醒：觀察用、不計分（滑到項目上看回測結果）</div></div>`:''}
      <div class="kv"><div>開<b class="num">${fp(q.o)}</b></div><div>高<b class="num up${limCls(CUR,q.h)}">${fp(q.h)}</b></div><div>低<b class="num dn${limCls(CUR,q.l)}">${fp(q.l)}</b></div><div>昨收<b class="num">${fp(q.y)}</b></div>
      <div>量<b class="num">${q.v??'-'}</b></div><div>量比<b class="num">${f(i.vol_pace,2)}</b></div><div>VWAP<b class="num">${f(LIVE.flow[CUR]?.vwap??i.vwap,2)}</b></div><div>日內位置<b class="num">${rp}</b></div>
-     <div>漲停<b class="num up">${fp(d.limit_up)}</b></div><div>跌停<b class="num dn">${fp(d.limit_down)}</b></div><div>跳空<b class="num ${cls(i.gap_pct)}">${pct(i.gap_pct,1)}</b></div><div>相對大盤<b class="num ${cls(i.rs_vs_index)}">${pct(i.rs_vs_index,1)}</b></div></div>`;
+     <div>漲停<b class="num up">${fp(d.limit_up)}</b></div><div>跌停<b class="num dn">${fp(d.limit_down)}</b></div><div>跳空<b class="num ${cls(i.gap_pct)}">${pct(i.gap_pct,1)}</b></div>${(()=>{const r=rsNow(CUR),x=r?r.rs:i.rs_vs_index;return `<div title="${esc((r?`個股 ${pct(r.stk)} vs ${r.name} ${pct(r.idx)}。`:'')+RS_TIP)}" style="cursor:help">相對大盤<b class="num ${cls(x)}">${x==null?'-':rsNum(x)}</b></div>`;})()}</div>`;
   const bids=q.bids||[],asks=q.asks||[];const mx=Math.max(1,...bids.map(b=>b[1]),...asks.map(a=>a[1]));const bv=bids.reduce((s,b)=>s+b[1],0),av=asks.reduce((s,a)=>s+a[1],0);
   $('book').innerHTML=`<div><div class="small muted">委買</div>${bids.map(([p,v])=>`<div class="lv bid"><span>${fp(p)}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join('')}</div>
       <div><div class="small muted">委賣</div>${asks.map(([p,v])=>`<div class="lv ask"><span>${fp(p)}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join('')}</div>`
@@ -1272,7 +1294,7 @@ function renderSignal(){const sg=LIVE&&LIVE.signal&&LIVE.signal[CUR];const el=$(
   const rr=waiting?`報酬風險比 現價 <b>${f(sg.rr_now,1)}</b> → 掛價 <b>${f(sg.rr_zone,1)}</b>`:(sg.zone?`進場區 <b>${zs}</b>${sg.rr_zone!=null?` · 掛價報酬風險比 <b>${f(sg.rr_zone,1)}</b>`:''}`:'');
   // 空間參考：前方第一個支撐 / 壓力很近（報酬風險比不到 1.5）。以前會擋掉這種訊號（空間過濾），驗證沒效後改成只提醒
   // 回補潮 / 倒貨潮（monitor._burst_hint，2026-12-14）：原價失效，參考新價位；只當參考，依據放在滑鼠提示
-  const sp=(sg.burst&&!ended?`<span class="d burst" title="${esc(sg.burst.basis||'')}">⚠ ${esc(sg.burst.text)}<span class="small muted">（只當參考；滑過看依據）</span></span>`:'')
+  const sp=rsLine(sg)+(sg.burst&&!ended?`<span class="d burst" title="${esc(sg.burst.basis||'')}">⚠ ${esc(sg.burst.text)}<span class="small muted">（只當參考；滑過看依據）</span></span>`:'')
     +(sg.space?`<span class="d space" title="以前的「空間過濾」：實盤和 69.9 萬個回測訊號都顯示擋掉的並沒有比較差，所以只提醒、不擋">📏 空間參考：${esc(sg.space.text)}（只提醒，不擋訊號）</span>`:'')
     // 環境組合：這筆符合哪幾種實盤贏過的環境（env_combos.py）。重複 / 追價只提醒（ⓘ），逆勢照擋（11/24 復盤定案，monitor.REF_ONLY）
     +(sg.env_txt&&sg.env_txt.length?`<span class="d env" title="實盤 11/10–11/18 的 90 筆裡贏最多的環境組合；大樣本沒有重現，抽樣誤差大">✅ 環境符合：${sg.env_txt.map(esc).join('；')}</span>`:'')

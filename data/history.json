@@ -19,11 +19,11 @@
     "scenario": "劇本二",
     "forecast_desc": "力道不足，容易出現開高走低，隨後殺下來。",
     "trust_signal": "很強的訊號 (>40%)",
-    "actual_change": "NA",
-    "intraday_change": "NA",
-    "sparkline_svg": "<span class=\"text-xs text-slate-400\">未收盤</span>",
-    "verify_status": "尚未驗證",
-    "verify_badge_class": "bg-slate-100 text-slate-500",
+    "actual_change": "+1401點",
+    "intraday_change": "+779點",
+    "sparkline_svg": "<svg width=\"110\" height=\"28\" class=\"inline-block overflow-visible\" title=\"開: 37488 | 收: 38267\"><polyline fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" points=\"0.0,26.0 2.0,13.3 4.1,12.3 6.1,11.3 8.1,12.2 10.2,12.0 12.2,11.5 14.3,8.4 16.3,7.7 18.3,5.6 20.4,6.6 22.4,4.7 24.4,4.0 26.5,5.6 28.5,5.8 30.6,9.4 32.6,10.9 34.6,11.0 36.7,9.8 38.7,11.4 40.7,7.7 42.8,6.2 44.8,7.1 46.9,9.5 48.9,9.3 50.9,7.8 53.0,7.3 55.0,6.2 57.0,7.7 59.1,9.0 61.1,8.8 63.1,8.1 65.2,7.4 67.2,6.0 69.3,8.8 71.3,8.7 73.3,7.2 75.4,6.8 77.4,6.8 79.4,7.0 81.5,4.4 83.5,5.9 85.6,5.1 87.6,2.8 89.6,3.2 91.7,2.6 93.7,4.0 95.7,4.3 97.8,5.9 99.8,5.8 101.9,4.6 103.9,2.4 105.9,3.1 108.0,2.0 110.0,4.7\" /></svg>",
+    "verify_status": "❌ 走勢分歧",
+    "verify_badge_class": "bg-slate-100 text-slate-600",
     "version": "v14"
   },
   {

@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-18": 408
  },
- "members_fetched": "2026-12-19",
+ "members_fetched": "2026-12-20",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -1349,7 +1349,7 @@
     },
     {
      "code": "3708",
-     "name": "上緯投控",
+     "name": "上緯控股",
      "market": "上市",
      "open": 90.6,
      "high": 95.2,
@@ -2992,7 +2992,7 @@
      "volume": 232
     }
    ],
-   "avg_pct": -0.12,
+   "avg_pct": -0.11,
    "up": 6,
    "down": 5,
    "flat": 1

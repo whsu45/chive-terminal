@@ -1,0 +1,4190 @@
+{
+ "version": 9,
+ "code": "4958",
+ "name": "臻鼎-KY",
+ "market": "tse",
+ "date": "2026-12-21",
+ "prev_date": "2026-12-18",
+ "group": null,
+ "peers": [],
+ "peers_arg": null,
+ "peer_info": {},
+ "tech": {
+  "date": "2026-12-18",
+  "close": 294.0,
+  "open": 317.5,
+  "high": 321.0,
+  "low": 290.5,
+  "vol": 31685,
+  "ma5": 288.7,
+  "ma10": 318.4,
+  "ma20": 346.925,
+  "ma60": 440.7083333333333,
+  "bb_up": 435.3610079379435,
+  "bb_dn": 258.4889920620565,
+  "atr14": 30.75,
+  "rsi14": 38.18574219901054,
+  "vol_ma5": 30064.2,
+  "vol_ma20": 21409.05,
+  "chg_pct": -4.854368932038833,
+  "high20": 432.0,
+  "low20": 244.0,
+  "high60": 614.0,
+  "low60": 244.0,
+  "prev_high": 310.0,
+  "prev_low": 293.0,
+  "ret5": -5.161290322580648,
+  "ret20": -5.161290322580648,
+  "streak": -1,
+  "atr_pct": 10.459183673469388
+ },
+ "hist_tail": [
+  {
+   "date": "2026-11-09",
+   "o": 384.5,
+   "h": 405.0,
+   "l": 376.0,
+   "c": 398.0,
+   "v": 31487,
+   "amt": 12385390386.0
+  },
+  {
+   "date": "2026-11-10",
+   "o": 424.5,
+   "h": 437.5,
+   "l": 419.0,
+   "c": 430.5,
+   "v": 24607,
+   "amt": 10621951834.0
+  },
+  {
+   "date": "2026-11-11",
+   "o": 445.5,
+   "h": 463.0,
+   "l": 442.0,
+   "c": 461.0,
+   "v": 28955,
+   "amt": 13140397674.0
+  },
+  {
+   "date": "2026-11-12",
+   "o": 461.5,
+   "h": 466.5,
+   "l": 429.0,
+   "c": 430.0,
+   "v": 28629,
+   "amt": 12956802699.0
+  },
+  {
+   "date": "2026-11-13",
+   "o": 451.0,
+   "h": 463.5,
+   "l": 438.0,
+   "c": 440.0,
+   "v": 21041,
+   "amt": 9501405150.0
+  },
+  {
+   "date": "2026-11-16",
+   "o": 436.0,
+   "h": 436.0,
+   "l": 396.0,
+   "c": 396.0,
+   "v": 20773,
+   "amt": 8481427470.0
+  },
+  {
+   "date": "2026-11-17",
+   "o": 385.0,
+   "h": 388.0,
+   "l": 361.5,
+   "c": 370.5,
+   "v": 25563,
+   "amt": 9534397884.0
+  },
+  {
+   "date": "2026-11-18",
+   "o": 393.5,
+   "h": 397.0,
+   "l": 355.5,
+   "c": 382.0,
+   "v": 31182,
+   "amt": 11794874058.0
+  },
+  {
+   "date": "2026-11-19",
+   "o": 382.0,
+   "h": 382.0,
+   "l": 344.0,
+   "c": 344.0,
+   "v": 25232,
+   "amt": 8890581541.0
+  },
+  {
+   "date": "2026-11-20",
+   "o": 313.0,
+   "h": 325.5,
+   "l": 310.0,
+   "c": 310.0,
+   "v": 17266,
+   "amt": 5399749046.0
+  },
+  {
+   "date": "2026-11-23",
+   "o": 295.0,
+   "h": 334.5,
+   "l": 290.0,
+   "c": 331.5,
+   "v": 29449,
+   "amt": 9176155667.0
+  },
+  {
+   "date": "2026-11-24",
+   "o": 364.5,
+   "h": 364.5,
+   "l": 364.5,
+   "c": 364.5,
+   "v": 1456,
+   "amt": 530824155.0
+  },
+  {
+   "date": "2026-11-25",
+   "o": 341.5,
+   "h": 367.5,
+   "l": 328.5,
+   "c": 328.5,
+   "v": 27573,
+   "amt": 9437166059.0
+  },
+  {
+   "date": "2026-11-26",
+   "o": 348.0,
+   "h": 360.0,
+   "l": 343.5,
+   "c": 355.5,
+   "v": 17981,
+   "amt": 6353382022.0
+  },
+  {
+   "date": "2026-11-27",
+   "o": 356.0,
+   "h": 363.5,
+   "l": 344.5,
+   "c": 346.5,
+   "v": 16720,
+   "amt": 5862610247.0
+  },
+  {
+   "date": "2026-11-30",
+   "o": 368.5,
+   "h": 381.0,
+   "l": 367.5,
+   "c": 381.0,
+   "v": 17138,
+   "amt": 6440668757.0
+  },
+  {
+   "date": "2026-12-01",
+   "o": 400.0,
+   "h": 419.0,
+   "l": 388.5,
+   "c": 407.5,
+   "v": 29512,
+   "amt": 12102263224.0
+  },
+  {
+   "date": "2026-12-02",
+   "o": 424.0,
+   "h": 427.0,
+   "l": 401.0,
+   "c": 408.0,
+   "v": 29376,
+   "amt": 12158783342.0
+  },
+  {
+   "date": "2026-12-03",
+   "o": 415.0,
+   "h": 430.0,
+   "l": 411.0,
+   "c": 425.0,
+   "v": 23940,
+   "amt": 10095837643.0
+  },
+  {
+   "date": "2026-12-04",
+   "o": 428.5,
+   "h": 432.0,
+   "l": 401.0,
+   "c": 406.5,
+   "v": 16176,
+   "amt": 6697096627.0
+  },
+  {
+   "date": "2026-12-07",
+   "o": 389.0,
+   "h": 391.5,
+   "l": 366.0,
+   "c": 366.0,
+   "v": 11593,
+   "amt": 4294771070.0
+  },
+  {
+   "date": "2026-12-08",
+   "o": 351.0,
+   "h": 371.0,
+   "l": 345.0,
+   "c": 366.0,
+   "v": 14438,
+   "amt": 5225342391.0
+  },
+  {
+   "date": "2026-12-09",
+   "o": 363.5,
+   "h": 370.0,
+   "l": 349.0,
+   "c": 354.5,
+   "v": 12369,
+   "amt": 4437972797.0
+  },
+  {
+   "date": "2026-12-10",
+   "o": 373.0,
+   "h": 373.0,
+   "l": 341.5,
+   "c": 344.0,
+   "v": 20117,
+   "amt": 7064871292.0
+  },
+  {
+   "date": "2026-12-11",
+   "o": 320.0,
+   "h": 321.5,
+   "l": 310.0,
+   "c": 310.0,
+   "v": 10022,
+   "amt": 3131155159.0
+  },
+  {
+   "date": "2026-12-14",
+   "o": 312.0,
+   "h": 314.0,
+   "l": 284.0,
+   "c": 286.5,
+   "v": 29915,
+   "amt": 8830022973.0
+  },
+  {
+   "date": "2026-12-15",
+   "o": 289.5,
+   "h": 295.5,
+   "l": 264.0,
+   "c": 269.5,
+   "v": 27337,
+   "amt": 7530969390.0
+  },
+  {
+   "date": "2026-12-16",
+   "o": 266.5,
+   "h": 287.0,
+   "l": 244.0,
+   "c": 284.5,
+   "v": 31401,
+   "amt": 8267751877.0
+  },
+  {
+   "date": "2026-12-17",
+   "o": 295.0,
+   "h": 310.0,
+   "l": 293.0,
+   "c": 309.0,
+   "v": 29983,
+   "amt": 9034166261.0
+  },
+  {
+   "date": "2026-12-18",
+   "o": 317.5,
+   "h": 321.0,
+   "l": 290.5,
+   "c": 294.0,
+   "v": 31685,
+   "amt": 9536419678.0
+  }
+ ],
+ "limit_up": 323.0,
+ "limit_down": 265.0,
+ "insti": {
+  "2026-12-18": {
+   "foreign": -102,
+   "trust": -3538,
+   "dealer": 40,
+   "total": -3599
+  },
+  "2026-12-17": {
+   "foreign": -3925,
+   "trust": -760,
+   "dealer": 230,
+   "total": -4454
+  },
+  "2026-12-16": {
+   "foreign": 2977,
+   "trust": -564,
+   "dealer": 367,
+   "total": 2782
+  }
+ },
+ "insti_sum": {
+  "foreign": -1050,
+  "trust": -4862,
+  "dealer": 637,
+  "total": -5271
+ },
+ "insti_missing": [],
+ "weak_screen": {
+  "close": 294.0,
+  "r10": -27.68,
+  "idx_r10": -6.17,
+  "ma60": 440.71,
+  "idx": 38437.38,
+  "idx_ma20": 38970.0,
+  "mkt_weak": true,
+  "foreign": -102,
+  "trust": -3538,
+  "under": true,
+  "drop10": true,
+  "below_ma": true,
+  "px100": true,
+  "sell": true,
+  "n_ok": 5,
+  "hit": true
+ },
+ "margin": {
+  "fin_prev": 22680,
+  "fin_now": 23014,
+  "fin_chg": 334,
+  "short_prev": 196,
+  "short_now": 122,
+  "short_chg": -74,
+  "fin_limit": 283877
+ },
+ "sbl": {
+  "sbl_sell": 18,
+  "sbl_return": 1069,
+  "sbl_bal": 54974
+ },
+ "brokers": {
+  "day": {
+   "daytrade_net": -1887,
+   "daytrade_buy": 1028,
+   "foreign_net": -355,
+   "top5_buy": 2086,
+   "top5_sell": -5221,
+   "daytrade_names": [
+    "富邦證券",
+    "凱基-台北"
+   ],
+   "top_buyers": [
+    {
+     "broker": "富邦證券",
+     "bid": "9600",
+     "bhid": "9600",
+     "buy": 1035,
+     "sell": 301,
+     "net": 734,
+     "pct": 2.32
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 833,
+     "sell": 377,
+     "net": 456,
+     "pct": 1.44
+    },
+    {
+     "broker": "香港上海匯豐",
+     "bid": "8960",
+     "bhid": "8960",
+     "buy": 411,
+     "sell": 0,
+     "net": 411,
+     "pct": 1.3
+    },
+    {
+     "broker": "凱基-台北",
+     "bid": "9268",
+     "bhid": "9200",
+     "buy": 1791,
+     "sell": 1497,
+     "net": 294,
+     "pct": 0.93
+    },
+    {
+     "broker": "凱基",
+     "bid": "9200",
+     "bhid": "9200",
+     "buy": 192,
+     "sell": 1,
+     "net": 191,
+     "pct": 0.6
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "國票-敦北法人",
+     "bid": "0037003700390063",
+     "bhid": "7790",
+     "buy": 23,
+     "sell": 2832,
+     "net": -2809,
+     "pct": 8.87
+    },
+    {
+     "broker": "華南永昌",
+     "bid": "9300",
+     "bhid": "9300",
+     "buy": 248,
+     "sell": 1210,
+     "net": -962,
+     "pct": 3.04
+    },
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 2673,
+     "sell": 3364,
+     "net": -691,
+     "pct": 2.18
+    },
+    {
+     "broker": "港商麥格理",
+     "bid": "1360",
+     "bhid": "1360",
+     "buy": 50,
+     "sell": 437,
+     "net": -387,
+     "pct": 1.22
+    },
+    {
+     "broker": "摩根大通",
+     "bid": "8440",
+     "bhid": "8440",
+     "buy": 501,
+     "sell": 873,
+     "net": -372,
+     "pct": 1.17
+    }
+   ],
+   "daytrade_buy_pct": 3.25,
+   "foreign_net_pct": -1.1204039766451002,
+   "top5_buy_pct": 6.583556888117406,
+   "top5_sell_pct": 16.477828625532588
+  },
+  "day_date": "2026/12/18",
+  "range4": {
+   "daytrade_net": -3919,
+   "daytrade_buy": 0,
+   "foreign_net": 6115,
+   "top5_buy": 7316,
+   "top5_sell": -8727,
+   "daytrade_names": [],
+   "top_buyers": [
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 15076,
+     "sell": 9831,
+     "net": 5245,
+     "pct": 4.36
+    },
+    {
+     "broker": "摩根大通",
+     "bid": "8440",
+     "bhid": "8440",
+     "buy": 2986,
+     "sell": 2202,
+     "net": 784,
+     "pct": 0.65
+    },
+    {
+     "broker": "法銀巴黎",
+     "bid": "8900",
+     "bhid": "8900",
+     "buy": 569,
+     "sell": 2,
+     "net": 567,
+     "pct": 0.47
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 3008,
+     "sell": 2634,
+     "net": 374,
+     "pct": 0.31
+    },
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 5527,
+     "sell": 5181,
+     "net": 346,
+     "pct": 0.29
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "國票-敦北法人",
+     "bid": "0037003700390063",
+     "bhid": "7790",
+     "buy": 98,
+     "sell": 2892,
+     "net": -2794,
+     "pct": 2.32
+    },
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 13562,
+     "sell": 15941,
+     "net": -2379,
+     "pct": 1.98
+    },
+    {
+     "broker": "華南永昌",
+     "bid": "9300",
+     "bhid": "9300",
+     "buy": 541,
+     "sell": 1863,
+     "net": -1322,
+     "pct": 1.1
+    },
+    {
+     "broker": "兆豐證券",
+     "bid": "7000",
+     "bhid": "7000",
+     "buy": 207,
+     "sell": 1339,
+     "net": -1132,
+     "pct": 0.94
+    },
+    {
+     "broker": "新加坡商瑞銀",
+     "bid": "1650",
+     "bhid": "1650",
+     "buy": 1515,
+     "sell": 2615,
+     "net": -1100,
+     "pct": 0.91
+    }
+   ],
+   "daytrade_buy_pct": 0.0,
+   "foreign_net_pct": 5.0786505655864325,
+   "top5_buy_pct": 6.07610916399515,
+   "top5_sell_pct": 7.24797767553112
+  },
+  "daytraders": {
+   "buy": 1028,
+   "buy_pct": 3.25,
+   "expect_sell": 557,
+   "list": [
+    {
+     "broker": "富邦證券",
+     "net": 734,
+     "buy": 1035,
+     "sell": 301,
+     "pct": 2.32,
+     "n": 305,
+     "rate": 0.534,
+     "mean_f": 0.523,
+     "here_n": 3,
+     "here_flip": 0
+    },
+    {
+     "broker": "凱基-台北",
+     "net": 294,
+     "buy": 1791,
+     "sell": 1497,
+     "pct": 0.93,
+     "n": 341,
+     "rate": 0.607,
+     "mean_f": 0.588,
+     "here_n": 4,
+     "here_flip": 0
+    }
+   ],
+   "source": "dynamic",
+   "stat_days": 61,
+   "stat_last": "2026-12-17"
+  }
+ },
+ "winners": {
+  "winners": [
+   {
+    "broker": "美林",
+    "count": 19,
+    "cum_net": 1991,
+    "buy_days": 11,
+    "sell_days": 8,
+    "last_date": "2026-12-18",
+    "last_net": 456,
+    "scored": 18,
+    "win_rate": 0.7222222222222222,
+    "avg_capture_pct": 2.4280554729764448,
+    "t": 2.3237326441163497,
+    "cum_net_pct": 0.4649902728051922,
+    "daytrade": false,
+    "foreign": true,
+    "tag": "常勝"
+   }
+  ],
+  "losers": [
+   {
+    "broker": "永豐金-匯立",
+    "count": 8,
+    "cum_net": -554,
+    "buy_days": 4,
+    "sell_days": 4,
+    "last_date": "2026-12-16",
+    "last_net": -518,
+    "scored": 8,
+    "win_rate": 0.125,
+    "avg_capture_pct": -3.198480479142195,
+    "t": -2.775250998319437,
+    "cum_net_pct": -0.12938453597894348,
+    "daytrade": false,
+    "foreign": false,
+    "tag": "常敗"
+   }
+  ],
+  "winners_last_net": 456,
+  "winners_last_net_pct": 1.439166798169481,
+  "winners_inventory": 1991,
+  "winners_inventory_pct": 0.4649902728051922,
+  "losers_last_net": 0,
+  "losers_last_net_pct": 0.0,
+  "n_scored": 161
+ },
+ "warrants": {
+  "call_vol": 18865,
+  "put_vol": 125,
+  "call_amt": 11633260.0,
+  "put_amt": 404440.0,
+  "n_call": 548,
+  "n_put": 18,
+  "n_call_active": 138,
+  "n_put_active": 5,
+  "call_share": 0.993417588204318,
+  "amt_share": 0.9328044393862615,
+  "hedge_net": 5,
+  "hedge_pct": 0.015780337699226762,
+  "call_amt_5d": 10032332.0,
+  "put_amt_5d": 2076134.0,
+  "call_surge": 1.1595768561088289,
+  "put_surge": 0.19480438160542624,
+  "list": [
+   {
+    "code": "030289",
+    "name": "臻鼎元大64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030441",
+    "name": "臻鼎群益64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030512",
+    "name": "臻鼎凱基6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030618",
+    "name": "臻鼎中信64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030619",
+    "name": "臻鼎中信6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030649",
+    "name": "臻鼎永豐64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030650",
+    "name": "臻鼎永豐65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030724",
+    "name": "臻鼎統一6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030781",
+    "name": "臻鼎凱基64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030782",
+    "name": "臻鼎凱基64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030783",
+    "name": "臻鼎凱基64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030784",
+    "name": "臻鼎凱基64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030858",
+    "name": "臻鼎群益64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030859",
+    "name": "臻鼎群益65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030860",
+    "name": "臻鼎群益6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030969",
+    "name": "臻鼎元大64購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031107",
+    "name": "臻鼎統一6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031170",
+    "name": "臻鼎群益64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031171",
+    "name": "臻鼎群益6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031406",
+    "name": "臻鼎富邦66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031407",
+    "name": "臻鼎富邦67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031408",
+    "name": "臻鼎富邦67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031457",
+    "name": "臻鼎台新64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031458",
+    "name": "臻鼎台新64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031459",
+    "name": "臻鼎台新64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031624",
+    "name": "臻鼎凱基64購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031625",
+    "name": "臻鼎凱基6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031733",
+    "name": "臻鼎元大64購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031734",
+    "name": "臻鼎元大64購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031932",
+    "name": "臻鼎元大64購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031969",
+    "name": "臻鼎國票64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031970",
+    "name": "臻鼎國票64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031971",
+    "name": "臻鼎國票65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032038",
+    "name": "臻鼎群益64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032286",
+    "name": "臻鼎元大64購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032287",
+    "name": "臻鼎元大64購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032288",
+    "name": "臻鼎元大64購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032443",
+    "name": "臻鼎凱基64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032783",
+    "name": "臻鼎元大64購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032956",
+    "name": "臻鼎統一64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033080",
+    "name": "臻鼎群益65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033131",
+    "name": "臻鼎永豐65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033241",
+    "name": "臻鼎元大67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033340",
+    "name": "臻鼎台新64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033341",
+    "name": "臻鼎台新64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033342",
+    "name": "臻鼎台新6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033409",
+    "name": "臻鼎凱基65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033455",
+    "name": "臻鼎富邦66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033456",
+    "name": "臻鼎富邦66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033457",
+    "name": "臻鼎富邦66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033458",
+    "name": "臻鼎富邦66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033459",
+    "name": "臻鼎富邦67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033514",
+    "name": "臻鼎中信64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033784",
+    "name": "臻鼎元大67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033969",
+    "name": "臻鼎統一5C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034011",
+    "name": "臻鼎群益64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034195",
+    "name": "臻鼎元大64購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034196",
+    "name": "臻鼎元大69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034197",
+    "name": "臻鼎元大6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034267",
+    "name": "臻鼎台新64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034268",
+    "name": "臻鼎台新64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034269",
+    "name": "臻鼎台新67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034270",
+    "name": "臻鼎台新6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034336",
+    "name": "臻鼎群益66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034413",
+    "name": "臻鼎凱基67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034548",
+    "name": "臻鼎永豐64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034549",
+    "name": "臻鼎永豐66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034681",
+    "name": "臻鼎台新64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034774",
+    "name": "臻鼎元大69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034775",
+    "name": "臻鼎元大6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034925",
+    "name": "臻鼎凱基65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034983",
+    "name": "臻鼎國泰67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035097",
+    "name": "臻鼎元大64購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035099",
+    "name": "臻鼎元大64購22",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035397",
+    "name": "臻鼎凱基66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035698",
+    "name": "臻鼎群益6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035793",
+    "name": "臻鼎凱基65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035794",
+    "name": "臻鼎凱基6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035889",
+    "name": "臻鼎元大64購23",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035890",
+    "name": "臻鼎元大64購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035969",
+    "name": "臻鼎中信66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035970",
+    "name": "臻鼎中信6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035988",
+    "name": "臻鼎永豐67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036178",
+    "name": "臻鼎凱基67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036379",
+    "name": "臻鼎群益64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036380",
+    "name": "臻鼎群益6A購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036433",
+    "name": "臻鼎富邦66購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036434",
+    "name": "臻鼎富邦67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036501",
+    "name": "臻鼎永豐66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036526",
+    "name": "臻鼎國泰65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036527",
+    "name": "臻鼎國泰68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036586",
+    "name": "臻鼎凱基64購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036762",
+    "name": "臻鼎元大64購25",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036828",
+    "name": "臻鼎群益69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037108",
+    "name": "臻鼎凱基65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037188",
+    "name": "臻鼎元大64購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037189",
+    "name": "臻鼎元大64購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037190",
+    "name": "臻鼎元大64購28",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037323",
+    "name": "臻鼎永豐65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037324",
+    "name": "臻鼎永豐67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037385",
+    "name": "臻鼎凱基66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037451",
+    "name": "臻鼎元大65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037635",
+    "name": "臻鼎群益6C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037667",
+    "name": "臻鼎中信68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037747",
+    "name": "臻鼎永豐66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037818",
+    "name": "臻鼎元大65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037819",
+    "name": "臻鼎元大65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037874",
+    "name": "臻鼎凱基66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037941",
+    "name": "臻鼎國泰68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037942",
+    "name": "臻鼎國泰68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038024",
+    "name": "臻鼎群益68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038061",
+    "name": "臻鼎中信65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038103",
+    "name": "臻鼎永豐67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038132",
+    "name": "臻鼎國泰66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038341",
+    "name": "臻鼎元大65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038342",
+    "name": "臻鼎元大65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038483",
+    "name": "臻鼎群益65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038484",
+    "name": "臻鼎群益71購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038668",
+    "name": "臻鼎凱基65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038739",
+    "name": "臻鼎國泰66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038740",
+    "name": "臻鼎國泰68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038885",
+    "name": "臻鼎元大65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038887",
+    "name": "臻鼎元大65購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038888",
+    "name": "臻鼎元大65購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039092",
+    "name": "臻鼎國票65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039188",
+    "name": "臻鼎群益65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039189",
+    "name": "臻鼎群益6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039302",
+    "name": "臻鼎元大65購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039303",
+    "name": "臻鼎元大65購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039304",
+    "name": "臻鼎元大65購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039369",
+    "name": "臻鼎台新65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039429",
+    "name": "臻鼎凱基65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039491",
+    "name": "臻鼎統一6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039526",
+    "name": "臻鼎永豐65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039562",
+    "name": "臻鼎國票65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039593",
+    "name": "臻鼎台新65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039750",
+    "name": "臻鼎凱基65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039827",
+    "name": "臻鼎元大65購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039938",
+    "name": "臻鼎元大65購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039980",
+    "name": "臻鼎國泰66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040583",
+    "name": "臻鼎元大65購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040584",
+    "name": "臻鼎元大65購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040777",
+    "name": "臻鼎永豐66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040825",
+    "name": "臻鼎統一76購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040946",
+    "name": "臻鼎國泰66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040947",
+    "name": "臻鼎國泰68購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041113",
+    "name": "臻鼎凱基65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041230",
+    "name": "臻鼎群益69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041274",
+    "name": "臻鼎凱基65購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041275",
+    "name": "臻鼎凱基65購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041493",
+    "name": "臻鼎統一69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041509",
+    "name": "臻鼎中信68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041602",
+    "name": "臻鼎群益71購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041699",
+    "name": "臻鼎元大65購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041700",
+    "name": "臻鼎元大65購22",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041701",
+    "name": "臻鼎元大65購23",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041742",
+    "name": "臻鼎凱基68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041819",
+    "name": "臻鼎富邦67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041820",
+    "name": "臻鼎富邦67購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041908",
+    "name": "臻鼎群益6C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042014",
+    "name": "臻鼎元大65購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042050",
+    "name": "臻鼎凱基67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042192",
+    "name": "臻鼎元大65購25",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042256",
+    "name": "臻鼎永豐67購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042308",
+    "name": "臻鼎群益69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042497",
+    "name": "臻鼎元大65購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042498",
+    "name": "臻鼎元大65購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042523",
+    "name": "臻鼎凱基65購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042720",
+    "name": "臻鼎台新65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042721",
+    "name": "臻鼎台新6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042767",
+    "name": "臻鼎永豐68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042768",
+    "name": "臻鼎永豐69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042814",
+    "name": "臻鼎元大65購28",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042815",
+    "name": "臻鼎元大65購29",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042869",
+    "name": "臻鼎群益65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042870",
+    "name": "臻鼎群益69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042910",
+    "name": "臻鼎凱基65購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042947",
+    "name": "臻鼎國票65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043131",
+    "name": "臻鼎國票66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043191",
+    "name": "臻鼎群益69購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043309",
+    "name": "臻鼎富邦66購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043310",
+    "name": "臻鼎富邦67購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043311",
+    "name": "臻鼎富邦67購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043312",
+    "name": "臻鼎富邦67購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043328",
+    "name": "臻鼎中信66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043404",
+    "name": "臻鼎元大65購30",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043570",
+    "name": "臻鼎台新65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043571",
+    "name": "臻鼎台新65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043641",
+    "name": "臻鼎群益65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043706",
+    "name": "臻鼎永豐65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043732",
+    "name": "臻鼎元大65購31",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043752",
+    "name": "臻鼎凱基65購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043824",
+    "name": "臻鼎群益67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044033",
+    "name": "臻鼎元大65購32",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044108",
+    "name": "臻鼎凱基65購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044234",
+    "name": "臻鼎元大65購33",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044473",
+    "name": "臻鼎群益6B購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044543",
+    "name": "臻鼎元大65購34",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044660",
+    "name": "臻鼎富邦68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044661",
+    "name": "臻鼎富邦68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044662",
+    "name": "臻鼎富邦68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044701",
+    "name": "臻鼎永豐67購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044702",
+    "name": "臻鼎永豐69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044730",
+    "name": "臻鼎群益6A購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045050",
+    "name": "臻鼎群益67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045094",
+    "name": "臻鼎凱基66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045228",
+    "name": "臻鼎永豐68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045493",
+    "name": "臻鼎群益66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045536",
+    "name": "臻鼎凱基66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045649",
+    "name": "臻鼎永豐66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045705",
+    "name": "臻鼎富邦68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045706",
+    "name": "臻鼎富邦69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045707",
+    "name": "臻鼎富邦69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045737",
+    "name": "臻鼎群益66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045770",
+    "name": "臻鼎凱基66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045794",
+    "name": "臻鼎台新66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045795",
+    "name": "臻鼎台新66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045865",
+    "name": "臻鼎永豐6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045968",
+    "name": "臻鼎凱基67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046037",
+    "name": "臻鼎群益69購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046184",
+    "name": "臻鼎群益67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046354",
+    "name": "臻鼎國泰6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046405",
+    "name": "臻鼎凱基69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046475",
+    "name": "臻鼎元大66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046509",
+    "name": "臻鼎國票66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046533",
+    "name": "臻鼎中信69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046755",
+    "name": "臻鼎群益68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046811",
+    "name": "臻鼎永豐68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046849",
+    "name": "臻鼎國泰6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047072",
+    "name": "臻鼎富邦67購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047085",
+    "name": "臻鼎中信6C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047132",
+    "name": "臻鼎國票66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047133",
+    "name": "臻鼎國票67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047157",
+    "name": "臻鼎元大66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047158",
+    "name": "臻鼎元大66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047178",
+    "name": "臻鼎台新6C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047379",
+    "name": "臻鼎中信69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047419",
+    "name": "臻鼎元大66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047423",
+    "name": "臻鼎元大66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047508",
+    "name": "臻鼎中信67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047533",
+    "name": "臻鼎國票66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047534",
+    "name": "臻鼎國票67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047535",
+    "name": "臻鼎國票68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047563",
+    "name": "臻鼎群益66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047564",
+    "name": "臻鼎群益66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047582",
+    "name": "臻鼎凱基67購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047634",
+    "name": "臻鼎元大66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047635",
+    "name": "臻鼎元大66購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047636",
+    "name": "臻鼎元大66購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047687",
+    "name": "臻鼎台新6C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052801",
+    "name": "臻鼎統一61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "053430",
+    "name": "臻鼎兆豐61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "053532",
+    "name": "臻鼎統一64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "053659",
+    "name": "臻鼎統一61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "055492",
+    "name": "臻鼎兆豐62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "055493",
+    "name": "臻鼎兆豐62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "055691",
+    "name": "臻鼎統一62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "055692",
+    "name": "臻鼎統一64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056086",
+    "name": "臻鼎統一62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056087",
+    "name": "臻鼎統一65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056488",
+    "name": "臻鼎統一72購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056957",
+    "name": "臻鼎元大61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057273",
+    "name": "臻鼎凱基61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057534",
+    "name": "臻鼎統一63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057738",
+    "name": "臻鼎兆豐63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "058190",
+    "name": "臻鼎元大61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "058635",
+    "name": "臻鼎統一73購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "059731",
+    "name": "臻鼎元大63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "059905",
+    "name": "臻鼎元大63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "060807",
+    "name": "臻鼎元富63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "062025",
+    "name": "臻鼎凱基63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "062875",
+    "name": "臻鼎中信64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063051",
+    "name": "臻鼎元大61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063112",
+    "name": "臻鼎中信64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063140",
+    "name": "臻鼎凱基61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063223",
+    "name": "臻鼎統一74購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063272",
+    "name": "臻鼎元大61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063427",
+    "name": "臻鼎元大64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063493",
+    "name": "臻鼎中信64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063556",
+    "name": "臻鼎凱基64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063592",
+    "name": "臻鼎統一64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063593",
+    "name": "臻鼎統一74購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "063818",
+    "name": "臻鼎統一63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064096",
+    "name": "臻鼎富邦61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064205",
+    "name": "臻鼎台新64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064434",
+    "name": "臻鼎統一66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064481",
+    "name": "臻鼎元大61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064605",
+    "name": "臻鼎兆豐64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064678",
+    "name": "臻鼎永豐61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064752",
+    "name": "臻鼎凱基61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064798",
+    "name": "臻鼎富邦61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064799",
+    "name": "臻鼎富邦61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "065169",
+    "name": "臻鼎永豐5C購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "065191",
+    "name": "臻鼎富邦61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067058",
+    "name": "臻鼎永豐61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067061",
+    "name": "臻鼎永豐63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067081",
+    "name": "臻鼎富邦62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067121",
+    "name": "臻鼎元大61購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067202",
+    "name": "臻鼎兆豐65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067222",
+    "name": "臻鼎富邦61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067224",
+    "name": "臻鼎富邦62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067533",
+    "name": "臻鼎元大63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067573",
+    "name": "臻鼎群益61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067665",
+    "name": "臻鼎凱基61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067735",
+    "name": "臻鼎元大61購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067784",
+    "name": "臻鼎中信65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068069",
+    "name": "臻鼎統一64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068070",
+    "name": "臻鼎統一65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068071",
+    "name": "臻鼎統一65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068072",
+    "name": "臻鼎統一68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068073",
+    "name": "臻鼎統一69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068200",
+    "name": "臻鼎凱基63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068369",
+    "name": "臻鼎中信65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068546",
+    "name": "臻鼎凱基63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068622",
+    "name": "臻鼎富邦61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068654",
+    "name": "臻鼎永豐64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068655",
+    "name": "臻鼎永豐65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068764",
+    "name": "臻鼎凱基5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068809",
+    "name": "臻鼎統一65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068897",
+    "name": "臻鼎中信65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069139",
+    "name": "臻鼎元大61購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069289",
+    "name": "臻鼎富邦63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069290",
+    "name": "臻鼎富邦63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069332",
+    "name": "臻鼎凱基61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069333",
+    "name": "臻鼎凱基63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069397",
+    "name": "臻鼎元大5C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069398",
+    "name": "臻鼎元大61購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069401",
+    "name": "臻鼎元大63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075546",
+    "name": "臻鼎中信61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075547",
+    "name": "臻鼎中信67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075564",
+    "name": "臻鼎永豐61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075565",
+    "name": "臻鼎永豐61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075566",
+    "name": "臻鼎永豐64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075567",
+    "name": "臻鼎永豐65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075586",
+    "name": "臻鼎國票61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075587",
+    "name": "臻鼎國票61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075600",
+    "name": "臻鼎台新61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075601",
+    "name": "臻鼎台新61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075602",
+    "name": "臻鼎台新61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075603",
+    "name": "臻鼎台新67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075614",
+    "name": "臻鼎群益61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075615",
+    "name": "臻鼎群益61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075616",
+    "name": "臻鼎群益61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075633",
+    "name": "臻鼎富邦64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075634",
+    "name": "臻鼎富邦64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075657",
+    "name": "臻鼎統一67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075658",
+    "name": "臻鼎統一6C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075694",
+    "name": "臻鼎凱基61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075695",
+    "name": "臻鼎凱基61購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075696",
+    "name": "臻鼎凱基61購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075697",
+    "name": "臻鼎凱基61購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075743",
+    "name": "臻鼎元大61購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075744",
+    "name": "臻鼎元大61購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075745",
+    "name": "臻鼎元大61購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075746",
+    "name": "臻鼎元大63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075777",
+    "name": "臻鼎國泰62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075778",
+    "name": "臻鼎國泰62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075779",
+    "name": "臻鼎國泰62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075789",
+    "name": "臻鼎統一65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "075790",
+    "name": "臻鼎統一65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076045",
+    "name": "臻鼎元大61購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076046",
+    "name": "臻鼎元大63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076139",
+    "name": "臻鼎統一63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076140",
+    "name": "臻鼎統一67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076181",
+    "name": "臻鼎元大61購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076182",
+    "name": "臻鼎元大63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076331",
+    "name": "臻鼎凱基63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076434",
+    "name": "臻鼎元大61購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076435",
+    "name": "臻鼎元大61購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076488",
+    "name": "臻鼎永豐63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076537",
+    "name": "臻鼎凱基61購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076579",
+    "name": "臻鼎台新61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076607",
+    "name": "臻鼎富邦63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076608",
+    "name": "臻鼎富邦63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076666",
+    "name": "臻鼎元大61購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076667",
+    "name": "臻鼎元大61購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076668",
+    "name": "臻鼎元大63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076716",
+    "name": "臻鼎凱基61購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076940",
+    "name": "臻鼎國泰62購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "076941",
+    "name": "臻鼎國泰62購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077031",
+    "name": "臻鼎元大61購22",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077057",
+    "name": "臻鼎中信62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077224",
+    "name": "臻鼎凱基61購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077225",
+    "name": "臻鼎凱基61購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077271",
+    "name": "臻鼎元大61購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077272",
+    "name": "臻鼎元大61購25",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077322",
+    "name": "臻鼎台新61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077323",
+    "name": "臻鼎台新61購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077403",
+    "name": "臻鼎永豐63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077475",
+    "name": "臻鼎元大61購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077512",
+    "name": "臻鼎群益61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077658",
+    "name": "臻鼎永豐61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077659",
+    "name": "臻鼎永豐64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077718",
+    "name": "臻鼎元大65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077772",
+    "name": "臻鼎凱基63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077773",
+    "name": "臻鼎凱基63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077870",
+    "name": "臻鼎群益61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077897",
+    "name": "臻鼎凱基61購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077898",
+    "name": "臻鼎凱基61購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077947",
+    "name": "臻鼎元大61購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "077948",
+    "name": "臻鼎元大65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078039",
+    "name": "臻鼎群益62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078071",
+    "name": "臻鼎凱基62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078151",
+    "name": "臻鼎富邦63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078209",
+    "name": "臻鼎元大62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078302",
+    "name": "臻鼎元大64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078342",
+    "name": "臻鼎群益62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078480",
+    "name": "臻鼎元大63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078481",
+    "name": "臻鼎元大64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078518",
+    "name": "臻鼎國泰63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078519",
+    "name": "臻鼎國泰63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078520",
+    "name": "臻鼎國泰63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078591",
+    "name": "臻鼎台新62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078684",
+    "name": "臻鼎永豐63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078735",
+    "name": "臻鼎凱基66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078853",
+    "name": "臻鼎永豐63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078854",
+    "name": "臻鼎永豐64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078925",
+    "name": "臻鼎國票63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "078995",
+    "name": "臻鼎群益62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079078",
+    "name": "臻鼎中信62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079114",
+    "name": "臻鼎群益62購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079115",
+    "name": "臻鼎群益62購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079218",
+    "name": "臻鼎元大64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079262",
+    "name": "臻鼎凱基63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079357",
+    "name": "臻鼎中信68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079451",
+    "name": "臻鼎凱基65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079481",
+    "name": "臻鼎永豐64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079497",
+    "name": "臻鼎國泰63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079519",
+    "name": "臻鼎統一6C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079672",
+    "name": "臻鼎群益62購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079710",
+    "name": "臻鼎凱基64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079935",
+    "name": "臻鼎元大63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079936",
+    "name": "臻鼎元大63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079937",
+    "name": "臻鼎元大64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "079965",
+    "name": "臻鼎群益63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080276",
+    "name": "臻鼎凱基66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080303",
+    "name": "臻鼎台新62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080366",
+    "name": "臻鼎國票63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080448",
+    "name": "臻鼎群益63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080668",
+    "name": "臻鼎凱基63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080707",
+    "name": "臻鼎台新65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080779",
+    "name": "臻鼎元大64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080795",
+    "name": "臻鼎國票63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "080796",
+    "name": "臻鼎國票64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081094",
+    "name": "臻鼎台新65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081135",
+    "name": "臻鼎國泰63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081211",
+    "name": "臻鼎凱基63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081561",
+    "name": "臻鼎凱基63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081587",
+    "name": "臻鼎永豐65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081588",
+    "name": "臻鼎永豐66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081613",
+    "name": "臻鼎富邦64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081614",
+    "name": "臻鼎富邦65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081665",
+    "name": "臻鼎元大62購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081732",
+    "name": "臻鼎凱基65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081777",
+    "name": "臻鼎國泰63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081819",
+    "name": "臻鼎元大67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081975",
+    "name": "臻鼎群益62購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082071",
+    "name": "臻鼎元大62購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082116",
+    "name": "臻鼎富邦64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082275",
+    "name": "臻鼎凱基63購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082383",
+    "name": "臻鼎元大62購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082384",
+    "name": "臻鼎元大62購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082552",
+    "name": "臻鼎群益62購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082662",
+    "name": "臻鼎元大62購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082728",
+    "name": "臻鼎群益62購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082774",
+    "name": "臻鼎凱基63購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082901",
+    "name": "臻鼎凱基63購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082969",
+    "name": "臻鼎台新63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083018",
+    "name": "臻鼎元大63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083064",
+    "name": "臻鼎永豐63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083065",
+    "name": "臻鼎永豐67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083089",
+    "name": "臻鼎富邦65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083213",
+    "name": "臻鼎元大63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083288",
+    "name": "臻鼎群益63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083347",
+    "name": "臻鼎中信68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083448",
+    "name": "臻鼎元大63購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083502",
+    "name": "臻鼎永豐65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083556",
+    "name": "臻鼎凱基68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083689",
+    "name": "臻鼎永豐65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083976",
+    "name": "臻鼎永豐66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083977",
+    "name": "臻鼎永豐67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084036",
+    "name": "臻鼎元大63購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084085",
+    "name": "臻鼎台新63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084137",
+    "name": "臻鼎群益63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084224",
+    "name": "臻鼎國票64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084292",
+    "name": "臻鼎國泰64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084293",
+    "name": "臻鼎國泰64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084320",
+    "name": "臻鼎群益63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084364",
+    "name": "臻鼎凱基63購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084497",
+    "name": "臻鼎元大63購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084587",
+    "name": "臻鼎國票66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084697",
+    "name": "臻鼎元大63購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084754",
+    "name": "臻鼎凱基63購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085033",
+    "name": "臻鼎台新63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085159",
+    "name": "臻鼎群益63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085346",
+    "name": "臻鼎富邦65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085347",
+    "name": "臻鼎富邦69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085361",
+    "name": "臻鼎中信69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085389",
+    "name": "臻鼎永豐64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085545",
+    "name": "臻鼎凱基63購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085738",
+    "name": "臻鼎元大69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085780",
+    "name": "臻鼎群益63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085781",
+    "name": "臻鼎群益63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085827",
+    "name": "臻鼎凱基63購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085886",
+    "name": "臻鼎中信67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086017",
+    "name": "臻鼎元大69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086225",
+    "name": "臻鼎元大66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086304",
+    "name": "臻鼎凱基63購22",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086490",
+    "name": "臻鼎群益64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086534",
+    "name": "臻鼎元大63購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086634",
+    "name": "臻鼎富邦65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086635",
+    "name": "臻鼎富邦65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086636",
+    "name": "臻鼎富邦65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086637",
+    "name": "臻鼎富邦66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086638",
+    "name": "臻鼎富邦66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086745",
+    "name": "臻鼎元大64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086921",
+    "name": "臻鼎群益65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086973",
+    "name": "臻鼎凱基63購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087010",
+    "name": "臻鼎永豐64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087138",
+    "name": "臻鼎元大64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087244",
+    "name": "臻鼎群益63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087298",
+    "name": "臻鼎台新63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087362",
+    "name": "臻鼎元大66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087443",
+    "name": "臻鼎凱基67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087469",
+    "name": "臻鼎群益63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088273",
+    "name": "臻鼎台新69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088422",
+    "name": "臻鼎統一61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088623",
+    "name": "臻鼎元大63購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088696",
+    "name": "臻鼎富邦65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088775",
+    "name": "臻鼎群益63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088841",
+    "name": "臻鼎凱基65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088901",
+    "name": "臻鼎統一66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089012",
+    "name": "臻鼎國票64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089013",
+    "name": "臻鼎國票65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089157",
+    "name": "臻鼎元大63購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089227",
+    "name": "臻鼎統一73購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089356",
+    "name": "臻鼎凱基63購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089357",
+    "name": "臻鼎凱基63購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089358",
+    "name": "臻鼎凱基63購28",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089514",
+    "name": "臻鼎永豐66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089550",
+    "name": "臻鼎國泰65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089583",
+    "name": "臻鼎元大64購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089641",
+    "name": "臻鼎群益64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089700",
+    "name": "臻鼎富邦66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089774",
+    "name": "臻鼎凱基64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089775",
+    "name": "臻鼎凱基64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089776",
+    "name": "臻鼎凱基64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089944",
+    "name": "臻鼎國泰67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "03328T",
+    "name": "臻鼎群益61售02",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03396T",
+    "name": "臻鼎中信63售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03788T",
+    "name": "臻鼎台新61售04",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03789T",
+    "name": "臻鼎台新61售05",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03930T",
+    "name": "臻鼎元大61售23",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04162T",
+    "name": "臻鼎台新62售03",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04417T",
+    "name": "臻鼎台新63售04",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04482T",
+    "name": "臻鼎群益63售09",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04483T",
+    "name": "臻鼎群益63售10",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04498T",
+    "name": "臻鼎凱基63售23",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04653T",
+    "name": "臻鼎永豐63售07",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04734T",
+    "name": "臻鼎元大63售22",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04868T",
+    "name": "臻鼎台新64售05",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04963T",
+    "name": "臻鼎台新64售10",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04984T",
+    "name": "臻鼎台新64售12",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04989T",
+    "name": "臻鼎群益68售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "05003T",
+    "name": "臻鼎凱基64售12",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "05022T",
+    "name": "臻鼎群益66售02",
+    "right": "put",
+    "ex": "tse"
+   }
+  ]
+ },
+ "flags": [],
+ "market_ctx": {
+  "prev_date": "2026-12-18",
+  "breadth": {
+   "up": 600,
+   "down": 411
+  },
+  "foreign_amt_b": 207.7,
+  "trust_amt_b": -10.8,
+  "tx_night": {
+   "contract": "202701",
+   "o": 38670.0,
+   "h": 39766.0,
+   "l": 38651.0,
+   "c": 39571.0,
+   "chg": 842.0,
+   "chg_pct": 2.17,
+   "vol": 35406,
+   "title": "2026/12/18"
+  },
+  "tx_day_prev": {
+   "contract": "202701",
+   "o": 39500.0,
+   "h": 39667.0,
+   "l": 38400.0,
+   "c": 38757.0,
+   "chg": 220.0,
+   "chg_pct": 0.57,
+   "vol": 39465,
+   "title": null
+  },
+  "foreign_oi": {
+   "net_oi": -104631,
+   "raw": [
+    65593,
+    511644569,
+    68476,
+    534329137,
+    -2883,
+    -22684568,
+    3820,
+    29591926,
+    108451,
+    840064924,
+    -104631,
+    -810472998
+   ]
+  },
+  "us": {
+   "SOX": {
+    "date": "2026/12/18",
+    "c": 9930.0,
+    "pct": 1.53,
+    "src": "taifex",
+    "label": "費半期",
+    "vol": 2
+   },
+   "NDX": {
+    "date": "2026/12/18",
+    "c": 27299.0,
+    "pct": 0.55,
+    "src": "taifex",
+    "label": "那斯達克100期",
+    "vol": 15
+   },
+   "SPX": {
+    "date": "2026/12/18",
+    "c": 7187.75,
+    "pct": 0.36,
+    "src": "taifex",
+    "label": "標普期",
+    "vol": 22
+   },
+   "DOW": {
+    "date": "2026/12/18",
+    "c": 48900.0,
+    "pct": 0.0,
+    "src": "taifex",
+    "label": "道瓊期",
+    "vol": 1
+   }
+  }
+ },
+ "fit": {
+  "cap_e8": 113.55,
+  "market": "tse",
+  "mcap_rank": 53,
+  "heavy": false,
+  "amp5": 10.49,
+  "amp_x_cost": 42.0,
+  "tags": [
+   [
+    "ok",
+    "近 5 日平均振幅 10.5%（來回成本的 42 倍）"
+   ],
+   [
+    "info",
+    "股本 114 億（偏大）"
+   ]
+  ]
+ }
+}

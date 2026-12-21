@@ -205,9 +205,10 @@
   "days": [
    "2026-11-09",
    "2026-11-17",
-   "2026-11-18"
+   "2026-11-18",
+   "2026-12-21"
   ],
-  "launches": 3,
+  "launches": 4,
   "signals": [],
   "notes": []
  },
@@ -3001,9 +3002,10 @@
   "days": [
    "2026-11-16",
    "2026-11-23",
-   "2026-12-02"
+   "2026-12-02",
+   "2026-12-21"
   ],
-  "launches": 3,
+  "launches": 4,
   "signals": [],
   "notes": []
  },
@@ -3129,9 +3131,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-11-23"
+   "2026-11-23",
+   "2026-12-21"
   ],
-  "launches": 1,
+  "launches": 2,
   "signals": [],
   "notes": []
  },
@@ -3791,9 +3794,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-21"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -3802,9 +3806,10 @@
   "market": "tse",
   "group": null,
   "days": [
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-21"
   ],
-  "launches": 2,
+  "launches": 3,
   "signals": [],
   "notes": []
  },
@@ -3847,6 +3852,28 @@
   "group": null,
   "days": [
    "2026-12-10"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "6221": {
+  "name": "晉泰",
+  "market": "otc",
+  "group": null,
+  "days": [
+   "2026-12-21"
+  ],
+  "launches": 1,
+  "signals": [],
+  "notes": []
+ },
+ "2886": {
+  "name": "兆豐金",
+  "market": "tse",
+  "group": null,
+  "days": [
+   "2026-12-21"
   ],
   "launches": 1,
   "signals": [],

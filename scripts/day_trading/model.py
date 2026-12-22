@@ -623,7 +623,7 @@ def intraday_factors(d, q, idx, peers_q, flow, samples, now, ctx=None):
             F.append(("散戶殺出", 0.15, f"散戶淨賣 {sn:+.1f}% 量（校準：上漲機率 44%，略優於基期）" + ("，主力在接" if bn > 0 else "")))
         # 規律小單（演算法切單）：張數像散戶、行為像主力
         hn = flow.get("hidden_net_pct") or 0
-        ice = [i for i in (flow.get("iceberg") or []) if i.get("regular") or i["share_cnt"] >= 0.2]
+        ice = [i for i in (flow.get("iceberg") or []) if i.get("regular") and i["size"] >= 2]   # 跟 src_shioaji.flow 的藏單同一套（12/22 拿掉「佔 ≥20% 也算」和 1 張）
         if ice:
             top = ice[0]
             desc = "、".join(f"{i['size']}張×{i['count']}筆{i['side']}" + (f"(每{i['avg_gap_s']:.0f}秒)" if i.get('avg_gap_s') else "") for i in ice[:2])

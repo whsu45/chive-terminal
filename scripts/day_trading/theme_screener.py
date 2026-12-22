@@ -201,8 +201,17 @@ def _call(url, params):
     return j or {}
 
 
+def _missing(name, d, url, params):
+    """這一份資料還沒出：刪掉剛存的空回應快取（下次重抓），印一行說明，回 None 讓整天不存。"""
+    http.drop_cache(url, params)
+    print(f"[screen] {d} {name}還沒出，這天先不存（下次再抓）", file=sys.stderr)
+    return None
+
+
 def _fetch_day(d):
-    """一天的全市場 {q: {code: [o,h,l,c,v張]}, ins: {code: [外資,投信]}, idx, names}；資料還沒出回 None。"""
+    """一天的全市場 {q: {code: [o,h,l,c,v張]}, ins: {code: [外資,投信]}, idx, names}；資料還沒出回 None。
+    四份（上市收盤、上市法人、上櫃收盤、上櫃法人）缺任何一份都回 None：12/21 15:20 證交所法人還沒出、櫃買的已經出了，
+    原本只看「有沒有任何法人」就把這天存起來，上市股的法人整天是空的、之後也不會再補，晚上選股的法人條件漏掉所有上市股（12/22 修）。"""
     q, ins, names, idx = {}, {}, {}, None
     j = _call("https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX", {"date": d.strftime("%Y%m%d"), "type": "ALLBUT0999", "response": "json"})
     for t in j.get("tables", []):
@@ -218,13 +227,18 @@ def _fetch_day(d):
                 if (r[0] or "").strip() == "發行量加權股價指數":
                     idx = http.to_float(r[1])
     if not q:
-        return None
-    j = _call("https://www.twse.com.tw/rwd/zh/fund/T86", {"date": d.strftime("%Y%m%d"), "selectType": "ALL", "response": "json"})
+        return None              # 收盤行情還沒出（證交所的「沒有符合條件的資料」http_client 不快取）
+    url, p = "https://www.twse.com.tw/rwd/zh/fund/T86", {"date": d.strftime("%Y%m%d"), "selectType": "ALL", "response": "json"}
+    j = _call(url, p)
     for r in j.get("data", []):
         c = r[0].strip()
         if len(c) == 4 and c.isdigit():
             ins[c] = [http.to_int(r[4]) // 1000, http.to_int(r[10]) // 1000]
-    j = _call("https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes", {"date": d.strftime("%Y/%m/%d"), "response": "json"})
+    if not ins:
+        return _missing("證交所法人", d, url, p)        # 通常 15:00 後才出，有時比櫃買晚
+    n_tw = len(q)
+    url, p = "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes", {"date": d.strftime("%Y/%m/%d"), "response": "json"}
+    j = _call(url, p)
     for t in j.get("tables", []):
         if "上櫃股票行情" not in (t.get("title") or ""):
             continue
@@ -233,13 +247,17 @@ def _fetch_day(d):
             if len(c) == 4 and c.isdigit() and http.to_float(r[2]):
                 q[c] = [http.to_float(r[4]), http.to_float(r[5]), http.to_float(r[6]), http.to_float(r[2]), http.to_int(r[8]) // 1000]
                 names[c] = r[1].strip()
-    j = _call("https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade", {"type": "Daily", "sect": "EW", "date": d.strftime("%Y/%m/%d"), "response": "json"})
+    if len(q) == n_tw:
+        return _missing("櫃買收盤行情", d, url, p)       # 櫃買還沒出時回 stat ok、data 空的，http_client 會照存，這裡刪
+    n_ins = len(ins)
+    url, p = "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade", {"type": "Daily", "sect": "EW", "date": d.strftime("%Y/%m/%d"), "response": "json"}
+    j = _call(url, p)
     for t in j.get("tables", []):
         for r in t.get("data", []):
             if len(r) >= 24 and len(r[0].strip()) == 4 and r[0].strip().isdigit():
                 ins[r[0].strip()] = [http.to_int(r[10]) // 1000, http.to_int(r[13]) // 1000]
-    if not ins:
-        return None              # 法人資料還沒出（通常 15:00 後）
+    if len(ins) == n_ins:
+        return _missing("櫃買法人", d, url, p)
     return {"q": q, "ins": ins, "idx": idx, "names": names}
 
 
@@ -247,6 +265,18 @@ def _save(store):
     with open(STORE + ".tmp", "w", encoding="utf-8") as f:
         json.dump(store, f)
     os.replace(STORE + ".tmp", STORE)
+
+
+def _partial_days(store):
+    """存檔裡不完整的日子：法人或報價檔數不到所有日子中位數的 70%。
+    正常一天法人約 1,800 檔、報價約 1,970 檔；只存到櫃買法人約 770、只有上市法人約 1,080，都抓得到（12/21 就是 772）。
+    給修正前存壞的日子用（_fetch_day 現在缺一份就不存）。"""
+    if len(store) < 5:
+        return set()
+    med = lambda xs: sorted(xs)[len(xs) // 2]
+    mi = med([len(v.get("ins") or {}) for v in store.values()])
+    mq = med([len(v.get("q") or {}) for v in store.values()])
+    return {k for k, v in store.items() if len(v.get("ins") or {}) < 0.7 * mi or len(v.get("q") or {}) < 0.7 * mq}
 
 
 def load_store(ref, n=65):
@@ -257,12 +287,16 @@ def load_store(ref, n=65):
     except (OSError, ValueError):
         store = {}
     days = sorted(cal.last_n_trading_days(ref, n, include_ref=True))
-    todo = [d for d in days if d.isoformat() not in store]
+    partial = _partial_days(store)
+    if partial & {d.isoformat() for d in days}:
+        print(f"[screen] 存檔裡 {'、'.join(sorted(partial))} 的資料不完整（法人或報價檔數明顯偏少），重抓", file=sys.stderr)
+    todo = [d for d in days if d.isoformat() not in store or d.isoformat() in partial]
     if todo:
         print(f"[screen] 補抓 {len(todo)} 天全市場資料（第一次較久，之後每天只補一天）...", file=sys.stderr)
     for k, d in enumerate(todo, 1):
         day = _fetch_day(d)
         if day is None:
+            store.pop(d.isoformat(), None)      # 不完整的舊存檔重抓還是不完整：拿掉，當作還沒出
             if d == days[-1]:
                 print(f"[screen] {d} 證交所/櫃買資料還沒出，用前一個交易日", file=sys.stderr)
             continue

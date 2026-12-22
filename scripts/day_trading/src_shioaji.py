@@ -1250,7 +1250,7 @@ def merge_orders(ticks, big, small, window_s=None):
     """
     w = MERGE_SEC if window_s is None else window_s
     out = {"window_s": w, "big_buy": 0, "big_sell": 0, "small_buy": 0, "small_sell": 0, "mid_buy": 0, "mid_sell": 0,
-           "big_n_buy": 0, "big_n_sell": 0, "small_n_buy": 0, "small_n_sell": 0, "orders": 0}
+           "big_n_buy": 0, "big_n_sell": 0, "small_n_buy": 0, "small_n_sell": 0, "mid_n_buy": 0, "mid_n_sell": 0, "orders": 0}
 
     def close(side, lots):
         if not side:
@@ -1258,8 +1258,7 @@ def merge_orders(ticks, big, small, window_s=None):
         role = "big" if lots >= big else ("small" if lots < small or lots == 1 else "mid")
         s = "buy" if side == 1 else "sell"
         out[f"{role}_{s}"] += lots
-        if role != "mid":
-            out[f"{role}_n_{s}"] += 1
+        out[f"{role}_n_{s}"] += 1
         out["orders"] += 1
 
     side = 0; lots = 0; last_ts = None
@@ -1307,10 +1306,13 @@ def flow(code, window_min=None, price=None):
     th = lot_thresholds(ref, [v for _, _, v, _ in ticks])
     big, small = th["big_lots"], th["small_lots"]
     ice = detect_iceberg(ticks)
-    ice_keys = {(i["size"], 1 if i["side"] == "買" else 2) for i in ice if i["regular"] or i["share_cnt"] >= 0.2}
+    # 藏單只認「間隔規律」的機器單（cv ≤0.9，README 的定義），而且不認 1 張：原本「佔筆數 ≥20%」也算，
+    # 低價熱門股的 1 張買單本來就佔三成以上（12/22 華南金 1,728 筆、cv 1.87 一點都不規律），整批被搬去大戶，
+    # 畫面變成「大戶（單筆 ≥576 張）買 1,728（1,728 筆）」，當天實際是 50～575 張的單淨賣 1.8 萬張（12/22 修）
+    ice_keys = {(i["size"], 1 if i["side"] == "買" else 2) for i in ice if i["regular"] and i["size"] >= 2}
 
     bb = bs = sb = ss = mb = ms = hb = hs = 0
-    nbb = nbs = nsb = nss = 0              # 單筆算法的筆數（大戶含藏單）
+    nbb = nbs = nsb = nss = nmb = nms = 0  # 單筆算法的筆數（大戶含藏單）
     vol = 0; amt = 0.0; unsided = 0
     # 單筆大小分佈：每一級的買 / 賣張數。大戶的門檻各家不一樣（籌碼K線只分兩級、門檻依個股調整），有了分佈就能換任何門檻來看
     per_lot = max(ref, 0.01) * 1000
@@ -1339,8 +1341,8 @@ def flow(code, window_min=None, price=None):
             if is_buy: sb += v; nsb += 1
             else: ss += v; nss += 1
         else:
-            if is_buy: mb += v
-            else: ms += v
+            if is_buy: mb += v; nmb += 1
+            else: ms += v; nms += 1
     if vol == 0:
         return None
     # 逐筆不完整：今天稍早、或重開時存檔到串流之間那段，是用分 K 補的（或補不到）。全日成交量與 VWAP 用分 K 算，
@@ -1372,6 +1374,7 @@ def flow(code, window_min=None, price=None):
     return {"big_net": big_net, "small_net": sb - ss, "mid_net": mb - ms, "hidden_net": hb - hs,
             "big_buy": bb + hb, "big_sell": bs + hs, "small_buy": sb, "small_sell": ss,
             "big_n_buy": nbb, "big_n_sell": nbs, "small_n_buy": nsb, "small_n_sell": nss,
+            "mid_buy": mb, "mid_sell": ms, "mid_n_buy": nmb, "mid_n_sell": nms,
             "merged": merge_orders(ticks, big, small),
             "buy_vol": bb + sb + mb + hb, "sell_vol": bs + ss + ms + hs, "volume": vol, "vwap": amt / vol_day, "partial": partial,
             "big_net_pct": big_net / vol * 100, "small_net_pct": (sb - ss) / vol * 100,

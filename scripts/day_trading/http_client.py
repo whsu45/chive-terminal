@@ -266,6 +266,14 @@ def post(url, data, headers=None, referer=None, retries=2, timeout=HTTP_TIMEOUT,
     return out
 
 
+def drop_cache(url, params=None):
+    """刪掉 get() 存的這個網址的快取檔（key 跟 get() 一樣是「GET 完整網址」），下次重抓。"""
+    try:
+        os.remove(_cache_path("GET " + _full_url(url, params)))
+    except OSError:
+        pass
+
+
 def get_json(url, params=None, **kw):
     """GET 並解析 JSON。MIS 偶爾回「只有空白行、沒有內容」的 200，這種非 JSON 回應會等 1 秒再試一次。"""
     last = None
@@ -273,18 +281,20 @@ def get_json(url, params=None, **kw):
         raw = get(url, params=params, **kw)
         txt = raw.decode("utf-8", errors="ignore").strip()
         try:
-            return json.loads(txt)
+            j = json.loads(txt)
         except json.JSONDecodeError as e:
             last = HttpError(f"{url}: 非 JSON 回應 ({e}; 長度 {len(raw)})")
             if kw.get("cache_ttl"):
-                # 快取檔的 key 跟 get() 一樣是「GET 完整網址」（原本算錯 key，壞掉的回應會被快取一整天）
-                try:
-                    os.remove(_cache_path("GET " + _full_url(url, params)))
-                except Exception:
-                    pass
+                drop_cache(url, params)      # 原本算錯 key，壞掉的回應會被快取一整天
             if any(k in txt[:4000] for k in _BLOCK_PAGE):
                 raise _block(_host(url), "回「太頻繁」的網頁、不是資料", url) from e
             time.sleep(1)
+            continue
+        if kw.get("cache_ttl") and isinstance(j, dict) and "沒有符合條件" in str(j.get("stat") or ""):
+            # 證交所「很抱歉，沒有符合條件的資料!」多半是當天資料還沒公布（收盤行情約 14:30、法人約 15:00 後），不能快取：
+            # 12/21 01:32 存到的空收盤檔、15:20 存到的空法人檔，讓當天之後再查都拿到「沒有資料」（12/22 修）
+            drop_cache(url, params)
+        return j
     raise last
 
 

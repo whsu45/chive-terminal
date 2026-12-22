@@ -6312,9 +6312,10 @@
    "2026-12-15",
    "2026-12-16",
    "2026-12-17",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
-  "launches": 15,
+  "launches": 17,
   "signals": [
    {
     "date": "2026-11-17",
@@ -13598,9 +13599,10 @@
    "2026-12-01",
    "2026-12-02",
    "2026-12-11",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
-  "launches": 10,
+  "launches": 12,
   "signals": [
    {
     "date": "2026-11-18",
@@ -15594,9 +15596,10 @@
   "days": [
    "2026-11-20",
    "2026-12-09",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-22"
   ],
-  "launches": 3,
+  "launches": 5,
   "signals": [
    {
     "date": "2026-11-20",
@@ -19880,9 +19883,10 @@
   "group": null,
   "days": [
    "2026-11-26",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-22"
   ],
-  "launches": 3,
+  "launches": 5,
   "signals": [],
   "notes": []
  },
@@ -19894,9 +19898,10 @@
    "2026-11-26",
    "2026-12-14",
    "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-22"
   ],
-  "launches": 5,
+  "launches": 7,
   "signals": [],
   "notes": []
  },
@@ -22380,9 +22385,10 @@
   "days": [
    "2026-12-07",
    "2026-12-11",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
-  "launches": 4,
+  "launches": 6,
   "signals": [
    {
     "date": "2026-12-11",
@@ -22627,6 +22633,224 @@
       "ago": 20
      }
     }
+   },
+   {
+    "date": "2026-12-22",
+    "time": "11:17:42",
+    "src": "shioaji",
+    "side": "short",
+    "label": "做空",
+    "price": 35.0,
+    "stop": 35.25,
+    "t1": 34.6,
+    "t2": 34.0,
+    "zone": [
+     35.0,
+     35.0
+    ],
+    "alert_px": 34.9,
+    "filled_at_alert": false,
+    "fill_min": null,
+    "chase": 0.538,
+    "run5": -0.0,
+    "run5_tk": -0.0,
+    "rr_now": 0.86,
+    "rr_zone": 1.6,
+    "verdict": "nofill",
+    "fast_adverse": false,
+    "first_stop_min": null,
+    "first_t1_min": null,
+    "scoring": 2,
+    "score_stop": 35.2,
+    "score_tgt": 34.6,
+    "heat_ticks": 3,
+    "tick": 0.05,
+    "exit": null,
+    "exit_px": null,
+    "net_pct": null,
+    "mae_ticks": null,
+    "mfe_ticks": null,
+    "ret_10m": -0.42979942693409656,
+    "ret_30m": -0.42979942693409656,
+    "suspects": [],
+    "why": "反彈 35.0 不過，1 分 K 收 34.9 確認（偏空強度 64）",
+    "features": {
+     "idx_trend_10m": 0.09037545991237295,
+     "group_trend_10m": null,
+     "momentum": null,
+     "vol_pace": 0.9534470811981145,
+     "rs_vs_index": -2.2703718960597197,
+     "group_avg": null,
+     "chg_pct": -3.055555555555556,
+     "warrant_surge": false,
+     "small_net_pct": 2.800304340564515,
+     "p_long": 35.92,
+     "p_short": 64.08,
+     "liq_level": null,
+     "liq_l1": null,
+     "liq_wide_pct": null,
+     "wall_bid": {
+      "px": 34.6,
+      "verdict": "未測試",
+      "last": 1150
+     },
+     "wall_ask": {
+      "px": 35.1,
+      "verdict": "未測試",
+      "last": 375
+     },
+     "book_imb": 0.5565905915230555,
+     "big_net_10m": 1585,
+     "phase": "mid",
+     "range_pos": 0.1621621621621605
+    },
+    "factors": [
+     "弱於大盤",
+     "日內低檔",
+     "跌破開盤價",
+     "VWAP之下",
+     "委買厚",
+     "規律小單",
+     "內盤強"
+    ],
+    "exh": null,
+    "exh_lit": null,
+    "space": null,
+    "env": [
+     2,
+     4,
+     9
+    ],
+    "env_conds": [
+     "主力10分反向",
+     "五檔反向",
+     "個股今天順勢",
+     "做空",
+     "大盤10分反向",
+     "漲跌幅<5%",
+     "開盤價順勢",
+     "靠近今高今低"
+    ],
+    "refs": [
+     {
+      "kind": "15分K",
+      "text": "15分K 盤整（高低點沒有一致墊高或降低、均線沒有排列），盤整：均線交叉容易雙巴，等方向出來｜三線空頭排列（紫線在最上面），今天 09:30 那根死亡交叉（35.1）"
+     },
+     {
+      "kind": "KD",
+      "text": "加權 日 K73/D52、5分 K45/D50・死亡交叉、3分 K27/D34；個股 日 K9/D16・低檔、5分 K34/D46、3分 K25/D27（只顯示、未驗證）"
+     }
+    ],
+    "filters": [],
+    "fear": {
+     "now": 36.54,
+     "prev": 36.73,
+     "chg_pct": -0.52,
+     "level": "緊張",
+     "extreme": false,
+     "surge": false,
+     "pause": false
+    },
+    "support_pull": null,
+    "kd": {
+     "stk_5m": {
+      "k": 34.2,
+      "d": 45.6,
+      "cross": null,
+      "zone": null,
+      "bars": 28
+     },
+     "stk_day": {
+      "k": 8.9,
+      "d": 15.9,
+      "cross": null,
+      "zone": "低檔",
+      "bars": 31
+     },
+     "idx_5m": {
+      "k": 44.7,
+      "d": 50.0,
+      "cross": "死亡交叉",
+      "zone": null,
+      "bars": 28
+     },
+     "idx_day": {
+      "k": 72.6,
+      "d": 52.0,
+      "cross": null,
+      "zone": null,
+      "bars": 37
+     },
+     "stk_3m": {
+      "k": 25.1,
+      "d": 27.3,
+      "cross": null,
+      "zone": null,
+      "bars": 47
+     },
+     "idx_3m": {
+      "k": 26.9,
+      "d": 33.9,
+      "cross": null,
+      "zone": null,
+      "bars": 47
+     },
+     "dual": null
+    },
+    "kd_dual": {
+     "state": null,
+     "with": null,
+     "bonus": 0.0,
+     "short_ok": null,
+     "short_why": []
+    },
+    "holidays": {
+     "closed": [],
+     "half": [],
+     "us_prev": null,
+     "us_tonight": null
+    },
+    "orderflow": {
+     "book": [],
+     "prog": [
+      {
+       "kind": "burst",
+       "px": 34.8,
+       "v": 40,
+       "n": 15,
+       "tt": 2,
+       "t": "11:15:52"
+      },
+      {
+       "kind": "periodic",
+       "lots": 72,
+       "v": 3,
+       "n": 24,
+       "tt": 2,
+       "period": 47.4,
+       "t": "11:17:42"
+      }
+     ]
+    },
+    "tf15": {
+     "dir": "flat",
+     "with": null,
+     "against": [],
+     "vwap": "below_fail",
+     "gap": "inside",
+     "vol_hot": false,
+     "bb": "inside",
+     "line_broken": {
+      "up": true
+     },
+     "n": 81,
+     "cross": {
+      "arr": -1,
+      "with": true,
+      "kind": "death",
+      "ago": 6
+     }
+    }
    }
   ],
   "notes": []
@@ -22662,9 +22886,10 @@
    "2026-12-07",
    "2026-12-08",
    "2026-12-11",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
-  "launches": 5,
+  "launches": 7,
   "signals": [
    {
     "date": "2026-12-21",

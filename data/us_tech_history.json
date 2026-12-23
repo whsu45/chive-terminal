@@ -1,40 +1,40 @@
 [
  {
   "date": "2026-12-23",
-  "composite": -2.53,
-  "sox": -4.68,
+  "composite": -2.12,
+  "sox": -4,
   "top3Up": [
    {
     "key": "internet",
     "title": "網路平台",
-    "pct": 0.96
+    "pct": 1.19
    },
    {
     "key": "devices",
     "title": "消費電子",
-    "pct": 0.71
+    "pct": 0.68
    },
    {
     "key": "cyber",
     "title": "資安",
-    "pct": -0.32
+    "pct": 0.22
    }
   ],
   "top3Down": [
    {
     "key": "semicap",
     "title": "半導體設備",
-    "pct": -7.18
+    "pct": -6.35
    },
    {
     "key": "networking",
     "title": "網通／光通訊",
-    "pct": -6.12
+    "pct": -5.73
    },
    {
-    "key": "memory",
-    "title": "記憶體／儲存",
-    "pct": -4.14
+    "key": "semis",
+    "title": "半導體",
+    "pct": -3.51
    }
   ],
   "taiexNext": null

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T11:34:05.957Z",
+ "generatedAt": "2026-12-23T14:53:37.910Z",
  "quote_date": "2026-12-23",
  "method": {
   "strongPool": 10,
@@ -156,12 +156,12 @@
     "資安概念股"
    ],
    "asOf": "2026-12-23",
-   "verdict": "賣出",
-   "verdictKey": "SELL",
-   "score": -1.95,
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": 0.05,
    "trend": "RECOVERY",
-   "confidence": 0,
-   "confidenceLabel": "低"
+   "confidence": 2,
+   "confidenceLabel": "高"
   },
   {
    "code": "6214",

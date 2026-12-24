@@ -1,43 +1,46 @@
 [
  {
   "date": "2026-12-23",
-  "composite": -2.12,
-  "sox": -4,
+  "composite": 1.15,
+  "sox": 1.75,
   "top3Up": [
-   {
-    "key": "internet",
-    "title": "網路平台",
-    "pct": 1.19
-   },
-   {
-    "key": "devices",
-    "title": "消費電子",
-    "pct": 0.68
-   },
-   {
-    "key": "cyber",
-    "title": "資安",
-    "pct": 0.22
-   }
-  ],
-  "top3Down": [
-   {
-    "key": "semicap",
-    "title": "半導體設備",
-    "pct": -6.35
-   },
    {
     "key": "networking",
     "title": "網通／光通訊",
-    "pct": -5.73
+    "pct": 2.17
    },
    {
     "key": "semis",
     "title": "半導體",
-    "pct": -3.51
+    "pct": 2.01
+   },
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": 1.9
    }
   ],
-  "taiexNext": null
+  "top3Down": [
+   {
+    "key": "software",
+    "title": "軟體／雲端",
+    "pct": -0.22
+   },
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": 0.37
+   },
+   {
+    "key": "internet",
+    "title": "網路平台",
+    "pct": 0.81
+   }
+  ],
+  "taiexNext": {
+   "date": "2026-12-24",
+   "pct": 1.6
+  }
  },
  {
   "date": "2026-12-22",
@@ -77,7 +80,10 @@
     "pct": -4.26
    }
   ],
-  "taiexNext": null
+  "taiexNext": {
+   "date": "2026-12-23",
+   "pct": -3.61
+  }
  },
  {
   "date": "2026-12-21",
@@ -348,13 +354,13 @@
     "pct": 4.7
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "semis",
+    "title": "半導體",
     "pct": 3.17
    },
    {
-    "key": "semis",
-    "title": "半導體",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 3.17
    }
   ],
@@ -1294,13 +1300,13 @@
     "pct": 0.99
    },
    {
-    "key": "cyber",
-    "title": "資安",
+    "key": "semicap",
+    "title": "半導體設備",
     "pct": 0.07
    },
    {
-    "key": "semicap",
-    "title": "半導體設備",
+    "key": "cyber",
+    "title": "資安",
     "pct": 0.07
    }
   ],
@@ -4987,13 +4993,13 @@
     "pct": 1.23
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "networking",
+    "title": "網通／光通訊",
     "pct": 0.46
    },
    {
-    "key": "networking",
-    "title": "網通／光通訊",
+    "key": "internet",
+    "title": "網路平台",
     "pct": 0.46
    }
   ],
@@ -5421,8 +5427,8 @@
     "pct": 7.66
    },
    {
-    "key": "cyber",
-    "title": "資安",
+    "key": "networking",
+    "title": "網通／光通訊",
     "pct": 1.09
    }
   ],
@@ -7828,8 +7834,8 @@
     "pct": 0.93
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "semicap",
+    "title": "半導體設備",
     "pct": 0.67
    }
   ],

@@ -68,3 +68,5 @@
 {"date": "2026-12-21", "time": "12:48:13", "code": "1301", "side": "long", "outcome": {"fade_min": 1, "adverse_ticks_30": 0.0, "exit": "target", "exit_px": 59.6, "net_pct": 1.126}}
 {"date": "2026-12-21", "time": "12:46:33", "code": "2105", "side": "short", "outcome": {"fade_min": 17, "adverse_ticks_30": 1.0, "exit": "time", "exit_px": 27.9, "net_pct": 0.122}}
 {"date": "2026-12-21", "time": "12:36:38", "code": "2449", "side": "long", "outcome": {"fade_min": 9, "adverse_ticks_30": 0.0, "exit": "time", "exit_px": 176.5, "net_pct": 0.622}}
+{"date": "2026-12-24", "time": "13:15:08", "code": "2449", "name": "京元電子", "side": "short", "kind": "covering", "p_before": 160.5, "p_det": 161.5, "big": 131, "opp": 0, "vol": 11309, "vwap": 161.94, "tick": 0.5, "thr": 90, "ref_stop": 163.0, "ref_tgt": 158.5, "sig": null}
+{"date": "2026-12-24", "time": "13:15:08", "code": "2449", "side": "short", "outcome": {"fade_min": 6, "adverse_ticks_30": 1.0, "exit": "time", "exit_px": 162.0, "net_pct": -0.545}}

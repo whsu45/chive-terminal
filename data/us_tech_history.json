@@ -1,13 +1,13 @@
 [
  {
   "date": "2026-12-24",
-  "composite": 0.14,
+  "composite": 0.15,
   "sox": -0.9,
   "top3Up": [
    {
     "key": "software",
     "title": "軟體／雲端",
-    "pct": 1.58
+    "pct": 1.61
    },
    {
     "key": "devices",

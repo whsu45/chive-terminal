@@ -6,7 +6,7 @@
  "date_counts": {
   "2026-12-24": 408
  },
- "members_fetched": "2026-12-25",
+ "members_fetched": "2026-12-26",
  "source": "https://finlab.finance/stocks/themes",
  "themes": [
   {
@@ -4244,7 +4244,7 @@
    "members": [
     {
      "code": "3708",
-     "name": "上緯投控",
+     "name": "上緯控股",
      "market": "上市",
      "open": 94.0,
      "high": 94.3,

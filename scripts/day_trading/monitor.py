@@ -118,9 +118,11 @@ def _site_repo():
 def site_night_status(now=None, repo=None):
     """
     網站的夜盤三大法人是不是今天的。回 None（非交易日或不在 06:00–13:30）或 {state, date, checked, ...}：
-      ok      網站已經有今天的夜盤法人
-      waiting 網站還沒有，但期交所也還沒公布（約 06:00 後），或昨晚沒有夜盤（休市後第一天）→ 不提醒
-      stale   期交所已公布、網站還沒更新 → 提醒到 GitHub 手動觸發（附 url）
+      ok       網站已經有今天的夜盤法人
+      no_night 前一個平日休市、沒有夜盤：網站照設計顯示 NA（不是排程沒跑）→ 不提醒，改一行說明，
+               附最近一次夜盤的三大法人（休市前一天晚上那盤，期交所歸到今天；last_session = 那盤開盤日，ah = 淨額口數）
+      waiting  網站還沒有，期交所也還沒公布（約 06:00 後）→ 不提醒
+      stale    期交所已公布、網站還沒更新 → 提醒到 GitHub 手動觸發（附 url）
     """
     now = now or dt.datetime.now()
     d = now.date()
@@ -138,6 +140,20 @@ def site_night_status(now=None, repo=None):
     if rec and isinstance(rec.get("foreign_net_ah"), int):
         return dict(base, state="ok")
     import src_taifex
+    # 網站用「前一個平日 15:00 開的那盤夜盤」對今天（fetch_and_build.find_night_session）；前一個平日休市就沒有那盤，網站照設計是 NA。
+    # 期交所卻把休市前一天晚上那盤歸到休市後第一天，ah_published(今天) 是 True，原本就誤判成「排程沒跑」
+    # （12/28 週一：12/25 週五行憲紀念日休市，期交所 12/28 那份是 12/24 週四晚上那盤）
+    prev_wd = d - dt.timedelta(days=1)
+    while prev_wd.weekday() >= 5:
+        prev_wd -= dt.timedelta(days=1)
+    if not _is_trading(prev_wd):
+        last = cal.prev_trading_day(d)
+        try:
+            ah = src_taifex.ah_positions(d)        # 還沒公布 → None（期交所約 06:00 後）
+        except Exception:
+            ah = None
+        return dict(base, state="no_night", prev_closed=prev_wd.strftime("%Y/%m/%d"),
+                    last_session=last.strftime("%Y/%m/%d") if last else None, ah=ah)
     if not src_taifex.ah_published(d):
         return dict(base, state="waiting")
     return dict(base, state="stale", site_date=max((r.get("date") or "" for r in rows), default=None), site_has_row=rec is not None,
@@ -155,12 +171,20 @@ def site_watch():
         now = dt.datetime.now()
         prev = WEB.site
         try:
-            st = None if ok_day == now.date() else site_night_status(now, repo)
-            if st and st["state"] == "ok":
+            if ok_day == now.date():
+                in_win = SITE_WINDOW[0] <= now.strftime("%H:%M") < SITE_WINDOW[1]
+                st = prev if (in_win and prev and prev.get("state") == "no_night") else None   # 休市後第一天的說明顯示到 13:30，不再查
+            else:
+                st = site_night_status(now, repo)
+            if st and (st["state"] == "ok" or (st["state"] == "no_night" and st.get("ah"))):
                 ok_day = now.date()
             with WEB.lock:
-                WEB.site = st if (st and st["state"] == "stale") else None
-            if WEB.site and not prev:
+                WEB.site = st if (st and st["state"] in ("stale", "no_night")) else None
+            if st and st["state"] == "no_night":
+                if not (prev and prev.get("state") == "no_night" and prev.get("ah") == st.get("ah")):
+                    print(f"[網站] {st['prev_closed']} 休市沒有夜盤，網站今天的夜盤法人照設計是 NA（不是排程沒跑）；"
+                          f"最近一次夜盤是 {st.get('last_session')} 晚上那盤：{st.get('ah') or '期交所還沒公布'}")
+            elif WEB.site and not prev:
                 print(f"[網站] 期交所已公布 {st['date']} 夜盤三大法人，網站還沒更新（GitHub 排程沒跑）：儀表板已提醒到 GitHub 手動觸發")
             elif prev and not WEB.site and st and st["state"] == "ok":
                 print(f"[網站] 網站的夜盤三大法人已更新（{st['date']}）")

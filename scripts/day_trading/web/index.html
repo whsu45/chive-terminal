@@ -149,7 +149,7 @@ footer{padding:8px 16px;color:var(--muted);font-size:12px;text-align:center}
 .lim-adv ul{margin:4px 0 0 0;padding-left:18px}.lim-adv li{margin:2px 0}
 details.lim-rules{font-size:12px;color:var(--muted);margin-top:6px}details.lim-rules li{margin:2px 0}
 .fear.l0{color:#7fd18b}.fear.l1{color:var(--muted)}.fear.l2{color:#f0b429;border-color:#6b5520}.fear.l3{color:#fff;background:#8b1e2b;border-color:#c0392b}
-.sitebar.hidden{display:none}.sitebar a{color:#ffd166;font-weight:700;margin:0 4px}.sitebar .muted{color:var(--muted);font-size:12px}
+.sitebar.hidden{display:none}.sitebar.info{border-color:var(--line);background:transparent;color:var(--fg)}.sitebar a{color:#ffd166;font-weight:700;margin:0 4px}.sitebar .muted{color:var(--muted);font-size:12px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 12px 1px currentColor}}
 .hint{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .pos{margin:-2px 0 10px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
@@ -474,8 +474,19 @@ function renderOflow(){const el=$('oflow');if(!el)return;const o=LIVE&&LIVE.orde
     +`<h4>撤單觀察${o.has_ticks?'':'（沒有逐筆：只算價格沒碰過的價位）'}</h4>${can||'<div class="muted">目前沒有大量撤單</div>'}${fx}`
     +`<h4 style="margin-top:6px">程式單偵測</h4>${pg||'<div class="muted">最近 20 分鐘沒有看到定時定量、固定張數或拆單</div>'}</div>`;}
 function renderSite(){const el=$('sitebar');if(!el)return;const s=STATE&&STATE.site;
-  if(!s){el.classList.add('hidden');el.innerHTML='';return;}
+  if(!s){el.classList.add('hidden');el.innerHTML='';el.classList.remove('info');return;}
   el.classList.remove('hidden');
+  // 休市後第一天（前一個平日休市、沒有夜盤）：網站照設計是 NA，不是排程沒跑。改成一行說明，附最近一次夜盤（休市前一天晚上那盤，期交所歸到今天）的三大法人
+  if(s.state==='no_night'){el.classList.add('info');
+    const wd=x=>{const d=new Date((x||'').replace(/\//g,'-')+'T00:00:00');return isNaN(d)?'':'（'+'日一二三四五六'[d.getDay()]+'）';};
+    const md=x=>(x||'').slice(5);
+    const n=v=>v==null?'?':`<b class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${Number(v).toLocaleString('en-US')}</b>`;
+    const a=s.ah;
+    el.innerHTML=`ⓘ ${esc(md(s.prev_closed))}${wd(s.prev_closed)}休市沒有夜盤，網站今天的「三大法人淨額（夜盤）」照設計是 NA，不是排程沒跑。`
+      +(s.last_session?(a?`最近一次夜盤是 ${esc(md(s.last_session))}${wd(s.last_session)}晚上那盤（期交所歸在 ${esc(md(s.date))}）：外資 ${n(a.foreign)} 口、投信 ${n(a.trust)} 口、自營商 ${n(a.dealer)} 口`
+        :`最近一次夜盤是 ${esc(md(s.last_session))}${wd(s.last_session)}晚上那盤，期交所還沒公布三大法人（約 06:00 後）`):'')
+      +`<span class="muted"> · ${esc(s.checked)} 檢查</span>`;return;}
+  el.classList.remove('info');
   el.innerHTML=`⚠ 網站的「三大法人淨額（夜盤）」還沒更新：期交所已公布 ${esc(s.date)} 的資料，但 GitHub 排程還沒跑`
     +`（網站上${s.site_has_row?`今天那筆的夜盤法人是 NA`:`最新只到 ${esc(s.site_date||'?')}`}）。`
     +`<a href="${esc(s.url)}" target="_blank" rel="noopener">到 GitHub 手動觸發 ↗</a>`

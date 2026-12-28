@@ -80,9 +80,35 @@ def ah_published(trade_date: dt.date):
     """
     期交所「盤後交易時段三大法人」（夜盤三大法人）公布了 trade_date 這個交易日的資料沒（夜盤歸到下一個交易日：
     11/16 晚上的夜盤查 11/17）。約 06:00 後才公布；還沒公布、或那天沒有夜盤時，頁面上沒有「日期YYYY/MM/DD」那格。
+    注意：休市前一天晚上的夜盤歸到休市後第一個交易日（12/24 週四晚上那盤歸 12/28 週一），所以休市後第一天這裡也是 True。
     """
+    return _ah_page(trade_date) is not None
+
+
+def _ah_page(trade_date: dt.date):
+    """夜盤三大法人頁面（臺股期貨）；期交所還沒公布 trade_date（頁面日期不符）回 None。"""
     payload = {"queryType": "1", "goDay": "", "doQuery": "1", "dateaddcnt": "", "queryDate": trade_date.strftime("%Y/%m/%d"),
                "commodityId": "TXF", "button": "送出查詢"}
     html = http.post(AH, payload, referer=AH, cache_ttl=0).decode("utf-8", errors="ignore")
     m = re.search(r">\s*日期\s*(\d{4})/(\d{1,2})/(\d{1,2})\s*<", html)
-    return bool(m) and dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))) == trade_date
+    if not (m and dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))) == trade_date):
+        return None
+    return html
+
+
+def ah_positions(trade_date: dt.date):
+    """
+    夜盤臺股期貨三大法人多空淨額（口）→ {"foreign", "trust", "dealer"}；還沒公布回 None。
+    每列是 身份別｜多方 口數、金額｜空方 口數、金額｜多空淨額 口數、金額，取第 5 個數字（跟網站 fetch_and_build 取 idx+5 同一格）。
+    12/24、12/23 對過網站：外資 +216 / +2,206、自營 −82 / +40。
+    """
+    html = _ah_page(trade_date)
+    if html is None:
+        return None
+    i = html.find("身份別")
+    txt = re.sub(r"(\|\s*)+", "|", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "|", html[i: i + 15000] if i >= 0 else "")))
+    out = {}
+    for key, who in (("dealer", "自營商"), ("trust", "投信"), ("foreign", "外資")):
+        m = re.search(r"\|" + who + r"[^|]*" + r"\|([-\d,]+)" * 6 + r"\|", txt)
+        out[key] = int(m.group(5).replace(",", "")) if m else None
+    return out

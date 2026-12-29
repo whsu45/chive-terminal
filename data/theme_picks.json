@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T04:18:46.715Z",
+ "generatedAt": "2026-12-29T04:43:37.260Z",
  "quote_date": "2026-12-29",
  "method": {
   "strongPool": 10,
@@ -21,7 +21,7 @@
    "market": "上市",
    "close": 707,
    "pct": 9.95,
-   "volume": 14347,
+   "volume": 14367,
    "themes": [
     "資安概念股"
    ],
@@ -31,7 +31,7 @@
    "score": 1.75,
    "trend": "RECOVERY",
    "reasons": [
-    "今日 +9.95%，量 14,347 張；所屬族群：資安概念股（平均 +3.34%）",
+    "今日 +9.95%，量 14,367 張；所屬族群：資安概念股（平均 +3.4%）",
     "策略綜合判斷「買進」（分數 +1.75）",
     "2 日前觸發「軋空火箭（沿上軌＋券資比>30%）」：券資比 39.9%（≥30%）｜本股歷史未曾觸發；跨 42 檔驗證 60 次，勝率 40%、PF 1.61",
     "⚠ 同時有反向訊號：葛蘭碧⑧ 正乖離過大、葛蘭碧⑧ 正乖離過大",
@@ -46,34 +46,6 @@
   }
  ],
  "weak": [
-  {
-   "code": "9958",
-   "name": "世紀鋼",
-   "market": "上市",
-   "close": 60.1,
-   "pct": -6.97,
-   "volume": 2375,
-   "themes": [
-    "風電概念股"
-   ],
-   "asOf": "2026-12-28",
-   "verdict": "賣出",
-   "verdictKey": "SELL",
-   "score": -3.55,
-   "trend": "RECOVERY",
-   "reasons": [
-    "今日 -6.97%，量 2,375 張；所屬族群：風電概念股（平均 -1.69%）",
-    "策略綜合判斷「賣出」（分數 -3.55）",
-    "今日觸發「大帶寬反彈上軌＋主力出貨」：帶寬 23.0%（≥20%）｜本股歷史 7 次，10 日後下跌機率 71%（基準 56%）；跨 42 檔 10 日後下跌機率 48%（基準 45%）",
-    "1 日前觸發「大帶寬反彈上軌＋主力出貨」：帶寬 25.0%（≥20%）｜本股歷史 7 次，10 日後下跌機率 71%（基準 56%）；跨 42 檔 10 日後下跌機率 48%（基準 45%）",
-    "2 日前觸發「葛蘭碧⑧ 正乖離過大」：乖離率 11.1% 超過該股 99% 天花板 9.9%｜本股歷史 3 次，10 日後下跌機率 33%（基準 56%）；跨 42 檔 10 日後下跌機率 44%（基準 45%）",
-    "回升架構：月線上揚且股價站上月線（多頭，回檔不破月線可續抱）",
-    "主力(法人)賣＋月線上揚：利多出貨／假突破風險（近 10 日 -1,264 張）",
-    "月線斜率 +0.59% ≥ 0.4%，屬強勢多頭推升"
-   ],
-   "confidence": 2,
-   "confidenceLabel": "高"
-  },
   {
    "code": "2455",
    "name": "全新",
@@ -91,10 +63,34 @@
    "score": -2.5,
    "trend": "REBOUND",
    "reasons": [
-    "今日 -3.36%，量 5,520 張；所屬族群：光通訊概念股（平均 +3.72%）、砷化鎵概念股（平均 +3.2%）",
+    "今日 -3.36%，量 5,520 張；所屬族群：光通訊概念股（平均 +5.4%）、砷化鎵概念股（平均 +4.56%）",
     "策略綜合判斷「賣出」（分數 -2.50）",
     "反彈架構：月線下彎且股價在月線下（空頭，反彈是逃命點）",
     "主力(法人)賣＋月線下彎：多殺多（近 10 日 -4,225 張）"
+   ],
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
+   "code": "3605",
+   "name": "宏致",
+   "market": "上市",
+   "close": 91.4,
+   "pct": -6.06,
+   "volume": 5146,
+   "themes": [
+    "連接器概念股"
+   ],
+   "asOf": "2026-12-28",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": -1,
+   "trend": "TRANSITION",
+   "reasons": [
+    "今日 -6.06%，量 5,146 張；所屬族群：連接器概念股（平均 -0.44%）",
+    "策略綜合判斷「觀望」（分數 -1.00）",
+    "轉折過渡：月線方向與股價位置不一致",
+    "主力(法人)賣＋月線上揚：利多出貨／假突破風險（近 10 日 -359 張）"
    ],
    "confidence": 0,
    "confidenceLabel": "低"
@@ -115,7 +111,7 @@
    "score": -0.5,
    "trend": "REBOUND",
    "reasons": [
-    "今日 -4.02%，量 1,370 張；所屬族群：光通訊概念股（平均 +3.72%）",
+    "今日 -4.02%，量 1,370 張；所屬族群：光通訊概念股（平均 +5.4%）",
     "策略綜合判斷「觀望」（分數 -0.50）",
     "反彈架構：月線下彎且股價在月線下（空頭，反彈是逃命點）",
     "主力(法人)買＋月線下彎：低檔抗跌（近 10 日 +123 張）"
@@ -126,12 +122,32 @@
  ],
  "strongCandidates": [
   {
+   "code": "3189",
+   "name": "景碩",
+   "market": "上市",
+   "close": 391.5,
+   "pct": 9.97,
+   "volume": 27937,
+   "themes": [
+    "PCB 概念股",
+    "CPU 概念股",
+    "AMD 概念股"
+   ],
+   "asOf": "2026-12-28",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": -1.1,
+   "trend": "REBOUND",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
    "code": "3016",
    "name": "嘉晶",
    "market": "上市",
    "close": 78.4,
    "pct": 9.96,
-   "volume": 8604,
+   "volume": 8651,
    "themes": [
     "矽晶圓概念股",
     "第三代半導體概念股"
@@ -145,49 +161,12 @@
    "confidenceLabel": "低"
   },
   {
-   "code": "3443",
-   "name": "創意",
-   "market": "上市",
-   "close": 6625,
-   "pct": 9.96,
-   "volume": 1327,
-   "themes": [
-    "ASIC 概念股",
-    "矽智財概念股"
-   ],
-   "asOf": "2026-12-28",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": 1,
-   "trend": "TRANSITION",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "3605",
-   "name": "宏致",
-   "market": "上市",
-   "close": 100.5,
-   "pct": 9.96,
-   "volume": 3506,
-   "themes": [
-    "連接器概念股"
-   ],
-   "asOf": "2026-12-28",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": -1,
-   "trend": "TRANSITION",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
    "code": "6182",
    "name": "合晶",
    "market": "上櫃",
    "close": 60.8,
    "pct": 9.95,
-   "volume": 5350,
+   "volume": 5442,
    "themes": [
     "矽晶圓概念股",
     "第三代半導體概念股"
@@ -201,12 +180,32 @@
    "confidenceLabel": "低"
   },
   {
+   "code": "3037",
+   "name": "欣興",
+   "market": "上市",
+   "close": 608,
+   "pct": 9.95,
+   "volume": 16180,
+   "themes": [
+    "PCB 概念股",
+    "CPU 概念股",
+    "AMD 概念股"
+   ],
+   "asOf": "2026-12-28",
+   "verdict": "賣出",
+   "verdictKey": "SELL",
+   "score": -2.5,
+   "trend": "REBOUND",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
    "code": "7765",
    "name": "中華資安",
    "market": "上市",
    "close": 707,
    "pct": 9.95,
-   "volume": 14347,
+   "volume": 14367,
    "themes": [
     "資安概念股"
    ],
@@ -219,12 +218,32 @@
    "confidenceLabel": "高"
   },
   {
+   "code": "8046",
+   "name": "南電",
+   "market": "上市",
+   "close": 498.5,
+   "pct": 9.92,
+   "volume": 12254,
+   "themes": [
+    "PCB 概念股",
+    "CPU 概念股",
+    "AMD 概念股"
+   ],
+   "asOf": "2026-12-28",
+   "verdict": "觀望",
+   "verdictKey": "HOLD",
+   "score": -1.1,
+   "trend": "REBOUND",
+   "confidence": 0,
+   "confidenceLabel": "低"
+  },
+  {
    "code": "3374",
    "name": "精材",
    "market": "上櫃",
    "close": 266,
    "pct": 9.92,
-   "volume": 5269,
+   "volume": 5297,
    "themes": [
     "先進封裝概念股"
    ],
@@ -242,7 +261,7 @@
    "market": "上櫃",
    "close": 355,
    "pct": 9.91,
-   "volume": 4349,
+   "volume": 4355,
    "themes": [
     "矽光子概念股",
     "CPO 概念股",
@@ -262,7 +281,7 @@
    "market": "上市",
    "close": 102,
    "pct": 9.91,
-   "volume": 1372,
+   "volume": 1380,
    "themes": [
     "CPO 概念股"
    ],
@@ -280,7 +299,7 @@
    "market": "上櫃",
    "close": 244,
    "pct": 9.91,
-   "volume": 6555,
+   "volume": 6658,
    "themes": [
     "CCL 概念股"
    ],
@@ -289,28 +308,6 @@
    "verdictKey": "HOLD",
    "score": -1.1,
    "trend": "REBOUND",
-   "confidence": 0,
-   "confidenceLabel": "低"
-  },
-  {
-   "code": "3105",
-   "name": "穩懋",
-   "market": "上櫃",
-   "close": 577,
-   "pct": 9.9,
-   "volume": 30286,
-   "themes": [
-    "矽光子概念股",
-    "第三代半導體概念股",
-    "光通訊概念股",
-    "砷化鎵概念股",
-    "低軌衛星概念股"
-   ],
-   "asOf": "2026-12-28",
-   "verdict": "觀望",
-   "verdictKey": "HOLD",
-   "score": 1,
-   "trend": "TRANSITION",
    "confidence": 0,
    "confidenceLabel": "低"
   }

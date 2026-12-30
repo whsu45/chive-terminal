@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T02:45:00.178Z",
+ "generatedAt": "2026-12-30T03:34:07.032Z",
  "usDate": "2026-12-29",
  "twDate": "2026-12-30",
  "windows": {
@@ -13,7 +13,7 @@
   "groups": 10,
   "usSymbols": 57,
   "usFailed": [],
-  "twCandidates": 118
+  "twCandidates": 122
  },
  "benchmarks": {
   "DJI": {
@@ -65,7 +65,7 @@
     "beta120": 0.803,
     "hit120": {
      "n": 120,
-     "rate": 0.55
+     "rate": 0.542
     },
     "condUp": {
      "n": 28,
@@ -78,9 +78,9 @@
      "sameDirRate": 0.724
     },
     "verdict": {
-     "level": 2,
-     "label": "中度連動",
-     "cls": "bg-orange-100 text-orange-700 border border-orange-300"
+     "level": 1,
+     "label": "弱連動",
+     "cls": "bg-slate-100 text-slate-700 border border-slate-300"
     }
    }
   },
@@ -127,13 +127,13 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.582,
-    "corr120": 0.579,
+    "corr60": 0.58,
+    "corr120": 0.578,
     "corr250": 0.578,
-    "beta120": 0.378,
+    "beta120": 0.377,
     "hit120": {
      "n": 120,
-     "rate": 0.708
+     "rate": 0.7
     },
     "condUp": {
      "n": 102,
@@ -142,8 +142,8 @@
     },
     "condDown": {
      "n": 75,
-     "mean": -1.52,
-     "sameDirRate": 0.827
+     "mean": -1.51,
+     "sameDirRate": 0.813
     },
     "verdict": {
      "level": 3,
@@ -195,13 +195,13 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.535,
-    "corr120": 0.527,
+    "corr60": 0.534,
+    "corr120": 0.526,
     "corr250": 0.533,
-    "beta120": 0.845,
+    "beta120": 0.843,
     "hit120": {
      "n": 120,
-     "rate": 0.592
+     "rate": 0.583
     },
     "condUp": {
      "n": 59,
@@ -225,10 +225,10 @@
    "symbol": "^TWII",
    "dec": 2,
    "date": "2026-12-30",
-   "close": 38594.58,
-   "pct": -0.46,
-   "pct5": -0.19,
-   "pct20": -7.09,
+   "close": 38829.18,
+   "pct": 0.14,
+   "pct5": 0.42,
+   "pct20": -6.53,
    "spark": [
     40194.91,
     38426.89,
@@ -259,7 +259,7 @@
     38040.02,
     37870.34,
     38774.44,
-    38594.58
+    38829.18
    ]
   },
   "BRENT": {
@@ -267,10 +267,10 @@
    "symbol": "BZ=F",
    "dec": 2,
    "date": "2026-12-29",
-   "close": 86.29,
-   "pct": -4.28,
-   "pct5": -4.77,
-   "pct20": -9.8,
+   "close": 86.47,
+   "pct": -4.08,
+   "pct5": -4.57,
+   "pct20": -9.61,
    "spark": [
     92.44,
     93.14,
@@ -301,17 +301,17 @@
     90.65,
     90.8,
     90.15,
-    86.29
+    86.47
    ],
    "taiex": {
     "pairs": 471,
-    "corr60": -0.012,
-    "corr120": -0.016,
-    "corr250": -0.102,
-    "beta120": -0.012,
+    "corr60": -0.016,
+    "corr120": -0.018,
+    "corr250": -0.104,
+    "beta120": -0.014,
     "hit120": {
      "n": 120,
-     "rate": 0.433
+     "rate": 0.425
     },
     "condUp": {
      "n": 97,
@@ -320,8 +320,8 @@
     },
     "condDown": {
      "n": 74,
-     "mean": 0.41,
-     "sameDirRate": 0.392
+     "mean": 0.42,
+     "sameDirRate": 0.378
     },
     "verdict": {
      "level": 0,
@@ -335,10 +335,10 @@
    "symbol": "TWD=X",
    "dec": 3,
    "date": "2026-12-30",
-   "close": 33.026,
-   "pct": -0.1,
-   "pct5": 0.03,
-   "pct20": 0.47,
+   "close": 33.04,
+   "pct": -0.06,
+   "pct5": 0.07,
+   "pct20": 0.51,
    "spark": [
     32.911,
     32.93,
@@ -369,17 +369,17 @@
     33.054,
     32.985,
     33.061,
-    33.026
+    33.04
    ],
    "taiex": {
     "pairs": 481,
-    "corr60": -0.087,
-    "corr120": -0.066,
-    "corr250": -0.096,
-    "beta120": -0.596,
+    "corr60": -0.085,
+    "corr120": -0.064,
+    "corr250": -0.095,
+    "beta120": -0.582,
     "hit120": {
      "n": 120,
-     "rate": 0.533
+     "rate": 0.542
     },
     "condUp": {
      "n": 0,
@@ -442,12 +442,12 @@
     "code": "2330",
     "name": "台積電",
     "market": "上市",
-    "corr": 0.535,
-    "corrAlt": 0.586,
+    "corr": 0.534,
+    "corrAlt": 0.585,
     "beta": 0.49,
     "hit": 0.589,
     "n": 120,
-    "lastPct": 0.23,
+    "lastPct": 0.7,
     "lastDate": "2026-12-30",
     "themes": [
      "矽光子概念股",
@@ -464,7 +464,7 @@
     "beta": 0.89,
     "hit": 0.667,
     "n": 120,
-    "lastPct": -2.88,
+    "lastPct": -1.54,
     "lastDate": "2026-12-30",
     "themes": [
      "CPO 概念股",
@@ -481,7 +481,7 @@
     "beta": 0.49,
     "hit": 0.626,
     "n": 120,
-    "lastPct": -1.97,
+    "lastPct": -1.31,
     "lastDate": "2026-12-30",
     "themes": [
      "蘋概股",
@@ -492,13 +492,13 @@
   ],
   "taiex": {
    "pairs": 469,
-   "corr60": 0.543,
-   "corr120": 0.541,
+   "corr60": 0.542,
+   "corr120": 0.54,
    "corr250": 0.551,
    "beta120": 0.501,
    "hit120": {
     "n": 120,
-    "rate": 0.642
+    "rate": 0.633
    },
    "condUp": {
     "n": 87,
@@ -521,10 +521,10 @@
   "n": 250,
   "from": "2025-12-10",
   "to": "2026-12-30",
-  "stratPct": 788.66,
-  "bhPct": 37.55,
+  "stratPct": 783.31,
+  "bhPct": 38.39,
   "maxDDPct": -7.43,
-  "hitRate": 0.704,
+  "hitRate": 0.7,
   "curve": [
    {
     "date": "2025-12-10",
@@ -1773,8 +1773,8 @@
    },
    {
     "date": "2026-12-30",
-    "strat": 788.66,
-    "bh": 37.55
+    "strat": 783.31,
+    "bh": 38.39
    }
   ]
  },
@@ -1885,7 +1885,7 @@
      "beta": 0.32,
      "hit": 0.627,
      "n": 120,
-     "lastPct": 3.23,
+     "lastPct": 4.69,
      "lastDate": "2026-12-30",
      "themes": [
       "資安概念股"
@@ -1896,11 +1896,11 @@
      "name": "新唐",
      "market": "上市",
      "corr": 0.316,
-     "corrAlt": 0.367,
+     "corrAlt": 0.369,
      "beta": 0.46,
      "hit": 0.602,
      "n": 120,
-     "lastPct": -2.9,
+     "lastPct": -1.66,
      "lastDate": "2026-12-30",
      "themes": [
       "IC 設計概念股"
@@ -1924,18 +1924,18 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.211,
-    "corr120": 0.181,
+    "corr60": 0.212,
+    "corr120": 0.182,
     "corr250": 0.178,
     "beta120": 0.123,
     "hit120": {
      "n": 120,
-     "rate": 0.517
+     "rate": 0.525
     },
     "condUp": {
      "n": 96,
-     "mean": 0.51,
-     "sameDirRate": 0.583
+     "mean": 0.52,
+     "sameDirRate": 0.594
     },
     "condDown": {
      "n": 74,
@@ -2056,12 +2056,12 @@
      "code": "6176",
      "name": "瑞儀",
      "market": "上市",
-     "corr": 0.116,
+     "corr": 0.115,
      "corrAlt": 0.245,
      "beta": 0.18,
      "hit": 0.509,
      "n": 120,
-     "lastPct": 0.5,
+     "lastPct": 0.62,
      "lastDate": "2026-12-30",
      "themes": [
       "蘋概股"
@@ -2071,12 +2071,12 @@
      "code": "2453",
      "name": "凌群",
      "market": "上市",
-     "corr": 0.099,
-     "corrAlt": 0.165,
+     "corr": 0.097,
+     "corrAlt": 0.162,
      "beta": 0.19,
      "hit": 0.491,
      "n": 120,
-     "lastPct": 6.59,
+     "lastPct": 8.04,
      "lastDate": "2026-12-30",
      "themes": [
       "資安概念股"
@@ -2085,13 +2085,13 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.121,
+    "corr60": 0.12,
     "corr120": -0.049,
     "corr250": 0.117,
-    "beta120": -0.089,
+    "beta120": -0.09,
     "hit120": {
      "n": 120,
-     "rate": 0.425
+     "rate": 0.417
     },
     "condUp": {
      "n": 54,
@@ -2243,11 +2243,11 @@
      "name": "國巨",
      "market": "上市",
      "corr": 0.351,
-     "corrAlt": 0.418,
+     "corrAlt": 0.419,
      "beta": 0.8,
      "hit": 0.621,
      "n": 120,
-     "lastPct": -3.08,
+     "lastPct": -1.61,
      "lastDate": "2026-12-30",
      "themes": [
       "被動元件概念股"
@@ -2258,11 +2258,11 @@
      "name": "禾伸堂",
      "market": "上市",
      "corr": 0.343,
-     "corrAlt": 0.397,
+     "corrAlt": 0.398,
      "beta": 0.99,
      "hit": 0.568,
      "n": 120,
-     "lastPct": -5.23,
+     "lastPct": -4.15,
      "lastDate": "2026-12-30",
      "themes": [
       "被動元件概念股"
@@ -2272,12 +2272,12 @@
      "code": "6173",
      "name": "信昌電",
      "market": "上櫃",
-     "corr": 0.336,
-     "corrAlt": 0.448,
+     "corr": 0.337,
+     "corrAlt": 0.449,
      "beta": 0.91,
      "hit": 0.604,
      "n": 120,
-     "lastPct": -6.07,
+     "lastPct": -4.29,
      "lastDate": "2026-12-30",
      "themes": [
       "被動元件概念股"
@@ -2292,7 +2292,7 @@
     "beta120": 0.307,
     "hit120": {
      "n": 120,
-     "rate": 0.508
+     "rate": 0.5
     },
     "condUp": {
      "n": 75,
@@ -2399,7 +2399,7 @@
      "beta": 0.2,
      "hit": 0.6,
      "n": 120,
-     "lastPct": -1.97,
+     "lastPct": -1.31,
      "lastDate": "2026-12-30",
      "themes": [
       "蘋概股",
@@ -2412,11 +2412,11 @@
      "name": "台積電",
      "market": "上市",
      "corr": 0.267,
-     "corrAlt": 0.445,
+     "corrAlt": 0.444,
      "beta": 0.18,
      "hit": 0.571,
      "n": 120,
-     "lastPct": 0.23,
+     "lastPct": 0.7,
      "lastDate": "2026-12-30",
      "themes": [
       "矽光子概念股",
@@ -2428,12 +2428,12 @@
      "code": "3029",
      "name": "零壹",
      "market": "上市",
-     "corr": 0.229,
-     "corrAlt": 0.311,
+     "corr": 0.228,
+     "corrAlt": 0.309,
      "beta": 0.21,
      "hit": 0.509,
      "n": 120,
-     "lastPct": 3.23,
+     "lastPct": 4.69,
      "lastDate": "2026-12-30",
      "themes": [
       "資安概念股"
@@ -2442,13 +2442,13 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.342,
+    "corr60": 0.341,
     "corr120": 0.181,
     "corr250": 0.25,
     "beta120": 0.125,
     "hit120": {
      "n": 120,
-     "rate": 0.55
+     "rate": 0.542
     },
     "condUp": {
      "n": 75,
@@ -2583,16 +2583,31 @@
      "name": "日月光投控",
      "market": "上市",
      "corr": 0.546,
-     "corrAlt": 0.532,
+     "corrAlt": 0.533,
      "beta": 0.51,
      "hit": 0.667,
      "n": 120,
-     "lastPct": -2.88,
+     "lastPct": -1.54,
      "lastDate": "2026-12-30",
      "themes": [
       "CPO 概念股",
       "封測概念股",
       "先進封裝概念股"
+     ]
+    },
+    {
+     "code": "6215",
+     "name": "和椿",
+     "market": "上市",
+     "corr": 0.526,
+     "corrAlt": 0.535,
+     "beta": 0.42,
+     "hit": 0.598,
+     "n": 120,
+     "lastPct": -1.44,
+     "lastDate": "2026-12-30",
+     "themes": [
+      "機器人概念股"
      ]
     },
     {
@@ -2604,41 +2619,24 @@
      "beta": 0.62,
      "hit": 0.636,
      "n": 120,
-     "lastPct": -3.29,
+     "lastPct": -2.6,
      "lastDate": "2026-12-30",
      "themes": [
       "矽光子概念股",
       "光通訊概念股",
       "第三代半導體概念股"
      ]
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "market": "上市",
-     "corr": 0.499,
-     "corrAlt": 0.573,
-     "beta": 0.24,
-     "hit": 0.607,
-     "n": 120,
-     "lastPct": 0.23,
-     "lastDate": "2026-12-30",
-     "themes": [
-      "矽光子概念股",
-      "CPO 概念股",
-      "蘋概股"
-     ]
     }
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.554,
+    "corr60": 0.553,
     "corr120": 0.533,
     "corr250": 0.472,
     "beta120": 0.266,
     "hit120": {
      "n": 120,
-     "rate": 0.683
+     "rate": 0.675
     },
     "condUp": {
      "n": 111,
@@ -2811,12 +2809,12 @@
      "code": "2330",
      "name": "台積電",
      "market": "上市",
-     "corr": 0.581,
-     "corrAlt": 0.645,
+     "corr": 0.58,
+     "corrAlt": 0.644,
      "beta": 0.38,
      "hit": 0.67,
      "n": 120,
-     "lastPct": 0.23,
+     "lastPct": 0.7,
      "lastDate": "2026-12-30",
      "themes": [
       "矽光子概念股",
@@ -2833,7 +2831,7 @@
      "beta": 0.39,
      "hit": 0.67,
      "n": 120,
-     "lastPct": -1.97,
+     "lastPct": -1.31,
      "lastDate": "2026-12-30",
      "themes": [
       "蘋概股",
@@ -2846,11 +2844,11 @@
      "name": "日月光投控",
      "market": "上市",
      "corr": 0.545,
-     "corrAlt": 0.524,
+     "corrAlt": 0.523,
      "beta": 0.69,
      "hit": 0.701,
      "n": 120,
-     "lastPct": -2.88,
+     "lastPct": -1.54,
      "lastDate": "2026-12-30",
      "themes": [
       "CPO 概念股",
@@ -2861,13 +2859,13 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.593,
+    "corr60": 0.591,
     "corr120": 0.578,
     "corr250": 0.579,
-    "beta120": 0.388,
+    "beta120": 0.387,
     "hit120": {
      "n": 120,
-     "rate": 0.733
+     "rate": 0.725
     },
     "condUp": {
      "n": 92,
@@ -2876,8 +2874,8 @@
     },
     "condDown": {
      "n": 72,
-     "mean": -1.54,
-     "sameDirRate": 0.819
+     "mean": -1.53,
+     "sameDirRate": 0.806
     },
     "verdict": {
      "level": 3,
@@ -3007,7 +3005,7 @@
      "beta": 0.58,
      "hit": 0.684,
      "n": 120,
-     "lastPct": -2.88,
+     "lastPct": -1.54,
      "lastDate": "2026-12-30",
      "themes": [
       "CPO 概念股",
@@ -3020,41 +3018,41 @@
      "name": "國巨",
      "market": "上市",
      "corr": 0.516,
-     "corrAlt": 0.543,
+     "corrAlt": 0.542,
      "beta": 0.67,
      "hit": 0.707,
      "n": 120,
-     "lastPct": -3.08,
+     "lastPct": -1.61,
      "lastDate": "2026-12-30",
      "themes": [
       "被動元件概念股"
      ]
     },
     {
-     "code": "2481",
-     "name": "強茂",
+     "code": "6215",
+     "name": "和椿",
      "market": "上市",
-     "corr": 0.501,
-     "corrAlt": 0.545,
-     "beta": 0.61,
-     "hit": 0.661,
+     "corr": 0.514,
+     "corrAlt": 0.561,
+     "beta": 0.5,
+     "hit": 0.598,
      "n": 120,
-     "lastPct": -0.56,
+     "lastPct": -1.44,
      "lastDate": "2026-12-30",
      "themes": [
-      "功率半導體概念股"
+      "機器人概念股"
      ]
     }
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.588,
+    "corr60": 0.586,
     "corr120": 0.532,
-    "corr250": 0.514,
+    "corr250": 0.513,
     "beta120": 0.316,
     "hit120": {
      "n": 120,
-     "rate": 0.642
+     "rate": 0.633
     },
     "condUp": {
      "n": 97,
@@ -3063,8 +3061,8 @@
     },
     "condDown": {
      "n": 86,
-     "mean": -1.02,
-     "sameDirRate": 0.698
+     "mean": -1.01,
+     "sameDirRate": 0.686
     },
     "verdict": {
      "level": 3,
@@ -3190,28 +3188,28 @@
      "code": "3707",
      "name": "漢磊",
      "market": "上櫃",
-     "corr": 0.26,
-     "corrAlt": 0.267,
+     "corr": 0.259,
+     "corrAlt": 0.265,
      "beta": 0.76,
      "hit": 0.522,
      "n": 120,
-     "lastPct": -2.04,
+     "lastPct": -1.51,
      "lastDate": "2026-12-30",
      "themes": [
-      "第三代半導體概念股",
-      "功率半導體概念股"
+      "功率半導體概念股",
+      "第三代半導體概念股"
      ]
     },
     {
      "code": "4906",
      "name": "正文",
      "market": "上市",
-     "corr": 0.25,
-     "corrAlt": 0.305,
+     "corr": 0.251,
+     "corrAlt": 0.307,
      "beta": 0.66,
      "hit": 0.551,
      "n": 120,
-     "lastPct": 6.01,
+     "lastPct": 5.59,
      "lastDate": "2026-12-30",
      "themes": [
       "網通概念股"
@@ -3220,13 +3218,13 @@
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.338,
-    "corr120": 0.19,
-    "corr250": 0.194,
-    "beta120": 0.283,
+    "corr60": 0.335,
+    "corr120": 0.188,
+    "corr250": 0.193,
+    "beta120": 0.279,
     "hit120": {
      "n": 120,
-     "rate": 0.475
+     "rate": 0.467
     },
     "condUp": {
      "n": 61,
@@ -3235,8 +3233,8 @@
     },
     "condDown": {
      "n": 68,
-     "mean": -0.59,
-     "sameDirRate": 0.588
+     "mean": -0.58,
+     "sameDirRate": 0.574
     },
     "verdict": {
      "level": 1,
@@ -3338,12 +3336,12 @@
      "code": "2330",
      "name": "台積電",
      "market": "上市",
-     "corr": 0.485,
-     "corrAlt": 0.445,
+     "corr": 0.484,
+     "corrAlt": 0.443,
      "beta": 0.21,
      "hit": 0.616,
      "n": 120,
-     "lastPct": 0.23,
+     "lastPct": 0.7,
      "lastDate": "2026-12-30",
      "themes": [
       "矽光子概念股",
@@ -3355,12 +3353,12 @@
      "code": "3711",
      "name": "日月光投控",
      "market": "上市",
-     "corr": 0.483,
+     "corr": 0.482,
      "corrAlt": 0.431,
      "beta": 0.4,
      "hit": 0.632,
      "n": 120,
-     "lastPct": -2.88,
+     "lastPct": -1.54,
      "lastDate": "2026-12-30",
      "themes": [
       "CPO 概念股",
@@ -3369,30 +3367,30 @@
      ]
     },
     {
-     "code": "2360",
-     "name": "致茂",
+     "code": "6215",
+     "name": "和椿",
      "market": "上市",
-     "corr": 0.441,
-     "corrAlt": 0.44,
-     "beta": 0.41,
-     "hit": 0.586,
+     "corr": 0.453,
+     "corrAlt": 0.483,
+     "beta": 0.33,
+     "hit": 0.545,
      "n": 120,
-     "lastPct": -1.28,
+     "lastPct": -1.44,
      "lastDate": "2026-12-30",
      "themes": [
-      "CPO 概念股"
+      "機器人概念股"
      ]
     }
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.422,
+    "corr60": 0.421,
     "corr120": 0.48,
     "corr250": 0.449,
     "beta120": 0.211,
     "hit120": {
      "n": 120,
-     "rate": 0.65
+     "rate": 0.642
     },
     "condUp": {
      "n": 117,
@@ -3401,8 +3399,8 @@
     },
     "condDown": {
      "n": 91,
-     "mean": -0.83,
-     "sameDirRate": 0.681
+     "mean": -0.82,
+     "sameDirRate": 0.67
     },
     "verdict": {
      "level": 3,
@@ -3525,12 +3523,12 @@
      "code": "3711",
      "name": "日月光投控",
      "market": "上市",
-     "corr": 0.574,
-     "corrAlt": 0.544,
+     "corr": 0.573,
+     "corrAlt": 0.543,
      "beta": 0.61,
      "hit": 0.65,
      "n": 120,
-     "lastPct": -2.88,
+     "lastPct": -1.54,
      "lastDate": "2026-12-30",
      "themes": [
       "CPO 概念股",
@@ -3542,12 +3540,12 @@
      "code": "2330",
      "name": "台積電",
      "market": "上市",
-     "corr": 0.555,
-     "corrAlt": 0.613,
+     "corr": 0.554,
+     "corrAlt": 0.611,
      "beta": 0.31,
      "hit": 0.571,
      "n": 120,
-     "lastPct": 0.23,
+     "lastPct": 0.7,
      "lastDate": "2026-12-30",
      "themes": [
       "矽光子概念股",
@@ -3556,32 +3554,30 @@
      ]
     },
     {
-     "code": "2317",
-     "name": "鴻海",
+     "code": "6215",
+     "name": "和椿",
      "market": "上市",
-     "corr": 0.495,
-     "corrAlt": 0.526,
-     "beta": 0.3,
-     "hit": 0.591,
+     "corr": 0.507,
+     "corrAlt": 0.514,
+     "beta": 0.47,
+     "hit": 0.589,
      "n": 120,
-     "lastPct": -1.97,
+     "lastPct": -1.44,
      "lastDate": "2026-12-30",
      "themes": [
-      "蘋概股",
-      "AI 伺服器概念股",
-      "輝達概念股"
+      "機器人概念股"
      ]
     }
    ],
    "taiex": {
     "pairs": 469,
-    "corr60": 0.577,
-    "corr120": 0.556,
+    "corr60": 0.576,
+    "corr120": 0.555,
     "corr250": 0.553,
-    "beta120": 0.312,
+    "beta120": 0.311,
     "hit120": {
      "n": 120,
-     "rate": 0.65
+     "rate": 0.642
     },
     "condUp": {
      "n": 101,
@@ -3590,8 +3586,8 @@
     },
     "condDown": {
      "n": 85,
-     "mean": -1.2,
-     "sameDirRate": 0.753
+     "mean": -1.19,
+     "sameDirRate": 0.741
     },
     "verdict": {
      "level": 3,
@@ -3603,5 +3599,5 @@
   }
  ],
  "historyCount": 290,
- "elapsedSec": 8.4
+ "elapsedSec": 8.6
 }

@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-30",
+  "composite": 1.03,
+  "sox": 0.14,
+  "top3Up": [
+   {
+    "key": "cyber",
+    "title": "資安",
+    "pct": 4.87
+   },
+   {
+    "key": "software",
+    "title": "軟體／雲端",
+    "pct": 2.13
+   },
+   {
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": 1.41
+   }
+  ],
+  "top3Down": [
+   {
+    "key": "internet",
+    "title": "網路平台",
+    "pct": -0.54
+   },
+   {
+    "key": "semicap",
+    "title": "半導體設備",
+    "pct": -0.36
+   },
+   {
+    "key": "ev",
+    "title": "電動車／自駕",
+    "pct": -0.04
+   }
+  ],
+  "taiexNext": null
+ },
+ {
   "date": "2026-12-29",
   "composite": -0.91,
   "sox": -1.94,
@@ -483,13 +523,13 @@
     "pct": 4.7
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "semis",
+    "title": "半導體",
     "pct": 3.17
    },
    {
-    "key": "semis",
-    "title": "半導體",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 3.17
    }
   ],
@@ -7963,8 +8003,8 @@
     "pct": 0.93
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "semicap",
+    "title": "半導體設備",
     "pct": 0.67
    }
   ],

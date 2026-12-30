@@ -1,43 +1,46 @@
 [
  {
   "date": "2026-12-29",
-  "composite": -1.05,
-  "sox": -2.05,
+  "composite": -0.91,
+  "sox": -1.94,
   "top3Up": [
    {
     "key": "cyber",
     "title": "資安",
-    "pct": 1.31
+    "pct": 1.57
    },
    {
     "key": "devices",
     "title": "消費電子",
-    "pct": -0.08
+    "pct": -0.03
    },
    {
     "key": "software",
     "title": "軟體／雲端",
-    "pct": -0.38
+    "pct": -0.14
    }
   ],
   "top3Down": [
    {
     "key": "semicap",
     "title": "半導體設備",
-    "pct": -2.46
+    "pct": -2.34
    },
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": -1.86
+    "pct": -2.16
    },
    {
-    "key": "semis",
-    "title": "半導體",
-    "pct": -1.7
+    "key": "internet",
+    "title": "網路平台",
+    "pct": -1.66
    }
   ],
-  "taiexNext": null
+  "taiexNext": {
+   "date": "2026-12-30",
+   "pct": -0.46
+  }
  },
  {
   "date": "2026-12-28",
@@ -480,13 +483,13 @@
     "pct": 4.7
    },
    {
-    "key": "semis",
-    "title": "半導體",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 3.17
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "semis",
+    "title": "半導體",
     "pct": 3.17
    }
   ],
@@ -700,8 +703,8 @@
     "pct": -0.26
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": -1.66
    }
   ],
@@ -1426,13 +1429,13 @@
     "pct": 0.99
    },
    {
-    "key": "semicap",
-    "title": "半導體設備",
+    "key": "cyber",
+    "title": "資安",
     "pct": 0.07
    },
    {
-    "key": "cyber",
-    "title": "資安",
+    "key": "semicap",
+    "title": "半導體設備",
     "pct": 0.07
    }
   ],
@@ -3480,13 +3483,13 @@
   "sox": 0.45,
   "top3Up": [
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 1.42
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "internet",
+    "title": "網路平台",
     "pct": 1.42
    },
    {
@@ -7960,8 +7963,8 @@
     "pct": 0.93
    },
    {
-    "key": "semicap",
-    "title": "半導體設備",
+    "key": "internet",
+    "title": "網路平台",
     "pct": 0.67
    }
   ],
@@ -10119,8 +10122,8 @@
     "pct": -0.52
    },
    {
-    "key": "aiserver",
-    "title": "AI 伺服器／資料中心硬體",
+    "key": "internet",
+    "title": "網路平台",
     "pct": 0.69
    }
   ],

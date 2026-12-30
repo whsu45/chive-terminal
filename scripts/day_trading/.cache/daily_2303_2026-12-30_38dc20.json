@@ -1,0 +1,4044 @@
+{
+ "version": 9,
+ "code": "2303",
+ "name": "聯電",
+ "market": "tse",
+ "date": "2026-12-30",
+ "prev_date": "2026-12-29",
+ "group": null,
+ "peers": [],
+ "peers_arg": null,
+ "peer_info": {},
+ "tech": {
+  "date": "2026-12-29",
+  "close": 84.8,
+  "open": 83.1,
+  "high": 85.2,
+  "low": 82.7,
+  "vol": 54820,
+  "ma5": 83.34,
+  "ma10": 83.97,
+  "ma20": 86.505,
+  "ma60": 105.60833333333333,
+  "bb_up": 95.07132359883748,
+  "bb_dn": 77.93867640116251,
+  "atr14": 4.314285714285717,
+  "rsi14": 44.157684793985055,
+  "vol_ma5": 68233.8,
+  "vol_ma20": 85216.85,
+  "chg_pct": 3.9215686274509887,
+  "high20": 99.2,
+  "low20": 75.3,
+  "high60": 165.0,
+  "low60": 75.3,
+  "prev_high": 82.8,
+  "prev_low": 79.3,
+  "ret5": -4.288939051918728,
+  "ret20": -7.423580786026196,
+  "streak": 1,
+  "atr_pct": 5.087601078167119
+ },
+ "hist_tail": [
+  {
+   "date": "2026-11-17",
+   "o": 91.4,
+   "h": 95.8,
+   "l": 90.2,
+   "c": 92.4,
+   "v": 122307,
+   "amt": 11330238463.0
+  },
+  {
+   "date": "2026-11-18",
+   "o": 94.0,
+   "h": 95.1,
+   "l": 89.2,
+   "c": 93.0,
+   "v": 100256,
+   "amt": 9248513431.0
+  },
+  {
+   "date": "2026-11-19",
+   "o": 93.1,
+   "h": 94.3,
+   "l": 87.7,
+   "c": 88.2,
+   "v": 135913,
+   "amt": 12202868439.0
+  },
+  {
+   "date": "2026-11-20",
+   "o": 85.2,
+   "h": 85.3,
+   "l": 79.4,
+   "c": 80.3,
+   "v": 232408,
+   "amt": 18810071998.0
+  },
+  {
+   "date": "2026-11-23",
+   "o": 83.7,
+   "h": 88.3,
+   "l": 83.5,
+   "c": 88.3,
+   "v": 300769,
+   "amt": 26277248369.0
+  },
+  {
+   "date": "2026-11-24",
+   "o": 97.1,
+   "h": 97.1,
+   "l": 97.1,
+   "c": 97.1,
+   "v": 41393,
+   "amt": 4019273735.0
+  },
+  {
+   "date": "2026-11-25",
+   "o": 89.5,
+   "h": 91.0,
+   "l": 87.4,
+   "c": 87.4,
+   "v": 200354,
+   "amt": 17637951182.0
+  },
+  {
+   "date": "2026-11-26",
+   "o": 87.4,
+   "h": 90.9,
+   "l": 86.6,
+   "c": 88.8,
+   "v": 217039,
+   "amt": 19293054258.0
+  },
+  {
+   "date": "2026-11-27",
+   "o": 88.9,
+   "h": 90.0,
+   "l": 87.5,
+   "c": 87.5,
+   "v": 113449,
+   "amt": 10015607390.0
+  },
+  {
+   "date": "2026-11-30",
+   "o": 90.2,
+   "h": 92.7,
+   "l": 90.0,
+   "c": 91.6,
+   "v": 163275,
+   "amt": 14914507407.0
+  },
+  {
+   "date": "2026-12-01",
+   "o": 91.8,
+   "h": 99.2,
+   "l": 91.2,
+   "c": 94.8,
+   "v": 189719,
+   "amt": 18150827855.0
+  },
+  {
+   "date": "2026-12-02",
+   "o": 97.4,
+   "h": 98.3,
+   "l": 91.4,
+   "c": 92.9,
+   "v": 131082,
+   "amt": 12393880802.0
+  },
+  {
+   "date": "2026-12-03",
+   "o": 92.2,
+   "h": 94.9,
+   "l": 92.0,
+   "c": 94.7,
+   "v": 66930,
+   "amt": 6270947798.0
+  },
+  {
+   "date": "2026-12-04",
+   "o": 95.8,
+   "h": 96.4,
+   "l": 91.0,
+   "c": 91.5,
+   "v": 93181,
+   "amt": 8696032584.0
+  },
+  {
+   "date": "2026-12-07",
+   "o": 89.0,
+   "h": 89.5,
+   "l": 84.0,
+   "c": 87.1,
+   "v": 85765,
+   "amt": 7444703035.0
+  },
+  {
+   "date": "2026-12-08",
+   "o": 85.9,
+   "h": 89.2,
+   "l": 85.5,
+   "c": 88.9,
+   "v": 76383,
+   "amt": 6717731540.0
+  },
+  {
+   "date": "2026-12-09",
+   "o": 87.3,
+   "h": 88.4,
+   "l": 86.0,
+   "c": 86.5,
+   "v": 60271,
+   "amt": 5242277464.0
+  },
+  {
+   "date": "2026-12-10",
+   "o": 89.0,
+   "h": 90.2,
+   "l": 87.3,
+   "c": 88.1,
+   "v": 57114,
+   "amt": 5070616600.0
+  },
+  {
+   "date": "2026-12-11",
+   "o": 85.0,
+   "h": 85.4,
+   "l": 82.7,
+   "c": 83.4,
+   "v": 68279,
+   "amt": 5719944086.0
+  },
+  {
+   "date": "2026-12-14",
+   "o": 85.3,
+   "h": 86.4,
+   "l": 81.5,
+   "c": 82.5,
+   "v": 76545,
+   "amt": 6389916195.0
+  },
+  {
+   "date": "2026-12-15",
+   "o": 82.0,
+   "h": 82.4,
+   "l": 79.1,
+   "c": 79.7,
+   "v": 66355,
+   "amt": 5321205142.0
+  },
+  {
+   "date": "2026-12-16",
+   "o": 78.5,
+   "h": 82.8,
+   "l": 75.3,
+   "c": 82.6,
+   "v": 98730,
+   "amt": 7812001667.0
+  },
+  {
+   "date": "2026-12-17",
+   "o": 85.5,
+   "h": 88.2,
+   "l": 85.4,
+   "c": 86.1,
+   "v": 78204,
+   "amt": 6786374653.0
+  },
+  {
+   "date": "2026-12-18",
+   "o": 89.9,
+   "h": 90.2,
+   "l": 84.2,
+   "c": 86.0,
+   "v": 128477,
+   "amt": 11098762473.0
+  },
+  {
+   "date": "2026-12-21",
+   "o": 86.2,
+   "h": 88.6,
+   "l": 85.6,
+   "c": 88.6,
+   "v": 86133,
+   "amt": 7560353581.0
+  },
+  {
+   "date": "2026-12-22",
+   "o": 87.0,
+   "h": 88.5,
+   "l": 84.5,
+   "c": 85.9,
+   "v": 96205,
+   "amt": 8297924418.0
+  },
+  {
+   "date": "2026-12-23",
+   "o": 85.5,
+   "h": 86.4,
+   "l": 82.0,
+   "c": 82.1,
+   "v": 73141,
+   "amt": 6089282434.0
+  },
+  {
+   "date": "2026-12-24",
+   "o": 83.7,
+   "h": 83.7,
+   "l": 81.3,
+   "c": 82.3,
+   "v": 58271,
+   "amt": 4790031152.0
+  },
+  {
+   "date": "2026-12-28",
+   "o": 81.8,
+   "h": 82.8,
+   "l": 79.3,
+   "c": 81.6,
+   "v": 58732,
+   "amt": 4779567597.0
+  },
+  {
+   "date": "2026-12-29",
+   "o": 83.1,
+   "h": 85.2,
+   "l": 82.7,
+   "c": 84.8,
+   "v": 54820,
+   "amt": 4623405616.0
+  }
+ ],
+ "limit_up": 93.2,
+ "limit_down": 76.4,
+ "insti": {
+  "2026-12-29": {
+   "foreign": 19686,
+   "trust": -2018,
+   "dealer": 2747,
+   "total": 20416
+  },
+  "2026-12-28": {
+   "foreign": 2091,
+   "trust": -3078,
+   "dealer": 627,
+   "total": -359
+  },
+  "2026-12-24": {
+   "foreign": -13937,
+   "trust": 10619,
+   "dealer": 950,
+   "total": -2367
+  }
+ },
+ "insti_sum": {
+  "foreign": 7840,
+  "trust": 5523,
+  "dealer": 4324,
+  "total": 17690
+ },
+ "insti_missing": [],
+ "weak_screen": {
+  "close": 84.8,
+  "r10": 2.79,
+  "idx_r10": 4.72,
+  "ma60": 105.61,
+  "idx": 38774.44,
+  "idx_ma20": 38741.75,
+  "mkt_weak": false,
+  "foreign": 19686,
+  "trust": -2018,
+  "under": true,
+  "drop10": false,
+  "below_ma": true,
+  "px100": false,
+  "sell": false,
+  "n_ok": 2,
+  "hit": false
+ },
+ "margin": {
+  "fin_prev": 107392,
+  "fin_now": 105513,
+  "fin_chg": -1879,
+  "short_prev": 432,
+  "short_now": 482,
+  "short_chg": 50,
+  "fin_limit": 3149153
+ },
+ "sbl": {
+  "sbl_sell": 1129,
+  "sbl_return": 0,
+  "sbl_bal": 157119
+ },
+ "brokers": {
+  "day": {
+   "daytrade_net": 174,
+   "daytrade_buy": 174,
+   "foreign_net": 15480,
+   "top5_buy": 22340,
+   "top5_sell": -7519,
+   "daytrade_names": [
+    "凱基-台北"
+   ],
+   "top_buyers": [
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 9104,
+     "sell": 2010,
+     "net": 7094,
+     "pct": 12.94
+    },
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 6095,
+     "sell": 1165,
+     "net": 4930,
+     "pct": 8.99
+    },
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 6749,
+     "sell": 2468,
+     "net": 4281,
+     "pct": 7.81
+    },
+    {
+     "broker": "永豐金證券",
+     "bid": "0039004100300030",
+     "bhid": "9A00",
+     "buy": 3408,
+     "sell": 196,
+     "net": 3212,
+     "pct": 5.86
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 3591,
+     "sell": 768,
+     "net": 2823,
+     "pct": 5.15
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "凱基",
+     "bid": "9200",
+     "bhid": "9200",
+     "buy": 357,
+     "sell": 2754,
+     "net": -2397,
+     "pct": 4.37
+    },
+    {
+     "broker": "香港上海匯豐",
+     "bid": "8960",
+     "bhid": "8960",
+     "buy": 0,
+     "sell": 2217,
+     "net": -2217,
+     "pct": 4.04
+    },
+    {
+     "broker": "兆豐-民生",
+     "bid": "0037003000300063",
+     "bhid": "7000",
+     "buy": 4,
+     "sell": 1012,
+     "net": -1008,
+     "pct": 1.84
+    },
+    {
+     "broker": "玉山-桃園",
+     "bid": "0038003800340046",
+     "bhid": "8840",
+     "buy": 63,
+     "sell": 1042,
+     "net": -979,
+     "pct": 1.79
+    },
+    {
+     "broker": "港商野村",
+     "bid": "1560",
+     "bhid": "1560",
+     "buy": 251,
+     "sell": 1169,
+     "net": -918,
+     "pct": 1.67
+    }
+   ],
+   "daytrade_buy_pct": 0.32,
+   "foreign_net_pct": 28.237869390733312,
+   "top5_buy_pct": 40.751550529004014,
+   "top5_sell_pct": 13.715797154323239
+  },
+  "day_date": "2026/12/29",
+  "range4": {
+   "daytrade_net": 191,
+   "daytrade_buy": 191,
+   "foreign_net": -19219,
+   "top5_buy": 49881,
+   "top5_sell": -34263,
+   "daytrade_names": [
+    "凱基-站前"
+   ],
+   "top_buyers": [
+    {
+     "broker": "永豐金證券",
+     "bid": "0039004100300030",
+     "bhid": "9A00",
+     "buy": 26856,
+     "sell": 1745,
+     "net": 25111,
+     "pct": 11.31
+    },
+    {
+     "broker": "華南永昌",
+     "bid": "9300",
+     "bhid": "9300",
+     "buy": 18565,
+     "sell": 210,
+     "net": 18355,
+     "pct": 8.27
+    },
+    {
+     "broker": "美林",
+     "bid": "1440",
+     "bhid": "1440",
+     "buy": 8785,
+     "sell": 5654,
+     "net": 3131,
+     "pct": 1.41
+    },
+    {
+     "broker": "新加坡商瑞銀",
+     "bid": "1650",
+     "bhid": "1650",
+     "buy": 9621,
+     "sell": 7083,
+     "net": 2538,
+     "pct": 1.14
+    },
+    {
+     "broker": "港商麥格理",
+     "bid": "1360",
+     "bhid": "1360",
+     "buy": 981,
+     "sell": 235,
+     "net": 746,
+     "pct": 0.34
+    }
+   ],
+   "top_sellers": [
+    {
+     "broker": "台灣摩根士丹利",
+     "bid": "1470",
+     "bhid": "1470",
+     "buy": 10104,
+     "sell": 22336,
+     "net": -12232,
+     "pct": 5.51
+    },
+    {
+     "broker": "美商高盛",
+     "bid": "1480",
+     "bhid": "1480",
+     "buy": 11242,
+     "sell": 21033,
+     "net": -9791,
+     "pct": 4.41
+    },
+    {
+     "broker": "凱基",
+     "bid": "9200",
+     "bhid": "9200",
+     "buy": 558,
+     "sell": 4827,
+     "net": -4269,
+     "pct": 1.92
+    },
+    {
+     "broker": "元大證券",
+     "bid": "9800",
+     "bhid": "9800",
+     "buy": 17349,
+     "sell": 21461,
+     "net": -4112,
+     "pct": 1.85
+    },
+    {
+     "broker": "群益金鼎",
+     "bid": "9100",
+     "bhid": "9100",
+     "buy": 3701,
+     "sell": 7560,
+     "net": -3859,
+     "pct": 1.74
+    }
+   ],
+   "daytrade_buy_pct": 0.07797064058392253,
+   "foreign_net_pct": -7.845642625038781,
+   "top5_buy_pct": 20.362583889877698,
+   "top5_sell_pct": 13.98695318495779
+  },
+  "daytraders": {
+   "buy": 174,
+   "buy_pct": 0.32,
+   "expect_sell": 107,
+   "list": [
+    {
+     "broker": "凱基-台北",
+     "net": 174,
+     "buy": 2897,
+     "sell": 2723,
+     "pct": 0.32,
+     "n": 317,
+     "rate": 0.631,
+     "mean_f": 0.614,
+     "here_n": 3,
+     "here_flip": 2
+    }
+   ],
+   "source": "dynamic",
+   "stat_days": 61,
+   "stat_last": "2026-12-28"
+  }
+ },
+ "winners": {
+  "winners": [
+   {
+    "broker": "香港上海匯豐",
+    "count": 16,
+    "cum_net": 8,
+    "buy_days": 6,
+    "sell_days": 10,
+    "last_date": "2026-12-29",
+    "last_net": -2217,
+    "scored": 15,
+    "win_rate": 0.8,
+    "avg_capture_pct": 1.989372161541659,
+    "t": 3.1008740403711905,
+    "cum_net_pct": 0.0004693907366911591,
+    "daytrade": false,
+    "foreign": true,
+    "tag": "常勝"
+   },
+   {
+    "broker": "港商野村",
+    "count": 18,
+    "cum_net": -10478,
+    "buy_days": 10,
+    "sell_days": 8,
+    "last_date": "2026-12-29",
+    "last_net": -918,
+    "scored": 17,
+    "win_rate": 0.6470588235294118,
+    "avg_capture_pct": 1.4682289451378747,
+    "t": 2.2584037613580152,
+    "cum_net_pct": -0.6147845173812456,
+    "daytrade": false,
+    "foreign": true,
+    "tag": "常勝"
+   }
+  ],
+  "losers": [],
+  "winners_last_net": -3135,
+  "winners_last_net_pct": -5.718715797154323,
+  "winners_inventory": -10470,
+  "winners_inventory_pct": -0.6143151266445545,
+  "losers_last_net": 0,
+  "losers_last_net_pct": 0.0,
+  "n_scored": 146
+ },
+ "warrants": {
+  "call_vol": 16012,
+  "put_vol": 112,
+  "call_amt": 9599290.0,
+  "put_amt": 134760.0,
+  "n_call": 518,
+  "n_put": 26,
+  "n_call_active": 144,
+  "n_put_active": 6,
+  "call_share": 0.9930538327958323,
+  "amt_share": 0.9723116277397383,
+  "hedge_net": 2143,
+  "hedge_pct": 3.9091572418825242,
+  "call_amt_5d": 7712180.0,
+  "put_amt_5d": 365004.0,
+  "call_surge": 1.244692162267997,
+  "put_surge": 0.36920143340894895,
+  "list": [
+   {
+    "code": "030023",
+    "name": "聯電群益69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030051",
+    "name": "聯電凱基64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030218",
+    "name": "聯電元大64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030219",
+    "name": "聯電元大64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030385",
+    "name": "聯電群益65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030469",
+    "name": "聯電凱基64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030470",
+    "name": "聯電凱基66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030542",
+    "name": "聯電國票64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030622",
+    "name": "聯電永豐65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030623",
+    "name": "聯電永豐65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030624",
+    "name": "聯電永豐65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030625",
+    "name": "聯電永豐65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030626",
+    "name": "聯電永豐65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030821",
+    "name": "聯電群益64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030879",
+    "name": "聯電富邦6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030915",
+    "name": "聯電元大64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "030916",
+    "name": "聯電元大6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031129",
+    "name": "聯電群益65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031130",
+    "name": "聯電群益65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031262",
+    "name": "聯電元大64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031263",
+    "name": "聯電元大6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031517",
+    "name": "聯電統一7A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031532",
+    "name": "聯電群益64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031591",
+    "name": "聯電凱基68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031592",
+    "name": "聯電凱基6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031686",
+    "name": "聯電元大64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031687",
+    "name": "聯電元大64購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031873",
+    "name": "聯電元大64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031875",
+    "name": "聯電元大68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "031954",
+    "name": "聯電國票67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032236",
+    "name": "聯電元大64購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032237",
+    "name": "聯電元大66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032238",
+    "name": "聯電元大68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032398",
+    "name": "聯電凱基67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032587",
+    "name": "聯電富邦67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032650",
+    "name": "聯電永豐64購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "032741",
+    "name": "聯電元大64購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033038",
+    "name": "聯電群益64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033106",
+    "name": "聯電永豐64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033170",
+    "name": "聯電元大64購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033171",
+    "name": "聯電元大64購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033172",
+    "name": "聯電元大64購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033173",
+    "name": "聯電元大65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033310",
+    "name": "聯電台新64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033311",
+    "name": "聯電台新64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033363",
+    "name": "聯電凱基64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033714",
+    "name": "聯電元大64購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033715",
+    "name": "聯電元大64購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033716",
+    "name": "聯電元大67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033809",
+    "name": "聯電國泰65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "033923",
+    "name": "聯電群益64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034127",
+    "name": "聯電元大64購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034128",
+    "name": "聯電元大64購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034129",
+    "name": "聯電元大67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034295",
+    "name": "聯電群益64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034369",
+    "name": "聯電凱基65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034455",
+    "name": "聯電富邦6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034481",
+    "name": "聯電中信67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034501",
+    "name": "聯電永豐64購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034502",
+    "name": "聯電永豐64購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034503",
+    "name": "聯電永豐65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034708",
+    "name": "聯電元大64購23",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034709",
+    "name": "聯電元大64購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034710",
+    "name": "聯電元大64購25",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034812",
+    "name": "聯電群益64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "034893",
+    "name": "聯電凱基69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035003",
+    "name": "聯電元大64購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035004",
+    "name": "聯電元大64購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035005",
+    "name": "聯電元大66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035006",
+    "name": "聯電元大6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035146",
+    "name": "聯電永豐64購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035421",
+    "name": "聯電群益64購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035423",
+    "name": "聯電群益66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035492",
+    "name": "聯電中信64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035493",
+    "name": "聯電中信66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035513",
+    "name": "聯電永豐64購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035514",
+    "name": "聯電永豐65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035717",
+    "name": "聯電凱基64購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035718",
+    "name": "聯電凱基64購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035720",
+    "name": "聯電凱基66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035824",
+    "name": "聯電元大64購28",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035825",
+    "name": "聯電元大66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035826",
+    "name": "聯電元大6A購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "035974",
+    "name": "聯電永豐64購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036018",
+    "name": "聯電元大64購29",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036019",
+    "name": "聯電元大64購30",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036020",
+    "name": "聯電元大64購31",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036021",
+    "name": "聯電元大67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036283",
+    "name": "聯電群益66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036417",
+    "name": "聯電富邦67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036446",
+    "name": "聯電統一6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036466",
+    "name": "聯電永豐65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036535",
+    "name": "聯電凱基64購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036616",
+    "name": "聯電國票65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036680",
+    "name": "聯電元大64購32",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036682",
+    "name": "聯電元大64購33",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036683",
+    "name": "聯電元大64購34",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036794",
+    "name": "聯電群益68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036844",
+    "name": "聯電富邦67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036847",
+    "name": "聯電富邦6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "036908",
+    "name": "聯電永豐64購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037137",
+    "name": "聯電元大64購35",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037138",
+    "name": "聯電元大64購36",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037139",
+    "name": "聯電元大64購37",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037292",
+    "name": "聯電永豐65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037352",
+    "name": "聯電凱基65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037403",
+    "name": "聯電元大65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037404",
+    "name": "聯電元大68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037473",
+    "name": "聯電國泰66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037663",
+    "name": "聯電中信65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037676",
+    "name": "聯電富邦67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037677",
+    "name": "聯電富邦69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037678",
+    "name": "聯電富邦6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037704",
+    "name": "聯電統一6B購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037726",
+    "name": "聯電永豐65購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037768",
+    "name": "聯電元大68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037852",
+    "name": "聯電凱基65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037927",
+    "name": "聯電國泰66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037928",
+    "name": "聯電國泰68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037967",
+    "name": "聯電群益65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037968",
+    "name": "聯電群益65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "037969",
+    "name": "聯電群益69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038112",
+    "name": "聯電國泰67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038140",
+    "name": "聯電國票65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038141",
+    "name": "聯電國票66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038225",
+    "name": "聯電富邦67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038226",
+    "name": "聯電富邦7B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038269",
+    "name": "聯電元大65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038270",
+    "name": "聯電元大68購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038380",
+    "name": "聯電凱基65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038426",
+    "name": "聯電群益69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038764",
+    "name": "聯電元大65購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038765",
+    "name": "聯電元大65購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038766",
+    "name": "聯電元大65購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038767",
+    "name": "聯電元大67購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038768",
+    "name": "聯電元大68購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038963",
+    "name": "聯電中信65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "038964",
+    "name": "聯電中信65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039002",
+    "name": "聯電永豐65購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039073",
+    "name": "聯電國票65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039153",
+    "name": "聯電群益65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039154",
+    "name": "聯電群益65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039241",
+    "name": "聯電元大65購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039242",
+    "name": "聯電元大65購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039243",
+    "name": "聯電元大65購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039244",
+    "name": "聯電元大67購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039245",
+    "name": "聯電元大68購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039337",
+    "name": "聯電台新65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039338",
+    "name": "聯電台新65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039339",
+    "name": "聯電台新65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039340",
+    "name": "聯電台新65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039341",
+    "name": "聯電台新68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039405",
+    "name": "聯電凱基65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039406",
+    "name": "聯電凱基65購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039509",
+    "name": "聯電永豐65購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039727",
+    "name": "聯電凱基65購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039767",
+    "name": "聯電元大65購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039769",
+    "name": "聯電元大69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039882",
+    "name": "聯電元大65購21",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039883",
+    "name": "聯電元大69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039995",
+    "name": "聯電富邦65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "039997",
+    "name": "聯電富邦65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040043",
+    "name": "聯電永豐65購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040209",
+    "name": "聯電台新6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040803",
+    "name": "聯電統一74購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040856",
+    "name": "聯電元大65購22",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040857",
+    "name": "聯電元大65購23",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "040858",
+    "name": "聯電元大65購24",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041087",
+    "name": "聯電凱基65購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041124",
+    "name": "聯電中信65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041185",
+    "name": "聯電群益66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041186",
+    "name": "聯電群益67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041248",
+    "name": "聯電凱基65購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041321",
+    "name": "聯電元大65購25",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041322",
+    "name": "聯電元大65購26",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041323",
+    "name": "聯電元大65購27",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041559",
+    "name": "聯電群益69購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041638",
+    "name": "聯電元大65購28",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041639",
+    "name": "聯電元大6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041720",
+    "name": "聯電凱基65購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041799",
+    "name": "聯電富邦6B購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041800",
+    "name": "聯電富邦6B購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041890",
+    "name": "聯電群益69購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041966",
+    "name": "聯電元大65購29",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "041967",
+    "name": "聯電元大6B購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042035",
+    "name": "聯電凱基68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042151",
+    "name": "聯電元大65購30",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042152",
+    "name": "聯電元大65購31",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042227",
+    "name": "聯電永豐65購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042228",
+    "name": "聯電永豐65購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042274",
+    "name": "聯電中信65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042293",
+    "name": "聯電群益67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042348",
+    "name": "聯電凱基69購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042388",
+    "name": "聯電永豐66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042503",
+    "name": "聯電凱基68購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042541",
+    "name": "聯電群益67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042673",
+    "name": "聯電國泰66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042750",
+    "name": "聯電永豐65購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042839",
+    "name": "聯電群益69購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "042891",
+    "name": "聯電凱基65購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043048",
+    "name": "聯電元大65購32",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043049",
+    "name": "聯電元大65購33",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043050",
+    "name": "聯電元大65購34",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043051",
+    "name": "聯電元大68購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043150",
+    "name": "聯電群益69購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043284",
+    "name": "聯電富邦68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043285",
+    "name": "聯電富邦68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043335",
+    "name": "聯電永豐65購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043377",
+    "name": "聯電元大65購35",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043711",
+    "name": "聯電元大65購36",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043739",
+    "name": "聯電凱基65購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043778",
+    "name": "聯電群益66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "043991",
+    "name": "聯電永豐66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044018",
+    "name": "聯電元大65購37",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044148",
+    "name": "聯電台新65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044149",
+    "name": "聯電台新65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044219",
+    "name": "聯電元大65購38",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044303",
+    "name": "聯電富邦65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044377",
+    "name": "聯電國票65購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044497",
+    "name": "聯電永豐65購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044523",
+    "name": "聯電元大68購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044552",
+    "name": "聯電群益66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044605",
+    "name": "聯電國票65購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044606",
+    "name": "聯電國票66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044607",
+    "name": "聯電國票66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044713",
+    "name": "聯電群益68購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044746",
+    "name": "聯電凱基66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "044912",
+    "name": "聯電國泰69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045150",
+    "name": "聯電富邦66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045199",
+    "name": "聯電中信66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045234",
+    "name": "聯電國泰67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045246",
+    "name": "聯電群益67購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045472",
+    "name": "聯電群益66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045513",
+    "name": "聯電凱基66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "045943",
+    "name": "聯電凱基67購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046066",
+    "name": "聯電中信66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046067",
+    "name": "聯電中信6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046074",
+    "name": "聯電永豐66購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046431",
+    "name": "聯電富邦7C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046728",
+    "name": "聯電群益6A購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046762",
+    "name": "聯電凱基68購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "046952",
+    "name": "聯電元大66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047183",
+    "name": "聯電凱基67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047244",
+    "name": "聯電元大66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047325",
+    "name": "聯電永豐66購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047387",
+    "name": "聯電元大66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047388",
+    "name": "聯電元大66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047455",
+    "name": "聯電群益66購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047478",
+    "name": "聯電富邦69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047572",
+    "name": "聯電凱基66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047654",
+    "name": "聯電永豐66購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047852",
+    "name": "聯電元大67購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047939",
+    "name": "聯電凱基69購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "047955",
+    "name": "聯電元大67購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "048062",
+    "name": "聯電群益6A購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "048415",
+    "name": "聯電群益6A購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "048503",
+    "name": "聯電永豐66購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "048729",
+    "name": "聯電凱基67購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "048797",
+    "name": "聯電永豐66購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "049048",
+    "name": "聯電中信67購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "049223",
+    "name": "聯電元大66購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052010",
+    "name": "聯電元大61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052176",
+    "name": "聯電統一61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052177",
+    "name": "聯電統一61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052178",
+    "name": "聯電統一64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052480",
+    "name": "聯電富邦61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "052952",
+    "name": "聯電統一61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "053266",
+    "name": "聯電統一71購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "053267",
+    "name": "聯電統一71購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054168",
+    "name": "聯電元大61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054214",
+    "name": "聯電富邦61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054453",
+    "name": "聯電統一61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054454",
+    "name": "聯電統一61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054455",
+    "name": "聯電統一61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054456",
+    "name": "聯電統一63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054457",
+    "name": "聯電統一71購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "054704",
+    "name": "聯電統一61購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "055086",
+    "name": "聯電凱基62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056117",
+    "name": "聯電元大61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056262",
+    "name": "聯電中信62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056429",
+    "name": "聯電中信62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056548",
+    "name": "聯電元大61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "056929",
+    "name": "聯電元大61購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057338",
+    "name": "聯電元大61購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057635",
+    "name": "聯電元大62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057679",
+    "name": "聯電凱基61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "057983",
+    "name": "聯電元大61購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "058896",
+    "name": "聯電元大61購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "059140",
+    "name": "聯電凱基61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "060007",
+    "name": "聯電富邦61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "064918",
+    "name": "聯電富邦74購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "065718",
+    "name": "聯電元大61購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066125",
+    "name": "聯電永豐63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066274",
+    "name": "聯電群益61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066433",
+    "name": "聯電凱基61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066472",
+    "name": "聯電元大61購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066619",
+    "name": "聯電兆豐61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066638",
+    "name": "聯電元大61購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "066710",
+    "name": "聯電富邦75購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067235",
+    "name": "聯電永豐61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067414",
+    "name": "聯電永豐61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067415",
+    "name": "聯電永豐65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067978",
+    "name": "聯電統一63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067979",
+    "name": "聯電統一63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067980",
+    "name": "聯電統一64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067981",
+    "name": "聯電統一65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067983",
+    "name": "聯電統一65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067984",
+    "name": "聯電統一65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067985",
+    "name": "聯電統一65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067986",
+    "name": "聯電統一69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "067987",
+    "name": "聯電統一75購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068239",
+    "name": "聯電統一65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "068530",
+    "name": "聯電凱基61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069092",
+    "name": "聯電永豐63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069375",
+    "name": "聯電元大65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069450",
+    "name": "聯電富邦63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069451",
+    "name": "聯電富邦75購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069482",
+    "name": "聯電凱基65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069528",
+    "name": "聯電元大65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069584",
+    "name": "聯電國泰61購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069592",
+    "name": "聯電永豐61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069629",
+    "name": "聯電凱基61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069630",
+    "name": "聯電凱基64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069935",
+    "name": "聯電台新63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "069997",
+    "name": "聯電台新63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "070616",
+    "name": "聯電凱基61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071251",
+    "name": "聯電元大64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071405",
+    "name": "聯電統一64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071406",
+    "name": "聯電統一6C購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071771",
+    "name": "聯電統一66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071882",
+    "name": "聯電元大61購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071931",
+    "name": "聯電統一66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071932",
+    "name": "聯電統一6C購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "071990",
+    "name": "聯電元大61購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072004",
+    "name": "聯電國泰61購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072005",
+    "name": "聯電國泰61購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072750",
+    "name": "聯電中信66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072757",
+    "name": "聯電富邦66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072774",
+    "name": "聯電國票61購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072841",
+    "name": "聯電國泰61購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072845",
+    "name": "聯電國泰61購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072906",
+    "name": "聯電元大61購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072907",
+    "name": "聯電元大61購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "072908",
+    "name": "聯電元大63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081293",
+    "name": "聯電國泰63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081294",
+    "name": "聯電國泰65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081304",
+    "name": "聯電富邦72購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081305",
+    "name": "聯電富邦78購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081322",
+    "name": "聯電統一66購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081323",
+    "name": "聯電統一68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081324",
+    "name": "聯電統一68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081325",
+    "name": "聯電統一68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081326",
+    "name": "聯電統一6C購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081350",
+    "name": "聯電永豐63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081351",
+    "name": "聯電永豐63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081352",
+    "name": "聯電永豐63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081353",
+    "name": "聯電永豐63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081354",
+    "name": "聯電永豐63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081355",
+    "name": "聯電永豐63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081356",
+    "name": "聯電永豐65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081357",
+    "name": "聯電永豐68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081358",
+    "name": "聯電永豐68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081359",
+    "name": "聯電永豐68購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081391",
+    "name": "聯電國票63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081392",
+    "name": "聯電國票63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081393",
+    "name": "聯電國票64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081420",
+    "name": "聯電元大62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081421",
+    "name": "聯電元大62購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081422",
+    "name": "聯電元大62購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081423",
+    "name": "聯電元大65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081472",
+    "name": "聯電群益62購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081473",
+    "name": "聯電群益62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081474",
+    "name": "聯電群益63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081522",
+    "name": "聯電凱基63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081524",
+    "name": "聯電凱基63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081525",
+    "name": "聯電凱基63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081526",
+    "name": "聯電凱基64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081572",
+    "name": "聯電中信62購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081573",
+    "name": "聯電中信68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081740",
+    "name": "聯電群益65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081781",
+    "name": "聯電元大62購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081846",
+    "name": "聯電凱基63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "081886",
+    "name": "聯電國票63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082128",
+    "name": "聯電台新65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082129",
+    "name": "聯電台新65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082185",
+    "name": "聯電群益67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082342",
+    "name": "聯電元大62購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082343",
+    "name": "聯電元大62購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082412",
+    "name": "聯電富邦62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082486",
+    "name": "聯電台新62購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082582",
+    "name": "聯電中信66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082611",
+    "name": "聯電元大62購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082612",
+    "name": "聯電元大62購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082613",
+    "name": "聯電元大62購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082716",
+    "name": "聯電群益62購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082746",
+    "name": "聯電凱基65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082833",
+    "name": "聯電群益63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "082859",
+    "name": "聯電凱基63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083041",
+    "name": "聯電國泰63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083176",
+    "name": "聯電元大65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083237",
+    "name": "聯電群益63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083306",
+    "name": "聯電國票63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083387",
+    "name": "聯電國票63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083418",
+    "name": "聯電元大65購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083523",
+    "name": "聯電凱基68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083655",
+    "name": "聯電中信63購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083674",
+    "name": "聯電永豐63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083675",
+    "name": "聯電永豐64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083756",
+    "name": "聯電群益63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083810",
+    "name": "聯電凱基63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083811",
+    "name": "聯電凱基66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083862",
+    "name": "聯電富邦63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083923",
+    "name": "聯電台新63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083924",
+    "name": "聯電台新63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "083925",
+    "name": "聯電台新64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084107",
+    "name": "聯電群益63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084259",
+    "name": "聯電永豐63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084260",
+    "name": "聯電永豐66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084338",
+    "name": "聯電凱基63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084449",
+    "name": "聯電元大63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084716",
+    "name": "聯電凱基66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084771",
+    "name": "聯電群益64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084940",
+    "name": "聯電凱基63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "084997",
+    "name": "聯電富邦66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085013",
+    "name": "聯電台新63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085014",
+    "name": "聯電台新63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085015",
+    "name": "聯電台新69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085047",
+    "name": "聯電永豐63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085048",
+    "name": "聯電永豐63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085093",
+    "name": "聯電元大63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085169",
+    "name": "聯電凱基63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085357",
+    "name": "聯電中信63購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085497",
+    "name": "聯電群益64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085531",
+    "name": "聯電凱基64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085601",
+    "name": "聯電台新63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085603",
+    "name": "聯電台新63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085635",
+    "name": "聯電永豐63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085637",
+    "name": "聯電永豐64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085703",
+    "name": "聯電元大63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085704",
+    "name": "聯電元大63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085705",
+    "name": "聯電元大63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085706",
+    "name": "聯電元大64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085763",
+    "name": "聯電群益63購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085800",
+    "name": "聯電凱基63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085891",
+    "name": "聯電國票64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085892",
+    "name": "聯電國票65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085920",
+    "name": "聯電永豐64購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085921",
+    "name": "聯電永豐64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085922",
+    "name": "聯電永豐64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085956",
+    "name": "聯電富邦69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "085986",
+    "name": "聯電元大63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086040",
+    "name": "聯電群益63購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086080",
+    "name": "聯電凱基63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086135",
+    "name": "聯電中信63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086160",
+    "name": "聯電國泰65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086180",
+    "name": "聯電元大63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086250",
+    "name": "聯電群益63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086428",
+    "name": "聯電台新63購09",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086429",
+    "name": "聯電台新64購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086430",
+    "name": "聯電台新65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086431",
+    "name": "聯電台新69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086432",
+    "name": "聯電台新69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086559",
+    "name": "聯電凱基69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086655",
+    "name": "聯電永豐64購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086709",
+    "name": "聯電元大63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "086890",
+    "name": "聯電群益63購10",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087043",
+    "name": "聯電凱基63購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087091",
+    "name": "聯電元大63購13",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087092",
+    "name": "聯電元大63購14",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087162",
+    "name": "聯電富邦63購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087202",
+    "name": "聯電群益63購11",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087321",
+    "name": "聯電元大65購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087411",
+    "name": "聯電凱基63購16",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087483",
+    "name": "聯電統一69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087484",
+    "name": "聯電統一6C購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087575",
+    "name": "聯電國票65購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087576",
+    "name": "聯電國票65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087577",
+    "name": "聯電國票65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087633",
+    "name": "聯電元大63購15",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087635",
+    "name": "聯電元大65購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087725",
+    "name": "聯電群益65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087726",
+    "name": "聯電群益68購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "087849",
+    "name": "聯電中信67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088021",
+    "name": "聯電台新69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088022",
+    "name": "聯電台新69購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088063",
+    "name": "聯電群益63購12",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088126",
+    "name": "聯電凱基65購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088166",
+    "name": "聯電統一69購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088374",
+    "name": "聯電群益66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088402",
+    "name": "聯電凱基65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088464",
+    "name": "聯電富邦63購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088495",
+    "name": "聯電中信63購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088496",
+    "name": "聯電中信64購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088497",
+    "name": "聯電中信65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088555",
+    "name": "聯電元大63購17",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088651",
+    "name": "聯電統一6B購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088652",
+    "name": "聯電統一79購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088734",
+    "name": "聯電群益69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088799",
+    "name": "聯電凱基63購18",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088801",
+    "name": "聯電凱基69購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088858",
+    "name": "聯電中信69購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088889",
+    "name": "聯電統一67購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "088911",
+    "name": "聯電群益65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089037",
+    "name": "聯電凱基63購19",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089038",
+    "name": "聯電凱基63購20",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089039",
+    "name": "聯電凱基69購03",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089207",
+    "name": "聯電中信63購06",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089238",
+    "name": "聯電國泰65購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089268",
+    "name": "聯電群益68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089316",
+    "name": "聯電凱基65購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089317",
+    "name": "聯電凱基68購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089375",
+    "name": "聯電富邦65購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089401",
+    "name": "聯電元大66購01",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089484",
+    "name": "聯電永豐64購07",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089614",
+    "name": "聯電群益66購02",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089739",
+    "name": "聯電凱基64購04",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089740",
+    "name": "聯電凱基64購05",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "089823",
+    "name": "聯電永豐64購08",
+    "right": "call",
+    "ex": "tse"
+   },
+   {
+    "code": "03325T",
+    "name": "聯電群益65售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03352T",
+    "name": "聯電國泰61售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03366T",
+    "name": "聯電群益62售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03371T",
+    "name": "聯電統一65售05",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03526T",
+    "name": "聯電富邦64售01",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "03658T",
+    "name": "聯電國票61售02",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04219T",
+    "name": "聯電永豐63售03",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04234T",
+    "name": "聯電凱基63售06",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04250T",
+    "name": "聯電群益62售04",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04308T",
+    "name": "聯電中信62售04",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04401T",
+    "name": "聯電元大63售05",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04617T",
+    "name": "聯電統一69售03",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04630T",
+    "name": "聯電台新63售10",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04631T",
+    "name": "聯電台新64售03",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04652T",
+    "name": "聯電中信63售04",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04667T",
+    "name": "聯電群益63售13",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04688T",
+    "name": "聯電國泰65售03",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04696T",
+    "name": "聯電凱基63售17",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04794T",
+    "name": "聯電永豐64售09",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "04960T",
+    "name": "聯電元大64售22",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "05332T",
+    "name": "聯電國票65售08",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "05333T",
+    "name": "聯電國票66售02",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "05364T",
+    "name": "聯電群益67售05",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "08164U",
+    "name": "聯電富邦61售04",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "08184U",
+    "name": "聯電統一61售07",
+    "right": "put",
+    "ex": "tse"
+   },
+   {
+    "code": "08194U",
+    "name": "聯電群益63售01",
+    "right": "put",
+    "ex": "tse"
+   }
+  ]
+ },
+ "flags": [
+  "權值股（市值第 13 名）：程式單多、盤口籌碼不好判讀"
+ ],
+ "market_ctx": {
+  "prev_date": "2026-12-29",
+  "breadth": {
+   "up": 832,
+   "down": 167
+  },
+  "foreign_amt_b": 224.4,
+  "trust_amt_b": 83.2,
+  "tx_night": {
+   "contract": "202701",
+   "o": 39079.0,
+   "h": 39303.0,
+   "l": 38613.0,
+   "c": 38709.0,
+   "chg": -370.0,
+   "chg_pct": -0.95,
+   "vol": 23648,
+   "title": "2026/12/29"
+  },
+  "tx_day_prev": {
+   "contract": "202701",
+   "o": 38720.0,
+   "h": 39279.0,
+   "l": 38301.0,
+   "c": 39062.0,
+   "chg": 1079.0,
+   "chg_pct": 2.84,
+   "vol": 30195,
+   "title": null
+  },
+  "foreign_oi": {
+   "net_oi": -101994,
+   "raw": [
+    46413,
+    357950446,
+    49895,
+    384983449,
+    -3482,
+    -27033003,
+    5134,
+    40129116,
+    107128,
+    837327522,
+    -101994,
+    -797198406
+   ]
+  },
+  "us": {
+   "SOX": {
+    "date": "2026/12/29",
+    "c": 9750.0,
+    "pct": -1.76,
+    "src": "taifex",
+    "label": "費半期",
+    "vol": 10
+   },
+   "NDX": {
+    "date": "2026/12/29",
+    "c": 28000.0,
+    "pct": -0.87,
+    "src": "taifex",
+    "label": "那斯達克100期",
+    "vol": 189
+   },
+   "DOW": {
+    "date": "2026/12/29",
+    "c": 50755.0,
+    "pct": -0.11,
+    "src": "taifex",
+    "label": "道瓊期",
+    "vol": 8
+   }
+  }
+ },
+ "fit": {
+  "cap_e8": 1259.66,
+  "market": "tse",
+  "mcap_rank": 13,
+  "heavy": true,
+  "amp5": 3.98,
+  "amp_x_cost": 15.9,
+  "tags": [
+   [
+    "warn",
+    "權值股（市值第 13 名）：期現套利、ETF 調整的程式單多，分點籌碼不好判讀"
+   ],
+   [
+    "ok",
+    "近 5 日平均振幅 4.0%（來回成本的 16 倍）"
+   ],
+   [
+    "info",
+    "股本 1,260 億（偏大）"
+   ]
+  ]
+ }
+}

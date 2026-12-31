@@ -248,6 +248,19 @@ main#review.hidden{display:none}
 .pk-foot button{font:inherit;font-weight:700;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:#1b2a46;color:var(--fg);padding:8px 18px}
 .pk-foot button:disabled{opacity:.5;cursor:default}
 .pk-err{color:var(--up);font-size:13px}
+/* 到價提醒（pxalert.py，2026-12-31）：「即時」區塊下面一列輸入價位，下面是這一檔的提醒；漲到紅、跌到綠（台股顏色） */
+.pxa{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.pxa-f{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pxa-f .pxa-l{font-size:13px;font-weight:600}
+.pxa-f input{width:96px;background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:5px 8px;font-family:var(--mono)}
+.pxa-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:13px}
+.pxa-c{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;cursor:default}
+.pxa-c.up{border-color:var(--up)}.pxa-c.dn{border-color:var(--dn)}
+.pxa-c.hit{border-style:dashed;color:var(--muted)}.pxa-c.hit b{color:var(--fg)}
+.pxa-c i{font-style:normal;color:var(--muted);font-size:12px}
+.pxa-c .x{cursor:pointer;color:var(--muted);padding:0 6px;border-radius:999px}.pxa-c .x:hover{background:var(--panel2);color:var(--fg)}
+.pxa-c .far{color:#ffb020;font-size:12px}
+.tab .pxa-tab{font-size:11px;margin-left:3px}
 .pk-notes{padding:10px 12px;border-radius:10px;background:#221d0c;border:1px solid #6b5520;margin-bottom:12px;max-height:360px;overflow:auto}
 .rv-tag.t-live{border-color:#b8860b;color:#ffd166}.rv-tag.t-wait{opacity:.8}
 .nt-tag{display:inline-block;padding:0 7px;margin-left:6px;border-radius:999px;font-size:11px;line-height:18px;border:1px solid var(--line);white-space:nowrap}
@@ -386,7 +399,10 @@ main>.card.lay-hide{display:none!important}
     <div class="card chart stock" id="c-stk"><h3 id="t-stk">個股</h3><div class="ov" id="ov-stk" title="疊在個股江波圖 / K 線上（15 分 K 不疊）；勾選存在這個瀏覽器"><label title="昨天的 1 分 K 收盤，畫在今天的價位上（昨天 13:30 收盤 = 今天的昨收）：看昨天的高低點和走勢在今天的哪裡"><input type="checkbox" id="ov-prev" onchange="ovSet()"><i class="sw" style="border-top-style:dashed;border-color:#8b93a3"></i><span id="ov-prev-l">昨天走勢</span></label><label title="同市場的大盤（上市對加權、上櫃對櫃買）今天的走勢，用自己的漲跌 % 刻度（左邊紫色數字；右邊是個股的 % 和價位），昨收跟個股的昨收對齊在同一條虛線：紫線在虛線上面 = 大盤在漲。大盤刻度通常比個股細很多，兩條線誰高誰低不代表強弱，強弱看「相對大盤」"><input type="checkbox" id="ov-idx" onchange="ovSet()"><i class="sw" style="border-color:#b37feb"></i><span id="ov-idx-l">大盤</span></label><label title="同市場大盤（上市看加權、上櫃看櫃買）的 KD，畫在個股 KD 圖下面，週期跟個股 KD 一樣（點 KD 圖依序切 3 / 5 / 1 分 K），時間軸對齊：一眼看個股和大盤的 KD 是不是同步（例如一起高檔、一起死亡交叉）"><input type="checkbox" id="ov-kdidx" onchange="ovSet()"><i class="sw" style="border-color:#4c8dff"></i><span id="ov-kdidx-l">大盤 KD</span></label></div><canvas id="jb-stk" class="fill" onclick="jbToggle()" title="點一下依序切換 江波圖 → K 線（週期跟 KD 圖一樣：點 KD 圖依序切 3 / 5 / 1 分 K）→ 15 分 K（多日：5/10/20 MA、布林、均價線、量與均量、昨高低、月線季線）" style="cursor:pointer"></canvas><canvas id="kd-stk" class="kd" onclick="kdToggle()" title="點一下依序切換 3 分 K → 5 分 K → 1 分 K"></canvas><canvas id="kd-stk-idx" class="kd kd-sub" onclick="kdToggle()" title="同市場大盤（加權 / 櫃買）的 KD，週期跟上面的個股 KD 一樣、時間軸對齊。點一下依序切換 3 分 K → 5 分 K → 1 分 K（三張 KD 圖一起切）；上面勾「大盤 KD」可以收起來"></canvas></div>
     <div class="card chart" id="c-nq"><h3 id="t-nq">那指期</h3><canvas id="jb-nq" class="fill" title="期交所「美國那斯達克100期貨」近月（UNF），跟 CME 的 NQ1! 同一個指數、同月到期，價位幾乎一樣；永豐 API 沒有 CME 的商品。UNF 成交很少，所以線用造市商買一、賣一的中間價畫（每秒更新 1～2 次，即時）；價差太大的那幾筆（造市商換報價的空檔）略過。紅 / 綠 = 比昨天結算高 / 低。只顯示、不進訊號"></canvas></div>
     <div class="card chart" id="c-sox"><h3 id="t-sox">費半</h3><canvas id="jb-sox" class="fill" title="費城半導體指數（SOX）盤中推算：美股 2026-12-07 起 23 小時交易，但 SOX 官方值只在美東 09:30–17:16 發布，台股盤中看不到。這裡用 30 檔成分股在夜盤（台灣 10:00 起；09:00–10:00 是美股維護時段，停在盤後最後價）的即時成交價 × Nasdaq 官方權重算：推算值 = 最近一次官方收盤 × 成分股加權漲跌。用 11/03–12/04 的收盤驗證，跟官方 SOX 每日漲跌最大差 0.001%。夜盤成交少的成分股會停在最後一筆，標題寫有幾檔 15 分鐘內有成交。資料：Nasdaq（api.nasdaq.com），每 30 秒更新。紅 / 綠 = 比官方收盤高 / 低。只顯示、不進訊號"></canvas></div>
-  <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div></section>
+  <section class="card" id="c-price"><h3>即時 <span class="small muted" id="live-t"></span></h3><div id="price"></div>
+    <div class="pxa"><form class="pxa-f" onsubmit="pxaAdd();return false" title="設在目前這個分頁的股票。比現價高 = 漲到（成交價 ≥ 這個價），比現價低 = 跌到（≤ 這個價）；09:00 開盤後才看，到了 monitor 叮叮叮＋跳通知、警示區記一則，每個只響一次。沒到的隔天還在，按 ✕ 刪掉。只存這台電腦（.cache/price_alerts.json，不推上 GitHub）">
+      <span class="pxa-l">🎯 到價提醒</span><input id="pxa-px" inputmode="decimal" autocomplete="off" placeholder="價位" oninput="$('pxa-err').textContent=''"><button class="vbtn" type="submit">設定</button><span class="pk-err" id="pxa-err"></span></form>
+      <div class="pxa-list" id="pxa-list"></div></div></section>
   <section class="card" id="c-verdict"><h3>多空強度 <span class="small muted" id="eval-t"></span></h3><div id="signal" class="signal hidden"></div><div id="pos" class="pos hidden"></div><div id="verdict"></div></section>
   <section class="card" id="c-alerts"><h3>警示 <span class="small muted" id="alerts-n"></span></h3><div class="alerts fill" id="alerts"></div></section>
   <section class="card" id="c-flow"><h3>大戶 / 散戶</h3>
@@ -640,6 +656,34 @@ async function loadQuote(){if(QBUSY||VIEW==='review'||!STATE||!STATE.codes||!STA
   catch(e){QFAST=null;QSKIP=9;}QBUSY=false;}      // monitor 沒在跑：5 秒後再試，不要每半秒噴一次錯
 setInterval(loadState,10000);setInterval(loadLive,3000);setInterval(loadQuote,500);loadState();setTimeout(loadLive,1000);
 
+// ---------------------------------------------------------------- 到價提醒（pxalert.py，2026-12-31 使用者：「在選定的個股裡多一個欄位，可以設定到價提醒」）
+// 「即時」區塊輸入價位 → 設在目前這個分頁的股票；比現價高 = 漲到、低 = 跌到。monitor 快迴圈檢查、到了叮叮叮＋通知，頁面每 5 秒讀一次清單。
+let PXA={},PXA_T=0,PXA_HTML='',PXA_RAW='';
+async function loadPxa(force){if(!force&&Date.now()-PXA_T<4000)return;PXA_T=Date.now();
+  let t;try{const r=await fetch('/api/pxalert?_='+Date.now());if(!r.ok)return;t=await r.text();}catch(e){return;}
+  if(t===PXA_RAW)return;PXA_RAW=t;try{PXA=JSON.parse(t)||{};}catch(e){return;}renderPxa();if(STATE&&STATE.codes)render();}   // 有變（到價了）才重畫：分頁的 🎯、圖上的線
+function pxaRef(){const q=LIVE&&LIVE.quotes&&LIVE.quotes[CUR];return q?(q.ref||q.y):null;}
+function pxaOn(c){const L=(PXA[c]||[]).filter(a=>!a.hit);return L.length?'到價提醒：'+L.map(a=>(a.dir==='up'?'漲到 ':'跌到 ')+fp(a.px,c)).join('、'):'';}
+async function pxaPost(body){$('pxa-err').textContent='';
+  try{const r=await fetch('/api/pxalert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+    if(!r.ok){$('pxa-err').textContent=j.error||'失敗';return false;}PXA[j.code]=j.alerts;PXA_HTML='';PXA_RAW='';renderPxa();if(STATE&&STATE.codes)render();return true;}
+  catch(e){$('pxa-err').textContent='monitor 沒回應';return false;}}
+async function pxaAdd(){const el=$('pxa-px');const v=el.value.trim();if(!v||!CUR)return;
+  if(!/^\d+(\.\d+)?$/.test(v)){$('pxa-err').textContent='價位要是數字';return;}
+  if(await pxaPost({code:CUR,action:'add',price:Number(v),ref:pxaRef()}))el.value='';}
+function pxaDel(id){pxaPost({code:CUR,action:'del',id});}
+function renderPxa(){const el=$('pxa-list');if(!el||!CUR)return;const L=PXA[CUR]||[];const p=pxaRef();const d=(STATE&&STATE.daily&&STATE.daily[CUR])||{};
+  const today=new Date().toLocaleDateString('sv');
+  const h=L.map(a=>{const up=a.dir==='up',lab=up?'▲ 漲到':'▼ 跌到';const x=`<b class="x" onclick="pxaDel('${esc(a.id)}')" title="刪除這個提醒">✕</b>`;
+    const set=`${a.set_d!==today?a.set_d.slice(5).replace('-','/')+' ':''}${a.set_t.slice(0,5)} 設，當時 ${fp(a.set_ref)}`;
+    if(a.hit)return `<span class="pxa-c hit" title="${esc(set)}${a.hit.via?'；兩輪之間'+esc(a.hit.via)+'碰到又回去':''}">✓ ${esc(a.hit.t.slice(0,5))} ${lab} <b class="num">${fp(a.px)}</b><i>${a.hit.via?esc(a.hit.via):'成交 '+fp(a.hit.px)}</i>${x}</span>`;
+    const far=up?(d.limit_up&&a.px>d.limit_up?'超過今天漲停':''):(d.limit_down&&a.px<d.limit_down?'低於今天跌停':'');
+    return `<span class="pxa-c ${a.dir}" title="${esc(set)}">${lab} <b class="num">${fp(a.px)}</b>${p?`<i>差 ${pct((a.px/p-1)*100)}</i>`:''}${far?`<span class="far">${far}</span>`:''}${x}</span>`;}).join('')
+    ||'<span class="small muted">輸入價位按 Enter：比現價高 = 漲到、低 = 跌到；到了叮叮叮＋跳通知</span>';
+  if(h!==PXA_HTML){PXA_HTML=h;el.innerHTML=h;}
+  const inp=$('pxa-px');if(inp)inp.placeholder=p?fp(p):'價位';}
+setInterval(loadPxa,5000);loadPxa(true);
+
 // ---------------------------------------------------------------- 選股模式（monitor.py --web 不給代碼）
 let PICK=null, PICK_KEY='', PICK_SENT=false, PICK_T=null;
 let PICKER_ON=false;
@@ -781,6 +825,7 @@ function drawJB(c,o){
   // 範圍：上下各自依實際走勢（非對稱），昨收永遠在圖內；大跌日不會把線擠在下半部
   let up=0,dn=0;pts.forEach(p=>{up=Math.max(up,p.c-ref);dn=Math.max(dn,ref-p.c);if(o.stock){up=Math.max(up,p.h-ref);dn=Math.max(dn,ref-p.l);}});
   const lv=[];if(o.plan){for(const side of ['short','long']){const pl=o.plan[side];if(!pl)continue;[pl.trigger_px,pl.entry_px,pl.stop,pl.t1,pl.t2].forEach(v=>{if(v!=null&&Math.abs(v-ref)/ref<0.1)lv.push(v);});}}
+  (o.pxa||[]).forEach(v=>{if(Math.abs(v-ref)/ref<0.1)lv.push(v);});   // 到價提醒也要在圖內
   lv.forEach(v=>{up=Math.max(up,v-ref);dn=Math.max(dn,ref-v);});
   // 疊圖（只有個股圖）：昨天走勢用實際價位，算進上下範圍，線才不會被切掉。
   // 大盤（2026-12-14 改）用自己的 % 刻度（左邊紫色數字），昨收跟個股昨收對齊在同一條虛線：大盤一天常常只動 0.3～1%，
@@ -874,6 +919,10 @@ function drawJB(c,o){
         const txt=lab+' '+fp(v);const tw=g.measureText(txt).width+F(6);g.fillStyle='#0f1115';g.fillRect(x1-tw-F(2),Y(v)-F(7),tw,F(13));g.fillStyle=color;g.fillText(txt,x1-tw+F(1),Y(v)+F(4));};
       line(pl.trigger_px,side==='short'?'壓':'撐','#9aa4b2',[F(6),F(4)],1.1);line(pl.entry_px,side==='short'?'空進':'多進',col,[],on?1.8:1);line(pl.stop,'損','#ffb020',[F(5),F(3)],1.2);line(pl.t1,'T1',col,[F(2),F(3)],1);line(pl.t2,'T2',col,[F(2),F(3)],1);g.globalAlpha=1;};
     draw(act==='short'?'long':'short');draw(act);}
+  // 到價提醒（青色虛線，標籤靠左，不跟右邊的買賣點標籤疊在一起）
+  (o.pxa||[]).forEach(v=>{if(Math.abs(v-ref)/ref>=0.1)return;const y=Y(v),col='#22d3ee';g.setLineDash([F(8),F(4)]);g.strokeStyle=col;g.lineWidth=F(1.2);
+    g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.setLineDash([]);const txt='🎯 '+fp(v);const tw=g.measureText(txt).width+F(8);
+    g.fillStyle='#0f1115';g.fillRect(x0+F(2),y-F(7),tw,F(13));g.fillStyle=col;g.fillText(txt,x0+F(5),y+F(4));});
   // 最新價
   const last=pts[pts.length-1];const lp=o.last??last.c;const lc=lp>=ref?'#ff4d4f':'#2ecc71';
   g.fillStyle=lc;g.beginPath();g.arc(X(mins(last.t)),Y(last.c),F(3),0,7);g.fill();
@@ -1090,7 +1139,7 @@ function drawAll(){drawNQ();if(!LIVE||!LIVE.quotes)return;const ev=STATE&&STATE.
   $('ov-idx-l').textContent=`大盤（${ixn}）`;$('ov-kdidx-l').textContent=`${ixn} KD`;$('ov-stk').style.opacity=JB_MODE==='k15'?.45:1;
   const ov={prev:OV.prev&&pv.rows.length?pv.rows:null,idx:OV.idx&&ixs.length&&ixy?{rows:ixs,y:ixy,name:ixn}:null};
   const kpl=ov.idx&&JB_MODE!=='k15'?IX_PADL:6;   // 個股圖左邊有大盤刻度時，KD 圖也讓出一樣寬
-  drawJB($('jb-stk'),{series:s,y:q?.y,last:q?.ref,stock:true,plan:ev?.plan,side:activeSide(ev),k15,ov});drawKD($('kd-stk'),{series:s,stock:true,label:'個股',day:ev?.info?.kd?.stk_day,dual:LIVE.kd_dual&&LIVE.kd_dual[CUR],padL:kpl});
+  drawJB($('jb-stk'),{series:s,y:q?.y,last:q?.ref,stock:true,plan:ev?.plan,side:activeSide(ev),k15,ov,pxa:(PXA[CUR]||[]).filter(a=>!a.hit).map(a=>a.px)});drawKD($('kd-stk'),{series:s,stock:true,label:'個股',day:ev?.info?.kd?.stk_day,dual:LIVE.kd_dual&&LIVE.kd_dual[CUR],padL:kpl});
   if(OV.kdidx)drawKD($('kd-stk-idx'),{series:ixs,stock:false,align:true,label:ixn,day:mk==='t00'?ev?.info?.kd?.idx_day:null,padL:kpl});}   // 日 KD 只有加權的
 window.addEventListener('resize',()=>{drawAll();drawChart();});
 
@@ -1118,7 +1167,7 @@ function renderPrice(){if(!LIVE||!LIVE.quotes||!STATE)return;const q=LIVE.quotes
   const idx=LIVE.index||{};$('idx').innerHTML=Object.entries(idx).map(([k,v])=>{const mv=v.move;   // move：剛發過大盤急漲 / 急跌通知（monitor._index_alerts），反白 5 分鐘
     return `${k==='t00'?'加權':'櫃買'} <b class="num ${cls(v.chg)}${mv?' lim lim-'+(mv.dir>0?'up':'dn'):''}">${f(v.ref,0)} ${v.y?chgTxt(v.ref,v.y,0):pct(v.chg)}</b>`
       +(mv?` <span class="limtag ${mv.dir>0?'up':'dn'}" title="${esc(mv.t)}：${mv.win} 分鐘內 ${mv.pct>0?'+':''}${mv.pct}%（${mv.pts>0?'+':''}${mv.pts} 點）。指數急動會帶動個股，警示區也有一則">${mv.dir>0?'急漲':'急跌'} ${mv.win}分 ${mv.pct>0?'+':''}${f(mv.pct,2)}%</span>`:'');}).join(' &nbsp; ');
-  renderAge();
+  renderAge();renderPxa();
   if(!q)return;
   const rp=(q.h!=null&&q.l!=null&&q.h!==q.l)?Math.round((q.ref-q.l)/(q.h-q.l)*100)+'%':'-';
   const lk=limOf(CUR,q.ref);const locked=lk&&!((lk==='up'?q.asks:q.bids)||[]).length;
@@ -1398,7 +1447,7 @@ function render(){const ev=STATE.latest[CUR];const d=STATE.daily[CUR]||{};
   $('tabs').innerHTML=STATE.codes.map(c=>{const lq=LIVE&&LIVE.quotes[c];const e=STATE.latest[c];const ch=lq?lq.chg_pct:e?.info?.chg_pct;
     const hd=(STATE.daily[c]||{}).history;const mk=(STATE.daily[c]||{}).market||lq?.ex;
     const mkb=mk==='tse'?'<span class="mk tse" title="上市（證交所），大盤對照加權指數">市</span>':mk==='otc'?'<span class="mk otc" title="上櫃（櫃買中心），大盤對照櫃買指數">櫃</span>':'';
-    return `<div class="tab ${c===CUR?'active':''}" onclick="CUR='${c}';render();renderLive&&LIVE&&renderLive();loadState()">${c} ${esc(lq?.name||e?.name||(STATE.daily[c]||{}).name||'')}${mkb} <span class="num ${cls(ch)}${limCls(c,lq?lq.ref:e?.quote?.ref)}">${pct(ch)}</span><span class="sigb" id="sigb-${c}"></span>${(e?.combos||[]).length?`<span class="cb" title="${esc(e.combos.map(x=>x.name).join('、'))}">◆</span>`:''}${hd?`<span class="days">${hd.days}天</span>`:''}${STATE.codes.length>1?`<span class="rm" title="移除這檔監控（盤中省資源）" onclick="event.stopPropagation();removeCode('${c}')">✕</span>`:''}</div>`}).join('');renderSigBadges();
+    return `<div class="tab ${c===CUR?'active':''}" onclick="CUR='${c}';render();renderLive&&LIVE&&renderLive();loadState()">${c} ${esc(lq?.name||e?.name||(STATE.daily[c]||{}).name||'')}${mkb} <span class="num ${cls(ch)}${limCls(c,lq?lq.ref:e?.quote?.ref)}">${pct(ch)}</span><span class="sigb" id="sigb-${c}"></span>${pxaOn(c)?`<span class="pxa-tab" title="${esc(pxaOn(c))}">🎯</span>`:''}${(e?.combos||[]).length?`<span class="cb" title="${esc(e.combos.map(x=>x.name).join('、'))}">◆</span>`:''}${hd?`<span class="days">${hd.days}天</span>`:''}${STATE.codes.length>1?`<span class="rm" title="移除這檔監控（盤中省資源）" onclick="event.stopPropagation();removeCode('${c}')">✕</span>`:''}</div>`}).join('');renderSigBadges();
   renderHist();renderDT();
   if(!LIVE){const idx=STATE.index||{};$('idx').innerHTML=Object.entries(idx).map(([k,v])=>`${k==='t00'?'加權':'櫃買'} <b class="num ${cls(v.chg)}">${f(v.ref,0)} ${v.y?chgTxt(v.ref,v.y,0):pct(v.chg)}</b>`).join(' &nbsp; ');
     $('shioaji').innerHTML=STATE.shioaji?'<span class="up">● 永豐串流</span>':'<span class="muted">○ 公開報價</span>';}

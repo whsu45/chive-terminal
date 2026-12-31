@@ -33,6 +33,7 @@ import world_holidays
 import orderflow
 import history
 import notes
+import pxalert
 import multitf
 import src_mis
 import src_warrants as W
@@ -755,6 +756,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(json.dumps(history.all_summary(), ensure_ascii=False, default=str))
         if path == "/api/screener":
             return self._send(WEB.picker_json())
+        if path == "/api/pxalert":             # 到價提醒（pxalert.py；只存這台）
+            return self._send(pxalert.all_json())
         if path == "/api/notes":
             d = (urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("date") or [""])[0]
             return self._send(notes_json(d if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else None))
@@ -801,10 +804,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.close_connection = True
 
     def do_POST(self):
-        """POST /api/position（持倉面板）、/api/select（選股模式選標的）、/api/notes（盤後筆記）、/api/notify/ack（儀表板通知跳出來了）。只綁 127.0.0.1；要求 JSON（跨站表單送不了）且 Origin 是本機。"""
+        """POST /api/position（持倉面板）、/api/select（選股模式選標的）、/api/notes（盤後筆記）、/api/notify/ack（儀表板通知跳出來了）、
+        /api/pxalert（到價提醒）。只綁 127.0.0.1；要求 JSON（跨站表單送不了）且 Origin 是本機。"""
         path = urllib.parse.urlparse(self.path).path
         mon = getattr(WEB, "monitor", None)
-        if not ((path in ("/api/position", "/api/add", "/api/remove") and mon) or path in ("/api/select", "/api/notes", "/api/notify/ack")):
+        if not ((path in ("/api/position", "/api/add", "/api/remove") and mon) or path in ("/api/select", "/api/notes", "/api/notify/ack", "/api/pxalert")):
             return self._send('{"error":"not found"}', code=404)
         origin = self.headers.get("Origin") or ""
         host = (urllib.parse.urlparse(origin).hostname or "") if origin else "127.0.0.1"
@@ -818,6 +822,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except Exception:
             return self._send('{"error":"bad json"}', code=400)
         code = body.get("code") if isinstance(body, dict) else None
+        if path == "/api/pxalert":
+            q = ((WEB.live or {}).get("quotes") or {}).get(code) if mon else None     # 現價用 monitor 手上的（沒在監控就用頁面送來的）
+            ok, res = pxalert.action(body, (q or {}).get("ref"), q)
+            return self._send(json.dumps(res, ensure_ascii=False, default=str), code=200 if ok else 400)
         ok, res = (WEB.select(body) if path == "/api/select" else (True, {"ok": notify.ack(body.get("id") if isinstance(body, dict) else None)}) if path == "/api/notify/ack" else notes_post(body) if path == "/api/notes" else mon.add_code(code) if path == "/api/add"
                    else mon.remove_code(code) if path == "/api/remove" else mon.position_action(body))
         self._send(json.dumps(res, ensure_ascii=False, default=str), code=200 if ok else 400)
@@ -3486,6 +3494,15 @@ class Monitor:
         所以不會寫進 monitor_*.jsonl / alert_outcomes.jsonl 被推到公開 repo。"""
         self._add_alert(c, now, text, store=self.pos_alerts)
 
+    def _pxalert_hit(self, c, a, now):
+        """到價提醒到了（pxalert.check）：叮叮叮 ＋ 通知 ＋ 警示區一則。走 pos_alerts：只顯示在儀表板，不寫進 log（設的價位是個人資料）。"""
+        h = a["hit"]
+        what = f"{'漲到' if a['dir'] == 'up' else '跌到'} {a['px']:g}"
+        via = f"（兩輪之間{h['via']}碰到又回去）" if h.get("via") else ""
+        when = (a["set_d"][5:].replace("-", "/") + " " if a["set_d"] != now.date().isoformat() else "") + a["set_t"][:5]
+        self._pos_alert(c, now, f"🎯 到價提醒：{what}，現價 {h['px']:g}{via}；{when} 設的（當時 {a['set_ref']:g}）")
+        self._notify("price", c, f"🎯 到價：{what}（現價 {h['px']:g}）", f"{when} 設的，當時 {a['set_ref']:g}{via}")
+
     def _add_alert(self, c, now, text, store=None):
         """即時警示：同一句 5 分鐘內不重複，最多留 30 筆。"""
         L = (self.live_alerts if store is None else store).setdefault(c, [])
@@ -4111,6 +4128,12 @@ class Monitor:
                     live["position"][c] = pv
             except Exception as e:
                 print(f"[fast] 持倉面板失敗：{str(e)[:100]}")
+            if mode == "live" and now.strftime("%H:%M") >= "09:00":      # 到價提醒：開盤後才看（08:30–09:00 試撮的價可能是假的）
+                try:
+                    for a in pxalert.check(c, q, now):
+                        self._pxalert_hit(c, a, now)
+                except Exception as e:
+                    print(f"[fast] 到價提醒失敗：{str(e)[:100]}")
             try:
                 self._track_alerts(c, q, flow, live["series"].get(c) or [], now)
             except Exception as e:

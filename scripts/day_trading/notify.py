@@ -4,6 +4,7 @@
 
   進場「叮」（一聲）：開盤策略 09:05 建議的單、你排的單成交
   出場「叮咚」（兩聲，第二聲低一點）：開盤策略接近漲停 / 13:20 回補、你自己的單撤單警告、到停損 / 到目標 / 13:20 還沒平倉
+  到價「叮叮叮」（三聲同音，2026-12-31 加）：你在儀表板「即時」區塊設的到價提醒（pxalert.py）
   主訊號（支撐壓力的做空 / 做多）2026-11-27 起只當參考、不出聲（monitor.MAIN_NOTIFY）；DAYTRADE_MAIN_NOTIFY=1 時恢復
   「▶ 建議做空 / 做多」「▶ 掛單成交」叮、訊號結案叮咚。
   被過濾擋掉的、只記錄的觀察（開高放空、⏸ 環境過濾）不出聲。
@@ -46,7 +47,7 @@ from config import CACHE_DIR
 
 SOUND_DIR = os.path.join(CACHE_DIR, "sounds")
 SR = 44100
-KINDS = {"entry": "進場「叮」", "exit": "出場「叮咚」", "kd": "KD 共振「叮叮」", "danger": "尬空警報「嗶嗶嗶」"}
+KINDS = {"entry": "進場「叮」", "exit": "出場「叮咚」", "kd": "KD 共振「叮叮」", "danger": "尬空警報「嗶嗶嗶」", "price": "到價提醒「叮叮叮」"}
 ENABLED = os.environ.get("DAYTRADE_SOUND", "1") != "0"
 BANNER = os.environ.get("DAYTRADE_BANNER", "1") != "0"
 DANGER = os.environ.get("DAYTRADE_DANGER", "1") != "0"              # 尬空強制警報（--no-sound 也照響）
@@ -99,6 +100,14 @@ def render(kind):
         for st in starts:
             for i, x in enumerate(beep):
                 s[st + i] += x
+    elif kind == "price":
+        # 到價提醒（2026-12-31 加，pxalert.py）：C6 同一個音輕快三聲「叮叮叮」，比進場的 A6 低、比 KD 的兩聲多一聲
+        one = _bell(1046.5, 0.45, tau=0.14)
+        step = int(SR * 0.17)
+        s = [0.0] * (2 * step + len(one))
+        for k in range(3):
+            for i, x in enumerate(one):
+                s[k * step + i] += x * (0.8 if k < 2 else 1.0)
     elif kind == "kd":
         # KD 共振（2026-11-26 加）：E6 → G6 兩聲短促的「叮叮」，跟進場的單聲「叮」分得出來；只是提醒，不是進場點
         a = _bell(1318.5, 0.35, tau=0.12)
@@ -272,9 +281,9 @@ def alarm(title, msg=""):
 
 
 def notify(kind, title, msg=""):
-    """kind = entry / exit / kd。聲音太密時（MIN_GAP 內）只跳通知、不重複發聲；終端機一律印一行。"""
+    """kind = entry / exit / kd / price。聲音太密時（MIN_GAP 內）只跳通知、不重複發聲；終端機一律印一行。"""
     global _last_play
-    print(f"[通知] {({'entry': '🔔', 'kd': '📶'}).get(kind, '🔕')} {title}" + (f"｜{msg}" if msg else ""))
+    print(f"[通知] {({'entry': '🔔', 'kd': '📶', 'price': '🎯'}).get(kind, '🔕')} {title}" + (f"｜{msg}" if msg else ""))
     if ENABLED:
         with _lock:
             now = time.time()

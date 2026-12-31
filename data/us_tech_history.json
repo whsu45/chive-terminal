@@ -1,5 +1,45 @@
 [
  {
+  "date": "2026-12-31",
+  "composite": -0.44,
+  "sox": -0.64,
+  "top3Up": [
+   {
+    "key": "cyber",
+    "title": "資安",
+    "pct": 0.39
+   },
+   {
+    "key": "software",
+    "title": "軟體／雲端",
+    "pct": -0.08
+   },
+   {
+    "key": "ev",
+    "title": "電動車／自駕",
+    "pct": -0.1
+   }
+  ],
+  "top3Down": [
+   {
+    "key": "networking",
+    "title": "網通／光通訊",
+    "pct": -1.22
+   },
+   {
+    "key": "semicap",
+    "title": "半導體設備",
+    "pct": -0.79
+   },
+   {
+    "key": "devices",
+    "title": "消費電子",
+    "pct": -0.68
+   }
+  ],
+  "taiexNext": null
+ },
+ {
   "date": "2026-12-30",
   "composite": -0.4,
   "sox": -1.49,
@@ -27,13 +67,13 @@
     "pct": -1.71
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "semis",
+    "title": "半導體",
     "pct": -1.43
    },
    {
-    "key": "semis",
-    "title": "半導體",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": -1.43
    }
   ],
@@ -526,13 +566,13 @@
     "pct": 4.7
    },
    {
-    "key": "semis",
-    "title": "半導體",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 3.17
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "semis",
+    "title": "半導體",
     "pct": 3.17
    }
   ],
@@ -746,8 +786,8 @@
     "pct": -0.26
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": -1.66
    }
   ],
@@ -3526,13 +3566,13 @@
   "sox": 0.45,
   "top3Up": [
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "ev",
+    "title": "電動車／自駕",
     "pct": 1.42
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "internet",
+    "title": "網路平台",
     "pct": 1.42
    },
    {
@@ -5165,13 +5205,13 @@
     "pct": 1.23
    },
    {
-    "key": "networking",
-    "title": "網通／光通訊",
+    "key": "internet",
+    "title": "網路平台",
     "pct": 0.46
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "networking",
+    "title": "網通／光通訊",
     "pct": 0.46
    }
   ],

@@ -1,6 +1,5 @@
 import re
 import time
-from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
 from .utils import clean_int, DATA_SOURCES
 
@@ -109,33 +108,21 @@ def fetch_night_market_data(session, query_date_str):
     return None
 
 
-def find_night_session(session, target_date_str, prev_date_str, today_str):
+def find_night_session(session, target_date_str):
     """
-    找出「前一個平日 (prev_date_str) 15:00 開盤」的那盤夜盤，作為 target_date_str 的開盤預測依據。
-    一般情況期交所交易日 = target_date_str；若 target_date_str 休市，該夜盤會被歸到之後的營業日，
-    因此往後逐日查詢，並以頁面上的夜盤開始日期比對。
-    查詢上限為「今天之後的第一個平日」：週五夜盤歸屬下週一交易日，但期交所週六清晨就已公布該報表，
-    若只查到今天，週六／週日的排程會抓不到週一的預測資料，要等到週一才補上。
-    回傳 {"trade_date", "price_change", "volume"}；前一個平日休市（沒有夜盤）時回傳 None。
+    期交所歸在 target_date_str 這個交易日的那盤夜盤，作為 target_date_str 日盤的開盤預測依據。
+    通常是前一個交易日 15:00 開的那盤；週五夜盤歸到下週一，休市前一晚那盤歸到休市後第一個交易日
+    （12/24(四) 晚上那盤 → 12/28(一)，中間 12/25 休市）。session_start 是那盤實際開盤日。
+    回傳 {"trade_date", "price_change", "volume", "session_start"}；
+    target_date_str 休市、期交所還沒公布、或沒有歸到這天的夜盤時回傳 None。
+
+    2026-12-30 前是「只認前一個平日開的那盤，往後找到它歸屬的交易日」，休市前一晚那盤因此哪一列都沒放到：
+    休市那列算的時候期交所還查不到之後的交易日，隔天就定案成休市；休市後第一天又因為前一個平日休市被當成沒有夜盤。
     """
-    curr = datetime.strptime(target_date_str, "%Y/%m/%d")
-    limit = datetime.strptime(today_str, "%Y/%m/%d") + timedelta(days=1)
-    while limit.weekday() >= 5:
-        limit += timedelta(days=1)
-    for _ in range(8):
-        if curr > limit:
-            break
-        if curr.weekday() < 5:
-            q = curr.strftime("%Y/%m/%d")
-            night = fetch_night_market_data(session, q)
-            if night is not None:
-                start = night["session_start"]
-                if start is None or start == prev_date_str:
-                    return {"trade_date": q, "price_change": night["price_change"], "volume": night["volume"]}
-                # 該交易日的夜盤並非 prev_date_str 開盤 → prev_date_str 當天沒有夜盤
-                return None
-        curr += timedelta(days=1)
-    return None
+    night = fetch_night_market_data(session, target_date_str)
+    if night is None:
+        return None
+    return dict(night, trade_date=target_date_str)
 
 
 def is_taifex_trading_day(session, date_str):

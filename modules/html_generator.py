@@ -33,17 +33,32 @@ def _fmt_md(date_str):
 
 def night_session_label(rec):
     """
-    該筆預測的來源夜盤時段說明。期交所將週五（或連假前）夜盤歸屬到下一個交易日，
-    因此 11/02(一) 的預測資料其實來自 10/30(五) 15:00 ~ 10/31(六) 05:00 的夜盤，需明確標示。
+    該筆預測的來源夜盤時段說明。期交所將週五（或休市前一晚）夜盤歸屬到下一個交易日，
+    因此 11/02(一) 的預測資料其實來自 10/30(五) 15:00 ~ 10/31(六) 05:00 的夜盤，需明確標示；
+    中間隔著平日休市也標出來（12/28(一) 用 12/24(四) 晚上那盤，中間 12/25(五) 休市）。
     """
     prev = rec.get("prev_date")
     if not prev:
         return ""
+    status = str(rec.get("verify_status", ""))
+    if status.startswith("休市"):
+        return "休市，沒有日盤"
     if str(rec.get("night_price_change", "NA")) != "NA":
         start = datetime.strptime(prev, "%Y/%m/%d")
         end = start + timedelta(days=1)
-        return f"來源夜盤：{_fmt_md(prev)} 15:00 → {_fmt_md(end.strftime('%Y/%m/%d'))} 05:00"
-    if "休市" in str(rec.get("forecast_desc", "")):
+        label = f"來源夜盤：{_fmt_md(prev)} 15:00 → {_fmt_md(end.strftime('%Y/%m/%d'))} 05:00"
+        # 夜盤開盤日到預測日之間的平日都是休市（prev_date 是前一個交易日）
+        target = datetime.strptime(rec["date"], "%Y/%m/%d") if rec.get("date") else start
+        gap = [start + timedelta(days=i) for i in range(1, (target - start).days)]
+        gap = [d for d in gap if d.weekday() < 5]
+        if len(gap) > 2:
+            label += f"（中間休市 {len(gap)} 個平日）"
+        elif gap:
+            label += f"（中間 {'、'.join(_fmt_md(d.strftime('%Y/%m/%d')) for d in gap)} 休市）"
+        return label
+    if status.startswith("無夜盤"):
+        return f"{_fmt_md(prev)} 晚上沒有夜盤"
+    if "休市" in str(rec.get("forecast_desc", "")):          # v14 以前的舊紀錄
         return f"{_fmt_md(prev)} 休市，無夜盤"
     return f"{_fmt_md(prev)} 夜盤資料尚未取得"
 
@@ -159,6 +174,12 @@ def generate_index_html(history_records, tw_kline_data, us_kline_data):
     elif str(latest_data["night_price_change"]).startswith("-"):
         price_color_class = "text-green-500"
 
+    # 標題下的來源夜盤：有夜盤才補「期交所歸屬於哪個交易日」（休市那列不補）；跟「（中間…休市）」併成一個括號
+    src_line = night_session_label(latest_data)
+    if str(latest_data.get("night_price_change", "NA")) != "NA":
+        belong = f"期交所將此盤歸屬於 {latest_data['date']} 交易日"
+        src_line = src_line[:-1] + f"，{belong}）" if src_line.endswith("）") else src_line + f"（{belong}）"
+
     f_ah_str, f_ah_color = format_signed_num(latest_data.get('foreign_net_ah'))
     t_ah_str, t_ah_color = format_signed_num(latest_data.get('trust_net_ah'))
     d_ah_str, d_ah_color = format_signed_num(latest_data.get('dealer_net_ah'))
@@ -266,7 +287,7 @@ def generate_index_html(history_records, tw_kline_data, us_kline_data):
                 <div>
                     <h1 class="text-2xl font-bold text-slate-800">📊 台指期夜盤三大數據走勢預測</h1>
                     <p class="text-slate-500 text-sm mt-1">預測 <span class="font-bold text-slate-800">{_fmt_md(latest_data['date'])} 日盤</span> 開盤走勢，依據 <span class="font-bold text-slate-800">{_fmt_md(latest_data['prev_date'])} 夜盤</span></p>
-                    <p class="text-slate-400 text-xs mt-0.5">{night_session_label(latest_data)}（期交所將此盤歸屬於 {latest_data['date']} 交易日）</p>
+                    <p class="text-slate-400 text-xs mt-0.5">{src_line}</p>
                 </div>
                 <div class="text-xs text-slate-500 md:text-right space-y-1">
                     <div>頁面產生時間：<span class="font-semibold text-slate-700">{tw_time_str}</span> <span class="text-slate-400">(UTC+8)</span></div>

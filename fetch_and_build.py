@@ -17,10 +17,25 @@ from modules.html_generator import generate_index_html, generate_broker_html
 from modules.themes_scraper import update_themes_json
 
 # 資料結構版本：變更判讀邏輯時遞增，強制重新計算歷史紀錄
-DATA_VERSION = "v14"
+DATA_VERSION = "v15"
 # 期交所原始數值（夜盤、量、法人）跟這些版本相同、可以沿用：v14 只改了當日漲跌的算法（收盤 − 昨收），
-# 改版重算時期交所暫時連不上，還是能用 v13 已抓到的數值，不會把夜盤資料蓋成 NA
-CACHE_COMPAT_VERSIONS = ("v13", "v14")
+# 改版重算時期交所暫時連不上，還是能用 v13 已抓到的數值，不會把夜盤資料蓋成 NA。
+# v15 改成用期交所歸在當天的那盤夜盤（休市後第一天用休市前一晚那盤）；一般日子的數值跟 v14 一樣，
+# 沿用時還要 prev_date（夜盤開盤日）相同，休市後第一天的舊紀錄 prev_date 不同，不會沿用
+CACHE_COMPAT_VERSIONS = ("v13", "v14", "v15")
+
+
+def _last_trading_day(session, date_str, tries=5):
+    """ date_str 起往前找期交所有日盤的那天（休市就往前一個平日）；都查不到就回原本的 date_str """
+    d = datetime.strptime(date_str, "%Y/%m/%d")
+    for _ in range(tries):
+        s = d.strftime("%Y/%m/%d")
+        if is_taifex_trading_day(session, s):
+            return s
+        d -= timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+    return date_str
 
 
 def _cached_int(prev_rec, key):
@@ -67,9 +82,19 @@ def process_single_date(session, target_date_str, prev_date_str, us_data_by_date
         "version": DATA_VERSION
     }
 
-    # 夜盤：找出 prev_date_str 15:00 開盤的夜盤。期交所遇休市會把夜盤歸到之後的營業日，
-    # 因此以夜盤實際開盤日比對，而非直接用 target_date_str 查詢（否則連假後會拿到數天前的夜盤）
-    night = find_night_session(session, target_date_str, prev_date_str, today_str)
+    # 已過去的日期若期交所查無日盤行情 → 休市
+    is_past = target_date_str < today_str
+    target_closed = is_past and not is_taifex_trading_day(session, target_date_str)
+
+    # 夜盤：期交所歸在 target_date_str 這個交易日的那盤（v15 起）。休市前一晚那盤歸到休市後第一個交易日
+    # （12/28(一) 用 12/24(四) 晚上那盤，中間 12/25 休市），prev_date 改成那盤實際開盤日，頁面標出中間休市的日子。
+    # 休市那一列（期交所沒有這個交易日）沒有夜盤，只寫休市。
+    night = find_night_session(session, target_date_str)
+    if night and night.get("session_start"):
+        prev_date_str = night["session_start"]
+    elif not target_closed:
+        prev_date_str = _last_trading_day(session, prev_date_str)   # 還沒公布：前一個平日休市就往前找有開的那天
+    data["prev_date"] = prev_date_str
     night_price_change = night["price_change"] if night else None
     night_vol = night["volume"] if night else None
     day_vol = fetch_day_market_volume(session, prev_date_str)
@@ -80,7 +105,9 @@ def process_single_date(session, target_date_str, prev_date_str, us_data_by_date
 
     # 重新計算（例如等待收盤驗證）時若期交所暫時連不上，沿用之前已成功抓到的數值，
     # 避免整筆紀錄從空白重建而把已抓到的夜盤資料蓋成 NA。已結束的交易時段數值不會再變動。
-    if prev_rec and prev_rec.get("prev_date") == prev_date_str and prev_rec.get("version") in CACHE_COMPAT_VERSIONS:
+    # 休市那一列不沿用：舊規則下休市那列可能存著休市前一晚的夜盤，現在那盤歸到休市後第一天，同一盤不能出現兩次
+    if (prev_rec and not target_closed and prev_rec.get("prev_date") == prev_date_str
+            and prev_rec.get("version") in CACHE_COMPAT_VERSIONS):
         if night_price_change is None:
             night_price_change = _cached_int(prev_rec, "night_price_change")
         if night_vol is None:
@@ -95,14 +122,6 @@ def process_single_date(session, target_date_str, prev_date_str, us_data_by_date
             if full_pos.get(k) is None:
                 full_pos[k] = _cached_int(prev_rec, f"{k}_net_full")
 
-    # 已過去的日期若期交所查無日盤行情 → 休市
-    is_past = target_date_str < today_str
-    target_closed = is_past and not is_taifex_trading_day(session, target_date_str)
-    prev_closed = night_price_change is None and not is_taifex_trading_day(session, prev_date_str)
-    if prev_closed:
-        data["forecast_desc"] = f"前一日 ({prev_date_str}) 休市，沒有夜盤交易，無法預測。"
-
-    
     actual_info = fetch_twse_intraday_taiex(session, target_date_str)
     us_info = get_us_info_for_date(us_data_by_date, prev_date_str)
 
@@ -167,6 +186,7 @@ def process_single_date(session, target_date_str, prev_date_str, us_data_by_date
             data["forecast_desc"] = "開低反彈，外資未跟著殺盤，反彈機率高。"
 
     if target_closed:
+        data["forecast_desc"] = f"{target_date_str} 休市，沒有日盤。"
         data["actual_change"] = "NA"
         data["sparkline_svg"] = '<span class="text-xs text-slate-400">休市</span>'
         data["verify_status"] = "休市 (無日盤可驗證)"
@@ -181,9 +201,12 @@ def process_single_date(session, target_date_str, prev_date_str, us_data_by_date
     data["verify_status"] = v_status
     data["verify_badge_class"] = v_badge
 
-    # 前一日休市沒有夜盤：當日收盤後即為最終狀態，不需再重抓
-    if prev_closed and data["scenario"] == "NA" and actual_info.get("close") is not None:
-        data["verify_status"] = "無夜盤 (前日休市)"
+    # 期交所沒有歸到這天的夜盤（例如前一個交易日晚上沒開夜盤）：日盤收盤後還是沒有就是最終狀態，不再重抓。
+    # 要查得到前一個交易日的日盤（確定期交所連得上）才定案，免得暫時連不上就把有夜盤的日子定成「無夜盤」
+    if (night_price_change is None and data["scenario"] == "NA" and actual_info.get("close") is not None
+            and is_taifex_trading_day(session, prev_date_str)):
+        data["forecast_desc"] = f"期交所沒有歸到這天的夜盤（{prev_date_str} 晚上沒有夜盤交易），無法預測。"
+        data["verify_status"] = "無夜盤"
         data["verify_badge_class"] = "bg-slate-100 text-slate-500"
 
     return data

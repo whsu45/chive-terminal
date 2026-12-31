@@ -1,40 +1,40 @@
 [
  {
   "date": "2026-12-31",
-  "composite": -0.44,
-  "sox": -0.64,
+  "composite": -1.59,
+  "sox": -2.22,
   "top3Up": [
    {
-    "key": "cyber",
-    "title": "資安",
-    "pct": 0.39
+    "key": "ev",
+    "title": "電動車／自駕",
+    "pct": -0.02
+   },
+   {
+    "key": "internet",
+    "title": "網路平台",
+    "pct": -0.73
    },
    {
     "key": "software",
     "title": "軟體／雲端",
-    "pct": -0.08
-   },
-   {
-    "key": "ev",
-    "title": "電動車／自駕",
-    "pct": -0.1
+    "pct": -0.94
    }
   ],
   "top3Down": [
    {
     "key": "networking",
     "title": "網通／光通訊",
-    "pct": -1.22
+    "pct": -2.68
    },
    {
     "key": "semicap",
     "title": "半導體設備",
-    "pct": -0.79
+    "pct": -2.35
    },
    {
-    "key": "devices",
-    "title": "消費電子",
-    "pct": -0.68
+    "key": "memory",
+    "title": "記憶體／儲存",
+    "pct": -2.29
    }
   ],
   "taiexNext": null
@@ -3335,8 +3335,8 @@
     "pct": -1.18
    },
    {
-    "key": "ev",
-    "title": "電動車／自駕",
+    "key": "software",
+    "title": "軟體／雲端",
     "pct": 0.45
    }
   ],
@@ -10205,8 +10205,8 @@
     "pct": -0.52
    },
    {
-    "key": "internet",
-    "title": "網路平台",
+    "key": "aiserver",
+    "title": "AI 伺服器／資料中心硬體",
     "pct": 0.69
    }
   ],

@@ -1,40 +1,40 @@
 [
  {
   "date": "2026-12-31",
-  "composite": -1.59,
-  "sox": -2.22,
+  "composite": -0.95,
+  "sox": -1.6,
   "top3Up": [
    {
     "key": "ev",
     "title": "電動車／自駕",
-    "pct": -0.02
+    "pct": 1.77
    },
    {
     "key": "internet",
     "title": "網路平台",
-    "pct": -0.73
+    "pct": -0.2
    },
    {
     "key": "software",
     "title": "軟體／雲端",
-    "pct": -0.94
+    "pct": -0.31
    }
   ],
   "top3Down": [
    {
     "key": "networking",
     "title": "網通／光通訊",
-    "pct": -2.68
-   },
-   {
-    "key": "semicap",
-    "title": "半導體設備",
-    "pct": -2.35
+    "pct": -2.46
    },
    {
     "key": "memory",
     "title": "記憶體／儲存",
-    "pct": -2.29
+    "pct": -1.93
+   },
+   {
+    "key": "semicap",
+    "title": "半導體設備",
+    "pct": -1.54
    }
   ],
   "taiexNext": null
